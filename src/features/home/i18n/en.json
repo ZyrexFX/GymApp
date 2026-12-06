@@ -1,0 +1,55 @@
+{
+  "eyebrow": "Today at a glance",
+  "greeting": "Hey, {name}.",
+  "greetingFallback": "Hey, athlete.",
+  "date": "{date}",
+  "level": {
+    "label": "Level",
+    "value": "Level {level}",
+    "progress": "{current} / {total} EXP",
+    "next": "{remaining} EXP to Level {next}",
+    "hint": "EXP comes from sets, sessions, cardio, quests, and food logs."
+  },
+  "streak": {
+    "label": "Streak",
+    "value": "{days}",
+    "unit": "days",
+    "hint": "Get active today to start a streak.",
+    "active": "Streak alive. Keep it going."
+  },
+  "rank": {
+    "label": "Strength rank",
+    "value": "Unranked",
+    "hint": "Log a squat, bench, or deadlift to begin.",
+    "cta": "View rank"
+  },
+  "start": {
+    "title": "Start here",
+    "body": "The foundation is ready. These steps make your data useful.",
+    "weight": "Log body weight",
+    "weightDone": "Body weight logged",
+    "profile": "Complete your profile",
+    "profileDone": "Profile complete",
+    "workout": "Log your first workout",
+    "workoutSoon": "Waiting for the training module"
+  },
+  "quick": {
+    "title": "Where to next?",
+    "training": "Training",
+    "trainingDesc": "Sessions, sets, and cardio.",
+    "nutrition": "Nutrition",
+    "nutritionDesc": "Targets and food diary.",
+    "rank": "Rank",
+    "rankDesc": "Squat, bench, deadlift tiers.",
+    "store": "Store",
+    "storeDesc": "Power-ups and decorations.",
+    "friends": "Friends",
+    "friendsDesc": "Feed and reactions.",
+    "settings": "Settings",
+    "settingsDesc": "Language, privacy, account."
+  },
+  "phase": {
+    "label": "Foundation phase 0",
+    "body": "Auth, onboarding, navigation, theme, and data contracts are live. Feature modules follow per branch."
+  }
+}

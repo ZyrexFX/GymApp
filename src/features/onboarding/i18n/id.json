@@ -1,0 +1,100 @@
+{
+  "step": "Langkah {current} dari {total}",
+  "stepOf": "{current}/{total}",
+  "continue": "Lanjutkan",
+  "back": "Kembali",
+  "finish": "Selesaikan",
+  "saving": "Menyiapkan akun…",
+  "skip": "Lewati",
+  "steps": {
+    "about": "Tentang kamu",
+    "body": "Tubuh & aktivitas",
+    "goal": "Tujuan",
+    "privacy": "Privasi"
+  },
+  "about": {
+    "eyebrow": "01 · Tentang kamu",
+    "title": "Kenali dulu.",
+    "body": "Rank dan target kalori dihitung dari data ini. Bisa diubah nanti di pengaturan."
+  },
+  "body": {
+    "eyebrow": "02 · Tubuh & aktivitas",
+    "title": "Bangun baseline.",
+    "body": "Berat badan dipakai untuk rank dan target. Riwayatnya tersimpan, jadi perubahan tetap terlihat."
+  },
+  "goal": {
+    "eyebrow": "03 · Tujuan",
+    "title": "Mau ke mana?",
+    "body": "Tujuan menentukan arah target kalori dan makro. Bukan nasihat medis."
+  },
+  "privacy": {
+    "eyebrow": "04 · Privasi",
+    "title": "Kamu yang pegang kendali.",
+    "body": "Data tubuh dan makanan privat secara default. Teman hanya melihat rank, level, dan post yang kamu bagikan."
+  },
+  "fields": {
+    "birthDate": "Tanggal lahir",
+    "birthDay": "Hari",
+    "birthMonth": "Bulan",
+    "birthYear": "Tahun",
+    "gender": "Gender",
+    "genderHelper": "Dipakai untuk ambang rank. Pilih yang paling sesuai.",
+    "genderMale": "Pria",
+    "genderFemale": "Wanita",
+    "genderOther": "Lainnya",
+    "genderOtherNote": "Rank memakai ambang pria/wanita. Untuk opsi lainnya, rank belum dihitung di v1.",
+    "height": "Tinggi (cm)",
+    "weight": "Berat (kg)",
+    "timezone": "Zona waktu",
+    "timezoneHelper": "Terdeteksi otomatis dari perangkat. Dipakai untuk pergantian hari, streak, dan store.",
+    "healthQuestion": "Apakah kamu sedang hamil, menyusui, atau punya kondisi medis?",
+    "healthHelper": "Jika ya, target kalori otomatis tidak dibuat. Kamu tetap bisa mencatat latihan dan makanan.",
+    "healthYes": "Ya",
+    "healthNo": "Tidak",
+    "heightPlaceholder": "172",
+    "weightPlaceholder": "70,5"
+  },
+  "activity": {
+    "label": "Tingkat aktivitas",
+    "helper": "Pilih yang paling menggambarkan minggu biasanya.",
+    "sedentary": "Hampir tidak olahraga",
+    "sedentaryDesc": "Banyak duduk, jarang bergerak.",
+    "light": "Ringan",
+    "lightDesc": "Olahraga 1–3 hari per minggu.",
+    "moderate": "Sedang",
+    "moderateDesc": "Olahraga 3–5 hari per minggu.",
+    "active": "Berat",
+    "activeDesc": "Olahraga 6–7 hari per minggu.",
+    "very_active": "Sangat berat",
+    "very_activeDesc": "Latihan keras plus pekerjaan fisik."
+  },
+  "goals": {
+    "label": "Tujuan utama",
+    "cutting": "Cutting",
+    "cuttingDesc": "Turunkan lemak, pertahankan otot.",
+    "maintenance": "Maintenance",
+    "maintenanceDesc": "Jaga berat dan performa.",
+    "bulking": "Bulking",
+    "bulkingDesc": "Naikkan massa dan kekuatan."
+  },
+  "consent": {
+    "title": "Persetujuan",
+    "age": "Saya berusia 18 tahun atau lebih.",
+    "health": "Saya setuju data kesehatan saya diproses untuk menghitung target dan progres.",
+    "privacyLink": "Baca kebijakan privasi",
+    "termsLink": "Ketentuan",
+    "note": "Kamu bisa mengekspor dan menghapus akun kapan saja di pengaturan."
+  },
+  "errors": {
+    "birthDate": "Isi tanggal lahir dengan benar.",
+    "age": "GymApp hanya untuk usia 18 tahun ke atas.",
+    "gender": "Pilih gender.",
+    "height": "Tinggi harus antara 50 dan 250 cm.",
+    "weight": "Berat harus antara 20 dan 500 kg.",
+    "activity": "Pilih tingkat aktivitas.",
+    "goal": "Pilih tujuan.",
+    "timezone": "Isi zona waktu.",
+    "consent": "Centang kedua persetujuan untuk melanjutkan.",
+    "save": "Tidak bisa menyimpan onboarding. Coba lagi."
+  }
+}

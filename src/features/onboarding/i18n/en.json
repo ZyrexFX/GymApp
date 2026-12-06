@@ -1,0 +1,100 @@
+{
+  "step": "Step {current} of {total}",
+  "stepOf": "{current}/{total}",
+  "continue": "Continue",
+  "back": "Back",
+  "finish": "Finish",
+  "saving": "Setting up your account…",
+  "skip": "Skip",
+  "steps": {
+    "about": "About you",
+    "body": "Body & activity",
+    "goal": "Goal",
+    "privacy": "Privacy"
+  },
+  "about": {
+    "eyebrow": "01 · About you",
+    "title": "Start with you.",
+    "body": "Rank and calorie targets are calculated from this. You can change it later in settings."
+  },
+  "body": {
+    "eyebrow": "02 · Body & activity",
+    "title": "Build a baseline.",
+    "body": "Body weight powers rank and targets. History is kept, so change stays visible."
+  },
+  "goal": {
+    "eyebrow": "03 · Goal",
+    "title": "Where are you headed?",
+    "body": "Your goal shapes calorie and macro targets. This is not medical advice."
+  },
+  "privacy": {
+    "eyebrow": "04 · Privacy",
+    "title": "You stay in control.",
+    "body": "Body and food data are private by default. Friends only see rank, level, and posts you share."
+  },
+  "fields": {
+    "birthDate": "Date of birth",
+    "birthDay": "Day",
+    "birthMonth": "Month",
+    "birthYear": "Year",
+    "gender": "Gender",
+    "genderHelper": "Used for rank thresholds. Pick what fits best.",
+    "genderMale": "Male",
+    "genderFemale": "Female",
+    "genderOther": "Other",
+    "genderOtherNote": "Rank uses male/female thresholds. For other options, rank is not calculated in v1.",
+    "height": "Height (cm)",
+    "weight": "Weight (kg)",
+    "timezone": "Timezone",
+    "timezoneHelper": "Detected from your device. Used for day rollover, streaks, and the store.",
+    "healthQuestion": "Are you pregnant, breastfeeding, or managing a medical condition?",
+    "healthHelper": "If yes, automatic calorie targets are skipped. You can still log training and food.",
+    "healthYes": "Yes",
+    "healthNo": "No",
+    "heightPlaceholder": "172",
+    "weightPlaceholder": "70.5"
+  },
+  "activity": {
+    "label": "Activity level",
+    "helper": "Pick the one that best describes a typical week.",
+    "sedentary": "Mostly sedentary",
+    "sedentaryDesc": "Mostly sitting, little movement.",
+    "light": "Light",
+    "lightDesc": "Training 1–3 days per week.",
+    "moderate": "Moderate",
+    "moderateDesc": "Training 3–5 days per week.",
+    "active": "Heavy",
+    "activeDesc": "Training 6–7 days per week.",
+    "very_active": "Very heavy",
+    "very_activeDesc": "Hard training plus physical work."
+  },
+  "goals": {
+    "label": "Primary goal",
+    "cutting": "Cutting",
+    "cuttingDesc": "Lose fat, keep muscle.",
+    "maintenance": "Maintenance",
+    "maintenanceDesc": "Hold weight and performance.",
+    "bulking": "Bulking",
+    "bulkingDesc": "Build mass and strength."
+  },
+  "consent": {
+    "title": "Consent",
+    "age": "I am 18 years or older.",
+    "health": "I agree to my health data being processed to calculate targets and progress.",
+    "privacyLink": "Read the privacy policy",
+    "termsLink": "Terms",
+    "note": "You can export and delete your account at any time in settings."
+  },
+  "errors": {
+    "birthDate": "Enter a valid date of birth.",
+    "age": "GymApp is only for people 18 and older.",
+    "gender": "Select a gender.",
+    "height": "Height must be between 50 and 250 cm.",
+    "weight": "Weight must be between 20 and 500 kg.",
+    "activity": "Select an activity level.",
+    "goal": "Select a goal.",
+    "timezone": "Enter a timezone.",
+    "consent": "Check both consents to continue.",
+    "save": "Could not save onboarding. Try again."
+  }
+}

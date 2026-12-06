@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Akun",
+  "title": "Pengaturan",
+  "description": "Bahasa, data tubuh, privasi, dan akun.",
+  "account": {
+    "title": "Akun",
+    "email": "Email",
+    "username": "Username",
+    "joined": "Bergabung {date}"
+  },
+  "language": {
+    "title": "Bahasa",
+    "body": "Teks antarmuka langsung berubah dan tersimpan di profilmu."
+  },
+  "body": {
+    "title": "Tubuh & tujuan",
+    "height": "Tinggi",
+    "birthDate": "Tanggal lahir",
+    "goal": "Tujuan",
+    "activity": "Aktivitas",
+    "timezone": "Zona waktu",
+    "notSet": "Belum diisi",
+    "editNote": "Data ini diisi saat onboarding. Pengeditan penuh menyusul bersama modul profil."
+  },
+  "privacy": {
+    "title": "Data & privasi",
+    "body": "Data tubuh dan makanan bersifat privat. Teman hanya melihat rank, level, dan post yang kamu bagikan.",
+    "export": "Ekspor data",
+    "exportSoon": "Ekspor data disiapkan di uji integrasi akhir.",
+    "delete": "Hapus akun",
+    "deleteBody": "Semua profil, berat badan, dan event ikut terhapus permanen.",
+    "deleteTitle": "Hapus akun?",
+    "deleteConfirmBody": "Tindakan ini permanen. Ketik username {username} untuk mengonfirmasi.",
+    "deleteInput": "Ketik username",
+    "deleteConfirm": "Hapus permanen",
+    "deleting": "Menghapus…",
+    "deleteError": "Tidak bisa menghapus akun. Coba lagi.",
+    "deleteMismatch": "Username tidak cocok."
+  },
+  "signOut": "Keluar",
+  "about": {
+    "title": "Tentang",
+    "version": "Versi {version}",
+    "license": "Lisensi PolyForm Noncommercial 1.0.0",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan",
+    "credits": "Data makanan: USDA FoodData Central (CC0), dataset resep Indonesia (CC BY 4.0), Open Food Facts (ODbL).",
+    "notMedical": "GymApp bukan nasihat medis. Angka kalori bisa disembunyikan."
+  },
+  "guest": {
+    "title": "Belum masuk",
+    "body": "Masuk untuk menyimpan pengaturan ke profil."
+  }
+}

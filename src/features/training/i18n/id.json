@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Dev A · Latihan",
+  "title": "Latihan",
+  "description": "Sesi, set, cardio, dan berat badan dalam satu alur.",
+  "status": "Fondasi siap",
+  "statusBody": "Rute, tema, dan kontrak event sudah tersedia. Modul latihan dikerjakan di branch berikut.",
+  "branch": "feat/a-workout-log",
+  "planned": [
+    "Sesi dengan daftar exercise dan set",
+    "Draft aman saat offline lalu sinkron",
+    "Pengingat berat badan setiap 30 hari"
+  ],
+  "action": "Berat badan"
+}

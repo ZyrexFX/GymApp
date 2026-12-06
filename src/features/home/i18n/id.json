@@ -1,0 +1,55 @@
+{
+  "eyebrow": "Ringkasan hari ini",
+  "greeting": "Halo, {name}.",
+  "greetingFallback": "Halo, atlet.",
+  "date": "{date}",
+  "level": {
+    "label": "Level",
+    "value": "Level {level}",
+    "progress": "{current} / {total} EXP",
+    "next": "{remaining} EXP menuju Level {next}",
+    "hint": "EXP datang dari set, sesi, cardio, quest, dan log makanan."
+  },
+  "streak": {
+    "label": "Streak",
+    "value": "{days}",
+    "unit": "hari",
+    "hint": "Aktif hari ini untuk memulai streak.",
+    "active": "Streak berjalan. Jangan putus."
+  },
+  "rank": {
+    "label": "Rank kekuatan",
+    "value": "Unranked",
+    "hint": "Catat squat, bench, atau deadlift untuk memulai.",
+    "cta": "Lihat rank"
+  },
+  "start": {
+    "title": "Mulai dari sini",
+    "body": "Fondasi sudah siap. Langkah-langkah ini membuat datamu berguna.",
+    "weight": "Catat berat badan",
+    "weightDone": "Berat badan tercatat",
+    "profile": "Lengkapi profil",
+    "profileDone": "Profil lengkap",
+    "workout": "Catat latihan pertama",
+    "workoutSoon": "Menunggu modul latihan"
+  },
+  "quick": {
+    "title": "Ke mana selanjutnya?",
+    "training": "Latihan",
+    "trainingDesc": "Sesi, set, dan cardio.",
+    "nutrition": "Nutrisi",
+    "nutritionDesc": "Target dan diary makanan.",
+    "rank": "Rank",
+    "rankDesc": "Tier squat, bench, deadlift.",
+    "store": "Store",
+    "storeDesc": "Power-up dan dekorasi.",
+    "friends": "Teman",
+    "friendsDesc": "Feed dan reaksi.",
+    "settings": "Pengaturan",
+    "settingsDesc": "Bahasa, privasi, akun."
+  },
+  "phase": {
+    "label": "Fondasi fase 0",
+    "body": "Auth, onboarding, navigasi, tema, dan kontrak data sudah aktif. Modul fitur menyusul per branch."
+  }
+}

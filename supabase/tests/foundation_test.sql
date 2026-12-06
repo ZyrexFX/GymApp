@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(21);
+select plan(22);
 
 select has_table('public', 'profiles', 'profiles ada');
 select has_table('public', 'body_weights', 'body_weights ada');
@@ -35,6 +35,7 @@ select has_function('public', 'handle_new_user', 'trigger profil ada');
 select has_function('public', 'is_friend', array['uuid', 'uuid'], 'stub is_friend ada');
 select has_function('public', 'is_blocked', array['uuid', 'uuid'], 'stub is_blocked ada');
 select has_function('public', 'delete_my_account', 'hapus akun ada');
+select has_function('public', 'ensure_my_profile', 'jaring pengaman profil ada');
 select has_function(
   'public', 'complete_onboarding',
   array['text', 'date', 'numeric', 'numeric', 'text', 'text', 'text', 'boolean', 'boolean', 'date', 'timestamptz'],

@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Dev B · Game",
+  "title": "Game",
+  "description": "Levels, daily quests, streaks, skill tree, and Protein.",
+  "status": "Foundation ready",
+  "statusBody": "Sample events and reward contracts are seeded. The game engine comes next.",
+  "branch": "feat/b-exp-level",
+  "planned": [
+    "Server-only EXP and Protein ledgers",
+    "Daily quests that reset in local time",
+    "Four skill-tree paths and power-ups"
+  ],
+  "rankCta": "Open rank",
+  "storeCta": "Open store"
+}

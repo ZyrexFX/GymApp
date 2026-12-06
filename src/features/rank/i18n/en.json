@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Dev B · Rank",
+  "title": "Strength rank",
+  "description": "Tiers from squat, bench, and deadlift e1RM relative to body weight.",
+  "status": "Foundation ready",
+  "statusBody": "Tier thresholds and sample training events are in place. The rank engine comes next.",
+  "branch": "feat/b-rank-engine",
+  "planned": [
+    "Epley e1RM for 1–10 reps",
+    "Active rank from the best ratio in 180 days",
+    "Confirmation for e1RM jumps above 20%"
+  ],
+  "exampleTitle": "Example from the PRD",
+  "example": "A 70 kg man benching 60 kg × 5 gets a 70 kg e1RM and a 1.00 ratio: Gold."
+}

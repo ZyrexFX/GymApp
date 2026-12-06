@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Dev A · Nutrisi",
+  "title": "Nutrisi",
+  "description": "Target kalori, makro, dan diary makanan yang tidak menghakimi.",
+  "status": "Fondasi siap",
+  "statusBody": "Profil dan berat badan sudah menjadi sumber data. Modul nutrisi menyusul.",
+  "branch": "feat/a-nutrition",
+  "planned": [
+    "Target otomatis dari BMR dan TDEE",
+    "Diary empat waktu makan",
+    "Pencarian makanan Indonesia dan USDA"
+  ]
+}

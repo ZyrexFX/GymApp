@@ -1,4 +1,4 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Learn more https://docs.github.com/en/get-started/git-basics/ignoring-files
 
 # dependencies
 node_modules/
@@ -31,13 +31,20 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
 *.tsbuildinfo
 
-example
-
 # generated native folders
 /ios
 /android
+
+# local Supabase
+supabase/.temp/
+supabase/.branches/
+
+# tooling
+coverage/
+.wrangler/

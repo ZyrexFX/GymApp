@@ -1,0 +1,88 @@
+{
+  "welcome": {
+    "eyebrow": "Open source · Non-commercial",
+    "titleTop": "Train.",
+    "titleAccent": "Rank up.",
+    "titleBottom": "Repeat.",
+    "subtitle": "One place for training, food, strength rank, and consistency levels. Built for friends who push each other.",
+    "cta": "Create account",
+    "secondary": "Already have an account? Sign in",
+    "featureRankTitle": "Strength rank",
+    "featureRankDesc": "Squat, bench, and deadlift relative to your body weight.",
+    "featureLevelTitle": "Consistency level",
+    "featureLevelDesc": "EXP from habits you complete, not from the weight you lift.",
+    "featureTogetherTitle": "Friends & progress",
+    "featureTogetherDesc": "See friends' rank and level without exposing private data.",
+    "footer": "Built with Expo + Supabase. Your body data is private by default."
+  },
+  "signIn": {
+    "eyebrow": "Welcome back",
+    "title": "Sign in",
+    "subtitle": "Pick up the progress you already started.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "forgot": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "toSignUp": "Sign up"
+  },
+  "signUp": {
+    "eyebrow": "Start from zero",
+    "title": "Create account",
+    "subtitle": "Less than a minute, then straight into onboarding.",
+    "username": "Username",
+    "usernameHelper": "3–20 characters: lowercase letters, numbers, or underscores.",
+    "usernameChecking": "Checking…",
+    "usernameTaken": "That username is taken.",
+    "usernameAvailable": "Username is available.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHelper": "At least 8 characters.",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "toSignIn": "Sign in",
+    "legalPrefix": "By signing up, you agree to the",
+    "terms": "Terms",
+    "legalAnd": "and",
+    "privacy": "Privacy policy",
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "We sent a confirmation link to {email}. Open it, then sign in.",
+    "backToSignIn": "Back to sign in"
+  },
+  "forgot": {
+    "eyebrow": "Reset",
+    "title": "Forgot password",
+    "subtitle": "Enter your account email. We will send a link to create a new password.",
+    "submit": "Send link",
+    "sentTitle": "Check your email",
+    "sentBody": "If the email is registered, a reset link is on its way.",
+    "back": "Back to sign in"
+  },
+  "reset": {
+    "eyebrow": "Password",
+    "title": "New password",
+    "subtitle": "Enter a new password for your account.",
+    "password": "New password",
+    "confirm": "Repeat password",
+    "submit": "Save password",
+    "success": "Password updated. Please sign in.",
+    "invalid": "This link is invalid or expired. Request a new one.",
+    "mismatch": "Passwords do not match."
+  },
+  "errors": {
+    "invalidCredentials": "Email or password is incorrect.",
+    "emailNotConfirmed": "Confirm your email first. Check your inbox.",
+    "userExists": "This email is already registered. Try signing in.",
+    "weakPassword": "Password is too weak. Use at least 8 characters.",
+    "rateLimit": "Too many attempts. Wait a moment and try again.",
+    "invalidEmail": "Enter a valid email address.",
+    "usernameInvalid": "Username must be 3–20 characters: lowercase letters, numbers, or underscores.",
+    "passwordShort": "Password must be at least 8 characters.",
+    "required": "This field is required.",
+    "generic": "Could not complete the request. Try again."
+  },
+  "session": {
+    "loading": "Preparing your session…",
+    "signOutError": "Could not sign out. Try again."
+  }
+}

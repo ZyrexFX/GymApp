@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Dev B · Store",
+  "title": "Store",
+  "description": "Power-up dan dekorasi yang dibeli dengan Protein.",
+  "status": "Fondasi siap",
+  "statusBody": "Protein tidak bisa dibeli dengan uang asli. Store harian menyusul.",
+  "branch": "feat/b-store",
+  "planned": [
+    "Enam slot harian dengan pengacakan per pengguna",
+    "Power-up EXP Boost, Streak Shield, dan Quest Reroll",
+    "Frame, banner, stiker, dan warna nama"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Dev B · Profil",
+  "title": "Profil",
+  "description": "Kartu profil, foto, dekorasi, dan showcase achievement.",
+  "status": "Fondasi siap",
+  "statusBody": "View public_profile_cards dan komponen kartu sudah tersedia sebagai stub.",
+  "branch": "feat/b-profile",
+  "planned": [
+    "Foto profil dengan metadata lokasi dihapus",
+    "Title, frame, banner, dan maksimal 3 stiker",
+    "Showcase 6 achievement"
+  ],
+  "card": {
+    "level": "Level {level}",
+    "streak": "Streak {days} hari",
+    "unranked": "Unranked",
+    "squat": "Squat",
+    "bench": "Bench",
+    "deadlift": "Deadlift",
+    "member": "Anggota GymApp"
+  },
+  "yourCard": "Kartu profilmu",
+  "publicNote": "Yang terlihat oleh teman: username, foto, level, title, frame, tier, dan streak. Berat badan, log makanan, dan kalori tidak pernah tampil.",
+  "friendActions": "Aksi teman",
+  "addFriend": "Tambah teman",
+  "friendStub": "Stub Dev A · aktif di feat/a-friends",
+  "postsTitle": "Post progres",
+  "postsEmpty": "Belum ada post. Feed menyusul di feat/a-feed.",
+  "public": {
+    "eyebrow": "Kartu profil",
+    "back": "Kembali",
+    "notFoundTitle": "Profil tidak ditemukan",
+    "notFoundBody": "Username mungkin berubah, atau profil tidak bisa diakses.",
+    "loading": "Memuat profil…",
+    "viewProfile": "Lihat kartu profil"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Dev A · Training",
+  "title": "Training",
+  "description": "Sessions, sets, cardio, and body weight in one flow.",
+  "status": "Foundation ready",
+  "statusBody": "Routes, theme, and event contracts are in place. The training module ships in the next branch.",
+  "branch": "feat/a-workout-log",
+  "planned": [
+    "Sessions with exercises and sets",
+    "Offline-safe drafts that sync later",
+    "Body weight reminder every 30 days"
+  ],
+  "action": "Body weight"
+}

@@ -1,0 +1,90 @@
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "optional": "optional",
+    "required": "required",
+    "comingSoon": "Coming soon",
+    "logout": "Sign out",
+    "search": "Search",
+    "learnMore": "Learn more",
+    "open": "Open",
+    "yes": "Yes",
+    "no": "No",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "dismiss": "Dismiss dialog"
+  },
+  "nav": {
+    "home": "Home",
+    "training": "Training",
+    "nutrition": "Nutrition",
+    "social": "Social",
+    "rank": "Rank",
+    "game": "Game",
+    "store": "Store",
+    "profile": "Profile",
+    "settings": "Settings",
+    "mainMenu": "Main menu",
+    "bottomMenu": "Primary navigation",
+    "openMenu": "Open menu",
+    "foundation": "Foundation phase 0",
+    "groupMain": "Main",
+    "groupPlay": "Play",
+    "groupYou": "You"
+  },
+  "units": {
+    "kg": "kg",
+    "cm": "cm",
+    "min": "min",
+    "day": "day",
+    "days": "days",
+    "exp": "EXP",
+    "protein": "Protein",
+    "level": "Level",
+    "streak": "Streak"
+  },
+  "weight": {
+    "title": "Body weight",
+    "latest": "Latest weight",
+    "logWeight": "Log weight",
+    "addTitle": "Log body weight",
+    "inputLabel": "Weight (kg)",
+    "helper": "Comma or dot is accepted, e.g. 62.5.",
+    "save": "Save weight",
+    "saved": "Body weight saved.",
+    "noData": "No weight logged yet",
+    "noDataBody": "Log your weight so rank and calorie targets can be calculated.",
+    "lastUpdated": "Last updated {date}",
+    "stale": "It has been over 30 days. Update it so rank stays accurate.",
+    "invalid": "Enter a weight between 20 and 500 kg."
+  },
+  "language": {
+    "label": "Language",
+    "id": "Indonesia",
+    "en": "English",
+    "switch": "Switch language"
+  },
+  "supabase": {
+    "title": "Backend is not connected",
+    "body": "Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in .env.local, then start local Supabase.",
+    "action": "Read the setup guide"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "network": "Cannot reach the server. Check your connection and try again.",
+    "notConfigured": "Supabase is not configured on this device."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link you opened no longer exists.",
+    "action": "Back to home"
+  }
+}

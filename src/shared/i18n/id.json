@@ -1,0 +1,90 @@
+{
+  "common": {
+    "continue": "Lanjutkan",
+    "back": "Kembali",
+    "save": "Simpan",
+    "saving": "Menyimpan…",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "retry": "Coba lagi",
+    "loading": "Memuat…",
+    "error": "Terjadi kesalahan",
+    "optional": "opsional",
+    "required": "wajib",
+    "comingSoon": "Segera hadir",
+    "logout": "Keluar",
+    "search": "Cari",
+    "learnMore": "Pelajari",
+    "open": "Buka",
+    "yes": "Ya",
+    "no": "Tidak",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "dismiss": "Tutup dialog"
+  },
+  "nav": {
+    "home": "Beranda",
+    "training": "Latihan",
+    "nutrition": "Nutrisi",
+    "social": "Sosial",
+    "rank": "Rank",
+    "game": "Game",
+    "store": "Store",
+    "profile": "Profil",
+    "settings": "Pengaturan",
+    "mainMenu": "Menu utama",
+    "bottomMenu": "Navigasi utama",
+    "openMenu": "Buka menu",
+    "foundation": "Fondasi fase 0",
+    "groupMain": "Menu",
+    "groupPlay": "Main",
+    "groupYou": "Akun"
+  },
+  "units": {
+    "kg": "kg",
+    "cm": "cm",
+    "min": "menit",
+    "day": "hari",
+    "days": "hari",
+    "exp": "EXP",
+    "protein": "Protein",
+    "level": "Level",
+    "streak": "Streak"
+  },
+  "weight": {
+    "title": "Berat badan",
+    "latest": "Berat terakhir",
+    "logWeight": "Catat berat",
+    "addTitle": "Catat berat badan",
+    "inputLabel": "Berat (kg)",
+    "helper": "Terima koma atau titik, misalnya 62,5.",
+    "save": "Simpan berat",
+    "saved": "Berat badan tersimpan.",
+    "noData": "Belum ada catatan berat",
+    "noDataBody": "Catat berat badan agar rank dan target kalori bisa dihitung.",
+    "lastUpdated": "Terakhir {date}",
+    "stale": "Sudah lebih dari 30 hari. Perbarui agar rank tetap akurat.",
+    "invalid": "Masukkan berat antara 20 dan 500 kg."
+  },
+  "language": {
+    "label": "Bahasa",
+    "id": "Indonesia",
+    "en": "English",
+    "switch": "Ganti bahasa"
+  },
+  "supabase": {
+    "title": "Backend belum tersambung",
+    "body": "Isi EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_ANON_KEY di .env.local, lalu jalankan Supabase lokal.",
+    "action": "Baca panduan setup"
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Coba lagi.",
+    "network": "Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.",
+    "notConfigured": "Supabase belum dikonfigurasi di perangkat ini."
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Tautan yang kamu buka sudah tidak ada.",
+    "action": "Kembali ke beranda"
+  }
+}

@@ -1,56 +1,148 @@
-# Welcome to your Expo app 👋
+# GymApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+GymApp is a universal fitness app for training logs, nutrition, strength rank,
+levels, streaks, friends, and light gamification. It is a non-commercial
+open-source project built with Expo (React Native + TypeScript), Supabase, and a
+dark-first design system. Web is the primary target; Android and iOS run from the
+same codebase.
 
-## Get started
+The app supports Indonesian (`id`) and English (`en`) from day one.
 
-1. Install dependencies
+> This repository currently contains **Fase 0 (foundation)** only. Feature
+> screens for training, nutrition, social, rank, game, and store are navigable
+> placeholders with working auth, onboarding, settings, and body-weight logging.
 
-   ```bash
-   npm install
-   ```
+## Stack
 
-2. Start the app
+- **App:** Expo SDK 58, React Native 0.88, Expo Router, TypeScript (strict)
+- **Backend:** Supabase (Postgres, Auth, Storage, Row Level Security)
+- **UI:** custom design system on React Native primitives + `lucide-react-native`
+- **Fonts:** Barlow (body) and Barlow Condensed (headings)
+- **i18n:** in-house provider with locale persistence and key-parity tests
+- **Tests:** Vitest (app) and pgTAP (database)
+- **Hosting:** Cloudflare Pages (static web export), auto-deploy from `main`
+- **License:** PolyForm Noncommercial 1.0.0
 
-   ```bash
-   npx expo start
-   ```
+## Requirements
 
-In the output, you'll find options to open the app in a
+- Node.js **22.13.0 or newer** (see `engines` in `package.json`)
+- Docker Desktop (for the local Supabase stack)
+- A GitHub account for contributions
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Getting started
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env.local
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Start the local database, then copy the local anon key into `.env.local`:
 
-### Other setup steps
+```bash
+npm run db:start
+npm run db:reset          # applies migrations and seed data
+npx supabase status       # shows API URL and anon key
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Run the app on web:
 
-## Learn more
+```bash
+npm run web
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+The web app is served at `http://localhost:8081`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Seed accounts (local only)
 
-## Join the community
+| Email               | Username | Password    | Locale |
+| ------------------- | -------- | ----------- | ------ |
+| `dev-a@gymapp.local` | `dev_a`  | `GymApp123!` | `id`   |
+| `dev-b@gymapp.local` | `dev_b`  | `GymApp123!` | `en`   |
 
-Join our community of developers creating universal apps.
+These accounts and their sample events exist only after `supabase db reset`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Environment variables
+
+Only the public Supabase URL and anon key are used by the app. Service keys must
+never be committed.
+
+| Variable                             | Scope        | Purpose                          |
+| ------------------------------------ | ------------ | -------------------------------- |
+| `EXPO_PUBLIC_SUPABASE_URL`           | app / CI     | Supabase project URL             |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY`      | app / CI     | Public anon key                  |
+
+The app builds and renders an "Supabase not configured" notice without these
+variables, so CI can validate the web bundle with placeholders.
+
+## Scripts
+
+| Command             | Description                                       |
+| ------------------- | ------------------------------------------------- |
+| `npm run web`       | Start Expo for web                               |
+| `npm run android`   | Start Expo for Android                           |
+| `npm run ios`       | Start Expo for iOS                               |
+| `npm run lint`      | ESLint via `expo lint`                           |
+| `npm run typecheck` | TypeScript without emit                          |
+| `npm test`          | Vitest unit tests (i18n parity, helpers)         |
+| `npm run build:web` | Static web export to `dist/`                     |
+| `npm run db:start`  | Start local Supabase                             |
+| `npm run db:stop`   | Stop local Supabase                              |
+| `npm run db:reset`  | Reset DB, re-run migrations and seed             |
+| `npm run db:test`   | Run pgTAP database tests                         |
+| `npm run db:types`  | Regenerate TypeScript types from local Supabase  |
+
+## Project structure
+
+```
+app/                     Expo Router routes
+  _layout.tsx            providers, fonts, auth gating
+  (auth)/                welcome, sign-in, sign-up, password reset
+  onboarding.tsx         4-step onboarding + consent
+  (app)/                 authenticated feature screens + AppShell
+  legal/                 privacy and terms
+src/
+  shared/                auth, i18n, supabase, theme, UI kit, nav
+  features/              per-feature components/hooks/i18n
+  contracts/             event and profile contracts shared with Dev B
+supabase/
+  migrations/            schema, functions, storage policies
+  tests/                 pgTAP tests
+  seed.sql               local seed accounts and example events
+design-system/gymapp/    MASTER.md design reference
+```
+
+## Foundation contracts
+
+Dev A and Dev B share a small contract surface so feature work can proceed in
+parallel:
+
+- `activity_events` types: `workout.saved`, `cardio.saved`, `food_day.updated`,
+  `weight.logged` (see `src/contracts/activity-events.ts`).
+- `public_profile_cards` view plus `ProfileCard`, `RewardSummary`, and the
+  `/u/[id]` route.
+- Stubs for `is_friend`, `is_blocked`, and `FriendActions` that return `false`
+  until the social module fills them in.
+
+`weight.logged` is written by a database trigger on `body_weights`, so clients
+never write activity events directly.
+
+## Contributing
+
+- Branch from `develop`; open pull requests into `develop`.
+- Fill in the pull request template and keep `id.json` / `en.json` in parity.
+- CI runs lint, typecheck, unit tests, the web build, `supabase db reset`, and
+  database tests.
+
+## Deployment
+
+Pushes to `main` build the static web bundle and deploy it to Cloudflare Pages
+via `.github/workflows/deploy-web.yml`. Configure these repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `EXPO_PUBLIC_SUPABASE_URL`
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+
+## License
+
+PolyForm Noncommercial 1.0.0. See [LICENSE](./LICENSE).

@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Dev A · Social",
+  "title": "Social",
+  "description": "Friends, daily progress posts, reactions, and comments.",
+  "status": "Foundation ready",
+  "statusBody": "Friendship and profile-card stubs are ready for both developers.",
+  "branch": "feat/a-feed",
+  "planned": [
+    "Add friends by username",
+    "Auto-generated session summary posts",
+    "Reactions, comments, reports, and blocks"
+  ]
+}

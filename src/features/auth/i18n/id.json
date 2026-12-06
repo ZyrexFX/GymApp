@@ -1,0 +1,88 @@
+{
+  "welcome": {
+    "eyebrow": "Open source · Non-komersial",
+    "titleTop": "Latih.",
+    "titleAccent": "Naik rank.",
+    "titleBottom": "Ulangi.",
+    "subtitle": "Satu tempat untuk latihan, makanan, rank kekuatan, dan level konsistensi. Dibuat untuk teman yang saling mendorong.",
+    "cta": "Buat akun",
+    "secondary": "Sudah punya akun? Masuk",
+    "featureRankTitle": "Rank kekuatan",
+    "featureRankDesc": "Squat, bench, dan deadlift dibanding berat badanmu.",
+    "featureLevelTitle": "Level konsistensi",
+    "featureLevelDesc": "EXP dari kebiasaan yang selesai, bukan dari beban.",
+    "featureTogetherTitle": "Teman & progres",
+    "featureTogetherDesc": "Lihat rank dan level teman tanpa membuka data privat.",
+    "footer": "Dibangun dengan Expo + Supabase. Data tubuhmu privat secara default."
+  },
+  "signIn": {
+    "eyebrow": "Selamat datang kembali",
+    "title": "Masuk",
+    "subtitle": "Lanjutkan progres yang sudah kamu mulai.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "submit": "Masuk",
+    "forgot": "Lupa kata sandi?",
+    "noAccount": "Belum punya akun?",
+    "toSignUp": "Daftar"
+  },
+  "signUp": {
+    "eyebrow": "Mulai dari nol",
+    "title": "Buat akun",
+    "subtitle": "Kurang dari satu menit, lalu langsung onboarding.",
+    "username": "Username",
+    "usernameHelper": "3–20 karakter: huruf kecil, angka, atau garis bawah.",
+    "usernameChecking": "Memeriksa…",
+    "usernameTaken": "Username sudah dipakai.",
+    "usernameAvailable": "Username tersedia.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHelper": "Minimal 8 karakter.",
+    "submit": "Buat akun",
+    "haveAccount": "Sudah punya akun?",
+    "toSignIn": "Masuk",
+    "legalPrefix": "Dengan mendaftar, kamu menyetujui",
+    "terms": "Ketentuan",
+    "legalAnd": "dan",
+    "privacy": "Kebijakan privasi",
+    "checkEmailTitle": "Cek email kamu",
+    "checkEmailBody": "Kami mengirim tautan konfirmasi ke {email}. Buka tautan itu, lalu masuk.",
+    "backToSignIn": "Kembali ke halaman masuk"
+  },
+  "forgot": {
+    "eyebrow": "Atur ulang",
+    "title": "Lupa kata sandi",
+    "subtitle": "Masukkan email akunmu. Kami akan mengirim tautan untuk membuat kata sandi baru.",
+    "submit": "Kirim tautan",
+    "sentTitle": "Cek email kamu",
+    "sentBody": "Jika email terdaftar, tautan atur ulang sudah dikirim.",
+    "back": "Kembali ke masuk"
+  },
+  "reset": {
+    "eyebrow": "Kata sandi",
+    "title": "Kata sandi baru",
+    "subtitle": "Masukkan kata sandi baru untuk akunmu.",
+    "password": "Kata sandi baru",
+    "confirm": "Ulangi kata sandi",
+    "submit": "Simpan kata sandi",
+    "success": "Kata sandi diperbarui. Silakan masuk.",
+    "invalid": "Tautan tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+    "mismatch": "Kata sandi tidak sama."
+  },
+  "errors": {
+    "invalidCredentials": "Email atau kata sandi salah.",
+    "emailNotConfirmed": "Konfirmasi email dulu. Cek kotak masukmu.",
+    "userExists": "Email ini sudah terdaftar. Coba masuk.",
+    "weakPassword": "Kata sandi terlalu lemah. Gunakan minimal 8 karakter.",
+    "rateLimit": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+    "invalidEmail": "Masukkan alamat email yang valid.",
+    "usernameInvalid": "Username harus 3–20 karakter: huruf kecil, angka, atau garis bawah.",
+    "passwordShort": "Kata sandi minimal 8 karakter.",
+    "required": "Isi kolom ini.",
+    "generic": "Tidak bisa menyelesaikan permintaan. Coba lagi."
+  },
+  "session": {
+    "loading": "Menyiapkan sesi…",
+    "signOutError": "Tidak bisa keluar. Coba lagi."
+  }
+}

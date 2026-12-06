@@ -1,0 +1,45 @@
+{
+  "back": "Back",
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Privacy policy",
+    "updated": "Updated 6 December 2026",
+    "intro": "GymApp is a non-commercial open-source project. Your body and food data are private by default. This page explains what is stored and why.",
+    "dataTitle": "What we store",
+    "dataBody": "Email, username, date of birth, gender, height, weight history, activity level, goal, and timezone. As feature modules go live, training, food, and social data are stored too.",
+    "purposeTitle": "How it is used",
+    "purposeBody": "To calculate strength rank, level, calorie targets, streaks, and show your progress. Data is not sold and not used for ads.",
+    "sharingTitle": "Who can see it",
+    "sharingBody": "Friends only see username, photo, level, title, frame, rank tiers, streak, and posts you share. Body weight, food logs, and calorie numbers never appear on the profile card.",
+    "storageTitle": "Storage and security",
+    "storageBody": "Data lives in Supabase with Row Level Security. Service keys are never in the repo. Photos are shrunk and location metadata is stripped before upload.",
+    "rightsTitle": "Your rights",
+    "rightsBody": "You can switch language, export data, and delete your account from settings. Deleting an account removes the profile, body weights, and related events.",
+    "contactTitle": "Contact",
+    "contactBody": "Privacy questions can be opened as an issue at github.com/ZyrexFX/GymApp.",
+    "note": "This is a foundation-phase summary, not final legal text. Review it before a public release."
+  },
+  "terms": {
+    "order": ["use", "medical", "data", "content", "license"],
+    "use": {
+      "title": "Use",
+      "body": "GymApp is for adults 18 and older. Do not enter someone else's data without permission."
+    },
+    "medical": {
+      "title": "Not medical advice",
+      "body": "Rank, calorie targets, and macros are estimates. Talk to a professional about medical conditions, pregnancy, or injuries."
+    },
+    "data": {
+      "title": "Self-reported data",
+      "body": "Rank depends on what you enter. Large jumps may be held until confirmed."
+    },
+    "content": {
+      "title": "User content",
+      "body": "Posts, comments, and photos must respect others. Content can be reported, blocked, or removed."
+    },
+    "license": {
+      "title": "License",
+      "body": "The code is licensed under PolyForm Noncommercial 1.0.0. Food data follows its source licenses and is credited in the app."
+    }
+  }
+}

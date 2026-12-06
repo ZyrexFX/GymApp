@@ -1,0 +1,45 @@
+{
+  "back": "Kembali",
+  "privacy": {
+    "eyebrow": "Privasi",
+    "title": "Kebijakan privasi",
+    "updated": "Diperbarui 6 Desember 2026",
+    "intro": "GymApp adalah proyek open source non-komersial. Data tubuh dan makananmu privat secara default. Halaman ini menjelaskan data apa yang disimpan dan untuk apa.",
+    "dataTitle": "Data yang disimpan",
+    "dataBody": "Email, username, tanggal lahir, gender, tinggi, riwayat berat badan, aktivitas, tujuan, dan zona waktu. Saat modul fitur aktif, data latihan, makanan, dan sosial juga disimpan.",
+    "purposeTitle": "Cara data dipakai",
+    "purposeBody": "Menghitung rank kekuatan, level, target kalori, streak, dan menampilkan progresmu. Data tidak dijual dan tidak dipakai untuk iklan.",
+    "sharingTitle": "Siapa yang bisa melihat",
+    "sharingBody": "Teman hanya melihat username, foto, level, title, frame, tier rank, streak, dan post yang kamu bagikan. Berat badan, log makanan, dan angka kalori tidak pernah tampil di kartu profil.",
+    "storageTitle": "Penyimpanan dan keamanan",
+    "storageBody": "Data disimpan di Supabase dengan Row Level Security. Kunci layanan tidak disimpan di repo. Foto dikecilkan dan metadata lokasinya dihapus sebelum diunggah.",
+    "rightsTitle": "Hakmu",
+    "rightsBody": "Kamu bisa mengganti bahasa, mengekspor data, dan menghapus akun langsung dari pengaturan. Menghapus akun menghapus profil, berat badan, dan event terkait.",
+    "contactTitle": "Kontak",
+    "contactBody": "Pertanyaan privasi bisa dibuka sebagai issue di github.com/ZyrexFX/GymApp.",
+    "note": "Ini ringkasan untuk fase fondasi, bukan dokumen hukum final. Tinjau kembali sebelum rilis publik."
+  },
+  "terms": {
+    "order": ["use", "medical", "data", "content", "license"],
+    "use": {
+      "title": "Penggunaan",
+      "body": "GymApp untuk dewasa 18 tahun ke atas. Jangan mengisi data orang lain tanpa izin."
+    },
+    "medical": {
+      "title": "Bukan nasihat medis",
+      "body": "Rank, target kalori, dan makro adalah estimasi. Konsultasikan kondisi medis, kehamilan, atau cedera dengan tenaga profesional."
+    },
+    "data": {
+      "title": "Data yang diisi sendiri",
+      "body": "Rank bergantung pada data yang kamu masukkan. Lonjakan besar bisa ditahan sampai dikonfirmasi."
+    },
+    "content": {
+      "title": "Konten pengguna",
+      "body": "Post, komentar, dan foto harus menghormati orang lain. Konten bisa dilaporkan, diblokir, atau dihapus."
+    },
+    "license": {
+      "title": "Lisensi",
+      "body": "Kode berlisensi PolyForm Noncommercial 1.0.0. Data makanan mengikuti lisensi sumbernya dan dicantumkan di halaman kredit."
+    }
+  }
+}

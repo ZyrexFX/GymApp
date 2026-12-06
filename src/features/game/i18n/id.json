@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Dev B · Game",
+  "title": "Game",
+  "description": "Level, quest harian, streak, skill tree, dan Protein.",
+  "status": "Fondasi siap",
+  "statusBody": "Event contoh dan kontrak reward sudah ada di seed. Mesin game menyusul.",
+  "branch": "feat/b-exp-level",
+  "planned": [
+    "Ledger EXP dan Protein yang hanya ditulis server",
+    "Quest harian dengan reset waktu lokal",
+    "Skill tree empat jalur dan power-up"
+  ],
+  "rankCta": "Buka rank",
+  "storeCta": "Buka store"
+}

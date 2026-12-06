@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Dev B · Rank",
+  "title": "Rank kekuatan",
+  "description": "Tier dihitung dari e1RM squat, bench, dan deadlift dibanding berat badan.",
+  "status": "Fondasi siap",
+  "statusBody": "Ambang tier dan event latihan contoh sudah tersedia. Mesin rank menyusul.",
+  "branch": "feat/b-rank-engine",
+  "planned": [
+    "Epley e1RM untuk 1–10 repetisi",
+    "Rank aktif dari rasio terbaik 180 hari",
+    "Konfirmasi lonjakan e1RM di atas 20%"
+  ],
+  "exampleTitle": "Contoh dari PRD",
+  "example": "Pria 70 kg, bench 60 kg × 5 repetisi menjadi e1RM 70 kg dan rasio 1,00: Gold."
+}

@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Dev A · Sosial",
+  "title": "Sosial",
+  "description": "Teman, post progres harian, reaksi, dan komentar.",
+  "status": "Fondasi siap",
+  "statusBody": "Stub pertemanan dan kartu profil sudah tersedia untuk kedua developer.",
+  "branch": "feat/a-feed",
+  "planned": [
+    "Tambah teman lewat username",
+    "Post ringkasan sesi otomatis",
+    "Reaksi, komentar, lapor, dan blokir"
+  ]
+}

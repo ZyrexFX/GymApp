@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Dev B · Profile",
+  "title": "Profile",
+  "description": "Profile card, photo, decorations, and achievement showcase.",
+  "status": "Foundation ready",
+  "statusBody": "The public_profile_cards view and card components exist as stubs.",
+  "branch": "feat/b-profile",
+  "planned": [
+    "Profile photo with location metadata stripped",
+    "Title, frame, banner, and up to 3 stickers",
+    "Showcase of 6 achievements"
+  ],
+  "card": {
+    "level": "Level {level}",
+    "streak": "{days}-day streak",
+    "unranked": "Unranked",
+    "squat": "Squat",
+    "bench": "Bench",
+    "deadlift": "Deadlift",
+    "member": "GymApp member"
+  },
+  "yourCard": "Your profile card",
+  "publicNote": "Friends can see username, photo, level, title, frame, tiers, and streak. Body weight, food logs, and calories never appear here.",
+  "friendActions": "Friend actions",
+  "addFriend": "Add friend",
+  "friendStub": "Dev A stub · active in feat/a-friends",
+  "postsTitle": "Progress posts",
+  "postsEmpty": "No posts yet. The feed arrives in feat/a-feed.",
+  "public": {
+    "eyebrow": "Profile card",
+    "back": "Back",
+    "notFoundTitle": "Profile not found",
+    "notFoundBody": "The username may have changed, or this profile is not available.",
+    "loading": "Loading profile…",
+    "viewProfile": "View profile card"
+  }
+}

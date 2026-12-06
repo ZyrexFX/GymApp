@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Dev B · Store",
+  "title": "Store",
+  "description": "Power-ups and decorations bought with Protein.",
+  "status": "Foundation ready",
+  "statusBody": "Protein can never be bought with real money. The daily store comes next.",
+  "branch": "feat/b-store",
+  "planned": [
+    "Six daily slots with per-user randomization",
+    "EXP Boost, Streak Shield, and Quest Reroll",
+    "Frames, banners, stickers, and name colors"
+  ]
+}

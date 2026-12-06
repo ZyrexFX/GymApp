@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Account",
+  "title": "Settings",
+  "description": "Language, body data, privacy, and account.",
+  "account": {
+    "title": "Account",
+    "email": "Email",
+    "username": "Username",
+    "joined": "Joined {date}"
+  },
+  "language": {
+    "title": "Language",
+    "body": "The interface changes instantly and is saved to your profile."
+  },
+  "body": {
+    "title": "Body & goal",
+    "height": "Height",
+    "birthDate": "Date of birth",
+    "goal": "Goal",
+    "activity": "Activity",
+    "timezone": "Timezone",
+    "notSet": "Not set",
+    "editNote": "These come from onboarding. Full editing ships with the profile module."
+  },
+  "privacy": {
+    "title": "Data & privacy",
+    "body": "Body and food data are private. Friends only see rank, level, and posts you share.",
+    "export": "Export data",
+    "exportSoon": "Data export is planned for final integration testing.",
+    "delete": "Delete account",
+    "deleteBody": "Every profile, body weight, and event is permanently removed.",
+    "deleteTitle": "Delete account?",
+    "deleteConfirmBody": "This is permanent. Type {username} to confirm.",
+    "deleteInput": "Type username",
+    "deleteConfirm": "Delete permanently",
+    "deleting": "Deleting…",
+    "deleteError": "Could not delete the account. Try again.",
+    "deleteMismatch": "Username does not match."
+  },
+  "signOut": "Sign out",
+  "about": {
+    "title": "About",
+    "version": "Version {version}",
+    "license": "PolyForm Noncommercial 1.0.0 license",
+    "privacy": "Privacy policy",
+    "terms": "Terms",
+    "credits": "Food data: USDA FoodData Central (CC0), Indonesian recipe dataset (CC BY 4.0), Open Food Facts (ODbL).",
+    "notMedical": "GymApp is not medical advice. Calorie numbers can be hidden."
+  },
+  "guest": {
+    "title": "Not signed in",
+    "body": "Sign in to save settings to your profile."
+  }
+}

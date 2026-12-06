@@ -156,6 +156,60 @@ comment on view public.public_profile_cards is
 grant select on public.public_profile_cards to authenticated;
 
 -- ---------------------------------------------------------------------------
+-- Jaring pengaman bila trigger pendaftaran gagal membuat profil
+-- ---------------------------------------------------------------------------
+
+create function public.ensure_my_profile()
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_base text;
+  v_candidate text;
+  v_suffix text;
+  v_n integer := 2;
+  v_email text;
+begin
+  if v_uid is null then
+    raise exception using message = 'not_authenticated';
+  end if;
+
+  if exists (select 1 from public.profiles p where p.id = v_uid) then
+    return v_uid;
+  end if;
+
+  v_email := coalesce(auth.jwt() ->> 'email', '');
+  v_base := lower(split_part(v_email, '@', 1));
+  v_base := regexp_replace(v_base, '[^a-z0-9_]', '_', 'g');
+  v_base := left(nullif(v_base, ''), 16);
+  if v_base is null or char_length(v_base) < 3 then
+    v_base := 'athlete';
+  end if;
+
+  v_candidate := v_base;
+  while exists (select 1 from public.profiles p where p.username = v_candidate) loop
+    v_suffix := v_n::text;
+    v_candidate := left(v_base, 20 - char_length(v_suffix)) || v_suffix;
+    v_n := v_n + 1;
+  end loop;
+
+  insert into public.profiles (id, username, locale, timezone)
+  values (v_uid, v_candidate, 'en', 'UTC')
+  on conflict (id) do nothing;
+
+  return v_uid;
+end;
+$$;
+
+comment on function public.ensure_my_profile() is
+  'Membuat profil minimal bila trigger auth gagal. Hanya untuk pengguna yang sedang login.';
+
+grant execute on function public.ensure_my_profile() to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Simpan onboarding secara atomik (profil + berat badan awal)
 -- ---------------------------------------------------------------------------
 
@@ -225,6 +279,41 @@ comment on function public.complete_onboarding is
 grant execute on function public.complete_onboarding(
   text, date, numeric, numeric, text, text, text, boolean, boolean, date, timestamptz
 ) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Event weight.logged otomatis saat berat badan dicatat
+-- ---------------------------------------------------------------------------
+
+create function public.log_weight_event()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.activity_events (
+    user_id, type, source_id, local_date, recorded_at, payload
+  )
+  values (
+    new.user_id,
+    'weight.logged',
+    new.id::text,
+    new.local_date,
+    coalesce(new.recorded_at, now()),
+    jsonb_build_object('weight_kg', new.weight_kg)
+  );
+  return new;
+end;
+$$;
+
+comment on function public.log_weight_event() is
+  'Menulis activity_events weight.logged setiap baris body_weights baru. Klien tidak boleh menulis event langsung.';
+
+create trigger body_weights_log_event
+  after insert on public.body_weights
+  for each row execute function public.log_weight_event();
+
+revoke all on function public.log_weight_event() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Hapus akun (wajib untuk App Store dan UU PDP)
