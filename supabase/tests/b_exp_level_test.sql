@@ -2,6 +2,16 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 select plan(26);
+-- Isolate ordinary EXP from the new timed quest/streak buckets. Uniform skew
+-- preserves all revision-order comparisons exercised by these fixtures.
+create function pg_temp.exp_fixture_clock() returns trigger language plpgsql as $$
+begin
+  new.recorded_at := new.recorded_at + interval '10 days';
+  return new;
+end;
+$$;
+create trigger exp_fixture_clock before insert on public.activity_events
+for each row execute function pg_temp.exp_fixture_clock();
 delete from public.protein_ledger where user_id in ('00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-00000000000b');
 delete from public.exp_level_state where user_id in ('00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-00000000000b');
 select has_function('public', 'level_for_exp', array['bigint'], 'level EXP dihitung server');

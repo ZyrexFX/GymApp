@@ -21,6 +21,10 @@ function Wait-ExpActivity($predicate) {
   throw "Expected overlapping transactions: $predicate"
 }
 try {
+  # Exclude the seeded workout from the new timed buckets while testing ordinary EXP.
+  $skew = "update public.activity_events set recorded_at=recorded_at+interval '10 days' where user_id='$userId';"
+  $skew | docker exec -i supabase_db_gymapp psql -U postgres -d postgres -v ON_ERROR_STOP=1 -qAt
+  if ($LASTEXITCODE) { throw 'Could not isolate ordinary EXP fixture' }
   $jobs += Start-ExpCall "set application_name='exp-smoke-first'; begin; $call select pg_sleep(8); commit;"
   Wait-ExpActivity "application_name='exp-smoke-first' and wait_event='PgSleep'"
   $jobs += Start-ExpCall "set application_name='exp-smoke-second'; $call"

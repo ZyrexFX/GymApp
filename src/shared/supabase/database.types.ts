@@ -148,6 +148,8 @@ export type Database = {
           cardio_exp: number;
           food_exp: number;
           local_date: string;
+          quest_exp: number;
+          streak_exp: number;
           user_id: string;
           workout_exp: number;
         };
@@ -156,6 +158,8 @@ export type Database = {
           cardio_exp: number;
           food_exp: number;
           local_date: string;
+          quest_exp?: number;
+          streak_exp?: number;
           user_id: string;
           workout_exp: number;
         };
@@ -163,6 +167,8 @@ export type Database = {
           cardio_exp?: number;
           food_exp?: number;
           local_date?: string;
+          quest_exp?: number;
+          streak_exp?: number;
           user_id?: string;
           workout_exp?: number;
         };
@@ -574,6 +580,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_quests: {
+        Row: {
+          category: string;
+          completed_at: string | null;
+          exp_reward: number;
+          local_date: string;
+          protein_reward: number;
+          quest_key: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          completed_at?: string | null;
+          exp_reward?: number;
+          local_date: string;
+          protein_reward?: number;
+          quest_key: string;
+          user_id: string;
+        };
+        Update: {
+          category?: string;
+          completed_at?: string | null;
+          exp_reward?: number;
+          local_date?: string;
+          protein_reward?: number;
+          quest_key?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_quests_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'user_quests_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       workout_sessions: {
         Row: {
           created_at: string;
@@ -746,6 +798,7 @@ export type Database = {
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
       get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_quest_streak: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
