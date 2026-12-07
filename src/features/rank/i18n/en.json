@@ -1,15 +1,36 @@
 {
-  "eyebrow": "Dev B · Rank",
   "title": "Strength rank",
-  "description": "Tiers from squat, bench, and deadlift e1RM relative to body weight.",
-  "status": "Foundation ready",
-  "statusBody": "Tier thresholds and sample training events are in place. The rank engine comes next.",
-  "branch": "feat/b-rank-engine",
-  "planned": [
-    "Epley e1RM for 1–10 reps",
-    "Active rank from the best ratio in 180 days",
-    "Confirmation for e1RM jumps above 20%"
-  ],
-  "exampleTitle": "Example from the PRD",
-  "example": "A 70 kg man benching 60 kg × 5 gets a 70 kg e1RM and a 1.00 ratio: Gold."
+  "description": "Server-calculated tiers from squat, bench, and deadlift e1RM against the body weight recorded with the set.",
+  "refresh": "Refresh",
+  "loadError": "Rank could not load. Check your connection and try again.",
+  "noDataTitle": "No rank data yet",
+  "noDataBody": "Log squat, bench, or deadlift sets in the last 180 days. Body weight must be recorded within 30 days before the session.",
+  "goTraining": "Open training",
+  "activeLabel": "Active rank",
+  "windowNote": "Active rank uses the best ratio from the last {days} days.",
+  "allTimeLabel": "All-time record",
+  "ratioLabel": "Ratio",
+  "e1rmLabel": "e1RM",
+  "setLine": "{weight} x {reps} reps",
+  "achievedLabel": "Achieved {date}",
+  "nextTier": "{gap} to {tier}",
+  "topTier": "Top tier reached.",
+  "noActive": "No active record",
+  "noActiveBody": "No set in the last 180 days has a valid body weight yet.",
+  "noAllTime": "No all-time record yet.",
+  "pendingTitle": "Needs confirmation",
+  "pendingBody": "The {e1rm} e1RM on {date} is more than 20% above the previous record. Confirm it to include it in rank.",
+  "confirm": "Confirm record",
+  "confirming": "Confirming",
+  "confirmError": "Confirmation failed. Try again.",
+  "policyMissingTitle": "Gender is not set",
+  "policyMissingBody": "Rank only uses the male and female thresholds from the PRD, so the tier stays Unranked. Ratio and e1RM are still calculated.",
+  "policyUnsupportedTitle": "Thresholds are not available for this gender",
+  "policyUnsupportedBody": "Rank never silently uses male or female thresholds. The tier stays Unranked until official thresholds exist. Ratio and e1RM are still calculated.",
+  "updatedLabel": "Updated {date}",
+  "lifts": {
+    "squat": "Squat",
+    "bench": "Bench press",
+    "deadlift": "Deadlift"
+  }
 }
