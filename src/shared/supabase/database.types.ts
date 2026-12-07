@@ -149,6 +149,7 @@ export type Database = {
           food_exp: number;
           local_date: string;
           quest_exp: number;
+          skill_exp: number;
           streak_exp: number;
           user_id: string;
           workout_exp: number;
@@ -159,6 +160,7 @@ export type Database = {
           food_exp: number;
           local_date: string;
           quest_exp?: number;
+          skill_exp?: number;
           streak_exp?: number;
           user_id: string;
           workout_exp: number;
@@ -168,6 +170,7 @@ export type Database = {
           food_exp?: number;
           local_date?: string;
           quest_exp?: number;
+          skill_exp?: number;
           streak_exp?: number;
           user_id?: string;
           workout_exp?: number;
@@ -580,6 +583,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      skill_unlocks: {
+        Row: {
+          cost: number | null;
+          id: number;
+          node: number;
+          path: string;
+          reset_at: string | null;
+          unlocked_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cost?: never;
+          id?: never;
+          node: number;
+          path: string;
+          reset_at?: string | null;
+          unlocked_at: string;
+          user_id: string;
+        };
+        Update: {
+          cost?: never;
+          id?: never;
+          node?: number;
+          path?: string;
+          reset_at?: string | null;
+          unlocked_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'skill_unlocks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'skill_unlocks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       store_catalog: {
         Row: {
           for_sale: boolean;
@@ -739,18 +788,18 @@ export type Database = {
       store_quest_rerolls: {
         Row: {
           local_date: string;
-          offer_id: string;
+          offer_id: string | null;
           user_id: string;
         };
         ComputedFields: never;
         Insert: {
           local_date: string;
-          offer_id: string;
+          offer_id?: string | null;
           user_id: string;
         };
         Update: {
           local_date?: string;
-          offer_id?: string;
+          offer_id?: string | null;
           user_id?: string;
         };
         Relationships: [
@@ -998,6 +1047,7 @@ export type Database = {
       get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_quest_streak: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_skill_tree: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_store: { Args: Record<PropertyKey, never>; Returns: Json };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
@@ -1031,7 +1081,9 @@ export type Database = {
       };
       rebuild_exp: { Args: { p_user_id: string }; Returns: Json };
       recompute_rank_for_user: { Args: { p_user_id: string }; Returns: undefined };
+      reroll_skill_quest: { Args: { p_local_date: string }; Returns: string };
       reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
+      reset_skill_tree: { Args: { p_request_id: string }; Returns: string };
       save_workout_session: {
         Args: {
           p_local_date: string;
@@ -1044,8 +1096,23 @@ export type Database = {
         };
         Returns: string;
       };
+      skill_bonus_percent: {
+        Args: { p_at: string; p_path: string; p_user: string };
+        Returns: number;
+      };
+      skill_had_node: {
+        Args: { p_at: string; p_node: number; p_path: string; p_user: string };
+        Returns: boolean;
+      };
+      skill_record_days: {
+        Args: { p_timezone: string; p_user: string };
+        Returns: {
+          local_date: string;
+        }[];
+      };
       store_reroll_charges: { Args: { p_sku: string }; Returns: number };
       store_timezone: { Args: { p_user_id: string }; Returns: string };
+      unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
     };
     Enums: {
       [_ in never]: never;

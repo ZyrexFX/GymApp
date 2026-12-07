@@ -48,6 +48,15 @@ select rebuild_exp(auth.uid());
 select rebuild_exp(auth.uid());
 select is((select count(*)::int from protein_ledger where user_id=auth.uid() and reason='quest'),1,'Replacement pays exactly one quest credit across rebuilds');
 select is((select count(*)::int from store_quest_rerolls where user_id=auth.uid()),1,'Only one charge spent');
+insert into skill_unlocks(user_id,path,node,unlocked_at) values(auth.uid(),'discipline',3,now()-interval '1 minute');
+select is(reroll_skill_quest(current_date),'already_rerolled','Paid reroll blocks free reroll');
+delete from store_quest_rerolls where user_id=auth.uid();
+delete from activity_events where user_id=auth.uid();
+update user_quests set completed_at=null where user_id=auth.uid() and category='light';
+select is(reroll_skill_quest(current_date),'rerolled','Discipline can replace an unfinished quest');
+select is(reroll_store_quest('00000000-0000-4000-8000-000000000101',current_date)->>'status',
+  'already_rerolled','Free reroll blocks paid reroll');
+select is(get_my_store() #>> '{inventory,0,charges}','3','A free reroll does not consume a paid charge');
 -- Simulate the rebuild snapshot from before midnight without changing the DB clock.
 create or replace function public.rebuild_exp(p_user_id uuid) returns jsonb language sql
 as $$ select jsonb_build_object('local_date', (clock_timestamp() at time zone 'UTC')::date-1); $$;
