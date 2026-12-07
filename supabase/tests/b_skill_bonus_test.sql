@@ -36,5 +36,18 @@ insert into user_quests(user_id,local_date,category,quest_key,completed_at)
 values(auth.uid(),current_date-1,'light','light_cardio',current_date-1+time '12:00');
 select rebuild_exp(auth.uid());
 select is((select skill_exp from exp_ledger where user_id=auth.uid() and local_date=current_date-1),9,'Discipline adds 2 EXP to a 40 EXP quest');
+insert into skill_unlocks(user_id,path,node,unlocked_at) values(auth.uid(),'strength',3,current_date-1+time '10:00');
+insert into activity_events(id,user_id,type,source_id,local_date,recorded_at,created_at,payload) values
+ ('00000000-0000-4000-8000-00000000b101',auth.uid(),'workout.saved','skill-baseline',current_date-2,current_date-2+time '11:00',current_date-2+time '11:00','{}'),
+ ('00000000-0000-4000-8000-00000000b102',auth.uid(),'workout.saved','skill-jump',current_date-1,current_date-1+time '11:00',current_date-1+time '11:00','{}');
+insert into rank_event_log(event_id,user_id,status,processed_at)
+select id,user_id,'processed',created_at from activity_events where source_id in ('skill-baseline','skill-jump') and user_id=auth.uid();
+insert into lift_records(user_id,source_id,lift,event_id,weight_kg,reps,bodyweight_kg,e1rm_kg,ratio,achieved_at,event_created_at)
+select user_id,source_id,'bench',id,w,1,100,w,w/100,local_date::timestamp at time zone 'UTC',created_at
+from activity_events cross join lateral (select case when source_id='skill-baseline' then 100 else 130 end as w) weights
+where source_id in ('skill-baseline','skill-jump') and user_id=auth.uid();
+select is((select count(*) from skill_record_days(auth.uid(),'UTC')),0::bigint,'A pending jump cannot give Strength EXP');
+update lift_records set confirmed_at=current_date+time '01:00' where user_id=auth.uid() and source_id='skill-jump';
+select is((select local_date from skill_record_days(auth.uid(),'UTC')),current_date,'Confirmed jump counts on acceptance date');
 select * from finish();
 rollback;

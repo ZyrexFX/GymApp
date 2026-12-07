@@ -762,6 +762,33 @@ export type Database = {
           },
         ];
       };
+      user_achievements: {
+        Row: {
+          achievement: string;
+          earned_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          achievement: string;
+          earned_at?: string;
+          user_id: string;
+        };
+        Update: {
+          achievement?: string;
+          earned_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_achievements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_quests: {
         Row: {
           category: string;
@@ -917,6 +944,7 @@ export type Database = {
       };
     };
     Functions: {
+      achievement_title: { Args: { p_key: string }; Returns: string };
       buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
       complete_onboarding: {
         Args: {
@@ -941,6 +969,13 @@ export type Database = {
         Returns: undefined;
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
+      get_my_achievements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          achievement: string;
+          earned_at: string;
+        }[];
+      };
       get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_profile_items: {
         Args: Record<PropertyKey, never>;

@@ -1,19 +1,19 @@
-import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useRef, useState } from "react";
-import { View } from "react-native";
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { View } from 'react-native';
 
-import { createId } from "@/features/training/lib/workoutDraft";
-import { useI18n } from "@/shared/i18n/I18nProvider";
-import { supabase } from "@/shared/supabase/client";
-import { spacing } from "@/shared/theme/tokens";
-import { AppText } from "@/shared/ui/AppText";
-import { Button } from "@/shared/ui/Button";
-import { Card } from "@/shared/ui/Card";
-import { Screen } from "@/shared/ui/Screen";
+import { createId } from '@/features/training/lib/workoutDraft';
+import { useI18n } from '@/shared/i18n/I18nProvider';
+import { supabase } from '@/shared/supabase/client';
+import { spacing } from '@/shared/theme/tokens';
+import { AppText } from '@/shared/ui/AppText';
+import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
+import { Screen } from '@/shared/ui/Screen';
 
-const paths = ["strength", "endurance", "nutrition", "discipline"] as const;
+const paths = ['strength', 'endurance', 'nutrition', 'discipline'] as const;
 const costs = [1, 1, 2, 2, 3];
-const titles = ["Ironclad", "Marathoner", "Macro Master", "Unbroken"];
+const titles = ['Ironclad', 'Marathoner', 'Macro Master', 'Unbroken'];
 type Path = (typeof paths)[number];
 type Tree = {
   points_earned: number;
@@ -21,88 +21,162 @@ type Tree = {
   protein_balance: number;
   unlocks: { path: Path; node: number }[];
 };
-const copy = {
+type QuestBoard = {
+  local_date: string;
+  current_streak: number;
+  quests: { key: string; completed: boolean }[];
+};
+const questCopy = {
   id: {
-    title: "Pohon Skill",
-    available: "Poin tersedia",
-    earned: "Total poin",
-    loading: "Memuat skill…",
-    error: "Skill tidak bisa dimuat.",
-    retry: "Muat ulang",
-    open: "Buka",
-    owned: "Aktif",
-    locked: "Buka node sebelumnya",
-    short: "Poin tidak cukup",
-    point: "poin",
-    reset: "Reset (500 Protein)",
-    cancel: "Batal",
-    confirm:
-      "Bayar 500 Protein untuk mengembalikan semua poin? Bonus lama tetap berlaku. Title dan bingkai dari jalur ini dinonaktifkan.",
-    failed: "Aksi belum terkonfirmasi. Muat ulang atau coba lagi.",
-    changed: "Status berubah. Data sudah dimuat ulang.",
-    names: ["Strength", "Endurance", "Nutrition", "Discipline"],
-    exp: ["EXP latihan", "EXP cardio", "EXP log makanan", "EXP quest dan streak"],
-    special: [
-      "+20 EXP per hari saat rekor diterima",
-      "Batas cardio naik dari 30 ke 40 menit",
-      "+5 Protein per hari log lengkap",
-      "Satu ganti quest gratis per hari",
-    ],
-    cosmetic: "Title dan bingkai",
+    title: 'Quest harian',
+    streak: 'Streak aktif',
+    days: 'hari aktif',
+    completed: 'Selesai',
+    open: 'Belum selesai',
+    reroll: 'Ganti quest ringan gratis',
+    replaced: 'Quest ringan sudah diganti.',
+    unavailable: 'Quest ringan tidak bisa diganti hari ini.',
+    reset:
+      'Quest berganti tengah malam waktu profil. Streak memberi toleransi tiga hari tanpa aktivitas.',
+    labels: {
+      activity_sets: 'Selesaikan 12 set atau 20 menit cardio',
+      activity_cardio: 'Cardio 20 menit',
+      nutrition_meals: 'Catat tiga waktu makan',
+      light_weigh_in: 'Catat berat badan',
+      light_cardio: 'Cardio 10 menit',
+    },
   },
   en: {
-    title: "Skill Tree",
-    available: "Available points",
-    earned: "Total points",
-    loading: "Loading skills…",
-    error: "Could not load skills.",
-    retry: "Reload",
-    open: "Unlock",
-    owned: "Active",
-    locked: "Unlock the previous node",
-    short: "Not enough points",
-    point: "points",
-    reset: "Reset (500 Protein)",
-    cancel: "Cancel",
+    title: 'Daily quests',
+    streak: 'Current streak',
+    days: 'active days',
+    completed: 'Complete',
+    open: 'Incomplete',
+    reroll: 'Reroll light quest for free',
+    replaced: 'Light quest replaced.',
+    unavailable: 'The light quest cannot be replaced today.',
+    reset:
+      'Quests refresh at midnight in your profile time zone. A streak allows a gap of three inactive days.',
+    labels: {
+      activity_sets: 'Complete 12 sets or 20 minutes of cardio',
+      activity_cardio: 'Do 20 minutes of cardio',
+      nutrition_meals: 'Log three meal slots',
+      light_weigh_in: 'Log your weight',
+      light_cardio: 'Do 10 minutes of cardio',
+    },
+  },
+};
+const copy = {
+  id: {
+    title: 'Pohon Skill',
+    available: 'Poin tersedia',
+    loading: 'Memuat skill…',
+    error: 'Skill tidak bisa dimuat.',
+    retry: 'Muat ulang',
+    open: 'Buka',
+    owned: 'Aktif',
+    locked: 'Buka node sebelumnya',
+    short: 'Poin tidak cukup',
+    point: 'poin',
+    reset: 'Reset (500 Protein)',
+    cancel: 'Batal',
     confirm:
-      "Pay 500 Protein to refund all points? Past bonuses stay. Titles and frames from these paths are deactivated.",
-    failed: "Action not confirmed. Reload or try again.",
-    changed: "Status changed. The tree has been refreshed.",
-    names: ["Strength", "Endurance", "Nutrition", "Discipline"],
-    exp: ["workout EXP", "cardio EXP", "food log EXP", "quest and streak EXP"],
+      'Bayar 500 Protein untuk mengembalikan semua poin? Bonus lama tetap berlaku. Title dan bingkai dari jalur ini dinonaktifkan.',
+    failed: 'Aksi belum terkonfirmasi. Muat ulang atau coba lagi.',
+    changed: 'Status berubah. Data sudah dimuat ulang.',
+    names: ['Strength', 'Endurance', 'Nutrition', 'Discipline'],
+    exp: ['EXP latihan', 'EXP cardio', 'EXP log makanan', 'EXP quest dan streak'],
     special: [
-      "+20 EXP per day when a record is accepted",
-      "Cardio cap rises from 30 to 40 minutes",
-      "+5 Protein per complete food logging day",
-      "One free quest reroll per day",
+      '+20 EXP per hari saat rekor diterima',
+      'Batas cardio naik dari 30 ke 40 menit',
+      '+5 Protein per hari log lengkap',
+      'Satu ganti quest gratis per hari',
     ],
-    cosmetic: "Title and frame",
+    cosmetic: 'Title dan bingkai',
+  },
+  en: {
+    title: 'Skill Tree',
+    available: 'Available points',
+    loading: 'Loading skills…',
+    error: 'Could not load skills.',
+    retry: 'Reload',
+    open: 'Unlock',
+    owned: 'Active',
+    locked: 'Unlock the previous node',
+    short: 'Not enough points',
+    point: 'points',
+    reset: 'Reset (500 Protein)',
+    cancel: 'Cancel',
+    confirm:
+      'Pay 500 Protein to refund all points? Past bonuses stay. Titles and frames from these paths are deactivated.',
+    failed: 'Action not confirmed. Reload or try again.',
+    changed: 'Status changed. The tree has been refreshed.',
+    names: ['Strength', 'Endurance', 'Nutrition', 'Discipline'],
+    exp: ['workout EXP', 'cardio EXP', 'food log EXP', 'quest and streak EXP'],
+    special: [
+      '+20 EXP per day when a record is accepted',
+      'Cardio cap rises from 30 to 40 minutes',
+      '+5 Protein per complete food logging day',
+      'One free quest reroll per day',
+    ],
+    cosmetic: 'Title and frame',
   },
 };
 
 export default function GameScreen() {
   const { locale, t } = useI18n();
   const text = copy[locale];
+  const daily = questCopy[locale];
   const router = useRouter();
   const [tree, setTree] = useState<Tree>();
+  const [board, setBoard] = useState<QuestBoard>();
+  const [rerollNotice, setRerollNotice] = useState<'replaced' | 'unavailable'>();
   const [error, setError] = useState(false);
-  const [notice, setNotice] = useState<"failed" | "changed">();
+  const [notice, setNotice] = useState<'failed' | 'changed'>();
   const [busy, setBusy] = useState(false);
   const request = useRef<string | undefined>(undefined);
   const [confirm, setConfirm] = useState(false);
   const acting = useRef(false);
 
   const reload = useCallback(async (signal?: AbortSignal) => {
-    const query = supabase?.rpc("get_my_skill_tree");
-    const result = await (signal ? query?.abortSignal(signal) : query);
+    const query = supabase?.rpc('get_my_skill_tree');
+    const quests = supabase?.rpc('get_my_quest_streak');
+    const [result, dailyResult] = await Promise.all([
+      signal ? query?.abortSignal(signal) : query,
+      signal ? quests?.abortSignal(signal) : quests,
+    ]);
     if (signal?.aborted) return;
-    if (!result?.data || result.error) return setError(true);
+    if (!result?.data || result.error || !dailyResult?.data || dailyResult.error)
+      return setError(true);
     setTree(result.data as Tree);
+    setBoard(dailyResult.data as QuestBoard);
     setError(false);
   }, []);
+
+  async function reroll() {
+    if (!supabase || !board || acting.current) return;
+    acting.current = true;
+    setBusy(true);
+    setNotice(undefined);
+    setRerollNotice(undefined);
+    try {
+      const { data, error: rerollError } = await supabase.rpc('reroll_skill_quest', {
+        p_local_date: board.local_date,
+      });
+      if (rerollError) throw rerollError;
+      setRerollNotice(data === 'rerolled' ? 'replaced' : 'unavailable');
+    } catch {
+      setNotice('failed');
+    } finally {
+      await reload();
+      acting.current = false;
+      setBusy(false);
+    }
+  }
   useFocusEffect(
     useCallback(() => {
       const controller = new AbortController();
+      setRerollNotice(undefined);
       void reload(controller.signal);
       return () => controller.abort();
     }, [reload]),
@@ -116,8 +190,8 @@ export default function GameScreen() {
     try {
       const result =
         path && node
-          ? await supabase.rpc("unlock_skill_node", { p_path: path, p_node: node })
-          : await supabase.rpc("reset_skill_tree", {
+          ? await supabase.rpc('unlock_skill_node', { p_path: path, p_node: node })
+          : await supabase.rpc('reset_skill_tree', {
               p_request_id: (request.current ??= createId()),
             });
       if (result.error) throw result.error;
@@ -125,10 +199,10 @@ export default function GameScreen() {
         setConfirm(false);
         request.current = undefined;
       }
-      if (!["unlocked", "already_unlocked", "reset", "already_reset"].includes(result.data))
-        setNotice("changed");
+      if (!['unlocked', 'already_unlocked', 'reset', 'already_reset'].includes(result.data))
+        setNotice('changed');
     } catch {
-      setNotice("failed");
+      setNotice('failed');
     } finally {
       await reload();
       acting.current = false;
@@ -141,12 +215,12 @@ export default function GameScreen() {
       <AppText accessibilityRole="header" variant="h1">
         {text.title}
       </AppText>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
-        <Button label={t("game.rankCta")} onPress={() => router.push("/rank")} />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        <Button label={t('game.rankCta')} onPress={() => router.push('/rank')} />
         <Button
-          label={t("game.storeCta")}
+          label={t('game.storeCta')}
           variant="secondary"
-          onPress={() => router.push("/store")}
+          onPress={() => router.push('/store')}
         />
       </View>
       {!tree && !error && <AppText accessibilityLiveRegion="polite">{text.loading}</AppText>}
@@ -159,6 +233,38 @@ export default function GameScreen() {
         </>
       )}
       {notice && <AppText accessibilityLiveRegion="polite">{text[notice]}</AppText>}
+      {board && (
+        <Card style={{ gap: spacing.sm }}>
+          <AppText accessibilityRole="header" variant="h2">
+            {daily.title}
+          </AppText>
+          <AppText variant="smallStrong">
+            {daily.streak}: {board.current_streak} {daily.days}
+          </AppText>
+          {board.quests.map(({ key, completed }) => (
+            <View key={key}>
+              <AppText>{daily.labels[key as keyof typeof daily.labels] ?? key}</AppText>
+              <AppText tone={completed ? 'accent' : 'muted'}>
+                {completed ? daily.completed : daily.open} · 40 EXP + 10 Protein
+              </AppText>
+            </View>
+          ))}
+          {tree?.unlocks.some(({ path, node }) => path === 'discipline' && node === 3) &&
+            board.quests.some(({ key, completed }) => key.startsWith('light_') && !completed) &&
+            !rerollNotice && (
+              <Button
+                label={daily.reroll}
+                disabled={busy || error || confirm}
+                variant="secondary"
+                onPress={() => void reroll()}
+              />
+            )}
+          {rerollNotice && (
+            <AppText accessibilityLiveRegion="polite">{daily[rerollNotice]}</AppText>
+          )}
+          <AppText tone="muted">{daily.reset}</AppText>
+        </Card>
+      )}
       {tree && (
         <>
           <AppText variant="h2">
@@ -195,7 +301,7 @@ export default function GameScreen() {
                       </AppText>
                       <AppText tone="muted">
                         {cost} {text.point}
-                        {reason ? ` · ${reason}` : ""}
+                        {reason ? ` · ${reason}` : ''}
                       </AppText>
                       {!reason && (
                         <Button

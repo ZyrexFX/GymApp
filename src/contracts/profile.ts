@@ -5,14 +5,7 @@
  */
 
 export type RankTier =
-  | "Unranked"
-  | "Iron"
-  | "Bronze"
-  | "Silver"
-  | "Gold"
-  | "Platinum"
-  | "Diamond"
-  | "Elite";
+  'Unranked' | 'Iron' | 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Diamond' | 'Elite';
 
 export type PublicProfileCard = {
   user_id: string;
