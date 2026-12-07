@@ -109,6 +109,40 @@ export type Database = {
           },
         ];
       };
+      exercises: {
+        Row: {
+          category: string;
+          created_at: string;
+          id: string;
+          is_compound: boolean;
+          lift_key: string | null;
+          name_en: string;
+          name_id: string;
+          slug: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category?: string;
+          created_at?: string;
+          id?: string;
+          is_compound?: boolean;
+          lift_key?: string | null;
+          name_en: string;
+          name_id: string;
+          slug: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          id?: string;
+          is_compound?: boolean;
+          lift_key?: string | null;
+          name_en?: string;
+          name_id?: string;
+          slug?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           activity_level: string | null;
@@ -166,6 +200,107 @@ export type Database = {
           username?: string;
         };
         Relationships: [];
+      };
+      workout_sessions: {
+        Row: {
+          created_at: string;
+          id: string;
+          local_date: string;
+          name: string;
+          notes: string | null;
+          performed_at: string;
+          recorded_at: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          local_date: string;
+          name?: string;
+          notes?: string | null;
+          performed_at: string;
+          recorded_at: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          local_date?: string;
+          name?: string;
+          notes?: string | null;
+          performed_at?: string;
+          recorded_at?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'workout_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'workout_sessions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
+      workout_sets: {
+        Row: {
+          completed: boolean;
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          position: number;
+          reps: number;
+          session_id: string;
+          weight_kg: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed?: boolean;
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          position: number;
+          reps: number;
+          session_id: string;
+          weight_kg: number;
+        };
+        Update: {
+          completed?: boolean;
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          position?: number;
+          reps?: number;
+          session_id?: string;
+          weight_kg?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'workout_sets_exercise_id_fkey';
+            columns: ['exercise_id'];
+            isOneToOne: false;
+            referencedRelation: 'exercises';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'workout_sets_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'workout_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
       };
     };
     Views: {
@@ -231,10 +366,26 @@ export type Database = {
         Returns: undefined;
       };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      delete_workout_session: {
+        Args: { p_local_date: string; p_recorded_at: string; p_session_id: string };
+        Returns: undefined;
+      };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
+      save_workout_session: {
+        Args: {
+          p_local_date: string;
+          p_name: string;
+          p_notes: string;
+          p_performed_at: string;
+          p_recorded_at: string;
+          p_session_id: string;
+          p_sets: Json;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

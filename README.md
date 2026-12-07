@@ -8,9 +8,9 @@ same codebase.
 
 The app supports Indonesian (`id`) and English (`en`) from day one.
 
-> This repository currently contains **Fase 0 (foundation)** only. Feature
-> screens for training, nutrition, social, rank, game, and store are navigable
-> placeholders with working auth, onboarding, settings, and body-weight logging.
+> This repository contains **Fase 0 (foundation)** plus Dev A workout logging.
+> Training supports session and set editing with offline-safe drafts; nutrition,
+> social, rank, game, and store are still navigable placeholders.
 
 ## Stack
 
@@ -124,7 +124,9 @@ parallel:
   until the social module fills them in.
 
 `weight.logged` is written by a database trigger on `body_weights`, so clients
-never write activity events directly.
+never write activity events directly. Workout sessions and sets are read-only for
+clients and saved through `save_workout_session` / `delete_workout_session`, which
+write `workout.saved` and `workout.deleted` in the same transaction.
 
 ## Contributing
 

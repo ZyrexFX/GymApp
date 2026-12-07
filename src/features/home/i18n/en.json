@@ -31,7 +31,8 @@
     "profile": "Complete your profile",
     "profileDone": "Profile complete",
     "workout": "Log your first workout",
-    "workoutSoon": "Waiting for the training module"
+    "workoutDone": "Workout logged",
+    "workoutHint": "Open the training tab to start."
   },
   "quick": {
     "title": "Where to next?",

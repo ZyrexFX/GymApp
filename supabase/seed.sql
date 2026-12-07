@@ -12,9 +12,14 @@ declare
   v_dev_b uuid := '00000000-0000-4000-8000-00000000000b';
   v_instance uuid := '00000000-0000-0000-0000-000000000000';
 begin
+  -- GoTrue membaca kolom token sebagai string Go, jadi NULL membuat login gagal
+  -- dengan "convert NULL to string is unsupported". Isi dengan string kosong.
   insert into auth.users (
     id, instance_id, aud, role, email, encrypted_password,
     email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+    confirmation_token, recovery_token, email_change_token_new, email_change,
+    email_change_token_current, phone_change, phone_change_token,
+    reauthentication_token,
     created_at, updated_at
   )
   values
@@ -24,6 +29,9 @@ begin
       now(),
       jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email')),
       jsonb_build_object('username', 'dev_a', 'display_name', 'Dev A', 'locale', 'id', 'timezone', 'Asia/Jakarta'),
+      '', '', '', '',
+      '', '', '',
+      '',
       now() - interval '30 days', now()
     ),
     (
@@ -32,6 +40,9 @@ begin
       now(),
       jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email')),
       jsonb_build_object('username', 'dev_b', 'display_name', 'Dev B', 'locale', 'en', 'timezone', 'Asia/Jakarta'),
+      '', '', '', '',
+      '', '', '',
+      '',
       now() - interval '30 days', now()
     )
   on conflict (id) do nothing;
