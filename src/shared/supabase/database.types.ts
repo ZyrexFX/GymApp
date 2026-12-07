@@ -580,6 +580,203 @@ export type Database = {
         };
         Relationships: [];
       };
+      store_catalog: {
+        Row: {
+          for_sale: boolean;
+          kind: string;
+          price: number;
+          rarity: string;
+          sku: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          for_sale?: boolean;
+          kind: string;
+          price: number;
+          rarity: string;
+          sku: string;
+        };
+        Update: {
+          for_sale?: boolean;
+          kind?: string;
+          price?: number;
+          rarity?: string;
+          sku?: string;
+        };
+        Relationships: [];
+      };
+      store_days: {
+        Row: {
+          expires_at: string;
+          local_date: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          expires_at: string;
+          local_date: string;
+          user_id: string;
+        };
+        Update: {
+          expires_at?: string;
+          local_date?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_days_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'store_days_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
+      store_inventory: {
+        Row: {
+          kind: string;
+          offer_id: string;
+          purchased_at: string;
+          sku: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          kind: string;
+          offer_id: string;
+          purchased_at?: string;
+          sku: string;
+          user_id: string;
+        };
+        Update: {
+          kind?: string;
+          offer_id?: string;
+          purchased_at?: string;
+          sku?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_inventory_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: true;
+            referencedRelation: 'store_offers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'store_inventory_sku_fkey';
+            columns: ['sku'];
+            isOneToOne: false;
+            referencedRelation: 'store_catalog';
+            referencedColumns: ['sku'];
+          },
+          {
+            foreignKeyName: 'store_inventory_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'store_inventory_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
+      store_offers: {
+        Row: {
+          id: string;
+          local_date: string;
+          price: number;
+          sku: string;
+          slot: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          local_date: string;
+          price: number;
+          sku: string;
+          slot: number;
+          user_id: string;
+        };
+        Update: {
+          id?: string;
+          local_date?: string;
+          price?: number;
+          sku?: string;
+          slot?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_offers_sku_fkey';
+            columns: ['sku'];
+            isOneToOne: false;
+            referencedRelation: 'store_catalog';
+            referencedColumns: ['sku'];
+          },
+          {
+            foreignKeyName: 'store_offers_user_id_local_date_fkey';
+            columns: ['user_id', 'local_date'];
+            isOneToOne: false;
+            referencedRelation: 'store_days';
+            referencedColumns: ['user_id', 'local_date'];
+          },
+        ];
+      };
+      store_quest_rerolls: {
+        Row: {
+          local_date: string;
+          offer_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          local_date: string;
+          offer_id: string;
+          user_id: string;
+        };
+        Update: {
+          local_date?: string;
+          offer_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_quest_rerolls_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: false;
+            referencedRelation: 'store_inventory';
+            referencedColumns: ['offer_id'];
+          },
+          {
+            foreignKeyName: 'store_quest_rerolls_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'store_quest_rerolls_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       user_quests: {
         Row: {
           category: string;
@@ -774,6 +971,7 @@ export type Database = {
       };
     };
     Functions: {
+      buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
       complete_onboarding: {
         Args: {
           p_activity_level: string;
@@ -800,6 +998,7 @@ export type Database = {
       get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_quest_streak: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_store: { Args: Record<PropertyKey, never>; Returns: Json };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
@@ -832,6 +1031,7 @@ export type Database = {
       };
       rebuild_exp: { Args: { p_user_id: string }; Returns: Json };
       recompute_rank_for_user: { Args: { p_user_id: string }; Returns: undefined };
+      reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
       save_workout_session: {
         Args: {
           p_local_date: string;
@@ -844,6 +1044,8 @@ export type Database = {
         };
         Returns: string;
       };
+      store_reroll_charges: { Args: { p_sku: string }; Returns: number };
+      store_timezone: { Args: { p_user_id: string }; Returns: string };
     };
     Enums: {
       [_ in never]: never;
