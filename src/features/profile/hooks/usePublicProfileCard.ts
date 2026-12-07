@@ -34,7 +34,7 @@ export function usePublicProfileCard(userId: string | null | undefined) {
     }
 
     setError(null);
-    setCard(data ? { ...data, level: data.level ?? 1 } : null);
+    setCard(data?.user_id && data.username ? { ...data, user_id: data.user_id, username: data.username, level: data.level ?? 1 } : null);
     setAvatarUrl(data ? await resolveAvatarUrl(supabase, data.avatar_url) : null);
     setLoading(false);
   }, [userId]);

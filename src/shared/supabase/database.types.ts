@@ -51,13 +51,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'activity_events_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       body_weights: {
@@ -99,13 +92,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'body_weights_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -183,13 +169,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'exp_ledger_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       exp_level_state: {
@@ -213,13 +192,6 @@ export type Database = {
             isOneToOne: true;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'exp_level_state_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: true;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -288,12 +260,32 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+        ];
+      };
+      profile_loadout: {
+        Row: {
+          item: string;
+          slot: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          item: string;
+          slot: string;
+          user_id: string;
+        };
+        Update: {
+          item?: string;
+          slot?: string;
+          user_id?: string;
+        };
+        Relationships: [
           {
-            foreignKeyName: 'lift_records_user_id_fkey';
+            foreignKeyName: 'profile_loadout_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -386,13 +378,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'protein_ledger_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       rank_event_log: {
@@ -436,13 +421,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'rank_event_log_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       rank_sources: {
@@ -484,13 +462,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'rank_sources_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -548,13 +519,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'rank_summary_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -620,13 +584,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'skill_unlocks_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       store_catalog: {
@@ -679,13 +636,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'store_days_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       store_inventory: {
@@ -732,13 +682,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'store_inventory_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -817,13 +760,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'store_quest_rerolls_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       user_quests: {
@@ -862,13 +798,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'user_quests_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -914,13 +843,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'workout_sessions_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -979,6 +901,7 @@ export type Database = {
         Row: {
           avatar_url: string | null;
           bench_tier: string | null;
+          cosmetics: Json | null;
           deadlift_tier: string | null;
           display_name: string | null;
           frame_key: string | null;
@@ -986,36 +909,10 @@ export type Database = {
           squat_tier: string | null;
           streak: number | null;
           title: string | null;
-          user_id: string;
-          username: string;
+          user_id: string | null;
+          username: string | null;
         };
         ComputedFields: never;
-        Insert: {
-          avatar_url?: string | null;
-          bench_tier?: never;
-          deadlift_tier?: never;
-          display_name?: string | null;
-          frame_key?: never;
-          level?: never;
-          squat_tier?: never;
-          streak?: never;
-          title?: never;
-          user_id?: string | null;
-          username?: string | null;
-        };
-        Update: {
-          avatar_url?: string | null;
-          bench_tier?: never;
-          deadlift_tier?: never;
-          display_name?: string | null;
-          frame_key?: never;
-          level?: never;
-          squat_tier?: never;
-          streak?: never;
-          title?: never;
-          user_id?: string | null;
-          username?: string | null;
-        };
         Relationships: [];
       };
     };
@@ -1045,6 +942,13 @@ export type Database = {
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
       get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_profile_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          item: string;
+          kind: string;
+        }[];
+      };
       get_my_quest_streak: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_skill_tree: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -1055,6 +959,13 @@ export type Database = {
       level_for_exp: { Args: { p_total_exp: number }; Returns: number };
       process_my_rank_events: { Args: { p_limit?: number }; Returns: number };
       process_rank_events: { Args: { p_limit?: number }; Returns: number };
+      profile_items: {
+        Args: { p_user: string };
+        Returns: {
+          item: string;
+          kind: string;
+        }[];
+      };
       rank_apply_deleted: { Args: { p_event_id: string }; Returns: undefined };
       rank_apply_saved: { Args: { p_event_id: string }; Returns: undefined };
       rank_e1rm: { Args: { p_reps: number; p_weight: number }; Returns: number };
@@ -1096,6 +1007,7 @@ export type Database = {
         };
         Returns: string;
       };
+      set_my_profile_slot: { Args: { p_item: string; p_slot: string }; Returns: boolean };
       skill_bonus_percent: {
         Args: { p_at: string; p_path: string; p_user: string };
         Returns: number;
@@ -1113,6 +1025,23 @@ export type Database = {
       store_reroll_charges: { Args: { p_sku: string }; Returns: number };
       store_timezone: { Args: { p_user_id: string }; Returns: string };
       unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
+      visible_profile_cards: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          bench_tier: string;
+          cosmetics: Json;
+          deadlift_tier: string;
+          display_name: string;
+          frame_key: string;
+          level: number;
+          squat_tier: string;
+          streak: number;
+          title: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;
