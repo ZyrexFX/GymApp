@@ -1,4 +1,5 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback } from 'react';
 import { UserRoundX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
@@ -23,15 +24,20 @@ export default function PublicProfileScreen() {
   const { profile } = useAuth();
   const router = useRouter();
   const { isDesktop } = useResponsive();
-  const { card, avatarUrl, loading, error } = usePublicProfileCard(userId);
+  const { card, avatarUrl, loading, error, refresh } = usePublicProfileCard(userId);
+  useFocusEffect(
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
   const isSelf = Boolean(profile?.id && profile.id === userId);
 
   return (
     <Screen>
       <PageHeader
         eyebrow={t('profile.public.eyebrow')}
-        title={card?.display_name ?? card?.username ?? t('profile.public.eyebrow')}
-        subtitle={card ? `@${card.username}` : undefined}
+        title={(!loading && (card?.display_name ?? card?.username)) || t('profile.public.eyebrow')}
+        subtitle={!loading && card ? `@${card.username}` : undefined}
         action={
           <Button
             label={t('profile.public.back')}

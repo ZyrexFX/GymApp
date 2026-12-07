@@ -31,5 +31,6 @@ reset role;
 update skill_unlocks set reset_at=clock_timestamp() where user_id=auth.uid() and path='strength';
 set local role authenticated;
 select is((select title from public_profile_cards where user_id=auth.uid()),null::text,'Reset hides the title');
+select ok(get_my_quest_streak() ? 'refresh_at','Quest board provides the profile-local rollover instant');
 select * from finish();
 rollback;

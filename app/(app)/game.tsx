@@ -23,6 +23,7 @@ type Tree = {
 };
 type QuestBoard = {
   local_date: string;
+  refresh_at: string;
   current_streak: number;
   quests: { key: string; completed: boolean }[];
 };
@@ -130,7 +131,13 @@ export default function GameScreen() {
   const router = useRouter();
   const [tree, setTree] = useState<Tree>();
   const [board, setBoard] = useState<QuestBoard>();
-  const [rerollNotice, setRerollNotice] = useState<'replaced' | 'unavailable'>();
+  const [lastReroll, setRerollNotice] = useState<{
+    date: string;
+    status: 'replaced' | 'unavailable';
+  }>();
+  const rerollNotice = lastReroll?.date === board?.local_date ? lastReroll?.status : undefined;
+  const refreshAt = useRef<number>(0);
+  const refreshTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState<'failed' | 'changed'>();
   const [busy, setBusy] = useState(false);
@@ -150,6 +157,7 @@ export default function GameScreen() {
       return setError(true);
     setTree(result.data as Tree);
     setBoard(dailyResult.data as QuestBoard);
+    refreshAt.current = Date.parse((dailyResult.data as QuestBoard).refresh_at);
     setError(false);
   }, []);
 
@@ -164,7 +172,10 @@ export default function GameScreen() {
         p_local_date: board.local_date,
       });
       if (rerollError) throw rerollError;
-      setRerollNotice(data === 'rerolled' ? 'replaced' : 'unavailable');
+      setRerollNotice({
+        date: board.local_date,
+        status: data === 'rerolled' ? 'replaced' : 'unavailable',
+      });
     } catch {
       setNotice('failed');
     } finally {
@@ -177,8 +188,24 @@ export default function GameScreen() {
     useCallback(() => {
       const controller = new AbortController();
       setRerollNotice(undefined);
-      void reload(controller.signal);
-      return () => controller.abort();
+      const refresh = async () => {
+        await reload(controller.signal);
+        if (
+          !controller.signal.aborted &&
+          Number.isFinite(refreshAt.current) &&
+          refreshAt.current > 0
+        ) {
+          refreshTimer.current = setTimeout(
+            () => void refresh(),
+            Math.max(1000, refreshAt.current - Date.now()),
+          );
+        }
+      };
+      void refresh();
+      return () => {
+        controller.abort();
+        clearTimeout(refreshTimer.current);
+      };
     }, [reload]),
   );
 

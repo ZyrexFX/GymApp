@@ -1060,6 +1060,10 @@ export type Database = {
       store_reroll_charges: { Args: { p_sku: string }; Returns: number };
       store_timezone: { Args: { p_user_id: string }; Returns: string };
       unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
+      verified_completed_workouts: {
+        Args: { p_timezone: string; p_user: string };
+        Returns: number;
+      };
       visible_profile_cards: {
         Args: Record<PropertyKey, never>;
         Returns: {
