@@ -1,0 +1,69 @@
+import type { Database } from '@/shared/supabase/database.types';
+
+export type ExerciseRow = Database['public']['Tables']['exercises']['Row'];
+export type WorkoutSessionRow = Database['public']['Tables']['workout_sessions']['Row'];
+export type WorkoutSetRow = Database['public']['Tables']['workout_sets']['Row'];
+
+export type LiftKey = 'squat' | 'bench' | 'deadlift';
+
+/** Ringkasan exercise yang ikut disimpan di draft agar tetap terbaca saat offline. */
+export type WorkoutExerciseInfo = {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameId: string;
+  liftKey: LiftKey | null;
+};
+
+export type WorkoutSetInput = {
+  exercise_id: string;
+  weight_kg: number;
+  reps: number;
+  completed: boolean;
+};
+
+export type WorkoutSetDraft = {
+  id: string;
+  weightKg: string;
+  reps: string;
+  completed: boolean;
+};
+
+export type WorkoutExerciseDraft = {
+  id: string;
+  exercise: WorkoutExerciseInfo;
+  sets: WorkoutSetDraft[];
+};
+
+export type WorkoutDraft = {
+  version: 1;
+  id: string;
+  name: string;
+  notes: string;
+  localDate: string;
+  performedAt: string;
+  recordedAt: string;
+  exercises: WorkoutExerciseDraft[];
+  updatedAt: string;
+};
+
+export type SavedWorkoutSet = {
+  id: string;
+  exerciseId: string;
+  position: number;
+  weightKg: number;
+  reps: number;
+  completed: boolean;
+  exercise: WorkoutExerciseInfo;
+};
+
+export type SavedWorkout = {
+  id: string;
+  name: string;
+  notes: string | null;
+  localDate: string;
+  performedAt: string;
+  recordedAt: string;
+  updatedAt: string;
+  sets: SavedWorkoutSet[];
+};

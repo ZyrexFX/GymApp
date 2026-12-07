@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useBodyWeight } from '@/features/training/hooks/useBodyWeight';
+import { useWorkoutSessions } from '@/features/training/hooks/useWorkoutSessions';
 import { WeightPanel } from '@/features/training/components/WeightPanel';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -35,11 +36,13 @@ export default function HomeScreen() {
   const { t, locale } = useI18n();
   const { profile } = useAuth();
   const weight = useBodyWeight();
+  const workouts = useWorkoutSessions();
   const router = useRouter();
   const { isDesktop } = useResponsive();
 
   const name = profile?.display_name ?? profile?.username ?? t('home.greetingFallback');
   const weightLogged = Boolean(weight.latest);
+  const workoutLogged = workouts.sessions.length > 0;
   const profileComplete = Boolean(
     profile?.gender &&
       profile?.birth_date &&
@@ -104,7 +107,12 @@ export default function HomeScreen() {
                 label={profileComplete ? t('home.start.profileDone') : t('home.start.profile')}
                 onPress={() => router.push('/profile')}
               />
-              <StartStep done={false} label={t('home.start.workout')} hint={t('home.start.workoutSoon')} />
+              <StartStep
+                done={workoutLogged}
+                label={workoutLogged ? t('home.start.workoutDone') : t('home.start.workout')}
+                hint={workoutLogged ? undefined : t('home.start.workoutHint')}
+                onPress={() => router.push('/training')}
+              />
             </View>
           </Card>
 

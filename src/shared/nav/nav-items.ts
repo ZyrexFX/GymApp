@@ -53,5 +53,8 @@ export const navGroups: { key: NavItem['group']; labelKey: string }[] = [
 
 export function isNavActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
+  if (href === '/training') {
+    return pathname === '/training' || pathname.startsWith('/workout');
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

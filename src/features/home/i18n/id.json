@@ -31,7 +31,8 @@
     "profile": "Lengkapi profil",
     "profileDone": "Profil lengkap",
     "workout": "Catat latihan pertama",
-    "workoutSoon": "Menunggu modul latihan"
+    "workoutDone": "Latihan tercatat",
+    "workoutHint": "Buka tab latihan untuk mulai."
   },
   "quick": {
     "title": "Ke mana selanjutnya?",
