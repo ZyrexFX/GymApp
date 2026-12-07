@@ -143,6 +143,77 @@ export type Database = {
         };
         Relationships: [];
       };
+      exp_ledger: {
+        Row: {
+          cardio_exp: number;
+          food_exp: number;
+          local_date: string;
+          user_id: string;
+          workout_exp: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cardio_exp: number;
+          food_exp: number;
+          local_date: string;
+          user_id: string;
+          workout_exp: number;
+        };
+        Update: {
+          cardio_exp?: number;
+          food_exp?: number;
+          local_date?: string;
+          user_id?: string;
+          workout_exp?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'exp_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'exp_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
+      exp_level_state: {
+        Row: {
+          highest_level: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          highest_level: number;
+          user_id: string;
+        };
+        Update: {
+          highest_level?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'exp_level_state_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'exp_level_state_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       lift_records: {
         Row: {
           achieved_at: string;
@@ -274,6 +345,46 @@ export type Database = {
           username?: string;
         };
         Relationships: [];
+      };
+      protein_ledger: {
+        Row: {
+          amount: number;
+          created_at: string;
+          reason: string;
+          reward_key: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          reason: string;
+          reward_key: string;
+          user_id: string;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          reason?: string;
+          reward_key?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'protein_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'protein_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
       };
       rank_event_log: {
         Row: {
@@ -634,10 +745,12 @@ export type Database = {
         Returns: undefined;
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
+      get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
+      level_for_exp: { Args: { p_total_exp: number }; Returns: number };
       process_my_rank_events: { Args: { p_limit?: number }; Returns: number };
       process_rank_events: { Args: { p_limit?: number }; Returns: number };
       rank_apply_deleted: { Args: { p_event_id: string }; Returns: undefined };
@@ -664,6 +777,7 @@ export type Database = {
         Args: { p_gender: string; p_lift: string; p_ratio: number };
         Returns: string;
       };
+      rebuild_exp: { Args: { p_user_id: string }; Returns: Json };
       recompute_rank_for_user: { Args: { p_user_id: string }; Returns: undefined };
       save_workout_session: {
         Args: {
