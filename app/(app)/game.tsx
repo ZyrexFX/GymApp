@@ -25,6 +25,7 @@ type QuestBoard = {
   local_date: string;
   refresh_at: string;
   current_streak: number;
+  shield_provisional: boolean;
   quests: { key: string; completed: boolean }[];
 };
 const questCopy = {
@@ -32,6 +33,8 @@ const questCopy = {
     title: 'Quest harian',
     streak: 'Streak aktif',
     days: 'hari aktif',
+    provisional:
+      'Streak Shield melindungi sementara sampai batas sinkronisasi lewat. Log susulan bisa membuat Shield tidak terpakai.',
     completed: 'Selesai',
     open: 'Belum selesai',
     reroll: 'Ganti quest ringan gratis',
@@ -51,6 +54,8 @@ const questCopy = {
     title: 'Daily quests',
     streak: 'Current streak',
     days: 'active days',
+    provisional:
+      'Streak Shield is protecting this streak until the sync window closes. Late logs may save the shield.',
     completed: 'Complete',
     open: 'Incomplete',
     reroll: 'Reroll light quest for free',
@@ -268,6 +273,7 @@ export default function GameScreen() {
           <AppText variant="smallStrong">
             {daily.streak}: {board.current_streak} {daily.days}
           </AppText>
+          {board.shield_provisional && <AppText tone="muted">{daily.provisional}</AppText>}
           {board.quests.map(({ key, completed }) => (
             <View key={key}>
               <AppText>{daily.labels[key as keyof typeof daily.labels] ?? key}</AppText>

@@ -20,9 +20,7 @@ export function usePublicProfileCard(userId: string | null | undefined) {
 
     setLoading(true);
     const { data, error: queryError } = await supabase
-      .from('public_profile_cards')
-      .select('*')
-      .eq('user_id', userId)
+      .rpc('get_profile_card', { p_user_id: userId })
       .maybeSingle();
 
     if (queryError) {

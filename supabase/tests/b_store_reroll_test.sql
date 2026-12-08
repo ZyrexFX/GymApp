@@ -4,8 +4,8 @@ set search_path = public, extensions;
 select no_plan();
 select has_function('public','reroll_store_quest',array['uuid','date'],'Reroll takes inventory ID and expected local date');
 select is((select count(*)::int from store_catalog where kind='decoration' and for_sale),15,'Fifteen decorations for sale');
-select results_eq($$select rarity, price from store_catalog where kind='power_up' and for_sale order by price$$,
-  $$values ('common'::text,40),('rare',100),('epic',150)$$,'Only PRD Reroll variants are sold');
+select results_eq($$select rarity, price from store_catalog where sku like 'quest_reroll_%' and for_sale order by price$$,
+  $$values ('common'::text,40),('rare',100),('epic',150)$$,'All PRD Reroll variants are sold');
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-00000000000a',true);
 delete from store_days where user_id=auth.uid();
 delete from activity_events where user_id=auth.uid();

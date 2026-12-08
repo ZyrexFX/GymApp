@@ -7,6 +7,7 @@ import type { Database } from '@/shared/supabase/database.types';
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const MAX_IMAGE_EDGE = 1080;
 export const AVATAR_BUCKET = 'avatars';
+const AVATAR_URL_TTL_SECONDS = 300;
 
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 
@@ -19,9 +20,7 @@ export type LocalImage = {
   height?: number | null;
 };
 
-export type ImageValidation =
-  | { ok: true }
-  | { ok: false; reason: 'type' | 'size' };
+export type ImageValidation = { ok: true } | { ok: false; reason: 'type' | 'size' };
 
 function inferMimeType(asset: LocalImage): string | null {
   if (asset.mimeType) return asset.mimeType.toLowerCase();
@@ -137,12 +136,14 @@ export async function uploadAvatar(
 
   const { error } = await client.storage.from(AVATAR_BUCKET).upload(path, bytes, {
     contentType: 'image/jpeg',
-    cacheControl: '3600',
+    cacheControl: String(AVATAR_URL_TTL_SECONDS),
     upsert: true,
   });
   if (error) throw error;
 
-  const { data } = await client.storage.from(AVATAR_BUCKET).createSignedUrl(path, 60 * 60);
+  const { data } = await client.storage
+    .from(AVATAR_BUCKET)
+    .createSignedUrl(path, AVATAR_URL_TTL_SECONDS);
   return { path, signedUrl: data?.signedUrl ?? null };
 }
 
@@ -153,7 +154,9 @@ export async function resolveAvatarUrl(
   if (!storedPath) return null;
   if (/^https?:\/\//.test(storedPath)) return storedPath;
 
-  const { data } = await client.storage.from(AVATAR_BUCKET).createSignedUrl(storedPath, 60 * 60);
+  const { data } = await client.storage
+    .from(AVATAR_BUCKET)
+    .createSignedUrl(storedPath, AVATAR_URL_TTL_SECONDS);
   return data?.signedUrl ?? null;
 }
 
@@ -163,7 +166,5 @@ export async function removeAvatarFiles(
 ): Promise<void> {
   const { data } = await client.storage.from(AVATAR_BUCKET).list(userId, { limit: 100 });
   if (!data?.length) return;
-  await client.storage
-    .from(AVATAR_BUCKET)
-    .remove(data.map((item) => `${userId}/${item.name}`));
+  await client.storage.from(AVATAR_BUCKET).remove(data.map((item) => `${userId}/${item.name}`));
 }

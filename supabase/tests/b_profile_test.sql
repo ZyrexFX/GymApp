@@ -9,6 +9,7 @@ as $$ select current_setting('test.blocked',true)='yes' $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-00000000000a',true);
 select set_config('test.friend','no',true);
 select set_config('test.blocked','no',true);
+delete from lift_records where user_id=auth.uid();
 set local role authenticated;
 select is((select squat_tier from public_profile_cards where user_id=auth.uid()),'Unranked','Owner sees rank tier');
 select is((select streak from public_profile_cards where user_id='00000000-0000-4000-8000-00000000000b'),null::int,'Stranger cannot see streak');
@@ -32,5 +33,25 @@ update skill_unlocks set reset_at=clock_timestamp() where user_id=auth.uid() and
 set local role authenticated;
 select is((select title from public_profile_cards where user_id=auth.uid()),null::text,'Reset hides the title');
 select ok(get_my_quest_streak() ? 'refresh_at','Quest board provides the profile-local rollover instant');
+reset role;
+update profiles set timezone='UTC', gender='male' where id=auth.uid();
+insert into activity_events(id,user_id,type,source_id,local_date,recorded_at,payload)
+select event,auth.uid(),'workout.saved',event::text,current_date-days,(current_date-days)::timestamp,'{}'
+from (values ('00000000-0000-4000-8000-000000000211'::uuid,181),('00000000-0000-4000-8000-000000000212',10),
+  ('00000000-0000-4000-8000-000000000213',5)) as fixtures(event,days);
+insert into lift_records(user_id,source_id,lift,event_id,weight_kg,reps,bodyweight_kg,e1rm_kg,ratio,achieved_at,event_created_at)
+select user_id,source_id,'squat',id,weight,1,100,weight,weight::numeric/100,local_date::timestamp,created_at
+from activity_events cross join lateral (select case right(source_id,3) when '211' then 180 when '212' then 140 else 260 end as weight) w
+where id in ('00000000-0000-4000-8000-000000000211','00000000-0000-4000-8000-000000000212','00000000-0000-4000-8000-000000000213');
+insert into rank_summary(user_id,lift,active_record_id)
+select user_id,lift,id from lift_records where source_id='00000000-0000-4000-8000-000000000211'
+on conflict (user_id,lift) do update set active_record_id=excluded.active_record_id;
+set local role authenticated;
+select is((select squat_tier from public_profile_cards where user_id=auth.uid()),
+  'Silver','Expired cached badge falls back to the next accepted record, not a pending jump');
+select has_function('public','get_profile_card',array['uuid'],'Single-card lookup is targeted');
+select is((select squat_tier from get_profile_card(auth.uid())),'Silver','Targeted lookup returns accepted rank');
+select set_config('test.blocked','yes',true);
+select is((select count(*) from get_profile_card('00000000-0000-4000-8000-00000000000b')),0::bigint,'Targeted lookup honors blocks');
 select * from finish();
 rollback;

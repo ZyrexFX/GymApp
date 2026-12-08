@@ -728,6 +728,52 @@ export type Database = {
           },
         ];
       };
+      store_power_ups: {
+        Row: {
+          activated_at: string;
+          expires_at: string | null;
+          extra_days: number | null;
+          multiplier: number | null;
+          offer_id: string;
+          shield_gap: unknown;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activated_at: string;
+          expires_at?: string | null;
+          extra_days?: number | null;
+          multiplier?: number | null;
+          offer_id: string;
+          shield_gap?: unknown;
+          user_id: string;
+        };
+        Update: {
+          activated_at?: string;
+          expires_at?: string | null;
+          extra_days?: number | null;
+          multiplier?: number | null;
+          offer_id?: string;
+          shield_gap?: unknown;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_power_ups_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: true;
+            referencedRelation: 'store_inventory';
+            referencedColumns: ['offer_id'];
+          },
+          {
+            foreignKeyName: 'store_power_ups_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       store_quest_rerolls: {
         Row: {
           local_date: string;
@@ -945,6 +991,7 @@ export type Database = {
     };
     Functions: {
       achievement_title: { Args: { p_key: string }; Returns: string };
+      activate_store_power_up: { Args: { p_inventory_id: string }; Returns: Json };
       buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
       complete_onboarding: {
         Args: {
@@ -988,10 +1035,32 @@ export type Database = {
       get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_skill_tree: { Args: Record<PropertyKey, never>; Returns: Json };
       get_my_store: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_store_power_ups: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_profile_card: {
+        Args: { p_user_id: string };
+        Returns: {
+          avatar_url: string;
+          bench_tier: string;
+          cosmetics: Json;
+          deadlift_tier: string;
+          display_name: string;
+          frame_key: string;
+          level: number;
+          squat_tier: string;
+          streak: number;
+          title: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
       level_for_exp: { Args: { p_total_exp: number }; Returns: number };
+      power_up_exp: {
+        Args: { p_at: string; p_base: number; p_skill: number; p_user: string };
+        Returns: number;
+      };
       process_my_rank_events: { Args: { p_limit?: number }; Returns: number };
       process_rank_events: { Args: { p_limit?: number }; Returns: number };
       profile_items: {
@@ -1059,6 +1128,13 @@ export type Database = {
       };
       store_reroll_charges: { Args: { p_sku: string }; Returns: number };
       store_timezone: { Args: { p_user_id: string }; Returns: string };
+      streak_shield_bridges: {
+        Args: { p_days: string[]; p_now: string; p_user: string; p_zone: string };
+        Returns: {
+          day: string;
+          final: boolean;
+        }[];
+      };
       unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
       verified_completed_workouts: {
         Args: { p_timezone: string; p_user: string };
