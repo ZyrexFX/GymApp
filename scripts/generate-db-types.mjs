@@ -6,16 +6,16 @@ import path from 'node:path';
 
 const output = path.resolve('src/shared/supabase/database.types.ts');
 
-const generated = execSync(
-  'npx supabase gen types typescript --schema public',
-  { encoding: 'utf8' },
-).trimEnd();
+const generated = execSync('npx supabase gen types typescript --schema public', {
+  encoding: 'utf8',
+}).trimEnd();
 
 const aliases = `
 export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 export type BodyWeightRow = Database['public']['Tables']['body_weights']['Row'];
 export type CardioLogRow = Database['public']['Tables']['cardio_logs']['Row'];
+export type FoodRow = Database['public']['Tables']['foods']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
 `;

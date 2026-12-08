@@ -8,9 +8,11 @@ same codebase.
 
 The app supports Indonesian (`id`) and English (`en`) from day one.
 
-> This repository contains **Fase 0 (foundation)** plus Dev A training logging.
-> Training supports session and set editing with offline-safe drafts, plus cardio
-> logs; nutrition, social, rank, game, and store are still navigable placeholders.
+> This repository contains **Fase 0 (foundation)** plus Dev A training logging and
+> the food catalog. Training supports session and set editing with offline-safe
+> drafts, plus cardio logs. The nutrition page searches USDA staples and Indonesian
+> recipe samples, and users can add their own foods; the diary, social, rank, game,
+> and store are still navigable placeholders.
 
 ## Stack
 
@@ -54,8 +56,8 @@ The web app is served at `http://localhost:8081`.
 
 ### Seed accounts (local only)
 
-| Email               | Username | Password    | Locale |
-| ------------------- | -------- | ----------- | ------ |
+| Email                | Username | Password     | Locale |
+| -------------------- | -------- | ------------ | ------ |
 | `dev-a@gymapp.local` | `dev_a`  | `GymApp123!` | `id`   |
 | `dev-b@gymapp.local` | `dev_b`  | `GymApp123!` | `en`   |
 
@@ -66,30 +68,30 @@ These accounts and their sample events exist only after `supabase db reset`.
 Only the public Supabase URL and anon key are used by the app. Service keys must
 never be committed.
 
-| Variable                             | Scope        | Purpose                          |
-| ------------------------------------ | ------------ | -------------------------------- |
-| `EXPO_PUBLIC_SUPABASE_URL`           | app / CI     | Supabase project URL             |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY`      | app / CI     | Public anon key                  |
+| Variable                        | Scope    | Purpose              |
+| ------------------------------- | -------- | -------------------- |
+| `EXPO_PUBLIC_SUPABASE_URL`      | app / CI | Supabase project URL |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | app / CI | Public anon key      |
 
 The app builds and renders an "Supabase not configured" notice without these
 variables, so CI can validate the web bundle with placeholders.
 
 ## Scripts
 
-| Command             | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `npm run web`       | Start Expo for web                               |
-| `npm run android`   | Start Expo for Android                           |
-| `npm run ios`       | Start Expo for iOS                               |
-| `npm run lint`      | ESLint via `expo lint`                           |
-| `npm run typecheck` | TypeScript without emit                          |
-| `npm test`          | Vitest unit tests (i18n parity, helpers)         |
-| `npm run build:web` | Static web export to `dist/`                     |
-| `npm run db:start`  | Start local Supabase                             |
-| `npm run db:stop`   | Stop local Supabase                              |
-| `npm run db:reset`  | Reset DB, re-run migrations and seed             |
-| `npm run db:test`   | Run pgTAP database tests                         |
-| `npm run db:types`  | Regenerate TypeScript types from local Supabase  |
+| Command             | Description                                     |
+| ------------------- | ----------------------------------------------- |
+| `npm run web`       | Start Expo for web                              |
+| `npm run android`   | Start Expo for Android                          |
+| `npm run ios`       | Start Expo for iOS                              |
+| `npm run lint`      | ESLint via `expo lint`                          |
+| `npm run typecheck` | TypeScript without emit                         |
+| `npm test`          | Vitest unit tests (i18n parity, helpers)        |
+| `npm run build:web` | Static web export to `dist/`                    |
+| `npm run db:start`  | Start local Supabase                            |
+| `npm run db:stop`   | Stop local Supabase                             |
+| `npm run db:reset`  | Reset DB, re-run migrations and seed            |
+| `npm run db:test`   | Run pgTAP database tests                        |
+| `npm run db:types`  | Regenerate TypeScript types from local Supabase |
 
 ## Project structure
 
@@ -127,7 +129,10 @@ parallel:
 never write activity events directly. Workout sessions and sets are read-only for
 clients and saved through `save_workout_session` / `delete_workout_session`, which
 write `workout.saved` and `workout.deleted` in the same transaction. Cardio logs
-follow the same pattern with `save_cardio_log` / `delete_cardio_log`.
+follow the same pattern with `save_cardio_log` / `delete_cardio_log`. Food catalog
+rows are seeded by migration, exposed through `search_foods`, and custom foods are
+created or removed with `create_custom_food` / `delete_custom_food`; catalog rows
+carry USDA FoodData Central (CC0) or Purwanto et al. (CC BY 4.0) attribution.
 
 ## Contributing
 
