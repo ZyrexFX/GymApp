@@ -1,6 +1,6 @@
-import type { Database } from '@/shared/supabase/database.types';
+import type { FoodRow } from '@/shared/supabase/database.types';
 
-export type FoodRow = Database['public']['Tables']['foods']['Row'];
+export type { FoodRow };
 
 export type FoodSource = 'usda' | 'recipe' | 'custom';
 
