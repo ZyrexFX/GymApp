@@ -198,6 +198,79 @@ export type Database = {
         };
         Relationships: [];
       };
+      foods: {
+        Row: {
+          carbs_g: number;
+          created_at: string;
+          created_by: string | null;
+          fat_g: number;
+          fiber_g: number;
+          id: string;
+          kcal: number;
+          name_en: string;
+          name_id: string;
+          protein_g: number;
+          serving_grams: number | null;
+          serving_label_en: string | null;
+          serving_label_id: string | null;
+          source: string;
+          source_ref: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          carbs_g: number;
+          created_at?: string;
+          created_by?: string | null;
+          fat_g: number;
+          fiber_g?: number;
+          id?: string;
+          kcal: number;
+          name_en?: string;
+          name_id?: string;
+          protein_g: number;
+          serving_grams?: number | null;
+          serving_label_en?: string | null;
+          serving_label_id?: string | null;
+          source: string;
+          source_ref?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          carbs_g?: number;
+          created_at?: string;
+          created_by?: string | null;
+          fat_g?: number;
+          fiber_g?: number;
+          id?: string;
+          kcal?: number;
+          name_en?: string;
+          name_id?: string;
+          protein_g?: number;
+          serving_grams?: number | null;
+          serving_label_en?: string | null;
+          serving_label_id?: string | null;
+          source?: string;
+          source_ref?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'foods_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'foods_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           activity_level: string | null;
@@ -420,10 +493,26 @@ export type Database = {
         };
         Returns: undefined;
       };
+      create_custom_food: {
+        Args: {
+          p_carbs_g: number;
+          p_fat_g: number;
+          p_fiber_g: number;
+          p_kcal: number;
+          p_name_en: string;
+          p_name_id: string;
+          p_protein_g: number;
+          p_serving_grams: number;
+          p_serving_label_en: string;
+          p_serving_label_id: string;
+        };
+        Returns: string;
+      };
       delete_cardio_log: {
         Args: { p_local_date: string; p_log_id: string; p_recorded_at: string };
         Returns: undefined;
       };
+      delete_custom_food: { Args: { p_food_id: string }; Returns: undefined };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       delete_workout_session: {
         Args: { p_local_date: string; p_recorded_at: string; p_session_id: string };
@@ -456,6 +545,25 @@ export type Database = {
           p_sets: Json;
         };
         Returns: string;
+      };
+      search_foods: {
+        Args: { p_limit?: number; p_query?: string };
+        Returns: {
+          carbs_g: number;
+          created_by: string;
+          fat_g: number;
+          fiber_g: number;
+          id: string;
+          kcal: number;
+          name_en: string;
+          name_id: string;
+          protein_g: number;
+          serving_grams: number;
+          serving_label_en: string;
+          serving_label_id: string;
+          source: string;
+          source_ref: string;
+        }[];
       };
     };
     Enums: {
@@ -578,5 +686,6 @@ export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 export type BodyWeightRow = Database['public']['Tables']['body_weights']['Row'];
 export type CardioLogRow = Database['public']['Tables']['cardio_logs']['Row'];
+export type FoodRow = Database['public']['Tables']['foods']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
