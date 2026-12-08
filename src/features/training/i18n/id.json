@@ -83,5 +83,39 @@
   "summary": "Ringkasan",
   "date": "Tanggal",
   "sets": "Set",
-  "volume": "Volume"
+  "volume": "Volume",
+  "cardio": {
+    "title": "Cardio",
+    "description": "Catat jalan, lari, sepeda, dan renang. Cukup isi menit; jarak opsional.",
+    "add": "Catat cardio",
+    "count": "{count} catatan",
+    "empty": "Belum ada cardio. Tambahkan beberapa menit agar kebiasaan tetap jalan.",
+    "addTitle": "Catat cardio",
+    "editTitle": "Edit cardio",
+    "dialogBody": "Jenis dan menit wajib diisi. Jarak opsional.",
+    "type": "Jenis",
+    "minutes": "Menit",
+    "minutesHint": "Antara 1 dan 1440 menit.",
+    "distance": "Jarak (km)",
+    "distanceHint": "Opsional. Kosongkan jika jarak tidak diukur.",
+    "invalidMinutes": "Masukkan menit antara 1 dan 1440.",
+    "invalidDistance": "Masukkan jarak antara 0 dan 1000 km.",
+    "save": "Simpan cardio",
+    "minutesValue": "{minutes} menit",
+    "distanceValue": "{distance} km",
+    "delete": "Hapus",
+    "deleting": "Menghapus…",
+    "deleteTitle": "Hapus catatan cardio ini?",
+    "deleteBody": "Catatan ini akan dihapus dari riwayatmu.",
+    "deleteError": "Catatan cardio gagal dihapus. Coba lagi.",
+    "deleteEventHint": "Event cardio.deleted dikirim ke mesin game.",
+    "types": {
+      "walk": "Jalan",
+      "run": "Lari",
+      "cycle": "Sepeda",
+      "swim": "Renang",
+      "row": "Dayung",
+      "other": "Lainnya"
+    }
+  }
 }

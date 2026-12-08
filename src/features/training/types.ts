@@ -67,3 +67,28 @@ export type SavedWorkout = {
   updatedAt: string;
   sets: SavedWorkoutSet[];
 };
+
+export type CardioType = 'walk' | 'run' | 'cycle' | 'swim' | 'row' | 'other';
+
+export const CARDIO_TYPES: CardioType[] = ['walk', 'run', 'cycle', 'swim', 'row', 'other'];
+
+/** Satu catatan cardio milik pengguna. Jarak dalam km boleh kosong. */
+export type SavedCardio = {
+  id: string;
+  type: CardioType;
+  minutes: number;
+  distanceKm: number | null;
+  localDate: string;
+  performedAt: string;
+  recordedAt: string;
+  updatedAt: string;
+};
+
+export type CardioInput = {
+  type: CardioType;
+  minutes: number;
+  distanceKm: number | null;
+  localDate: string;
+  performedAt: string;
+  recordedAt: string;
+};

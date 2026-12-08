@@ -15,6 +15,7 @@ const aliases = `
 export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 export type BodyWeightRow = Database['public']['Tables']['body_weights']['Row'];
+export type CardioLogRow = Database['public']['Tables']['cardio_logs']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
 `;

@@ -109,6 +109,61 @@ export type Database = {
           },
         ];
       };
+      cardio_logs: {
+        Row: {
+          created_at: string;
+          distance_km: number | null;
+          id: string;
+          local_date: string;
+          minutes: number;
+          performed_at: string;
+          recorded_at: string;
+          type: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          distance_km?: number | null;
+          id?: string;
+          local_date: string;
+          minutes: number;
+          performed_at: string;
+          recorded_at: string;
+          type: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          distance_km?: number | null;
+          id?: string;
+          local_date?: string;
+          minutes?: number;
+          performed_at?: string;
+          recorded_at?: string;
+          type?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'cardio_logs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'cardio_logs_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profile_cards';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
       exercises: {
         Row: {
           category: string;
@@ -365,6 +420,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      delete_cardio_log: {
+        Args: { p_local_date: string; p_log_id: string; p_recorded_at: string };
+        Returns: undefined;
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       delete_workout_session: {
         Args: { p_local_date: string; p_recorded_at: string; p_session_id: string };
@@ -374,6 +433,18 @@ export type Database = {
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
+      save_cardio_log: {
+        Args: {
+          p_distance_km: number;
+          p_local_date: string;
+          p_log_id: string;
+          p_minutes: number;
+          p_performed_at: string;
+          p_recorded_at: string;
+          p_type: string;
+        };
+        Returns: string;
+      };
       save_workout_session: {
         Args: {
           p_local_date: string;
@@ -506,5 +577,6 @@ export const Constants = {
 export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 export type BodyWeightRow = Database['public']['Tables']['body_weights']['Row'];
+export type CardioLogRow = Database['public']['Tables']['cardio_logs']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
