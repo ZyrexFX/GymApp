@@ -83,5 +83,39 @@
   "summary": "Summary",
   "date": "Date",
   "sets": "Sets",
-  "volume": "Volume"
+  "volume": "Volume",
+  "cardio": {
+    "title": "Cardio",
+    "description": "Log walks, runs, rides, and swims. Minutes alone are enough; distance is optional.",
+    "add": "Log cardio",
+    "count": "{count} logs",
+    "empty": "No cardio yet. Add a few minutes to keep the habit going.",
+    "addTitle": "Log cardio",
+    "editTitle": "Edit cardio",
+    "dialogBody": "Type and minutes are required. Distance is optional.",
+    "type": "Type",
+    "minutes": "Minutes",
+    "minutesHint": "Between 1 and 1440 minutes.",
+    "distance": "Distance (km)",
+    "distanceHint": "Optional. Leave it empty if you do not track distance.",
+    "invalidMinutes": "Enter minutes between 1 and 1440.",
+    "invalidDistance": "Enter a distance between 0 and 1000 km.",
+    "save": "Save cardio",
+    "minutesValue": "{minutes} min",
+    "distanceValue": "{distance} km",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "deleteTitle": "Delete this cardio log?",
+    "deleteBody": "This log will be removed from your history.",
+    "deleteError": "Could not delete the cardio log. Try again.",
+    "deleteEventHint": "A cardio.deleted event is sent to the game engine.",
+    "types": {
+      "walk": "Walk",
+      "run": "Run",
+      "cycle": "Cycle",
+      "swim": "Swim",
+      "row": "Row",
+      "other": "Other"
+    }
+  }
 }

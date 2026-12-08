@@ -18,6 +18,7 @@ import { useBodyWeight } from '../hooks/useBodyWeight';
 import { useWorkoutDrafts } from '../hooks/useWorkoutDrafts';
 import { useWorkoutSessions } from '../hooks/useWorkoutSessions';
 import type { SavedWorkout, WorkoutDraft } from '../types';
+import { CardioSection } from './CardioSection';
 import { WeightPanel } from './WeightPanel';
 import { WorkoutDraftCard } from './WorkoutDraftCard';
 import { WorkoutSessionCard } from './WorkoutSessionCard';
@@ -162,6 +163,8 @@ export function TrainingScreen() {
                 ))
               )}
             </View>
+
+            <CardioSection />
           </View>
 
           {isDesktop ? (
