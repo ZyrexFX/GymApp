@@ -51,13 +51,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'activity_events_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       body_weights: {
@@ -99,13 +92,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'body_weights_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -155,13 +141,6 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
-          {
-            foreignKeyName: 'cardio_logs_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
-          },
         ];
       };
       exercises: {
@@ -197,6 +176,72 @@ export type Database = {
           slug?: string;
         };
         Relationships: [];
+      };
+      exp_ledger: {
+        Row: {
+          cardio_exp: number;
+          food_exp: number;
+          local_date: string;
+          quest_exp: number;
+          skill_exp: number;
+          streak_exp: number;
+          user_id: string;
+          workout_exp: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cardio_exp: number;
+          food_exp: number;
+          local_date: string;
+          quest_exp?: number;
+          skill_exp?: number;
+          streak_exp?: number;
+          user_id: string;
+          workout_exp: number;
+        };
+        Update: {
+          cardio_exp?: number;
+          food_exp?: number;
+          local_date?: string;
+          quest_exp?: number;
+          skill_exp?: number;
+          streak_exp?: number;
+          user_id?: string;
+          workout_exp?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'exp_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      exp_level_state: {
+        Row: {
+          highest_level: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          highest_level: number;
+          user_id: string;
+        };
+        Update: {
+          highest_level?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'exp_level_state_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       foods: {
         Row: {
@@ -262,12 +307,99 @@ export type Database = {
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
+        ];
+      };
+      lift_records: {
+        Row: {
+          achieved_at: string;
+          bodyweight_kg: number;
+          confirmed_at: string | null;
+          created_at: string;
+          e1rm_kg: number;
+          event_created_at: string;
+          event_id: string;
+          id: string;
+          lift: string;
+          ratio: number;
+          reps: number;
+          source_id: string;
+          user_id: string;
+          weight_kg: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          achieved_at: string;
+          bodyweight_kg: number;
+          confirmed_at?: string | null;
+          created_at?: string;
+          e1rm_kg: number;
+          event_created_at: string;
+          event_id: string;
+          id?: string;
+          lift: string;
+          ratio: number;
+          reps: number;
+          source_id: string;
+          user_id: string;
+          weight_kg: number;
+        };
+        Update: {
+          achieved_at?: string;
+          bodyweight_kg?: number;
+          confirmed_at?: string | null;
+          created_at?: string;
+          e1rm_kg?: number;
+          event_created_at?: string;
+          event_id?: string;
+          id?: string;
+          lift?: string;
+          ratio?: number;
+          reps?: number;
+          source_id?: string;
+          user_id?: string;
+          weight_kg?: number;
+        };
+        Relationships: [
           {
-            foreignKeyName: 'foods_created_by_fkey';
-            columns: ['created_by'];
+            foreignKeyName: 'lift_records_event_id_fkey';
+            columns: ['event_id'];
             isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
+            referencedRelation: 'activity_events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lift_records_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profile_loadout: {
+        Row: {
+          item: string;
+          slot: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          item: string;
+          slot: string;
+          user_id: string;
+        };
+        Update: {
+          item?: string;
+          slot?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profile_loadout_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -329,6 +461,533 @@ export type Database = {
         };
         Relationships: [];
       };
+      protein_ledger: {
+        Row: {
+          amount: number;
+          created_at: string;
+          reason: string;
+          reward_key: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          reason: string;
+          reward_key: string;
+          user_id: string;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          reason?: string;
+          reward_key?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'protein_ledger_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      rank_event_log: {
+        Row: {
+          attempts: number;
+          error: string | null;
+          event_id: string;
+          processed_at: string;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          error?: string | null;
+          event_id: string;
+          processed_at?: string;
+          status: string;
+          user_id: string;
+        };
+        Update: {
+          attempts?: number;
+          error?: string | null;
+          event_id?: string;
+          processed_at?: string;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'rank_event_log_event_id_fkey';
+            columns: ['event_id'];
+            isOneToOne: true;
+            referencedRelation: 'activity_events';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'rank_event_log_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      rank_sources: {
+        Row: {
+          deleted: boolean;
+          last_created_at: string;
+          last_event_id: string;
+          last_recorded_at: string;
+          last_type: string;
+          source_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          deleted?: boolean;
+          last_created_at: string;
+          last_event_id: string;
+          last_recorded_at: string;
+          last_type: string;
+          source_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          deleted?: boolean;
+          last_created_at?: string;
+          last_event_id?: string;
+          last_recorded_at?: string;
+          last_type?: string;
+          source_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'rank_sources_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      rank_summary: {
+        Row: {
+          active_record_id: string | null;
+          alltime_record_id: string | null;
+          lift: string;
+          pending_record_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_record_id?: string | null;
+          alltime_record_id?: string | null;
+          lift: string;
+          pending_record_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          active_record_id?: string | null;
+          alltime_record_id?: string | null;
+          lift?: string;
+          pending_record_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'rank_summary_active_record_id_fkey';
+            columns: ['active_record_id'];
+            isOneToOne: false;
+            referencedRelation: 'lift_records';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'rank_summary_alltime_record_id_fkey';
+            columns: ['alltime_record_id'];
+            isOneToOne: false;
+            referencedRelation: 'lift_records';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'rank_summary_pending_record_id_fkey';
+            columns: ['pending_record_id'];
+            isOneToOne: false;
+            referencedRelation: 'lift_records';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'rank_summary_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      rank_thresholds: {
+        Row: {
+          gender: string;
+          lift: string;
+          min_ratio: number;
+          tier: string;
+          tier_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          gender: string;
+          lift: string;
+          min_ratio: number;
+          tier: string;
+          tier_order: number;
+        };
+        Update: {
+          gender?: string;
+          lift?: string;
+          min_ratio?: number;
+          tier?: string;
+          tier_order?: number;
+        };
+        Relationships: [];
+      };
+      skill_unlocks: {
+        Row: {
+          cost: number | null;
+          id: number;
+          node: number;
+          path: string;
+          reset_at: string | null;
+          unlocked_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cost?: never;
+          id?: never;
+          node: number;
+          path: string;
+          reset_at?: string | null;
+          unlocked_at: string;
+          user_id: string;
+        };
+        Update: {
+          cost?: never;
+          id?: never;
+          node?: number;
+          path?: string;
+          reset_at?: string | null;
+          unlocked_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'skill_unlocks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      store_catalog: {
+        Row: {
+          for_sale: boolean;
+          kind: string;
+          price: number;
+          rarity: string;
+          sku: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          for_sale?: boolean;
+          kind: string;
+          price: number;
+          rarity: string;
+          sku: string;
+        };
+        Update: {
+          for_sale?: boolean;
+          kind?: string;
+          price?: number;
+          rarity?: string;
+          sku?: string;
+        };
+        Relationships: [];
+      };
+      store_days: {
+        Row: {
+          expires_at: string;
+          local_date: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          expires_at: string;
+          local_date: string;
+          user_id: string;
+        };
+        Update: {
+          expires_at?: string;
+          local_date?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_days_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      store_inventory: {
+        Row: {
+          kind: string;
+          offer_id: string;
+          purchased_at: string;
+          sku: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          kind: string;
+          offer_id: string;
+          purchased_at?: string;
+          sku: string;
+          user_id: string;
+        };
+        Update: {
+          kind?: string;
+          offer_id?: string;
+          purchased_at?: string;
+          sku?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_inventory_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: true;
+            referencedRelation: 'store_offers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'store_inventory_sku_fkey';
+            columns: ['sku'];
+            isOneToOne: false;
+            referencedRelation: 'store_catalog';
+            referencedColumns: ['sku'];
+          },
+          {
+            foreignKeyName: 'store_inventory_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      store_offers: {
+        Row: {
+          id: string;
+          local_date: string;
+          price: number;
+          sku: string;
+          slot: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          local_date: string;
+          price: number;
+          sku: string;
+          slot: number;
+          user_id: string;
+        };
+        Update: {
+          id?: string;
+          local_date?: string;
+          price?: number;
+          sku?: string;
+          slot?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_offers_sku_fkey';
+            columns: ['sku'];
+            isOneToOne: false;
+            referencedRelation: 'store_catalog';
+            referencedColumns: ['sku'];
+          },
+          {
+            foreignKeyName: 'store_offers_user_id_local_date_fkey';
+            columns: ['user_id', 'local_date'];
+            isOneToOne: false;
+            referencedRelation: 'store_days';
+            referencedColumns: ['user_id', 'local_date'];
+          },
+        ];
+      };
+      store_power_ups: {
+        Row: {
+          activated_at: string;
+          expires_at: string | null;
+          extra_days: number | null;
+          multiplier: number | null;
+          offer_id: string;
+          shield_gap: unknown;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activated_at: string;
+          expires_at?: string | null;
+          extra_days?: number | null;
+          multiplier?: number | null;
+          offer_id: string;
+          shield_gap?: unknown;
+          user_id: string;
+        };
+        Update: {
+          activated_at?: string;
+          expires_at?: string | null;
+          extra_days?: number | null;
+          multiplier?: number | null;
+          offer_id?: string;
+          shield_gap?: unknown;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_power_ups_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: true;
+            referencedRelation: 'store_inventory';
+            referencedColumns: ['offer_id'];
+          },
+          {
+            foreignKeyName: 'store_power_ups_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      store_quest_rerolls: {
+        Row: {
+          local_date: string;
+          offer_id: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          local_date: string;
+          offer_id?: string | null;
+          user_id: string;
+        };
+        Update: {
+          local_date?: string;
+          offer_id?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'store_quest_rerolls_offer_id_fkey';
+            columns: ['offer_id'];
+            isOneToOne: false;
+            referencedRelation: 'store_inventory';
+            referencedColumns: ['offer_id'];
+          },
+          {
+            foreignKeyName: 'store_quest_rerolls_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_achievements: {
+        Row: {
+          achievement: string;
+          earned_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          achievement: string;
+          earned_at?: string;
+          user_id: string;
+        };
+        Update: {
+          achievement?: string;
+          earned_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_achievements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_quests: {
+        Row: {
+          category: string;
+          completed_at: string | null;
+          exp_reward: number;
+          local_date: string;
+          protein_reward: number;
+          quest_key: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          completed_at?: string | null;
+          exp_reward?: number;
+          local_date: string;
+          protein_reward?: number;
+          quest_key: string;
+          user_id: string;
+        };
+        Update: {
+          category?: string;
+          completed_at?: string | null;
+          exp_reward?: number;
+          local_date?: string;
+          protein_reward?: number;
+          quest_key?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_quests_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       workout_sessions: {
         Row: {
           created_at: string;
@@ -371,13 +1030,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'workout_sessions_user_id_fkey';
-            columns: ['user_id'];
-            isOneToOne: false;
-            referencedRelation: 'public_profile_cards';
-            referencedColumns: ['user_id'];
           },
         ];
       };
@@ -436,6 +1088,7 @@ export type Database = {
         Row: {
           avatar_url: string | null;
           bench_tier: string | null;
+          cosmetics: Json | null;
           deadlift_tier: string | null;
           display_name: string | null;
           frame_key: string | null;
@@ -443,40 +1096,17 @@ export type Database = {
           squat_tier: string | null;
           streak: number | null;
           title: string | null;
-          user_id: string;
-          username: string;
+          user_id: string | null;
+          username: string | null;
         };
         ComputedFields: never;
-        Insert: {
-          avatar_url?: string | null;
-          bench_tier?: never;
-          deadlift_tier?: never;
-          display_name?: string | null;
-          frame_key?: never;
-          level?: never;
-          squat_tier?: never;
-          streak?: never;
-          title?: never;
-          user_id?: string | null;
-          username?: string | null;
-        };
-        Update: {
-          avatar_url?: string | null;
-          bench_tier?: never;
-          deadlift_tier?: never;
-          display_name?: string | null;
-          frame_key?: never;
-          level?: never;
-          squat_tier?: never;
-          streak?: never;
-          title?: never;
-          user_id?: string | null;
-          username?: string | null;
-        };
         Relationships: [];
       };
     };
     Functions: {
+      achievement_title: { Args: { p_key: string }; Returns: string };
+      activate_store_power_up: { Args: { p_inventory_id: string }; Returns: Json };
+      buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
       complete_onboarding: {
         Args: {
           p_activity_level: string;
@@ -493,6 +1123,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      confirm_rank_record: { Args: { p_record_id: string }; Returns: undefined };
       create_custom_food: {
         Args: {
           p_carbs_g: number;
@@ -519,9 +1150,89 @@ export type Database = {
         Returns: undefined;
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
+      get_my_achievements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          achievement: string;
+          earned_at: string;
+        }[];
+      };
+      get_my_exp: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_profile_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          item: string;
+          kind: string;
+        }[];
+      };
+      get_my_quest_streak: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_rank: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_skill_tree: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_store: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_store_power_ups: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_profile_card: {
+        Args: { p_user_id: string };
+        Returns: {
+          avatar_url: string;
+          bench_tier: string;
+          cosmetics: Json;
+          deadlift_tier: string;
+          display_name: string;
+          frame_key: string;
+          level: number;
+          squat_tier: string;
+          streak: number;
+          title: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
       is_blocked: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
+      level_for_exp: { Args: { p_total_exp: number }; Returns: number };
+      power_up_exp: {
+        Args: { p_at: string; p_base: number; p_skill: number; p_user: string };
+        Returns: number;
+      };
+      process_my_rank_events: { Args: { p_limit?: number }; Returns: number };
+      process_rank_events: { Args: { p_limit?: number }; Returns: number };
+      profile_items: {
+        Args: { p_user: string };
+        Returns: {
+          item: string;
+          kind: string;
+        }[];
+      };
+      rank_apply_deleted: { Args: { p_event_id: string }; Returns: undefined };
+      rank_apply_saved: { Args: { p_event_id: string }; Returns: undefined };
+      rank_e1rm: { Args: { p_reps: number; p_weight: number }; Returns: number };
+      rank_event_is_newer: {
+        Args: {
+          p_created_at: string;
+          p_event_id: string;
+          p_last_created_at: string;
+          p_last_event_id: string;
+          p_last_recorded_at: string;
+          p_last_type: string;
+          p_recorded_at: string;
+          p_type: string;
+        };
+        Returns: boolean;
+      };
+      rank_next_tier_payload: { Args: { p_gender: string; p_record_id: string }; Returns: Json };
+      rank_pending_payload: { Args: { p_record_id: string }; Returns: Json };
+      rank_process_user: { Args: { p_limit: number; p_user_id: string }; Returns: number };
+      rank_record_payload: { Args: { p_gender: string; p_record_id: string }; Returns: Json };
+      rank_tier_for_ratio: {
+        Args: { p_gender: string; p_lift: string; p_ratio: number };
+        Returns: string;
+      };
+      rebuild_exp: { Args: { p_user_id: string }; Returns: Json };
+      recompute_rank_for_user: { Args: { p_user_id: string }; Returns: undefined };
+      reroll_skill_quest: { Args: { p_local_date: string }; Returns: string };
+      reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
+      reset_skill_tree: { Args: { p_request_id: string }; Returns: string };
       save_cardio_log: {
         Args: {
           p_distance_km: number;
@@ -563,6 +1274,52 @@ export type Database = {
           serving_label_id: string;
           source: string;
           source_ref: string;
+        }[];
+      };
+      set_my_profile_slot: { Args: { p_item: string; p_slot: string }; Returns: boolean };
+      skill_bonus_percent: {
+        Args: { p_at: string; p_path: string; p_user: string };
+        Returns: number;
+      };
+      skill_had_node: {
+        Args: { p_at: string; p_node: number; p_path: string; p_user: string };
+        Returns: boolean;
+      };
+      skill_record_days: {
+        Args: { p_timezone: string; p_user: string };
+        Returns: {
+          local_date: string;
+        }[];
+      };
+      store_reroll_charges: { Args: { p_sku: string }; Returns: number };
+      store_timezone: { Args: { p_user_id: string }; Returns: string };
+      streak_shield_bridges: {
+        Args: { p_days: string[]; p_now: string; p_user: string; p_zone: string };
+        Returns: {
+          day: string;
+          final: boolean;
+        }[];
+      };
+      unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
+      verified_completed_workouts: {
+        Args: { p_timezone: string; p_user: string };
+        Returns: number;
+      };
+      visible_profile_cards: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          bench_tier: string;
+          cosmetics: Json;
+          deadlift_tier: string;
+          display_name: string;
+          frame_key: string;
+          level: number;
+          squat_tier: string;
+          streak: number;
+          title: string;
+          user_id: string;
+          username: string;
         }[];
       };
     };
