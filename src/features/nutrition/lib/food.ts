@@ -14,20 +14,31 @@ export function parseFoodSource(value: unknown): FoodSource | null {
 }
 
 /** Nama utama mengikuti bahasa aktif; kalau kosong pakai bahasa lain. */
-export function foodName(food: SavedFood, locale: Locale): string {
-  const primary = locale === 'id' ? food.nameId : food.nameEn;
-  const fallback = locale === 'id' ? food.nameEn : food.nameId;
+export function bilingualName(value: { nameEn: string; nameId: string }, locale: Locale): string {
+  const primary = locale === 'id' ? value.nameId : value.nameEn;
+  const fallback = locale === 'id' ? value.nameEn : value.nameId;
   return primary.trim() || fallback.trim() || (locale === 'id' ? 'Makanan' : 'Food');
 }
 
+export function foodName(food: SavedFood, locale: Locale): string {
+  return bilingualName(food, locale);
+}
+
 /** Nama bahasa lain, ditampilkan kecil sebagai pembanding. */
-export function foodAlternateName(food: SavedFood, locale: Locale): string | null {
-  const alternate = locale === 'id' ? food.nameEn : food.nameId;
+export function bilingualAlternateName(
+  value: { nameEn: string; nameId: string },
+  locale: Locale,
+): string | null {
+  const alternate = locale === 'id' ? value.nameEn : value.nameId;
   const trimmed = alternate.trim();
   if (!trimmed) return null;
 
-  const primary = foodName(food, locale);
+  const primary = bilingualName(value, locale);
   return trimmed.toLowerCase() === primary.toLowerCase() ? null : trimmed;
+}
+
+export function foodAlternateName(food: SavedFood, locale: Locale): string | null {
+  return bilingualAlternateName(food, locale);
 }
 
 export function foodMatchesFilter(food: SavedFood, filter: FoodFilter): boolean {
