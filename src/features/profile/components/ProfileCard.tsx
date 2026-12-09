@@ -3,6 +3,7 @@ import { Flame } from 'lucide-react-native';
 import { useState } from 'react';
 
 import type { ProfileCardProps, RankTier } from '@/contracts';
+import { achievementName } from '@/features/profile/i18n/achievements';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
@@ -23,31 +24,45 @@ const tierColors: Record<string, string> = {
 };
 
 export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [focused, setFocused] = useState(false);
+  const cosmetics = card.cosmetics as Record<string, string> | undefined;
+  const hidden = locale === 'id' ? 'Privat' : 'Private';
+  const accent = (item?: string) =>
+    item?.endsWith('_epic')
+      ? colors.accentSoft
+      : item?.endsWith('_rare')
+        ? '#7DD3FC'
+        : colors.primary;
 
   const content = (
-    <Card style={styles.card}>
+    <Card tone={cosmetics?.background ? 'sunken' : undefined} style={styles.card}>
+      {cosmetics?.banner && (
+        <View
+          style={{ height: 8, backgroundColor: accent(cosmetics.banner), borderRadius: radii.sm }}
+        />
+      )}
       <View style={styles.head}>
         <Avatar
           name={card.display_name ?? card.username}
           uri={avatarUrl}
           size={56}
-          ringColor={colors.primary}
+          ringColor={card.frame_key ? accent(card.frame_key) : undefined}
           accessibilityLabel={card.username}
         />
         <View style={styles.identity}>
-          <AppText variant="h3" numberOfLines={1}>
+          <AppText
+            variant="h3"
+            numberOfLines={1}
+            style={cosmetics?.name_color ? { color: accent(cosmetics.name_color) } : undefined}
+          >
             {card.display_name ?? `@${card.username}`}
           </AppText>
           <AppText variant="tiny" numberOfLines={1}>
             @{card.username}
           </AppText>
         </View>
-        <Badge
-          label={t('profile.card.level', { level: card.level })}
-          tone="primary"
-        />
+        <Badge label={t('profile.card.level', { level: card.level })} tone="primary" />
       </View>
 
       {card.title ? (
@@ -59,24 +74,45 @@ export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
       )}
 
       <View style={styles.tiers}>
-        <TierCell label={t('profile.card.squat')} tier={card.squat_tier} />
-        <TierCell label={t('profile.card.bench')} tier={card.bench_tier} />
-        <TierCell label={t('profile.card.deadlift')} tier={card.deadlift_tier} />
+        <TierCell label={t('profile.card.squat')} tier={card.squat_tier} hidden={hidden} />
+        <TierCell label={t('profile.card.bench')} tier={card.bench_tier} hidden={hidden} />
+        <TierCell label={t('profile.card.deadlift')} tier={card.deadlift_tier} hidden={hidden} />
       </View>
+      {Object.entries(cosmetics ?? {})
+        .sort()
+        .filter(([slot]) => slot.startsWith('achievement_'))
+        .map(([slot, item]) => (
+          <AppText key={slot} variant="smallStrong">
+            {achievementName(item, locale)}
+          </AppText>
+        ))}
 
       <View style={styles.foot}>
         <View style={styles.streak}>
           <Flame size={16} color={colors.primary} strokeWidth={2} />
           <AppText variant="small">
-            {card.streak === null
-              ? '—'
-              : t('profile.card.streak', { days: card.streak })}
+            {card.streak === null ? hidden : t('profile.card.streak', { days: card.streak })}
           </AppText>
         </View>
         <AppText variant="tiny" tone="dim">
           {t('profile.card.member')}
         </AppText>
       </View>
+      {['sticker_1', 'sticker_2', 'sticker_3'].map((slot) =>
+        cosmetics?.[slot] ? (
+          <Badge
+            key={slot}
+            label={
+              cosmetics[slot].endsWith('_epic')
+                ? 'III'
+                : cosmetics[slot].endsWith('_rare')
+                  ? 'II'
+                  : 'I'
+            }
+            tone="primary"
+          />
+        ) : null,
+      )}
     </Card>
   );
 
@@ -96,8 +132,8 @@ export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
   );
 }
 
-function TierCell({ label, tier }: { label: string; tier: string | null }) {
-  const value: RankTier = (tier as RankTier | null) ?? 'Unranked';
+function TierCell({ label, tier, hidden }: { label: string; tier: string | null; hidden: string }) {
+  const value = tier as RankTier | null;
   return (
     <View style={styles.tierCell}>
       <AppText variant="tiny" tone="dim" uppercase>
@@ -105,10 +141,10 @@ function TierCell({ label, tier }: { label: string; tier: string | null }) {
       </AppText>
       <AppText
         variant="smallStrong"
-        style={{ color: tierColors[value] ?? colors.textMuted }}
+        style={{ color: (value && tierColors[value]) || colors.textMuted }}
         numberOfLines={1}
       >
-        {value}
+        {value ?? hidden}
       </AppText>
     </View>
   );

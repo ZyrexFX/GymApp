@@ -20,9 +20,7 @@ export function usePublicProfileCard(userId: string | null | undefined) {
 
     setLoading(true);
     const { data, error: queryError } = await supabase
-      .from('public_profile_cards')
-      .select('*')
-      .eq('user_id', userId)
+      .rpc('get_profile_card', { p_user_id: userId })
       .maybeSingle();
 
     if (queryError) {
@@ -34,7 +32,11 @@ export function usePublicProfileCard(userId: string | null | undefined) {
     }
 
     setError(null);
-    setCard(data ? { ...data, level: data.level ?? 1 } : null);
+    setCard(
+      data?.user_id && data.username
+        ? { ...data, user_id: data.user_id, username: data.username, level: data.level ?? 1 }
+        : null,
+    );
     setAvatarUrl(data ? await resolveAvatarUrl(supabase, data.avatar_url) : null);
     setLoading(false);
   }, [userId]);
