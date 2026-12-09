@@ -243,6 +243,103 @@ export type Database = {
           },
         ];
       };
+      food_entries: {
+        Row: {
+          carbs_g: number;
+          carbs_per_100g: number;
+          created_at: string;
+          fat_g: number;
+          fat_per_100g: number;
+          fiber_g: number;
+          fiber_per_100g: number;
+          food_id: string | null;
+          id: string;
+          kcal: number;
+          kcal_per_100g: number;
+          local_date: string;
+          meal_slot: string;
+          name_en: string;
+          name_id: string;
+          protein_g: number;
+          protein_per_100g: number;
+          quantity_g: number;
+          recorded_at: string;
+          serving_label_en: string | null;
+          serving_label_id: string | null;
+          source: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          carbs_g: number;
+          carbs_per_100g: number;
+          created_at?: string;
+          fat_g: number;
+          fat_per_100g: number;
+          fiber_g: number;
+          fiber_per_100g?: number;
+          food_id?: string | null;
+          id?: string;
+          kcal: number;
+          kcal_per_100g: number;
+          local_date: string;
+          meal_slot: string;
+          name_en?: string;
+          name_id?: string;
+          protein_g: number;
+          protein_per_100g: number;
+          quantity_g: number;
+          recorded_at: string;
+          serving_label_en?: string | null;
+          serving_label_id?: string | null;
+          source: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          carbs_g?: number;
+          carbs_per_100g?: number;
+          created_at?: string;
+          fat_g?: number;
+          fat_per_100g?: number;
+          fiber_g?: number;
+          fiber_per_100g?: number;
+          food_id?: string | null;
+          id?: string;
+          kcal?: number;
+          kcal_per_100g?: number;
+          local_date?: string;
+          meal_slot?: string;
+          name_en?: string;
+          name_id?: string;
+          protein_g?: number;
+          protein_per_100g?: number;
+          quantity_g?: number;
+          recorded_at?: string;
+          serving_label_en?: string | null;
+          serving_label_id?: string | null;
+          source?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'food_entries_food_id_fkey';
+            columns: ['food_id'];
+            isOneToOne: false;
+            referencedRelation: 'foods';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'food_entries_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       foods: {
         Row: {
           carbs_g: number;
@@ -371,6 +468,111 @@ export type Database = {
             foreignKeyName: 'lift_records_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      nutrition_preferences: {
+        Row: {
+          created_at: string;
+          hide_calories: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          hide_calories?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          hide_calories?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'nutrition_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      nutrition_targets: {
+        Row: {
+          activity_level: string;
+          age_years: number;
+          bmi: number;
+          bmr_kcal: number;
+          calories_kcal: number;
+          carbs_g: number;
+          clamped_to_bmr: boolean;
+          computed_on: string;
+          created_at: string;
+          fat_g: number;
+          goal: string;
+          height_cm: number;
+          id: string;
+          protein_g: number;
+          protein_reference_kg: number;
+          tdee_kcal: number;
+          updated_at: string;
+          user_id: string;
+          weight_kg: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_level: string;
+          age_years: number;
+          bmi: number;
+          bmr_kcal: number;
+          calories_kcal: number;
+          carbs_g: number;
+          clamped_to_bmr?: boolean;
+          computed_on: string;
+          created_at?: string;
+          fat_g: number;
+          goal: string;
+          height_cm: number;
+          id?: string;
+          protein_g: number;
+          protein_reference_kg: number;
+          tdee_kcal: number;
+          updated_at?: string;
+          user_id: string;
+          weight_kg: number;
+        };
+        Update: {
+          activity_level?: string;
+          age_years?: number;
+          bmi?: number;
+          bmr_kcal?: number;
+          calories_kcal?: number;
+          carbs_g?: number;
+          clamped_to_bmr?: boolean;
+          computed_on?: string;
+          created_at?: string;
+          fat_g?: number;
+          goal?: string;
+          height_cm?: number;
+          id?: string;
+          protein_g?: number;
+          protein_reference_kg?: number;
+          tdee_kcal?: number;
+          updated_at?: string;
+          user_id?: string;
+          weight_kg?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'nutrition_targets_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
@@ -1144,6 +1346,10 @@ export type Database = {
         Returns: undefined;
       };
       delete_custom_food: { Args: { p_food_id: string }; Returns: undefined };
+      delete_food_entry: {
+        Args: { p_entry_id: string; p_recorded_at: string };
+        Returns: undefined;
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       delete_workout_session: {
         Args: { p_local_date: string; p_recorded_at: string; p_session_id: string };
@@ -1229,7 +1435,15 @@ export type Database = {
         Returns: string;
       };
       rebuild_exp: { Args: { p_user_id: string }; Returns: Json };
+      recalculate_nutrition_target: {
+        Args: { p_local_date: string; p_user_id: string };
+        Returns: undefined;
+      };
       recompute_rank_for_user: { Args: { p_user_id: string }; Returns: undefined };
+      refresh_food_day: {
+        Args: { p_local_date: string; p_recorded_at: string; p_user_id: string };
+        Returns: undefined;
+      };
       reroll_skill_quest: { Args: { p_local_date: string }; Returns: string };
       reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
       reset_skill_tree: { Args: { p_request_id: string }; Returns: string };
@@ -1242,6 +1456,19 @@ export type Database = {
           p_performed_at: string;
           p_recorded_at: string;
           p_type: string;
+        };
+        Returns: string;
+      };
+      save_food_entry: {
+        Args: {
+          p_entry_id: string;
+          p_food_id: string;
+          p_local_date: string;
+          p_meal_slot: string;
+          p_quantity_g: number;
+          p_recorded_at: string;
+          p_serving_label_en: string;
+          p_serving_label_id: string;
         };
         Returns: string;
       };
@@ -1276,6 +1503,7 @@ export type Database = {
           source_ref: string;
         }[];
       };
+      set_hide_calories: { Args: { p_hide: boolean }; Returns: undefined };
       set_my_profile_slot: { Args: { p_item: string; p_slot: string }; Returns: boolean };
       skill_bonus_percent: {
         Args: { p_at: string; p_path: string; p_user: string };
@@ -1444,5 +1672,8 @@ export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 export type BodyWeightRow = Database['public']['Tables']['body_weights']['Row'];
 export type CardioLogRow = Database['public']['Tables']['cardio_logs']['Row'];
 export type FoodRow = Database['public']['Tables']['foods']['Row'];
+export type FoodEntryRow = Database['public']['Tables']['food_entries']['Row'];
+export type NutritionTargetRow = Database['public']['Tables']['nutrition_targets']['Row'];
+export type NutritionPreferenceRow = Database['public']['Tables']['nutrition_preferences']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
