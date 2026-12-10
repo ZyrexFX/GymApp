@@ -1,13 +1,79 @@
 {
   "eyebrow": "Dev A · Social",
-  "title": "Social",
-  "description": "Friends, daily progress posts, reactions, and comments.",
-  "status": "Foundation ready",
-  "statusBody": "Friendship and profile-card stubs are ready for both developers.",
-  "branch": "feat/a-feed",
-  "planned": [
-    "Add friends by username",
-    "Auto-generated session summary posts",
-    "Reactions, comments, reports, and blocks"
-  ]
+  "title": "Friends",
+  "description": "Find training partners, manage requests, and keep your circle intentional.",
+  "friends": {
+    "level": "Lv {level}",
+    "count": "{count} friends",
+    "countOne": "{count} friend",
+    "state": {
+      "none": "Not friends yet",
+      "pending_in": "Wants to be friends",
+      "pending_out": "Request sent",
+      "friend": "Friends",
+      "blocked": "Blocked",
+      "self": "This is you"
+    },
+    "actionsTitle": "Friend actions",
+    "actions": {
+      "send": "Add friend",
+      "cancel": "Cancel request",
+      "accept": "Accept",
+      "decline": "Decline",
+      "remove": "Remove friend",
+      "block": "Block",
+      "unblock": "Unblock",
+      "working": "Working…",
+      "viewProfile": "View profile"
+    },
+    "search": {
+      "title": "Find people",
+      "label": "Search by username or name",
+      "placeholder": "dev_b or Dev B…",
+      "hint": "Type at least 2 characters. Search covers usernames and display names.",
+      "searching": "Searching profiles…",
+      "none": "No profiles found. Check the spelling or try another name.",
+      "error": "Could not search profiles. Check the connection and try again."
+    },
+    "sections": {
+      "incoming": "Friend requests",
+      "outgoing": "Sent requests",
+      "friends": "Your friends",
+      "blocked": "Blocked users"
+    },
+    "sectionsHint": {
+      "incoming": "{count} waiting for your answer",
+      "outgoing": "{count} waiting for an answer",
+      "blocked": "Blocked users cannot send requests or see your profile card."
+    },
+    "empty": {
+      "title": "Your circle is still empty",
+      "body": "Search a username above and send your first friend request.",
+      "friends": "No friends yet. Search above to add someone.",
+      "blocked": "Nobody is blocked."
+    },
+    "labels": {
+      "incoming": "Wants to be friends",
+      "outgoing": "Request sent",
+      "since": "Friends since {date}",
+      "blockedAt": "Blocked {date}"
+    },
+    "loadError": "Could not load your friends. Check the connection and try again.",
+    "actionError": "That action failed. Refresh and try again.",
+    "confirm": {
+      "removeTitle": "Remove friend?",
+      "removeBody": "You will both lose friend access to profile cards. You can send a new request later.",
+      "blockTitle": "Block this user?",
+      "blockBody": "Blocking removes any friendship or pending request. They cannot send you requests or see your profile card."
+    },
+    "flash": {
+      "requestSent": "Friend request sent.",
+      "accepted": "Friend request accepted.",
+      "declined": "Friend request declined.",
+      "cancelled": "Friend request cancelled.",
+      "removed": "Friend removed.",
+      "blocked": "User blocked.",
+      "unblocked": "User unblocked."
+    }
+  }
 }
