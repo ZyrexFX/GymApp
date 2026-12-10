@@ -1,13 +1,79 @@
 {
   "eyebrow": "Dev A · Sosial",
-  "title": "Sosial",
-  "description": "Teman, post progres harian, reaksi, dan komentar.",
-  "status": "Fondasi siap",
-  "statusBody": "Stub pertemanan dan kartu profil sudah tersedia untuk kedua developer.",
-  "branch": "feat/a-feed",
-  "planned": [
-    "Tambah teman lewat username",
-    "Post ringkasan sesi otomatis",
-    "Reaksi, komentar, lapor, dan blokir"
-  ]
+  "title": "Teman",
+  "description": "Cari teman latihan, urus permintaan, dan jaga lingkaran sosialmu tetap rapi.",
+  "friends": {
+    "level": "Lv {level}",
+    "count": "{count} teman",
+    "countOne": "{count} teman",
+    "state": {
+      "none": "Belum berteman",
+      "pending_in": "Ingin berteman",
+      "pending_out": "Permintaan terkirim",
+      "friend": "Teman",
+      "blocked": "Diblokir",
+      "self": "Ini kamu"
+    },
+    "actionsTitle": "Aksi pertemanan",
+    "actions": {
+      "send": "Tambah teman",
+      "cancel": "Batalkan permintaan",
+      "accept": "Terima",
+      "decline": "Tolak",
+      "remove": "Hapus teman",
+      "block": "Blokir",
+      "unblock": "Buka blokir",
+      "working": "Memproses…",
+      "viewProfile": "Lihat profil"
+    },
+    "search": {
+      "title": "Cari orang",
+      "label": "Cari lewat username atau nama",
+      "placeholder": "dev_b atau Dev B…",
+      "hint": "Ketik minimal 2 karakter. Pencarian mencakup username dan nama tampilan.",
+      "searching": "Mencari profil…",
+      "none": "Profil tidak ditemukan. Periksa ejaan atau coba nama lain.",
+      "error": "Gagal mencari profil. Periksa koneksi lalu coba lagi."
+    },
+    "sections": {
+      "incoming": "Permintaan pertemanan",
+      "outgoing": "Permintaan terkirim",
+      "friends": "Temanmu",
+      "blocked": "Pengguna diblokir"
+    },
+    "sectionsHint": {
+      "incoming": "{count} menunggu jawabanmu",
+      "outgoing": "{count} menunggu jawaban",
+      "blocked": "Pengguna yang diblokir tidak bisa mengirim permintaan atau melihat kartu profilmu."
+    },
+    "empty": {
+      "title": "Lingkaranmu masih kosong",
+      "body": "Cari username di atas lalu kirim permintaan pertemanan pertamamu.",
+      "friends": "Belum ada teman. Cari di atas untuk menambah seseorang.",
+      "blocked": "Belum ada pengguna yang diblokir."
+    },
+    "labels": {
+      "incoming": "Ingin berteman",
+      "outgoing": "Permintaan terkirim",
+      "since": "Berteman sejak {date}",
+      "blockedAt": "Diblokir {date}"
+    },
+    "loadError": "Gagal memuat daftar teman. Periksa koneksi lalu coba lagi.",
+    "actionError": "Aksi gagal. Muat ulang lalu coba lagi.",
+    "confirm": {
+      "removeTitle": "Hapus teman?",
+      "removeBody": "Kalian berdua akan kehilangan akses kartu profil sebagai teman. Kamu bisa mengirim permintaan baru nanti.",
+      "blockTitle": "Blokir pengguna ini?",
+      "blockBody": "Blokir akan menghapus pertemanan atau permintaan yang menunggu. Mereka tidak bisa mengirim permintaan atau melihat kartu profilmu."
+    },
+    "flash": {
+      "requestSent": "Permintaan pertemanan terkirim.",
+      "accepted": "Permintaan pertemanan diterima.",
+      "declined": "Permintaan pertemanan ditolak.",
+      "cancelled": "Permintaan pertemanan dibatalkan.",
+      "removed": "Teman dihapus.",
+      "blocked": "Pengguna diblokir.",
+      "unblocked": "Blokir dibuka."
+    }
+  }
 }

@@ -406,6 +406,59 @@ export type Database = {
           },
         ];
       };
+      friendships: {
+        Row: {
+          created_at: string;
+          id: string;
+          requested_by: string;
+          responded_at: string | null;
+          status: string;
+          user_a: string;
+          user_b: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          requested_by: string;
+          responded_at?: string | null;
+          status?: string;
+          user_a: string;
+          user_b: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          requested_by?: string;
+          responded_at?: string | null;
+          status?: string;
+          user_a?: string;
+          user_b?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'friendships_requested_by_fkey';
+            columns: ['requested_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'friendships_user_a_fkey';
+            columns: ['user_a'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'friendships_user_b_fkey';
+            columns: ['user_b'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       lift_records: {
         Row: {
           achieved_at: string;
@@ -1151,6 +1204,40 @@ export type Database = {
           },
         ];
       };
+      user_blocks: {
+        Row: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          blocked_id: string;
+          blocker_id: string;
+          created_at?: string;
+        };
+        Update: {
+          blocked_id?: string;
+          blocker_id?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_blocks_blocked_id_fkey';
+            columns: ['blocked_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'user_blocks_blocker_id_fkey';
+            columns: ['blocker_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_quests: {
         Row: {
           category: string;
@@ -1306,9 +1393,12 @@ export type Database = {
       };
     };
     Functions: {
+      accept_friend_request: { Args: { p_user_id: string }; Returns: boolean };
       achievement_title: { Args: { p_key: string }; Returns: string };
       activate_store_power_up: { Args: { p_inventory_id: string }; Returns: Json };
+      block_user: { Args: { p_user_id: string }; Returns: boolean };
       buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
+      cancel_friend_request: { Args: { p_user_id: string }; Returns: boolean };
       complete_onboarding: {
         Args: {
           p_activity_level: string;
@@ -1341,6 +1431,7 @@ export type Database = {
         };
         Returns: string;
       };
+      decline_friend_request: { Args: { p_user_id: string }; Returns: boolean };
       delete_cardio_log: {
         Args: { p_local_date: string; p_log_id: string; p_recorded_at: string };
         Returns: undefined;
@@ -1356,6 +1447,7 @@ export type Database = {
         Returns: undefined;
       };
       ensure_my_profile: { Args: Record<PropertyKey, never>; Returns: string };
+      friend_state: { Args: { p_user_id: string }; Returns: string };
       get_my_achievements: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1397,6 +1489,40 @@ export type Database = {
       is_friend: { Args: { user_a: string; user_b: string }; Returns: boolean };
       is_username_available: { Args: { candidate: string }; Returns: boolean };
       level_for_exp: { Args: { p_total_exp: number }; Returns: number };
+      list_blocked_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          blocked_at: string;
+          display_name: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
+      list_friend_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          created_at: string;
+          direction: string;
+          display_name: string;
+          friendship_id: string;
+          level: number;
+          user_id: string;
+          username: string;
+        }[];
+      };
+      list_friends: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          display_name: string;
+          friends_since: string;
+          level: number;
+          user_id: string;
+          username: string;
+        }[];
+      };
       power_up_exp: {
         Args: { p_at: string; p_base: number; p_skill: number; p_user: string };
         Returns: number;
@@ -1444,9 +1570,14 @@ export type Database = {
         Args: { p_local_date: string; p_recorded_at: string; p_user_id: string };
         Returns: undefined;
       };
+      remove_friend: { Args: { p_user_id: string }; Returns: boolean };
       reroll_skill_quest: { Args: { p_local_date: string }; Returns: string };
       reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
       reset_skill_tree: { Args: { p_request_id: string }; Returns: string };
+      respond_friend_request: {
+        Args: { p_accept: boolean; p_friendship_id: string };
+        Returns: boolean;
+      };
       save_cardio_log: {
         Args: {
           p_distance_km: number;
@@ -1503,6 +1634,18 @@ export type Database = {
           source_ref: string;
         }[];
       };
+      search_profiles: {
+        Args: { p_query: string };
+        Returns: {
+          avatar_url: string;
+          display_name: string;
+          level: number;
+          state: string;
+          user_id: string;
+          username: string;
+        }[];
+      };
+      send_friend_request: { Args: { p_user_id: string }; Returns: string };
       set_hide_calories: { Args: { p_hide: boolean }; Returns: undefined };
       set_my_profile_slot: { Args: { p_item: string; p_slot: string }; Returns: boolean };
       skill_bonus_percent: {
@@ -1528,6 +1671,7 @@ export type Database = {
           final: boolean;
         }[];
       };
+      unblock_user: { Args: { p_user_id: string }; Returns: boolean };
       unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
       verified_completed_workouts: {
         Args: { p_timezone: string; p_user: string };
@@ -1676,4 +1820,6 @@ export type FoodEntryRow = Database['public']['Tables']['food_entries']['Row'];
 export type NutritionTargetRow = Database['public']['Tables']['nutrition_targets']['Row'];
 export type NutritionPreferenceRow = Database['public']['Tables']['nutrition_preferences']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
+export type FriendshipRow = Database['public']['Tables']['friendships']['Row'];
+export type UserBlockRow = Database['public']['Tables']['user_blocks']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];

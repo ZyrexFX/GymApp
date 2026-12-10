@@ -1,13 +1,5 @@
-import { UsersRound } from 'lucide-react-native';
-
-import { colors } from '@/shared/theme/tokens';
-import { FeaturePlaceholder } from '@/shared/ui/FeaturePlaceholder';
+import { FriendsScreen } from '@/features/friends/components/FriendsScreen';
 
 export default function SocialScreen() {
-  return (
-    <FeaturePlaceholder
-      module="social"
-      icon={<UsersRound size={30} color={colors.accentSoft} strokeWidth={2} />}
-    />
-  );
+  return <FriendsScreen />;
 }

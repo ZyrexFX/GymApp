@@ -20,6 +20,8 @@ export type FoodEntryRow = Database['public']['Tables']['food_entries']['Row'];
 export type NutritionTargetRow = Database['public']['Tables']['nutrition_targets']['Row'];
 export type NutritionPreferenceRow = Database['public']['Tables']['nutrition_preferences']['Row'];
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
+export type FriendshipRow = Database['public']['Tables']['friendships']['Row'];
+export type UserBlockRow = Database['public']['Tables']['user_blocks']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
 `;
 
