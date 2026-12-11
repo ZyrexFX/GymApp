@@ -1,7 +1,124 @@
 {
   "eyebrow": "Dev A · Social",
-  "title": "Friends",
-  "description": "Find training partners, manage requests, and keep your circle intentional.",
+  "title": "Social",
+  "description": "Share training progress with friends, react, comment, and keep your circle close.",
+  "tabs": {
+    "label": "Social sections",
+    "feed": "Feed",
+    "friends": "Friends"
+  },
+  "feed": {
+    "eyebrow": "Dev A · Feed",
+    "title": "Progress feed",
+    "description": "Session summaries come from your saved workouts. Posting never grants EXP.",
+    "createAction": "Share progress",
+    "loadError": "The feed could not load. Check your connection and try again.",
+    "actionError": "That action failed. Refresh and try again.",
+    "loadMore": "Load more posts",
+    "loadingMore": "Loading more…",
+    "contentBlocked": "That text contains a blocked word. Edit it and try again.",
+    "visibility": {
+      "friends": "Friends",
+      "private": "Only me"
+    },
+    "empty": {
+      "title": "Your feed is quiet",
+      "body": "Add a friend or share your first progress post to get things started."
+    },
+    "profile": {
+      "title": "Progress posts",
+      "emptyTitle": "No progress posts yet",
+      "emptyBody": "Finished workouts and progress photos will appear here."
+    },
+    "post": {
+      "photoAlt": "Post photo"
+    },
+    "summary": {
+      "title": "Workout summary",
+      "sets": "{count} sets",
+      "exercises": "{count} exercises",
+      "exerciseLine": "{sets} sets · {weight} kg × {reps}",
+      "more": "+{count} more exercises"
+    },
+    "actions": {
+      "react": "React",
+      "unreact": "Remove reaction",
+      "comments": "Comments",
+      "report": "Report",
+      "delete": "Delete",
+      "working": "Working…"
+    },
+    "comments": {
+      "title": "Comments",
+      "loadError": "Comments could not load.",
+      "empty": "No comments yet. Start the conversation.",
+      "error": "Comment failed. Try again.",
+      "placeholder": "Write a comment…",
+      "send": "Send",
+      "delete": "Delete comment"
+    },
+    "composer": {
+      "promptTitle": "Share today's progress",
+      "promptBody": "Attach a finished session, a compressed photo, and a short caption. Friends only by default.",
+      "title": "Share progress",
+      "subtitle": "The server builds the session summary so the numbers cannot be edited.",
+      "captionLabel": "Caption",
+      "captionPlaceholder": "How did the session feel?",
+      "photoAdd": "Add photo",
+      "photoChange": "Change photo",
+      "photoRemove": "Remove photo",
+      "photoHint": "Photos are compressed, resized, and stripped of location metadata.",
+      "photoTooLarge": "Photo must be 5 MB or smaller.",
+      "photoType": "Use a JPG, PNG, or WebP photo.",
+      "photoError": "Could not prepare the photo.",
+      "photoUploadError": "Could not upload the photo. Try again.",
+      "empty": "Add a caption, a photo, or a finished session.",
+      "error": "Could not share the post. Try again.",
+      "submit": "Post",
+      "submitting": "Posting…",
+      "visibilityLabel": "Who can see this?",
+      "visibilityFriendsHint": "Friends can see and react to this post.",
+      "visibilityPrivateHint": "Only you can see this post.",
+      "sessionLabel": "Attach a finished session (optional)",
+      "sessionNone": "No session",
+      "untitledSession": "Workout",
+      "loadingSessions": "Loading sessions…",
+      "noSessions": "No finished sessions yet.",
+      "sessionHint": "The summary is recalculated from saved sets on the server.",
+      "noExpNote": "Posting does not grant EXP."
+    },
+    "report": {
+      "title": "Report post",
+      "subtitle": "Reports are private. The author will not be notified.",
+      "reasonLabel": "Reason",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Harassment",
+        "nudity": "Nudity",
+        "misinformation": "Misinformation",
+        "other": "Other"
+      },
+      "detailsLabel": "Details (optional)",
+      "detailsPlaceholder": "Add context for the reviewer",
+      "submit": "Send report",
+      "submitting": "Sending…",
+      "error": "Could not send the report. Try again."
+    },
+    "confirm": {
+      "deleteTitle": "Delete this post?",
+      "deleteBody": "The post, photo, reactions, and comments will be removed permanently."
+    },
+    "flash": {
+      "posted": "Post shared.",
+      "deleted": "Post deleted.",
+      "reported": "Report sent. Our team will review it."
+    },
+    "support": {
+      "title": "Community safety",
+      "body": "Reported posts are reviewed. You can also contact support if someone keeps breaking the rules.",
+      "action": "Email {email}"
+    }
+  },
   "friends": {
     "level": "Lv {level}",
     "count": "{count} friends",

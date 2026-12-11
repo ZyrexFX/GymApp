@@ -143,6 +143,62 @@ export type Database = {
           },
         ];
       };
+      comments: {
+        Row: {
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          post_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          post_id: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          post_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'comments_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'comments_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      content_filter_terms: {
+        Row: {
+          created_at: string;
+          term: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          term: string;
+        };
+        Update: {
+          created_at?: string;
+          term?: string;
+        };
+        Relationships: [];
+      };
       exercises: {
         Row: {
           category: string;
@@ -631,6 +687,58 @@ export type Database = {
           },
         ];
       };
+      posts: {
+        Row: {
+          author_id: string;
+          caption: string;
+          created_at: string;
+          id: string;
+          photo_path: string | null;
+          summary: NonNullable<Json>;
+          updated_at: string;
+          visibility: string;
+          workout_session_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          caption?: string;
+          created_at?: string;
+          id?: string;
+          photo_path?: string | null;
+          summary?: NonNullable<Json>;
+          updated_at?: string;
+          visibility?: string;
+          workout_session_id?: string | null;
+        };
+        Update: {
+          author_id?: string;
+          caption?: string;
+          created_at?: string;
+          id?: string;
+          photo_path?: string | null;
+          summary?: NonNullable<Json>;
+          updated_at?: string;
+          visibility?: string;
+          workout_session_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'posts_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'posts_workout_session_id_fkey';
+            columns: ['workout_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'workout_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profile_loadout: {
         Row: {
           item: string;
@@ -915,6 +1023,88 @@ export type Database = {
           tier_order?: number;
         };
         Relationships: [];
+      };
+      reactions: {
+        Row: {
+          created_at: string;
+          id: string;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reactions_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reactions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      reports: {
+        Row: {
+          created_at: string;
+          details: string;
+          id: string;
+          reason: string;
+          reporter_id: string;
+          resolved_at: string | null;
+          status: string;
+          target_id: string;
+          target_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          details?: string;
+          id?: string;
+          reason: string;
+          reporter_id: string;
+          resolved_at?: string | null;
+          status?: string;
+          target_id: string;
+          target_type: string;
+        };
+        Update: {
+          created_at?: string;
+          details?: string;
+          id?: string;
+          reason?: string;
+          reporter_id?: string;
+          resolved_at?: string | null;
+          status?: string;
+          target_id?: string;
+          target_type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reports_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       skill_unlocks: {
         Row: {
@@ -1396,6 +1586,7 @@ export type Database = {
       accept_friend_request: { Args: { p_user_id: string }; Returns: boolean };
       achievement_title: { Args: { p_key: string }; Returns: string };
       activate_store_power_up: { Args: { p_inventory_id: string }; Returns: Json };
+      add_post_comment: { Args: { p_body: string; p_post_id: string }; Returns: string };
       block_user: { Args: { p_user_id: string }; Returns: boolean };
       buy_store_offer: { Args: { p_offer_id: string }; Returns: Json };
       cancel_friend_request: { Args: { p_user_id: string }; Returns: boolean };
@@ -1431,6 +1622,15 @@ export type Database = {
         };
         Returns: string;
       };
+      create_post: {
+        Args: {
+          p_caption: string;
+          p_photo_path?: string;
+          p_visibility?: string;
+          p_workout_session_id?: string;
+        };
+        Returns: string;
+      };
       decline_friend_request: { Args: { p_user_id: string }; Returns: boolean };
       delete_cardio_log: {
         Args: { p_local_date: string; p_log_id: string; p_recorded_at: string };
@@ -1442,6 +1642,8 @@ export type Database = {
         Returns: undefined;
       };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      delete_post: { Args: { p_post_id: string }; Returns: string };
+      delete_post_comment: { Args: { p_comment_id: string }; Returns: boolean };
       delete_workout_session: {
         Args: { p_local_date: string; p_recorded_at: string; p_session_id: string };
         Returns: undefined;
@@ -1499,6 +1701,31 @@ export type Database = {
           username: string;
         }[];
       };
+      list_feed: {
+        Args: { p_author_id?: string; p_before?: string; p_before_id?: string; p_limit?: number };
+        Returns: {
+          author_bench_tier: string;
+          author_deadlift_tier: string;
+          author_frame_key: string;
+          author_id: string;
+          author_level: number;
+          author_squat_tier: string;
+          author_title: string;
+          avatar_url: string;
+          caption: string;
+          comment_count: number;
+          created_at: string;
+          display_name: string;
+          mine: boolean;
+          photo_path: string;
+          post_id: string;
+          reacted: boolean;
+          reaction_count: number;
+          summary: Json;
+          username: string;
+          visibility: string;
+        }[];
+      };
       list_friend_requests: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1523,6 +1750,22 @@ export type Database = {
           username: string;
         }[];
       };
+      list_post_comments: {
+        Args: { p_limit?: number; p_post_id: string };
+        Returns: {
+          author_id: string;
+          author_level: number;
+          avatar_url: string;
+          body: string;
+          comment_id: string;
+          created_at: string;
+          display_name: string;
+          mine: boolean;
+          username: string;
+        }[];
+      };
+      post_is_visible: { Args: { p_post_id: string; p_viewer: string }; Returns: boolean };
+      post_session_summary: { Args: { p_session_id: string; p_user_id: string }; Returns: Json };
       power_up_exp: {
         Args: { p_at: string; p_base: number; p_skill: number; p_user: string };
         Returns: number;
@@ -1571,6 +1814,10 @@ export type Database = {
         Returns: undefined;
       };
       remove_friend: { Args: { p_user_id: string }; Returns: boolean };
+      report_content: {
+        Args: { p_details?: string; p_reason: string; p_target_id: string; p_target_type: string };
+        Returns: string;
+      };
       reroll_skill_quest: { Args: { p_local_date: string }; Returns: string };
       reroll_store_quest: { Args: { p_inventory_id: string; p_local_date: string }; Returns: Json };
       reset_skill_tree: { Args: { p_request_id: string }; Returns: string };
@@ -1671,6 +1918,8 @@ export type Database = {
           final: boolean;
         }[];
       };
+      text_has_blocked_terms: { Args: { p_text: string }; Returns: boolean };
+      toggle_post_reaction: { Args: { p_post_id: string }; Returns: boolean };
       unblock_user: { Args: { p_user_id: string }; Returns: boolean };
       unlock_skill_node: { Args: { p_node: number; p_path: string }; Returns: string };
       verified_completed_workouts: {
@@ -1822,4 +2071,9 @@ export type NutritionPreferenceRow = Database['public']['Tables']['nutrition_pre
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type FriendshipRow = Database['public']['Tables']['friendships']['Row'];
 export type UserBlockRow = Database['public']['Tables']['user_blocks']['Row'];
+export type PostRow = Database['public']['Tables']['posts']['Row'];
+export type ReactionRow = Database['public']['Tables']['reactions']['Row'];
+export type CommentRow = Database['public']['Tables']['comments']['Row'];
+export type ReportRow = Database['public']['Tables']['reports']['Row'];
+export type ContentFilterTermRow = Database['public']['Tables']['content_filter_terms']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];

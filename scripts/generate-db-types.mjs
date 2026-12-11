@@ -22,6 +22,11 @@ export type NutritionPreferenceRow = Database['public']['Tables']['nutrition_pre
 export type ActivityEventRow = Database['public']['Tables']['activity_events']['Row'];
 export type FriendshipRow = Database['public']['Tables']['friendships']['Row'];
 export type UserBlockRow = Database['public']['Tables']['user_blocks']['Row'];
+export type PostRow = Database['public']['Tables']['posts']['Row'];
+export type ReactionRow = Database['public']['Tables']['reactions']['Row'];
+export type CommentRow = Database['public']['Tables']['comments']['Row'];
+export type ReportRow = Database['public']['Tables']['reports']['Row'];
+export type ContentFilterTermRow = Database['public']['Tables']['content_filter_terms']['Row'];
 export type PublicProfileCardRow = Database['public']['Views']['public_profile_cards']['Row'];
 `;
 
