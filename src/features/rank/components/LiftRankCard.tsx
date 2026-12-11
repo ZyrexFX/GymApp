@@ -1,6 +1,6 @@
-import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Trophy } from 'lucide-react-native';
 
-import type { RankTier } from '@/contracts';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import type { Locale } from '@/shared/i18n/types';
 import { fonts, spacing } from '@/shared/theme/tokens';
@@ -17,21 +17,6 @@ import {
 } from '../lib/rankPresentation';
 import { rankColors, rankType } from '../lib/rankTheme';
 import type { RankLift } from '../types';
-
-const TIER_SHIELDS: Record<RankTier, ImageSourcePropType> = {
-  Unranked: require('../../../../assets/rank/unranked.png'),
-  Iron: require('../../../../assets/rank/iron.png'),
-  Bronze: require('../../../../assets/rank/bronze.png'),
-  Silver: require('../../../../assets/rank/silver.png'),
-  Gold: require('../../../../assets/rank/gold.png'),
-  Platinum: require('../../../../assets/rank/platinum.png'),
-  Diamond: require('../../../../assets/rank/diamond.png'),
-  Elite: require('../../../../assets/rank/elite.png'),
-};
-
-function shieldFor(tier: RankTier | null | undefined): ImageSourcePropType {
-  return TIER_SHIELDS[tier ?? 'Unranked'] ?? TIER_SHIELDS.Unranked;
-}
 
 export function LiftRankCard({
   lift,
@@ -64,13 +49,8 @@ export function LiftRankCard({
   return (
     <View style={[styles.card, isDesktop && styles.cardDesktop]}>
       <View style={styles.header}>
-        <View style={styles.shieldTile}>
-          <Image
-            source={shieldFor(active?.tier)}
-            style={styles.shield}
-            resizeMode="contain"
-            accessible={false}
-          />
+        <View style={styles.iconTile}>
+          <Trophy size={22} color={accent} strokeWidth={2} />
         </View>
         <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
           {t(`rank.lifts.${lift.lift}`)}
@@ -195,17 +175,13 @@ const styles = StyleSheet.create({
     gap: 10,
     minHeight: 44,
   },
-  shieldTile: {
+  iconTile: {
     width: 44,
     height: 44,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: rankColors.chip,
-  },
-  shield: {
-    width: 30,
-    height: 30,
   },
   title: {
     flex: 1,
