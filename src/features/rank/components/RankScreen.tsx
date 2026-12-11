@@ -1,27 +1,32 @@
 import { useRouter } from 'expo-router';
 import { RefreshCw, Trophy } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, spacing } from '@/shared/theme/tokens';
+import { layout, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
-import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
-import { PageHeader } from '@/shared/ui/PageHeader';
-import { Screen } from '@/shared/ui/Screen';
+import { useResponsive } from '@/shared/ui/Screen';
 import { useRank } from '../hooks/useRank';
 import { formatAchievedAt } from '../lib/rankFormat';
+import { summarizeBodyWeight } from '../lib/rankPresentation';
+import { rankColors, rankType } from '../lib/rankTheme';
 import { LiftRankCard } from './LiftRankCard';
+
+const MOBILE_GUTTER = 20;
 
 export function RankScreen() {
   const { t, locale } = useI18n();
   const router = useRouter();
+  const { isDesktop, isTablet } = useResponsive();
   const { snapshot, loading, error, confirmingId, confirmError, refresh, confirm } = useRank();
 
+  const gutter = isDesktop ? spacing.xl : isTablet ? spacing.lg : MOBILE_GUTTER;
   const hasData = Boolean(
     snapshot?.lifts.some((lift) => lift.active !== null || lift.all_time !== null),
   );
+  const bodyWeight = snapshot && hasData ? summarizeBodyWeight(snapshot.lifts, locale) : null;
 
   const policyNotice =
     snapshot?.policy === 'missing_gender'
@@ -37,99 +42,211 @@ export function RankScreen() {
         : null;
 
   return (
-    <Screen>
-      <PageHeader
-        title={t('rank.title')}
-        subtitle={t('rank.description')}
-        action={
-          <Button
-            label={t('rank.refresh')}
-            variant="secondary"
-            size="sm"
-            loading={loading}
-            disabled={loading}
-            onPress={() => void refresh()}
-            icon={<RefreshCw size={16} color={colors.textMuted} strokeWidth={2} />}
-          />
-        }
-      />
-
-      {error ? (
-        error === 'not_configured' ? (
-          <InlineNotice tone="warning" body={t('errors.notConfigured')} />
-        ) : (
-          <InlineNotice
-            tone="danger"
-            body={t('rank.loadError')}
-            actionLabel={t('common.retry')}
-            onAction={() => void refresh()}
-          />
-        )
-      ) : null}
-
-      {policyNotice ? (
-        <InlineNotice
-          tone="warning"
-          title={policyNotice.title}
-          body={policyNotice.body}
-        />
-      ) : null}
-
-      {confirmError ? <InlineNotice tone="danger" body={t('rank.confirmError')} /> : null}
-
-      {loading && !snapshot ? (
-        <AppText variant="small" tone="muted">
-          {t('common.loading')}
-        </AppText>
-      ) : null}
-
-      {!loading && !error && (!snapshot || !hasData) ? (
-        <EmptyState
-          icon={<Trophy size={30} color={colors.primary} strokeWidth={2} />}
-          title={t('rank.noDataTitle')}
-          body={t('rank.noDataBody')}
-          actionLabel={t('rank.goTraining')}
-          onAction={() => router.push('/training')}
-        />
-      ) : null}
-
-      {snapshot && hasData ? (
-        <>
-          <View style={styles.grid}>
-            {snapshot.lifts.map((lift) => (
-              <LiftRankCard
-                key={lift.lift}
-                lift={lift}
-                locale={locale}
-                confirmingId={confirmingId}
-                onConfirm={(recordId) => void confirm(recordId)}
-              />
-            ))}
+    <ScrollView
+      style={styles.fill}
+      contentContainerStyle={styles.scrollContent}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
+      <View
+        style={[
+          styles.inner,
+          {
+            paddingHorizontal: gutter,
+            maxWidth: layout.maxContentWidth + gutter * 2,
+          },
+        ]}
+      >
+        <View style={styles.header}>
+          <View style={styles.eyebrowRow}>
+            <AppText style={rankType.eyebrow}>{t('rank.eyebrow')}</AppText>
+            <Pressable
+              onPress={() => void refresh()}
+              disabled={loading}
+              accessibilityRole="button"
+              accessibilityLabel={t('rank.refresh')}
+              hitSlop={10}
+              style={({ pressed }) => [
+                styles.refresh,
+                pressed && !loading ? styles.refreshPressed : null,
+              ]}
+            >
+              {loading ? (
+                <ActivityIndicator size="small" color={rankColors.body} />
+              ) : (
+                <RefreshCw size={15} color={rankColors.body} strokeWidth={2} />
+              )}
+            </Pressable>
           </View>
-          <View style={styles.footer}>
-            <AppText variant="tiny">
-              {t('rank.windowNote', { days: snapshot.active_window_days })}
-            </AppText>
-            <AppText variant="tiny">
-              {t('rank.updatedLabel', {
-                date: formatAchievedAt(snapshot.generated_at, locale),
-              })}
-            </AppText>
+          <AppText style={[rankType.title, isDesktop && rankType.titleDesktop]}>
+            {t('rank.title')}
+          </AppText>
+          <AppText style={styles.subtitle}>{t('rank.subtitle')}</AppText>
+
+          <View style={styles.chips}>
+            {bodyWeight ? (
+              <View style={styles.chip}>
+                <AppText style={rankType.chip}>
+                  {t('rank.bodyWeightChip', { weight: bodyWeight })}
+                </AppText>
+              </View>
+            ) : null}
+            <View style={styles.chip}>
+              <AppText style={rankType.chipMuted}>{t('rank.tierRange')}</AppText>
+            </View>
           </View>
-        </>
-      ) : null}
-    </Screen>
+        </View>
+
+        {error ? (
+          error === 'not_configured' ? (
+            <InlineNotice tone="warning" body={t('errors.notConfigured')} />
+          ) : (
+            <InlineNotice
+              tone="danger"
+              body={t('rank.loadError')}
+              actionLabel={t('common.retry')}
+              onAction={() => void refresh()}
+            />
+          )
+        ) : null}
+
+        {policyNotice ? (
+          <InlineNotice tone="warning" title={policyNotice.title} body={policyNotice.body} />
+        ) : null}
+
+        {confirmError ? <InlineNotice tone="danger" body={t('rank.confirmError')} /> : null}
+
+        {loading && !snapshot ? (
+          <View style={styles.loading}>
+            <ActivityIndicator color={rankColors.accent} />
+            <AppText style={rankType.meta}>{t('common.loading')}</AppText>
+          </View>
+        ) : null}
+
+        {!loading && !error && (!snapshot || !hasData) ? (
+          <EmptyState
+            icon={<Trophy size={30} color={rankColors.accent} strokeWidth={2} />}
+            title={t('rank.noDataTitle')}
+            body={t('rank.noDataBody')}
+            actionLabel={t('rank.goTraining')}
+            onAction={() => router.push('/training')}
+          />
+        ) : null}
+
+        {snapshot && hasData ? (
+          <>
+            <View style={[styles.cards, isDesktop && styles.cardsDesktop]}>
+              {snapshot.lifts.map((lift) => (
+                <LiftRankCard
+                  key={lift.lift}
+                  lift={lift}
+                  locale={locale}
+                  confirmingId={confirmingId}
+                  onConfirm={(recordId) => void confirm(recordId)}
+                  isDesktop={isDesktop}
+                />
+              ))}
+            </View>
+
+            <View style={styles.footnote}>
+              <AppText style={rankType.footnote}>{t('rank.footnote')}</AppText>
+              <View style={styles.footnoteMeta}>
+                <AppText style={rankType.meta}>
+                  {t('rank.windowNote', { days: snapshot.active_window_days })}
+                </AppText>
+                <AppText style={rankType.meta}>
+                  {t('rank.updatedLabel', {
+                    date: formatAchievedAt(snapshot.generated_at, locale),
+                  })}
+                </AppText>
+              </View>
+            </View>
+          </>
+        ) : null}
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: {
+  fill: {
+    flex: 1,
+    backgroundColor: rankColors.bg,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    alignItems: 'center',
+  },
+  inner: {
+    width: '100%',
+    alignSelf: 'center',
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.xxl,
+  },
+  header: {
+    marginBottom: spacing.sm,
+  },
+  eyebrowRow: {
+    minHeight: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 2,
+  },
+  refresh: {
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    marginRight: -6,
+  },
+  refreshPressed: {
+    backgroundColor: rankColors.chip,
+  },
+  subtitle: {
+    ...rankType.subtitle,
+    marginTop: 5,
+    marginBottom: 22,
+  },
+  chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'stretch',
-    gap: spacing.lg,
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: spacing.sm,
   },
-  footer: {
+  chip: {
+    minHeight: 20,
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    borderRadius: 7,
+    backgroundColor: rankColors.chip,
+  },
+  cards: {
+    gap: 8,
+  },
+  cardsDesktop: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: spacing.md,
+  },
+  footnote: {
+    marginTop: spacing.sm,
+    padding: 13,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: rankColors.cardBorder,
+    backgroundColor: rankColors.footnote,
+    gap: 4,
+  },
+  footnoteMeta: {
     gap: 2,
+  },
+  loading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.lg,
   },
 });

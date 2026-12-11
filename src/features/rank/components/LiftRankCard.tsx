@@ -1,32 +1,36 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import type { RankTier } from '@/contracts';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import type { Locale } from '@/shared/i18n/types';
-import { colors, spacing } from '@/shared/theme/tokens';
+import { fonts, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
-import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
-import { formatAchievedAt, formatGapKg, formatRatio } from '../lib/rankFormat';
+import { formatAchievedAt, formatGapKg } from '../lib/rankFormat';
+import {
+  formatRatioDisplay,
+  formatSignedKg,
+  rankProgress,
+  tierPalette,
+} from '../lib/rankPresentation';
+import { rankColors, rankType } from '../lib/rankTheme';
 import type { RankLift } from '../types';
 
-type Tone = 'neutral' | 'primary' | 'accent' | 'warning' | 'danger';
+const TIER_SHIELDS: Record<RankTier, ImageSourcePropType> = {
+  Unranked: require('../../../../assets/rank/unranked.png'),
+  Iron: require('../../../../assets/rank/iron.png'),
+  Bronze: require('../../../../assets/rank/bronze.png'),
+  Silver: require('../../../../assets/rank/silver.png'),
+  Gold: require('../../../../assets/rank/gold.png'),
+  Platinum: require('../../../../assets/rank/platinum.png'),
+  Diamond: require('../../../../assets/rank/diamond.png'),
+  Elite: require('../../../../assets/rank/elite.png'),
+};
 
-function tierTone(tier: RankTier | null | undefined): Tone {
-  switch (tier) {
-    case 'Elite':
-    case 'Diamond':
-      return 'primary';
-    case 'Platinum':
-      return 'accent';
-    case 'Gold':
-      return 'warning';
-    default:
-      return 'neutral';
-  }
+function shieldFor(tier: RankTier | null | undefined): ImageSourcePropType {
+  return TIER_SHIELDS[tier ?? 'Unranked'] ?? TIER_SHIELDS.Unranked;
 }
 
 export function LiftRankCard({
@@ -34,109 +38,117 @@ export function LiftRankCard({
   locale,
   confirmingId,
   onConfirm,
+  isDesktop = false,
 }: {
   lift: RankLift;
   locale: Locale;
   confirmingId: string | null;
   onConfirm: (recordId: string) => void;
+  isDesktop?: boolean;
 }) {
   const { t } = useI18n();
   const active = lift.active;
   const allTime = lift.all_time;
   const pending = lift.pending;
   const confirming = pending ? confirmingId === pending.record_id : false;
+  const accent = tierPalette(active?.tier).accent;
+  const allTimeAccent = tierPalette(allTime?.tier).accent;
+  const nextTier = active && active.tier !== 'Unranked' ? lift.next_tier : null;
+  const gapLabel = nextTier
+    ? t('rank.nextTier', {
+        gap: formatSignedKg(nextTier.gap_kg, locale),
+        tier: nextTier.tier,
+      })
+    : null;
 
   return (
-    <Card style={styles.card}>
+    <View style={[styles.card, isDesktop && styles.cardDesktop]}>
       <View style={styles.header}>
-        <View style={styles.heading}>
-          <AppText variant="tiny" tone="dim">
-            {t('rank.activeLabel')}
-          </AppText>
-          <AppText variant="h3">{t(`rank.lifts.${lift.lift}`)}</AppText>
+        <View style={styles.shieldTile}>
+          <Image
+            source={shieldFor(active?.tier)}
+            style={styles.shield}
+            resizeMode="contain"
+            accessible={false}
+          />
         </View>
-        <Badge label={active?.tier ?? 'Unranked'} tone={tierTone(active?.tier)} />
+        <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
+          {t(`rank.lifts.${lift.lift}`)}
+        </AppText>
+        <View style={styles.badge}>
+          <AppText style={[rankType.badge, { color: accent }]} numberOfLines={1}>
+            {active?.tier ?? 'Unranked'}
+          </AppText>
+        </View>
       </View>
 
       {active ? (
         <>
           <View style={styles.metrics}>
             <View style={styles.metric}>
-              <AppText variant="tiny" tone="dim">
-                {t('rank.ratioLabel')}
-              </AppText>
-              <AppText variant="h2" style={styles.metricValue}>
-                {formatRatio(active.ratio, locale)}
+              <AppText style={rankType.metricLabel}>{t('rank.ratioLabel')}</AppText>
+              <AppText style={rankType.metricValue}>
+                {formatRatioDisplay(active.ratio, locale)}
               </AppText>
             </View>
             <View style={styles.metric}>
-              <AppText variant="tiny" tone="dim">
-                {t('rank.e1rmLabel')}
-              </AppText>
-              <AppText variant="h2" style={styles.metricValue}>
-                {formatGapKg(active.e1rm_kg, locale)}
-              </AppText>
+              <AppText style={rankType.metricLabel}>{t('rank.e1rmLabel')}</AppText>
+              <AppText style={rankType.metricValue}>{formatGapKg(active.e1rm_kg, locale)}</AppText>
             </View>
           </View>
 
-          <AppText variant="tiny">
+          {nextTier && gapLabel ? (
+            <View style={styles.progress}>
+              <ProgressBar
+                value={rankProgress(active, nextTier)}
+                height={5}
+                color={accent}
+                trackColor={rankColors.track}
+                label={gapLabel}
+              />
+              <AppText style={[rankType.gap, { color: accent }]}>{gapLabel}</AppText>
+            </View>
+          ) : active.tier !== 'Unranked' ? (
+            <AppText style={[rankType.gap, { color: accent }]}>{t('rank.topTier')}</AppText>
+          ) : null}
+
+          <AppText style={rankType.meta} numberOfLines={2}>
             {t('rank.setLine', {
               weight: formatGapKg(active.weight_kg, locale),
               reps: active.reps,
             })}
-          </AppText>
-          <AppText variant="tiny">
+            {' · '}
             {t('rank.achievedLabel', {
               date: formatAchievedAt(active.achieved_at, locale),
             })}
           </AppText>
-
-          {active.tier === 'Unranked' ? null : lift.next_tier ? (
-            <View style={styles.progress}>
-              <ProgressBar
-                value={active.ratio / lift.next_tier.target_ratio}
-                label={t('rank.nextTier', {
-                  gap: formatGapKg(lift.next_tier.gap_kg, locale),
-                  tier: lift.next_tier.tier,
-                })}
-              />
-              <AppText variant="smallStrong" tone="primarySoft">
-                {t('rank.nextTier', {
-                  gap: formatGapKg(lift.next_tier.gap_kg, locale),
-                  tier: lift.next_tier.tier,
-                })}
-              </AppText>
-            </View>
-          ) : (
-            <AppText variant="tiny">{t('rank.topTier')}</AppText>
-          )}
         </>
       ) : (
         <View style={styles.empty}>
-          <AppText variant="smallStrong">{t('rank.noActive')}</AppText>
-          <AppText variant="tiny">{t('rank.noActiveBody')}</AppText>
+          <AppText style={[rankType.meta, { color: rankColors.heading }]}>
+            {t('rank.noActive')}
+          </AppText>
+          <AppText style={rankType.meta}>{t('rank.noActiveBody')}</AppText>
         </View>
       )}
 
       <View style={styles.divider} />
 
-      <AppText variant="tiny" tone="dim">
-        {t('rank.allTimeLabel')}
-      </AppText>
-      {allTime ? (
-        <View style={styles.allTime}>
-          <Badge label={allTime.tier} tone={tierTone(allTime.tier)} />
-          <View style={styles.allTimeValues}>
-            <AppText variant="smallStrong">{formatRatio(allTime.ratio, locale)}</AppText>
-            <AppText variant="tiny">{formatGapKg(allTime.e1rm_kg, locale)}</AppText>
-            <AppText variant="tiny">
+      <View style={styles.allTime}>
+        <AppText style={styles.allTimeLabel}>{t('rank.allTimeLabel')}</AppText>
+        {allTime ? (
+          <>
+            <AppText style={[rankType.meta, { color: allTimeAccent }]}>{allTime.tier}</AppText>
+            <AppText style={rankType.meta}>{formatRatioDisplay(allTime.ratio, locale)}</AppText>
+            <AppText style={rankType.meta}>{formatGapKg(allTime.e1rm_kg, locale)}</AppText>
+            <AppText style={[rankType.meta, styles.allTimeDate]} numberOfLines={1}>
               {formatAchievedAt(allTime.achieved_at, locale)}
             </AppText>
-          </View>
-        </View>
-      ) : (
-        <AppText variant="tiny">{t('rank.noAllTime')}</AppText>
-      )}
+          </>
+        ) : (
+          <AppText style={rankType.meta}>{t('rank.noAllTime')}</AppText>
+        )}
+      </View>
 
       {pending ? (
         <View style={styles.pending}>
@@ -159,67 +171,97 @@ export function LiftRankCard({
           />
         </View>
       ) : null}
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    flexGrow: 1,
-    flexBasis: 310,
+    width: '100%',
+    gap: spacing.xs,
+    padding: 13,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: rankColors.cardBorder,
+    backgroundColor: rankColors.card,
+  },
+  cardDesktop: {
+    flex: 1,
     minWidth: 0,
-    gap: spacing.sm,
   },
   header: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 44,
   },
-  heading: {
-    gap: 2,
-    flexShrink: 1,
+  shieldTile: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: rankColors.chip,
+  },
+  shield: {
+    width: 30,
+    height: 30,
+  },
+  title: {
+    flex: 1,
+    minWidth: 0,
+  },
+  badge: {
+    height: 20,
+    paddingHorizontal: 8,
+    borderRadius: 7,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: rankColors.badge,
   },
   metrics: {
     flexDirection: 'row',
-    gap: spacing.lg,
-    marginTop: spacing.xs,
+    gap: spacing.md,
+    marginTop: 2,
   },
   metric: {
     flex: 1,
-    gap: 2,
     minWidth: 0,
-  },
-  metricValue: {
-    fontVariant: ['tabular-nums'],
+    gap: 2,
   },
   progress: {
-    gap: spacing.xs,
-    marginTop: spacing.xxs,
+    gap: 8,
   },
   empty: {
-    gap: 4,
-    paddingVertical: spacing.xs,
+    gap: 2,
+    paddingVertical: 2,
   },
   divider: {
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    marginVertical: spacing.xs,
+    height: 1,
+    marginVertical: 2,
+    backgroundColor: rankColors.cardBorder,
   },
   allTime: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
     flexWrap: 'wrap',
+    columnGap: 8,
+    rowGap: 2,
   },
-  allTimeValues: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    flexWrap: 'wrap',
+  allTimeLabel: {
+    ...rankType.meta,
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 10,
+    lineHeight: 13,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    color: rankColors.heading,
+  },
+  allTimeDate: {
+    marginLeft: 'auto',
   },
   pending: {
     gap: spacing.sm,
-    marginTop: spacing.xs,
+    marginTop: 4,
   },
 });
