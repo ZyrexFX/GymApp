@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { UserRoundX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
+import { ProfilePosts } from '@/features/feed/components/ProfilePosts';
 import { FriendActions } from '@/features/profile/components/FriendActions';
 import { ProfileCard } from '@/features/profile/components/ProfileCard';
 import { usePublicProfileCard } from '@/features/profile/hooks/usePublicProfileCard';
@@ -68,6 +69,7 @@ export default function PublicProfileScreen() {
         <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
           <View style={styles.main}>
             <ProfileCard card={card} avatarUrl={avatarUrl} />
+            <ProfilePosts userId={card.user_id} isSelf={isSelf} />
           </View>
           <View style={[styles.side, isDesktop && styles.sideDesktop]}>
             {isSelf ? (
@@ -99,6 +101,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     maxWidth: 560,
+    gap: spacing.lg,
   },
   side: {
     width: '100%',

@@ -1,7 +1,124 @@
 {
   "eyebrow": "Dev A · Sosial",
-  "title": "Teman",
-  "description": "Cari teman latihan, urus permintaan, dan jaga lingkaran sosialmu tetap rapi.",
+  "title": "Sosial",
+  "description": "Bagikan progres latihan ke teman, beri reaksi, komentar, dan jaga lingkaranmu tetap dekat.",
+  "tabs": {
+    "label": "Bagian sosial",
+    "feed": "Feed",
+    "friends": "Teman"
+  },
+  "feed": {
+    "eyebrow": "Dev A · Feed",
+    "title": "Feed progres",
+    "description": "Ringkasan sesi diambil dari latihan tersimpan. Posting tidak memberi EXP.",
+    "createAction": "Bagikan progres",
+    "loadError": "Feed gagal dimuat. Periksa koneksi lalu coba lagi.",
+    "actionError": "Aksi gagal. Muat ulang lalu coba lagi.",
+    "loadMore": "Muat post lain",
+    "loadingMore": "Memuat lagi…",
+    "contentBlocked": "Teks memuat kata terlarang. Perbaiki lalu coba lagi.",
+    "visibility": {
+      "friends": "Teman",
+      "private": "Hanya saya"
+    },
+    "empty": {
+      "title": "Feed masih sepi",
+      "body": "Tambah teman atau bagikan post progres pertamamu."
+    },
+    "profile": {
+      "title": "Post progres",
+      "emptyTitle": "Belum ada post progres",
+      "emptyBody": "Latihan selesai dan foto progres akan muncul di sini."
+    },
+    "post": {
+      "photoAlt": "Foto post"
+    },
+    "summary": {
+      "title": "Ringkasan latihan",
+      "sets": "{count} set",
+      "exercises": "{count} latihan",
+      "exerciseLine": "{sets} set · {weight} kg × {reps}",
+      "more": "+{count} latihan lain"
+    },
+    "actions": {
+      "react": "Beri reaksi",
+      "unreact": "Lepas reaksi",
+      "comments": "Komentar",
+      "report": "Laporkan",
+      "delete": "Hapus",
+      "working": "Memproses…"
+    },
+    "comments": {
+      "title": "Komentar",
+      "loadError": "Komentar gagal dimuat.",
+      "empty": "Belum ada komentar. Mulai percakapan.",
+      "error": "Komentar gagal dikirim. Coba lagi.",
+      "placeholder": "Tulis komentar…",
+      "send": "Kirim",
+      "delete": "Hapus komentar"
+    },
+    "composer": {
+      "promptTitle": "Bagikan progres hari ini",
+      "promptBody": "Lampirkan sesi selesai, foto terkompresi, dan caption singkat. Default hanya teman.",
+      "title": "Bagikan progres",
+      "subtitle": "Ringkasan sesi disusun server supaya angkanya tidak bisa diubah.",
+      "captionLabel": "Caption",
+      "captionPlaceholder": "Bagaimana sesi tadi?",
+      "photoAdd": "Tambah foto",
+      "photoChange": "Ganti foto",
+      "photoRemove": "Hapus foto",
+      "photoHint": "Foto dikecilkan, dikompres, dan metadata lokasinya dihapus.",
+      "photoTooLarge": "Foto maksimal 5 MB.",
+      "photoType": "Gunakan foto JPG, PNG, atau WebP.",
+      "photoError": "Foto gagal disiapkan.",
+      "photoUploadError": "Foto gagal diunggah. Coba lagi.",
+      "empty": "Isi caption, foto, atau sesi selesai.",
+      "error": "Post gagal dibagikan. Coba lagi.",
+      "submit": "Posting",
+      "submitting": "Memposting…",
+      "visibilityLabel": "Siapa yang bisa melihat?",
+      "visibilityFriendsHint": "Teman bisa melihat dan memberi reaksi.",
+      "visibilityPrivateHint": "Hanya kamu yang bisa melihat post ini.",
+      "sessionLabel": "Lampirkan sesi selesai (opsional)",
+      "sessionNone": "Tanpa sesi",
+      "untitledSession": "Latihan",
+      "loadingSessions": "Memuat sesi…",
+      "noSessions": "Belum ada sesi selesai.",
+      "sessionHint": "Ringkasan dihitung ulang dari set tersimpan di server.",
+      "noExpNote": "Posting tidak memberi EXP."
+    },
+    "report": {
+      "title": "Laporkan post",
+      "subtitle": "Laporan bersifat privat. Penulis tidak akan diberi tahu.",
+      "reasonLabel": "Alasan",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Pelecehan",
+        "nudity": "Konten telanjang",
+        "misinformation": "Informasi salah",
+        "other": "Lainnya"
+      },
+      "detailsLabel": "Detail (opsional)",
+      "detailsPlaceholder": "Tambahkan konteks untuk peninjau",
+      "submit": "Kirim laporan",
+      "submitting": "Mengirim…",
+      "error": "Laporan gagal dikirim. Coba lagi."
+    },
+    "confirm": {
+      "deleteTitle": "Hapus post ini?",
+      "deleteBody": "Post, foto, reaksi, dan komentar akan dihapus permanen."
+    },
+    "flash": {
+      "posted": "Post dibagikan.",
+      "deleted": "Post dihapus.",
+      "reported": "Laporan dikirim. Tim akan meninjaunya."
+    },
+    "support": {
+      "title": "Keamanan komunitas",
+      "body": "Post yang dilaporkan akan ditinjau. Kamu juga bisa menghubungi dukungan jika ada yang terus melanggar aturan.",
+      "action": "Email {email}"
+    }
+  },
   "friends": {
     "level": "Lv {level}",
     "count": "{count} teman",
@@ -14,7 +131,7 @@
       "blocked": "Diblokir",
       "self": "Ini kamu"
     },
-    "actionsTitle": "Aksi pertemanan",
+    "actionsTitle": "Aksi teman",
     "actions": {
       "send": "Tambah teman",
       "cancel": "Batalkan permintaan",
@@ -33,7 +150,7 @@
       "hint": "Ketik minimal 2 karakter. Pencarian mencakup username dan nama tampilan.",
       "searching": "Mencari profil…",
       "none": "Profil tidak ditemukan. Periksa ejaan atau coba nama lain.",
-      "error": "Gagal mencari profil. Periksa koneksi lalu coba lagi."
+      "error": "Pencarian profil gagal. Periksa koneksi lalu coba lagi."
     },
     "sections": {
       "incoming": "Permintaan pertemanan",
@@ -48,9 +165,9 @@
     },
     "empty": {
       "title": "Lingkaranmu masih kosong",
-      "body": "Cari username di atas lalu kirim permintaan pertemanan pertamamu.",
-      "friends": "Belum ada teman. Cari di atas untuk menambah seseorang.",
-      "blocked": "Belum ada pengguna yang diblokir."
+      "body": "Cari username di atas dan kirim permintaan pertemanan pertama.",
+      "friends": "Belum ada teman. Cari di atas untuk menambah.",
+      "blocked": "Tidak ada yang diblokir."
     },
     "labels": {
       "incoming": "Ingin berteman",
@@ -58,13 +175,13 @@
       "since": "Berteman sejak {date}",
       "blockedAt": "Diblokir {date}"
     },
-    "loadError": "Gagal memuat daftar teman. Periksa koneksi lalu coba lagi.",
+    "loadError": "Daftar teman gagal dimuat. Periksa koneksi lalu coba lagi.",
     "actionError": "Aksi gagal. Muat ulang lalu coba lagi.",
     "confirm": {
       "removeTitle": "Hapus teman?",
-      "removeBody": "Kalian berdua akan kehilangan akses kartu profil sebagai teman. Kamu bisa mengirim permintaan baru nanti.",
+      "removeBody": "Kalian berdua akan kehilangan akses kartu profil. Permintaan baru bisa dikirim nanti.",
       "blockTitle": "Blokir pengguna ini?",
-      "blockBody": "Blokir akan menghapus pertemanan atau permintaan yang menunggu. Mereka tidak bisa mengirim permintaan atau melihat kartu profilmu."
+      "blockBody": "Blokir menghapus pertemanan atau permintaan yang tertunda. Mereka tidak bisa mengirim permintaan atau melihat kartu profilmu."
     },
     "flash": {
       "requestSent": "Permintaan pertemanan terkirim.",

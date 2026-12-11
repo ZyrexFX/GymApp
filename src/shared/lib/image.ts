@@ -7,7 +7,9 @@ import type { Database } from '@/shared/supabase/database.types';
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const MAX_IMAGE_EDGE = 1080;
 export const AVATAR_BUCKET = 'avatars';
+export const POST_PHOTO_BUCKET = 'post-photos';
 const AVATAR_URL_TTL_SECONDS = 300;
+const POST_PHOTO_URL_TTL_SECONDS = 60 * 60;
 
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 
@@ -167,4 +169,61 @@ export async function removeAvatarFiles(
   const { data } = await client.storage.from(AVATAR_BUCKET).list(userId, { limit: 100 });
   if (!data?.length) return;
   await client.storage.from(AVATAR_BUCKET).remove(data.map((item) => `${userId}/${item.name}`));
+}
+
+/**
+ * Mengunggah foto post yang sudah dikecilkan dan dibersihkan dari EXIF.
+ * Path selalu berada di folder milik pengguna, sesuai policy storage.
+ */
+export async function uploadPreparedPostPhoto(
+  client: SupabaseClient<Database>,
+  userId: string,
+  prepared: LocalImage,
+): Promise<string> {
+  const suffix = Math.random().toString(36).slice(2, 10);
+  const path = `${userId}/post-${Date.now()}-${suffix}.jpg`;
+  const bytes = await fetch(prepared.uri).then((response) => response.arrayBuffer());
+
+  const { error } = await client.storage.from(POST_PHOTO_BUCKET).upload(path, bytes, {
+    contentType: 'image/jpeg',
+    cacheControl: String(POST_PHOTO_URL_TTL_SECONDS),
+    upsert: false,
+  });
+  if (error) throw error;
+
+  return path;
+}
+
+export async function uploadPostPhoto(
+  client: SupabaseClient<Database>,
+  userId: string,
+  asset: LocalImage,
+): Promise<{ path: string; prepared: LocalImage }> {
+  const validation = validateImage(asset);
+  if (!validation.ok) throw new Error(`invalid_image_${validation.reason}`);
+
+  const prepared = await prepareImage(asset);
+  const path = await uploadPreparedPostPhoto(client, userId, prepared);
+  return { path, prepared };
+}
+
+export async function resolvePostPhotoUrl(
+  client: SupabaseClient<Database>,
+  storedPath: string | null | undefined,
+): Promise<string | null> {
+  if (!storedPath) return null;
+  if (/^https?:\/\//.test(storedPath)) return storedPath;
+
+  const { data } = await client.storage
+    .from(POST_PHOTO_BUCKET)
+    .createSignedUrl(storedPath, POST_PHOTO_URL_TTL_SECONDS);
+  return data?.signedUrl ?? null;
+}
+
+export async function removePostPhoto(
+  client: SupabaseClient<Database>,
+  storedPath: string | null | undefined,
+): Promise<void> {
+  if (!storedPath) return;
+  await client.storage.from(POST_PHOTO_BUCKET).remove([storedPath]);
 }

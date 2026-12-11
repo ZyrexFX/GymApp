@@ -36,7 +36,7 @@ const flashKeys: Record<FriendListAction | SearchAction, string> = {
   unblock: 'social.friends.flash.unblocked',
 };
 
-export function FriendsScreen() {
+export function FriendsScreen({ embedded = false }: { embedded?: boolean }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const {
@@ -194,17 +194,18 @@ export function FriendsScreen() {
     }
   }
 
-  return (
-    <>
-      <Screen>
-        <PageHeader
-          eyebrow={t('social.eyebrow')}
-          title={t('social.title')}
-          subtitle={t('social.description')}
-          action={<Badge label={friendCount} tone="neutral" />}
-        />
+  const header = (
+    <PageHeader
+      eyebrow={t('social.eyebrow')}
+      title={t('social.title')}
+      subtitle={t('social.description')}
+      action={<Badge label={friendCount} tone="neutral" />}
+    />
+  );
 
-        {flash ? <InlineNotice tone="success" body={flash} /> : null}
+  const content = (
+    <>
+      {flash ? <InlineNotice tone="success" body={flash} /> : null}
 
         <Card padding="md" style={styles.searchCard}>
           <SectionHeader title={t('social.friends.search.title')} />
@@ -432,48 +433,68 @@ export function FriendsScreen() {
             </View>
           </View>
         ) : null}
-      </Screen>
+    </>
+  );
 
-      <Dialog
-        visible={Boolean(confirm)}
-        title={
-          confirm?.action === 'remove'
-            ? t('social.friends.confirm.removeTitle')
-            : t('social.friends.confirm.blockTitle')
-        }
-        subtitle={
-          confirm?.action === 'remove'
-            ? t('social.friends.confirm.removeBody')
-            : t('social.friends.confirm.blockBody')
-        }
-        onClose={() => setConfirm(null)}
-        dismissible={!busyUserId}
-        footer={
-          <>
-            <Button
-              label={t('common.cancel')}
-              variant="ghost"
-              onPress={() => setConfirm(null)}
-              disabled={Boolean(busyUserId)}
-            />
-            <Button
-              label={
-                busyUserId
-                  ? t('social.friends.actions.working')
-                  : confirm?.action === 'remove'
-                    ? t('social.friends.actions.remove')
-                    : t('social.friends.actions.block')
-              }
-              variant={confirm?.action === 'remove' ? 'secondary' : 'danger'}
-              onPress={() => void runConfirm()}
-              loading={Boolean(busyUserId)}
-              disabled={Boolean(busyUserId)}
-            />
-          </>
-        }
-      >
-        {actionError ? <InlineNotice tone="danger" body={t('social.friends.actionError')} /> : null}
-      </Dialog>
+  const dialogs = (
+    <Dialog
+      visible={Boolean(confirm)}
+      title={
+        confirm?.action === 'remove'
+          ? t('social.friends.confirm.removeTitle')
+          : t('social.friends.confirm.blockTitle')
+      }
+      subtitle={
+        confirm?.action === 'remove'
+          ? t('social.friends.confirm.removeBody')
+          : t('social.friends.confirm.blockBody')
+      }
+      onClose={() => setConfirm(null)}
+      dismissible={!busyUserId}
+      footer={
+        <>
+          <Button
+            label={t('common.cancel')}
+            variant="ghost"
+            onPress={() => setConfirm(null)}
+            disabled={Boolean(busyUserId)}
+          />
+          <Button
+            label={
+              busyUserId
+                ? t('social.friends.actions.working')
+                : confirm?.action === 'remove'
+                  ? t('social.friends.actions.remove')
+                  : t('social.friends.actions.block')
+            }
+            variant={confirm?.action === 'remove' ? 'secondary' : 'danger'}
+            onPress={() => void runConfirm()}
+            loading={Boolean(busyUserId)}
+            disabled={Boolean(busyUserId)}
+          />
+        </>
+      }
+    >
+      {actionError ? <InlineNotice tone="danger" body={t('social.friends.actionError')} /> : null}
+    </Dialog>
+  );
+
+  if (embedded) {
+    return (
+      <>
+        {content}
+        {dialogs}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Screen>
+        {header}
+        {content}
+      </Screen>
+      {dialogs}
     </>
   );
 }

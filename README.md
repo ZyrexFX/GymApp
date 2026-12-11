@@ -68,10 +68,11 @@ These accounts and their sample events exist only after `supabase db reset`.
 Only the public Supabase URL and anon key are used by the app. Service keys must
 never be committed.
 
-| Variable                        | Scope    | Purpose              |
-| ------------------------------- | -------- | -------------------- |
-| `EXPO_PUBLIC_SUPABASE_URL`      | app / CI | Supabase project URL |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | app / CI | Public anon key      |
+| Variable                        | Scope    | Purpose                       |
+| ------------------------------- | -------- | ----------------------------- |
+| `EXPO_PUBLIC_SUPABASE_URL`      | app / CI | Supabase project URL          |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | app / CI | Public anon key               |
+| `EXPO_PUBLIC_SUPPORT_EMAIL`     | app      | Support contact shown in feed |
 
 The app builds and renders an "Supabase not configured" notice without these
 variables, so CI can validate the web bundle with placeholders.

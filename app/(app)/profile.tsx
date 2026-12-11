@@ -1,10 +1,11 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { MessageSquare, ShieldCheck } from 'lucide-react-native';
+import { ShieldCheck } from 'lucide-react-native';
 import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { RewardSummaryData } from '@/contracts';
+import { ProfilePosts } from '@/features/feed/components/ProfilePosts';
 import { ProfileCard } from '@/features/profile/components/ProfileCard';
 import { RewardSummary } from '@/features/profile/components/RewardSummary';
 import { usePublicProfileCard } from '@/features/profile/hooks/usePublicProfileCard';
@@ -17,7 +18,6 @@ import { colors, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
-import { EmptyState } from '@/shared/ui/EmptyState';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
@@ -285,14 +285,7 @@ export default function ProfileScreen() {
             })}
           </Card>
 
-          <View style={styles.section}>
-            <SectionHeader title={t('profile.postsTitle')} />
-            <EmptyState
-              icon={<MessageSquare size={26} color={colors.textMuted} strokeWidth={2} />}
-              title={t('profile.postsTitle')}
-              body={t('profile.postsEmpty')}
-            />
-          </View>
+          {profile ? <ProfilePosts userId={profile.id} isSelf /> : null}
         </View>
 
         <View style={[styles.side, isDesktop && styles.sideDesktop]}>
