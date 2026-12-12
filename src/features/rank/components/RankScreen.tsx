@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { RefreshCw, Trophy } from 'lucide-react-native';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -8,6 +9,7 @@ import { AppText } from '@/shared/ui/AppText';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { useResponsive } from '@/shared/ui/Screen';
+import { focusRing } from '@/shared/ui/styles';
 import { useRank } from '../hooks/useRank';
 import { formatAchievedAt } from '../lib/rankFormat';
 import { summarizeBodyWeight } from '../lib/rankPresentation';
@@ -15,12 +17,14 @@ import { rankColors, rankType } from '../lib/rankTheme';
 import { LiftRankCard } from './LiftRankCard';
 
 const MOBILE_GUTTER = 20;
+const RANK_MAX_WIDTH = 1040;
 
 export function RankScreen() {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { isDesktop, isTablet } = useResponsive();
   const { snapshot, loading, error, confirmingId, confirmError, refresh, confirm } = useRank();
+  const [refreshFocused, setRefreshFocused] = useState(false);
 
   const gutter = isDesktop ? spacing.xl : isTablet ? spacing.lg : MOBILE_GUTTER;
   const hasData = Boolean(
@@ -53,7 +57,7 @@ export function RankScreen() {
           styles.inner,
           {
             paddingHorizontal: gutter,
-            maxWidth: layout.maxContentWidth + gutter * 2,
+            maxWidth: (isDesktop ? RANK_MAX_WIDTH : layout.maxContentWidth) + gutter * 2,
           },
         ]}
       >
@@ -66,9 +70,12 @@ export function RankScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('rank.refresh')}
               hitSlop={10}
+              onFocus={() => setRefreshFocused(true)}
+              onBlur={() => setRefreshFocused(false)}
               style={({ pressed }) => [
                 styles.refresh,
                 pressed && !loading ? styles.refreshPressed : null,
+                refreshFocused ? focusRing : null,
               ]}
             >
               {loading ? (
@@ -81,20 +88,37 @@ export function RankScreen() {
           <AppText style={[rankType.title, isDesktop && rankType.titleDesktop]}>
             {t('rank.title')}
           </AppText>
-          <AppText style={styles.subtitle}>{t('rank.subtitle')}</AppText>
+          <AppText style={[styles.subtitle, isDesktop && rankType.subtitleDesktop]}>
+            {t(isDesktop ? 'rank.subtitleDesktop' : 'rank.subtitle')}
+          </AppText>
 
-          <View style={styles.chips}>
-            {bodyWeight ? (
-              <View style={styles.chip}>
-                <AppText style={rankType.chip}>
-                  {t('rank.bodyWeightChip', { weight: bodyWeight })}
+          {isDesktop ? (
+            <View style={styles.summary}>
+              <View style={[styles.summaryCard, styles.summaryWeight]}>
+                <AppText style={rankType.panelLabel}>{t('rank.bodyWeightLabel')}</AppText>
+                <AppText style={[rankType.panelValue, rankType.panelValueAccent]}>
+                  {bodyWeight ? `${bodyWeight} kg` : '—'}
                 </AppText>
               </View>
-            ) : null}
-            <View style={styles.chip}>
-              <AppText style={rankType.chipMuted}>{t('rank.tierRange')}</AppText>
+              <View style={styles.summaryCard}>
+                <AppText style={rankType.panelLabel}>{t('rank.tierRangeLabel')}</AppText>
+                <AppText style={rankType.panelValue}>{t('rank.tierRangeValue')}</AppText>
+              </View>
             </View>
-          </View>
+          ) : (
+            <View style={styles.chips}>
+              {bodyWeight ? (
+                <View style={styles.chip}>
+                  <AppText style={rankType.chip}>
+                    {t('rank.bodyWeightChip', { weight: bodyWeight })}
+                  </AppText>
+                </View>
+              ) : null}
+              <View style={styles.chip}>
+                <AppText style={rankType.chipMuted}>{t('rank.tierRange')}</AppText>
+              </View>
+            </View>
+          )}
         </View>
 
         {error ? (
@@ -148,19 +172,52 @@ export function RankScreen() {
               ))}
             </View>
 
-            <View style={styles.footnote}>
-              <AppText style={rankType.footnote}>{t('rank.footnote')}</AppText>
-              <View style={styles.footnoteMeta}>
-                <AppText style={rankType.meta}>
-                  {t('rank.windowNote', { days: snapshot.active_window_days })}
-                </AppText>
-                <AppText style={rankType.meta}>
-                  {t('rank.updatedLabel', {
-                    date: formatAchievedAt(snapshot.generated_at, locale),
-                  })}
-                </AppText>
+            {isDesktop ? (
+              <>
+                <View style={styles.howTo}>
+                  <AppText accessibilityRole="header" style={rankType.howToTitle}>
+                    {t('rank.howToTitle')}
+                  </AppText>
+                  <View style={styles.howToGrid}>
+                    {[
+                      { title: 'rank.howToE1rmTitle', body: 'rank.howToE1rmBody' },
+                      { title: 'rank.howToRatioTitle', body: 'rank.howToRatioBody' },
+                      { title: 'rank.howToNextTitle', body: 'rank.howToNextBody' },
+                    ].map((item) => (
+                      <View key={item.title} style={styles.howToItem}>
+                        <AppText style={rankType.howToItemTitle}>{t(item.title)}</AppText>
+                        <AppText style={rankType.meta}>{t(item.body)}</AppText>
+                      </View>
+                    ))}
+                  </View>
+                </View>
+
+                <View style={styles.updatedRow}>
+                  <AppText style={rankType.meta}>
+                    {t('rank.windowNote', { days: snapshot.active_window_days })}
+                  </AppText>
+                  <AppText style={rankType.meta}>
+                    {t('rank.updatedLabel', {
+                      date: formatAchievedAt(snapshot.generated_at, locale),
+                    })}
+                  </AppText>
+                </View>
+              </>
+            ) : (
+              <View style={styles.footnote}>
+                <AppText style={rankType.footnote}>{t('rank.footnote')}</AppText>
+                <View style={styles.footnoteMeta}>
+                  <AppText style={rankType.meta}>
+                    {t('rank.windowNote', { days: snapshot.active_window_days })}
+                  </AppText>
+                  <AppText style={rankType.meta}>
+                    {t('rank.updatedLabel', {
+                      date: formatAchievedAt(snapshot.generated_at, locale),
+                    })}
+                  </AppText>
+                </View>
               </View>
-            </View>
+            )}
           </>
         ) : null}
       </View>
@@ -223,13 +280,62 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: rankColors.chip,
   },
+  summary: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 8,
+  },
+  summaryCard: {
+    flex: 1,
+    minWidth: 0,
+    justifyContent: 'center',
+    gap: 4,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: rankColors.cardBorder,
+    backgroundColor: rankColors.card,
+  },
+  summaryWeight: {
+    borderColor: rankColors.summaryWeightBorder,
+    backgroundColor: rankColors.summaryWeight,
+  },
   cards: {
     gap: 8,
   },
   cardsDesktop: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: spacing.md,
+    gap: 12,
+  },
+  howTo: {
+    marginTop: 24,
+    padding: 20,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: rankColors.cardBorder,
+    backgroundColor: rankColors.footnote,
+    gap: 14,
+  },
+  howToGrid: {
+    flexDirection: 'row',
+    gap: 14,
+  },
+  howToItem: {
+    flex: 1,
+    minWidth: 0,
+    gap: 3,
+    padding: 12,
+    borderRadius: 8,
+    backgroundColor: rankColors.chip,
+  },
+  updatedRow: {
+    marginTop: 10,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 8,
   },
   footnote: {
     marginTop: spacing.sm,

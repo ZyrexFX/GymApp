@@ -48,9 +48,9 @@ export function LiftRankCard({
 
   return (
     <View style={[styles.card, isDesktop && styles.cardDesktop]}>
-      <View style={styles.header}>
-        <View style={styles.iconTile}>
-          <Trophy size={22} color={accent} strokeWidth={2} />
+      <View style={[styles.header, isDesktop && styles.headerDesktop]}>
+        <View style={[styles.iconTile, isDesktop && styles.iconTileDesktop]}>
+          <Trophy size={isDesktop ? 18 : 22} color={accent} strokeWidth={2} />
         </View>
         <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
           {t(`rank.lifts.${lift.lift}`)}
@@ -64,7 +64,7 @@ export function LiftRankCard({
 
       {active ? (
         <>
-          <View style={styles.metrics}>
+          <View style={[styles.metrics, isDesktop && styles.metricsDesktop]}>
             <View style={styles.metric}>
               <AppText style={rankType.metricLabel}>{t('rank.ratioLabel')}</AppText>
               <AppText style={rankType.metricValue}>
@@ -81,7 +81,7 @@ export function LiftRankCard({
             <View style={styles.progress}>
               <ProgressBar
                 value={rankProgress(active, nextTier)}
-                height={5}
+                height={isDesktop ? 6 : 5}
                 color={accent}
                 trackColor={rankColors.track}
                 label={gapLabel}
@@ -121,7 +121,10 @@ export function LiftRankCard({
             <AppText style={[rankType.meta, { color: allTimeAccent }]}>{allTime.tier}</AppText>
             <AppText style={rankType.meta}>{formatRatioDisplay(allTime.ratio, locale)}</AppText>
             <AppText style={rankType.meta}>{formatGapKg(allTime.e1rm_kg, locale)}</AppText>
-            <AppText style={[rankType.meta, styles.allTimeDate]} numberOfLines={1}>
+            <AppText
+              style={[rankType.meta, styles.allTimeDate, isDesktop && styles.allTimeDateDesktop]}
+              numberOfLines={1}
+            >
               {formatAchievedAt(allTime.achieved_at, locale)}
             </AppText>
           </>
@@ -168,12 +171,19 @@ const styles = StyleSheet.create({
   cardDesktop: {
     flex: 1,
     minWidth: 0,
+    gap: 10,
+    padding: 14,
+    borderRadius: 14,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     minHeight: 44,
+  },
+  headerDesktop: {
+    minHeight: 36,
+    gap: 8,
   },
   iconTile: {
     width: 44,
@@ -182,6 +192,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: rankColors.chip,
+  },
+  iconTileDesktop: {
+    width: 34,
+    height: 34,
+    borderRadius: 9,
   },
   title: {
     flex: 1,
@@ -199,6 +214,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.md,
     marginTop: 2,
+  },
+  metricsDesktop: {
+    gap: 16,
+    marginTop: 4,
   },
   metric: {
     flex: 1,
@@ -235,6 +254,9 @@ const styles = StyleSheet.create({
   },
   allTimeDate: {
     marginLeft: 'auto',
+  },
+  allTimeDateDesktop: {
+    display: 'none',
   },
   pending: {
     gap: spacing.sm,

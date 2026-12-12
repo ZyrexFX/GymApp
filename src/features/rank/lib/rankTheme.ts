@@ -17,6 +17,8 @@ export const rankColors = {
   body: '#ACB4AD',
   accent: '#D8FC68',
   footnote: '#1B1D20',
+  summaryWeight: '#23291B',
+  summaryWeightBorder: '#3B4526',
 } as const;
 
 export const rankType = {
@@ -43,6 +45,39 @@ export const rankType = {
     fontSize: 13,
     lineHeight: 16,
     color: rankColors.body,
+  },
+  subtitleDesktop: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  panelLabel: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 10,
+    lineHeight: 13,
+    letterSpacing: 0.7,
+    color: rankColors.body,
+    textTransform: 'uppercase',
+  },
+  panelValue: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 24,
+    lineHeight: 28,
+    color: rankColors.heading,
+  },
+  panelValueAccent: {
+    color: rankColors.accent,
+  },
+  howToTitle: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 18,
+    lineHeight: 23,
+    color: rankColors.heading,
+  },
+  howToItemTitle: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 13,
+    lineHeight: 17,
+    color: rankColors.heading,
   },
   chip: {
     fontFamily: fonts.bodySemiBold,
