@@ -92,20 +92,22 @@ export function RankScreen() {
             {t(isDesktop ? 'rank.subtitleDesktop' : 'rank.subtitle')}
           </AppText>
 
-          {isDesktop ? (
+          {isDesktop && hasData ? (
             <View style={styles.summary}>
-              <View style={[styles.summaryCard, styles.summaryWeight]}>
-                <AppText style={rankType.panelLabel}>{t('rank.bodyWeightLabel')}</AppText>
-                <AppText style={[rankType.panelValue, rankType.panelValueAccent]}>
-                  {bodyWeight ? `${bodyWeight} kg` : '—'}
-                </AppText>
-              </View>
+              {bodyWeight ? (
+                <View style={[styles.summaryCard, styles.summaryWeight]}>
+                  <AppText style={rankType.panelLabel}>{t('rank.bodyWeightLabel')}</AppText>
+                  <AppText style={[rankType.panelValue, rankType.panelValueAccent]}>
+                    {bodyWeight} kg
+                  </AppText>
+                </View>
+              ) : null}
               <View style={styles.summaryCard}>
                 <AppText style={rankType.panelLabel}>{t('rank.tierRangeLabel')}</AppText>
                 <AppText style={rankType.panelValue}>{t('rank.tierRangeValue')}</AppText>
               </View>
             </View>
-          ) : (
+          ) : isDesktop ? null : (
             <View style={styles.chips}>
               {bodyWeight ? (
                 <View style={styles.chip}>
