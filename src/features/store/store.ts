@@ -12,6 +12,11 @@ export type StoreItem = {
 
 export type StoreOffer = StoreItem & { price: number; purchased: boolean };
 
+export type StoreActivation = {
+  status: 'boost_active' | 'shield_equipped' | 'spent';
+  expires_at: string | null;
+};
+
 export type StoreSnapshot = {
   local_date: string;
   expires_at: string;
