@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { AlertCircle, Check } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState, type ReactNode } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
@@ -40,7 +40,7 @@ export function Checkbox({
         ]}
       >
         <View style={[styles.box, checked && styles.boxChecked, error && styles.boxError]}>
-          {checked ? <Check size={15} color={colors.onPrimary} strokeWidth={3} /> : null}
+          {checked ? <Icon name="check" size={15} color={colors.onPrimary} strokeWidth={3} /> : null}
         </View>
         <View style={styles.text}>
           <AppText variant="small" style={styles.label}>
@@ -52,7 +52,7 @@ export function Checkbox({
       {children}
       {error ? (
         <View style={styles.messageRow} accessibilityLiveRegion="polite">
-          <AlertCircle size={14} color={colors.dangerSoft} strokeWidth={2} />
+          <Icon name="alert-circle" size={14} color={colors.dangerSoft} strokeWidth={2} />
           <AppText variant="tiny" style={styles.errorText}>
             {error}
           </AppText>

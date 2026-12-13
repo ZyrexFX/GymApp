@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { BookOpen, UtensilsCrossed } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -93,7 +93,7 @@ export function NutritionScreen() {
               label={t('nutrition.diary.openFoods')}
               variant="secondary"
               size="sm"
-              icon={<BookOpen size={15} color={colors.text} strokeWidth={2} />}
+              icon={<Icon name="book-open" size={15} color={colors.text} strokeWidth={2} />}
               onPress={() => router.navigate('/nutrition/foods')}
             />
           }
@@ -173,7 +173,7 @@ export function NutritionScreen() {
           </AppText>
         ) : entries.length === 0 ? (
           <EmptyState
-            icon={<UtensilsCrossed size={30} color={colors.primary} strokeWidth={2} />}
+            icon={<Icon name="food" size={30} color={colors.primary} strokeWidth={2} />}
             title={t('nutrition.diary.emptyTitle')}
             body={t('nutrition.diary.emptyBody')}
             actionLabel={t('nutrition.diary.addFirst')}

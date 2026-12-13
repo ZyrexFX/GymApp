@@ -1,5 +1,5 @@
-import { Pencil, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -111,14 +111,14 @@ export function FoodEntryRow({
 
       <View style={styles.actions}>
         <IconButton label={t('nutrition.diary.entry.edit')} onPress={onEdit} disabled={deleting}>
-          <Pencil size={16} color={colors.textMuted} strokeWidth={2} />
+          <Icon name="edit" size={16} color={colors.textMuted} strokeWidth={2} />
         </IconButton>
         <IconButton
           label={t('nutrition.diary.entry.delete')}
           onPress={onDelete}
           disabled={deleting}
         >
-          <Trash2 size={16} color={colors.dangerSoft} strokeWidth={2} />
+          <Icon name="trash" size={16} color={colors.dangerSoft} strokeWidth={2} />
         </IconButton>
       </View>
     </View>

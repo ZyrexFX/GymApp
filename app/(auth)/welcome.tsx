@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { Icon } from '@/shared/ui/Icon';
 import { useRouter } from 'expo-router';
-import { Flame, Trophy, UsersRound } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -89,17 +89,17 @@ export default function WelcomeScreen() {
 
             <View style={[styles.features, isDesktop && styles.featuresDesktop]}>
               <Feature
-                icon={<Trophy size={22} color={colors.primary} strokeWidth={2} />}
+                icon={<Icon name="trophy" size={22} color={colors.primary} strokeWidth={2} />}
                 title={t('auth.welcome.featureRankTitle')}
                 body={t('auth.welcome.featureRankDesc')}
               />
               <Feature
-                icon={<Flame size={22} color={colors.accent} strokeWidth={2} />}
+                icon={<Icon name="flame" size={22} color={colors.accent} strokeWidth={2} />}
                 title={t('auth.welcome.featureLevelTitle')}
                 body={t('auth.welcome.featureLevelDesc')}
               />
               <Feature
-                icon={<UsersRound size={22} color={colors.primarySoft} strokeWidth={2} />}
+                icon={<Icon name="users" size={22} color={colors.primarySoft} strokeWidth={2} />}
                 title={t('auth.welcome.featureTogetherTitle')}
                 body={t('auth.welcome.featureTogetherDesc')}
               />

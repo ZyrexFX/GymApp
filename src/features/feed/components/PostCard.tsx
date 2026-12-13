@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Flag, Heart, Lock, MessageCircle, Trash2, Users } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -97,9 +97,9 @@ export function PostCard({
               tone={post.visibility === 'private' ? 'warning' : 'neutral'}
               icon={
                 post.visibility === 'private' ? (
-                  <Lock size={11} color={colors.warning} strokeWidth={2} />
+                  <Icon name="lock" size={11} color={colors.warning} strokeWidth={2} />
                 ) : (
-                  <Users size={11} color={colors.textMuted} strokeWidth={2} />
+                  <Icon name="users" size={11} color={colors.textMuted} strokeWidth={2} />
                 )
               }
             />
@@ -213,7 +213,7 @@ export function PostCard({
           testID={`feed-react-${post.id}`}
           style={({ pressed }) => [styles.actionButton, pressed && styles.actionPressed]}
         >
-          <Heart
+          <Icon name="like"
             size={19}
             color={post.reacted ? colors.primary : colors.textMuted}
             fill={post.reacted ? colors.primary : 'transparent'}
@@ -232,7 +232,7 @@ export function PostCard({
           testID={`feed-comments-${post.id}`}
           style={({ pressed }) => [styles.actionButton, pressed && styles.actionPressed]}
         >
-          <MessageCircle size={19} color={colors.textMuted} strokeWidth={2} />
+          <Icon name="comment" size={19} color={colors.textMuted} strokeWidth={2} />
           <AppText variant="smallStrong" tone="muted">
             {post.commentCount}
           </AppText>
@@ -244,7 +244,7 @@ export function PostCard({
           label={t('social.feed.actions.report')}
           variant="ghost"
           size="sm"
-          icon={<Flag size={16} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="flag" size={16} color={colors.textMuted} strokeWidth={2} />}
           onPress={onReport}
           testID={`feed-report-${post.id}`}
         />
@@ -253,7 +253,7 @@ export function PostCard({
             label={t('social.feed.actions.delete')}
             variant="ghost"
             size="sm"
-            icon={<Trash2 size={16} color={colors.dangerSoft} strokeWidth={2} />}
+            icon={<Icon name="trash" size={16} color={colors.dangerSoft} strokeWidth={2} />}
             onPress={onDelete}
             disabled={busy}
             testID={`feed-delete-${post.id}`}

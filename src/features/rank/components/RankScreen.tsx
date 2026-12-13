@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { RefreshCw, Trophy } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -49,7 +49,7 @@ export function RankScreen() {
             loading={loading}
             disabled={loading}
             onPress={() => void refresh()}
-            icon={<RefreshCw size={16} color={colors.textMuted} strokeWidth={2} />}
+            icon={<Icon name="refresh" size={16} color={colors.textMuted} strokeWidth={2} />}
           />
         }
       />
@@ -85,7 +85,7 @@ export function RankScreen() {
 
       {!loading && !error && (!snapshot || !hasData) ? (
         <EmptyState
-          icon={<Trophy size={30} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="trophy" size={30} color={colors.primary} strokeWidth={2} />}
           title={t('rank.noDataTitle')}
           body={t('rank.noDataBody')}
           actionLabel={t('rank.goTraining')}

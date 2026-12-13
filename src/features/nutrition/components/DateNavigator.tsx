@@ -1,5 +1,5 @@
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -59,12 +59,12 @@ export function DateNavigator({
         label={t('nutrition.diary.previousDay')}
         onPress={() => onChange(shiftLocalDate(localDate, -1))}
       >
-        <ChevronLeft size={20} color={colors.text} strokeWidth={2.2} />
+        <Icon name="arrow-left" size={20} color={colors.text} strokeWidth={2.2} />
       </NavButton>
 
       <View style={styles.center}>
         <View style={styles.dateRow}>
-          <CalendarDays size={15} color={colors.primary} strokeWidth={2} />
+          <Icon name="calendar" size={15} color={colors.primary} strokeWidth={2} />
           <AppText variant="smallStrong" numberOfLines={1}>
             {formatLongDate(dateFromLocalDate(localDate), locale)}
           </AppText>
@@ -84,7 +84,7 @@ export function DateNavigator({
         label={t('nutrition.diary.nextDay')}
         onPress={() => onChange(shiftLocalDate(localDate, 1))}
       >
-        <ChevronRight size={20} color={colors.text} strokeWidth={2.2} />
+        <Icon name="arrow-right" size={20} color={colors.text} strokeWidth={2.2} />
       </NavButton>
     </Card>
   );

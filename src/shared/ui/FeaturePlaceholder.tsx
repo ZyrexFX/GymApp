@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { ArrowRight, GitBranch } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import type { ReactNode } from 'react';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
 import { Badge } from './Badge';
 import { Card } from './Card';
@@ -57,7 +57,7 @@ export function FeaturePlaceholder({
         </View>
 
         <View style={styles.branchRow}>
-          <GitBranch size={15} color={colors.textDim} strokeWidth={2} />
+          <Icon name="git-branch" size={15} color={colors.textDim} strokeWidth={2} />
           <AppText variant="tiny" style={styles.branch}>
             {t(`${module}.branch`)}
           </AppText>
@@ -71,7 +71,7 @@ export function FeaturePlaceholder({
         <View style={styles.list}>
           {planned.map((item) => (
             <View key={item} style={styles.listItem}>
-              <ArrowRight size={16} color={colors.primary} strokeWidth={2} />
+              <Icon name="arrow-right" size={16} color={colors.primary} strokeWidth={2} />
               <AppText variant="small" style={styles.listText}>
                 {item}
               </AppText>
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   branch: {
-    fontFamily: 'Barlow_500Medium',
+    fontFamily: fonts.bodyMedium,
   },
   divider: {
     height: 1,

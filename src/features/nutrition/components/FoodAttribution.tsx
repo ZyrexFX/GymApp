@@ -1,6 +1,6 @@
-import { ExternalLink, Info } from 'lucide-react-native';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { Icon } from '@/shared/ui/Icon';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
@@ -20,7 +20,7 @@ export function FoodAttribution() {
   return (
     <Card tone="sunken" style={styles.card}>
       <View style={styles.head}>
-        <Info size={18} color={colors.primary} strokeWidth={2} />
+        <Icon name="info" size={18} color={colors.primary} strokeWidth={2} />
         <AppText variant="smallStrong">{t('nutrition.attributionTitle')}</AppText>
       </View>
 
@@ -36,14 +36,14 @@ export function FoodAttribution() {
           label={t('nutrition.openUsda')}
           variant="secondary"
           size="sm"
-          icon={<ExternalLink size={14} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="external-link" size={14} color={colors.text} strokeWidth={2} />}
           onPress={() => open(USDA_URL)}
         />
         <Button
           label={t('nutrition.openRecipe')}
           variant="secondary"
           size="sm"
-          icon={<ExternalLink size={14} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="external-link" size={14} color={colors.text} strokeWidth={2} />}
           onPress={() => open(RECIPE_URL)}
         />
       </View>

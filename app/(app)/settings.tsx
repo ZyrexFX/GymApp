@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
+import { Icon } from '@/shared/ui/Icon';
 import { useRouter } from 'expo-router';
-import { Download, LogOut, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -141,7 +141,7 @@ export default function SettingsScreen() {
           <Card style={styles.card}>
             <View style={styles.cardHead}>
               <View style={styles.cardTitleRow}>
-                <ShieldCheck size={18} color={colors.accent} strokeWidth={2} />
+                <Icon name="shield-check" size={18} color={colors.accent} strokeWidth={2} />
                 <AppText variant="h3">{t('settings.privacy.title')}</AppText>
               </View>
               <AppText variant="tiny">{t('settings.privacy.body')}</AppText>
@@ -152,7 +152,7 @@ export default function SettingsScreen() {
                 label={t('settings.privacy.export')}
                 variant="secondary"
                 size="sm"
-                icon={<Download size={16} color={colors.textMuted} strokeWidth={2} />}
+                icon={<Icon name="download" size={16} color={colors.textMuted} strokeWidth={2} />}
                 disabled
               />
               <AppText variant="tiny">{t('settings.privacy.exportSoon')}</AppText>
@@ -168,7 +168,7 @@ export default function SettingsScreen() {
                   label={t('settings.privacy.delete')}
                   variant="danger"
                   size="sm"
-                  icon={<Trash2 size={16} color={colors.bgDeep} strokeWidth={2} />}
+                  icon={<Icon name="trash" size={16} color={colors.bgDeep} strokeWidth={2} />}
                   onPress={() => {
                     setConfirmText('');
                     setDeleteError(null);
@@ -239,7 +239,7 @@ export default function SettingsScreen() {
             <Button
               label={signingOut ? t('common.loading') : t('settings.signOut')}
               variant="secondary"
-              icon={<LogOut size={17} color={colors.textMuted} strokeWidth={2} />}
+              icon={<Icon name="logout" size={17} color={colors.textMuted} strokeWidth={2} />}
               onPress={handleSignOut}
               loading={signingOut}
               disabled={signingOut}

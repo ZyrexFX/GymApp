@@ -1,5 +1,5 @@
-import { Eye, EyeOff, Flame } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -80,9 +80,9 @@ export function TargetCard({
           ]}
         >
           {hideCalories ? (
-            <EyeOff size={17} color={colors.primarySoft} strokeWidth={2} />
+            <Icon name="eye-off" size={17} color={colors.primarySoft} strokeWidth={2} />
           ) : (
-            <Eye size={17} color={colors.textMuted} strokeWidth={2} />
+            <Icon name="eye" size={17} color={colors.textMuted} strokeWidth={2} />
           )}
           <AppText variant="tiny" style={styles.toggleText}>
             {hideCalories
@@ -94,7 +94,7 @@ export function TargetCard({
 
       <View style={styles.calorieBlock}>
         <View style={styles.calorieRow}>
-          <Flame size={22} color={colors.primary} strokeWidth={2.2} />
+          <Icon name="flame" size={22} color={colors.primary} strokeWidth={2.2} />
           <AppText variant="numeric">
             {hidden ?? formatNumber(totals.kcal, locale, { maximumFractionDigits: 0 })}
           </AppText>

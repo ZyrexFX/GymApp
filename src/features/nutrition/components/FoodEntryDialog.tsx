@@ -1,5 +1,5 @@
-import { ArrowLeftRight, Search, UtensilsCrossed } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -190,7 +190,7 @@ export function FoodEntryDialog({
               value={query}
               onChangeText={setQuery}
               placeholder={t('nutrition.diary.searchPlaceholder')}
-              icon={<Search size={18} color={colors.textDim} strokeWidth={2} />}
+              icon={<Icon name="search" size={18} color={colors.textDim} strokeWidth={2} />}
               autoCapitalize="none"
               autoCorrect={false}
               returnKeyType="search"
@@ -204,7 +204,7 @@ export function FoodEntryDialog({
               </AppText>
             ) : foods.length === 0 ? (
               <View style={styles.noFood}>
-                <UtensilsCrossed size={24} color={colors.textDim} strokeWidth={2} />
+                <Icon name="food" size={24} color={colors.textDim} strokeWidth={2} />
                 <AppText variant="small" tone="muted">
                   {t('nutrition.diary.dialog.noResults')}
                 </AppText>
@@ -330,7 +330,7 @@ function SelectedFood({
           label={t('nutrition.diary.dialog.change')}
           variant="ghost"
           size="sm"
-          icon={<ArrowLeftRight size={14} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="arrow-left-right" size={14} color={colors.textMuted} strokeWidth={2} />}
           onPress={onChangeFood}
         />
       </View>

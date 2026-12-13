@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Compass } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -18,7 +18,7 @@ export default function NotFoundScreen() {
       <View style={styles.inner}>
         <Logo size={36} wordmarkSize={28} />
         <EmptyState
-          icon={<Compass size={28} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="compass" size={28} color={colors.primary} strokeWidth={2} />}
           title={t('notFound.title')}
           body={t('notFound.body')}
           actionLabel={t('notFound.action')}

@@ -1,5 +1,4 @@
-import { Coffee, Cookie, Moon, Plus, Sun } from 'lucide-react-native';
-import type { ComponentType } from 'react';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -11,14 +10,11 @@ import { Card } from '@/shared/ui/Card';
 import type { MealSlot, SavedFoodEntry } from '../types';
 import { FoodEntryRow } from './FoodEntryRow';
 
-const MEAL_ICONS: Record<
-  MealSlot,
-  ComponentType<{ size?: number; color?: string; strokeWidth?: number }>
-> = {
-  breakfast: Coffee,
-  lunch: Sun,
-  dinner: Moon,
-  snack: Cookie,
+const MEAL_ICONS: Record<MealSlot, IconName> = {
+  breakfast: 'breakfast',
+  lunch: 'lunch',
+  dinner: 'dinner',
+  snack: 'snacks',
 };
 
 export function MealSection({
@@ -39,7 +35,7 @@ export function MealSection({
   onDelete: (entry: SavedFoodEntry) => void;
 }) {
   const { t, locale } = useI18n();
-  const Icon = MEAL_ICONS[slot];
+  const mealIcon = MEAL_ICONS[slot];
   const kcal = entries.reduce((sum, entry) => sum + entry.kcal, 0);
   const entryCount = t(
     entries.length === 1 ? 'nutrition.diary.entryCountOne' : 'nutrition.diary.entryCount',
@@ -51,7 +47,7 @@ export function MealSection({
       <View style={styles.head}>
         <View style={styles.titleRow}>
           <View style={styles.iconBox}>
-            <Icon size={18} color={colors.primary} strokeWidth={2} />
+            <Icon name={mealIcon} size={18} color={colors.primary} strokeWidth={2} />
           </View>
           <View style={styles.titleText}>
             <AppText variant="h3">{t(`nutrition.diary.meals.${slot}`)}</AppText>
@@ -70,7 +66,7 @@ export function MealSection({
           label={t('nutrition.diary.addToMeal')}
           variant="secondary"
           size="sm"
-          icon={<Plus size={15} color={colors.text} strokeWidth={2.4} />}
+          icon={<Icon name="plus" size={15} color={colors.text} strokeWidth={2.4} />}
           onPress={onAdd}
         />
       </View>
