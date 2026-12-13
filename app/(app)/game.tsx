@@ -2,6 +2,8 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 
+import { SkillTree } from '@/features/game/components/SkillTree';
+import type { SkillPath, SkillTreeState } from '@/features/game/lib/skillTree';
 import { createId } from '@/features/training/lib/workoutDraft';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { supabase } from '@/shared/supabase/client';
@@ -11,16 +13,6 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Screen } from '@/shared/ui/Screen';
 
-const paths = ['strength', 'endurance', 'nutrition', 'discipline'] as const;
-const costs = [1, 1, 2, 2, 3];
-const titles = ['Ironclad', 'Marathoner', 'Macro Master', 'Unbroken'];
-type Path = (typeof paths)[number];
-type Tree = {
-  points_earned: number;
-  points_available: number;
-  protein_balance: number;
-  unlocks: { path: Path; node: number }[];
-};
 type QuestBoard = {
   local_date: string;
   refresh_at: string;
@@ -74,57 +66,79 @@ const questCopy = {
 };
 const copy = {
   id: {
-    title: 'Pohon Skill',
-    available: 'Poin tersedia',
+    eyebrow: 'Bonus aktivitas',
+    title: 'Skill tree',
+    subtitle: 'Empat jalur untuk bonus EXP dan frame khusus.',
+    pointsLabel: 'poin skill',
+    earnedLabel: 'terkumpul',
+    rankBadge: 'Tidak ubah Rank',
+    effectsNote: 'Efek berlaku pada aktivitas, bukan kekuatan.',
     loading: 'Memuat skill…',
     error: 'Skill tidak bisa dimuat.',
     retry: 'Muat ulang',
     open: 'Buka',
     owned: 'Aktif',
+    ready: 'Tersedia',
     locked: 'Buka node sebelumnya',
     short: 'Poin tidak cukup',
     point: 'poin',
+    pointOne: 'poin',
     reset: 'Reset (500 Protein)',
     cancel: 'Batal',
     confirm:
       'Bayar 500 Protein untuk mengembalikan semua poin? Bonus lama tetap berlaku. Title dan bingkai dari jalur ini dinonaktifkan.',
     failed: 'Aksi belum terkonfirmasi. Muat ulang atau coba lagi.',
     changed: 'Status berubah. Data sudah dimuat ulang.',
-    names: ['Strength', 'Endurance', 'Nutrition', 'Discipline'],
+    management: 'Kelola skill',
+    related: 'Layar terkait',
+    names: ['Latihan', 'Kardio', 'Nutrisi', 'Konsistensi'],
     exp: ['EXP latihan', 'EXP cardio', 'EXP log makanan', 'EXP quest dan streak'],
+    specialTitles: ['Hari rekor', 'Batas cardio', 'Bonus Protein', 'Ganti quest'],
     special: [
-      '+20 EXP per hari saat rekor diterima',
-      'Batas cardio naik dari 30 ke 40 menit',
-      '+5 Protein per hari log lengkap',
-      'Satu ganti quest gratis per hari',
+      '+20 EXP saat rekor diterima',
+      'Batas naik dari 30 ke 40 menit',
+      '+5 Protein saat log lengkap',
+      'Satu ganti gratis per hari',
     ],
+    frames: ['Forge', 'Pulse', 'Grove', 'Ember'],
     cosmetic: 'Title dan bingkai',
   },
   en: {
-    title: 'Skill Tree',
-    available: 'Available points',
+    eyebrow: 'Activity bonuses',
+    title: 'Skill tree',
+    subtitle: 'Four paths with EXP bonuses and exclusive frames.',
+    pointsLabel: 'skill points',
+    earnedLabel: 'earned',
+    rankBadge: "Doesn't change Rank",
+    effectsNote: 'Effects apply to activity, not strength.',
     loading: 'Loading skills…',
     error: 'Could not load skills.',
     retry: 'Reload',
     open: 'Unlock',
     owned: 'Active',
+    ready: 'Available',
     locked: 'Unlock the previous node',
     short: 'Not enough points',
     point: 'points',
+    pointOne: 'point',
     reset: 'Reset (500 Protein)',
     cancel: 'Cancel',
     confirm:
       'Pay 500 Protein to refund all points? Past bonuses stay. Titles and frames from these paths are deactivated.',
     failed: 'Action not confirmed. Reload or try again.',
     changed: 'Status changed. The tree has been refreshed.',
-    names: ['Strength', 'Endurance', 'Nutrition', 'Discipline'],
+    management: 'Skill management',
+    related: 'Related screens',
+    names: ['Training', 'Cardio', 'Nutrition', 'Consistency'],
     exp: ['workout EXP', 'cardio EXP', 'food log EXP', 'quest and streak EXP'],
+    specialTitles: ['Record day', 'Cardio cap', 'Protein bonus', 'Quest reroll'],
     special: [
-      '+20 EXP per day when a record is accepted',
-      'Cardio cap rises from 30 to 40 minutes',
-      '+5 Protein per complete food logging day',
-      'One free quest reroll per day',
+      '+20 EXP when a record is accepted',
+      'Cap rises from 30 to 40 minutes',
+      '+5 Protein on complete food days',
+      'One free reroll per day',
     ],
+    frames: ['Forge', 'Pulse', 'Grove', 'Ember'],
     cosmetic: 'Title and frame',
   },
 };
@@ -134,7 +148,7 @@ export default function GameScreen() {
   const text = copy[locale];
   const daily = questCopy[locale];
   const router = useRouter();
-  const [tree, setTree] = useState<Tree>();
+  const [tree, setTree] = useState<SkillTreeState>();
   const [board, setBoard] = useState<QuestBoard>();
   const [lastReroll, setRerollNotice] = useState<{
     date: string;
@@ -160,7 +174,7 @@ export default function GameScreen() {
     if (signal?.aborted) return;
     if (!result?.data || result.error || !dailyResult?.data || dailyResult.error)
       return setError(true);
-    setTree(result.data as Tree);
+    setTree(result.data as SkillTreeState);
     setBoard(dailyResult.data as QuestBoard);
     refreshAt.current = Date.parse((dailyResult.data as QuestBoard).refresh_at);
     setError(false);
@@ -214,7 +228,7 @@ export default function GameScreen() {
     }, [reload]),
   );
 
-  async function change(path?: Path, node?: number) {
+  async function change(path?: SkillPath, node?: number) {
     if (!supabase || acting.current) return;
     acting.current = true;
     setBusy(true);
@@ -244,27 +258,23 @@ export default function GameScreen() {
 
   return (
     <Screen>
-      <AppText accessibilityRole="header" variant="h1">
-        {text.title}
-      </AppText>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-        <Button label={t('game.rankCta')} onPress={() => router.push('/rank')} />
-        <Button
-          label={t('game.storeCta')}
-          variant="secondary"
-          onPress={() => router.push('/store')}
-        />
-      </View>
-      {!tree && !error && <AppText accessibilityLiveRegion="polite">{text.loading}</AppText>}
-      {error && (
-        <>
-          <AppText accessibilityRole="alert" tone="danger">
-            {text.error}
-          </AppText>
-          <Button label={text.retry} onPress={() => void reload()} />
-        </>
-      )}
-      {notice && <AppText accessibilityLiveRegion="polite">{text[notice]}</AppText>}
+      <SkillTree
+        tree={tree}
+        loading={!tree && !error}
+        error={error}
+        notice={notice}
+        busy={busy}
+        confirm={confirm}
+        copy={text}
+        rankLabel={t('game.rankCta')}
+        storeLabel={t('game.storeCta')}
+        onRetry={() => void reload()}
+        onUnlock={(path, node) => void change(path, node)}
+        onReset={() => (confirm ? void change() : setConfirm(true))}
+        onCancelReset={() => setConfirm(false)}
+        onRank={() => router.push('/rank')}
+        onStore={() => router.push('/store')}
+      />
       {board && (
         <Card style={{ gap: spacing.sm }}>
           <AppText accessibilityRole="header" variant="h2">
@@ -297,77 +307,6 @@ export default function GameScreen() {
           )}
           <AppText tone="muted">{daily.reset}</AppText>
         </Card>
-      )}
-      {tree && (
-        <>
-          <AppText variant="h2">
-            {text.available}: {tree.points_available} / {tree.points_earned}
-          </AppText>
-          {paths.map((path, index) => {
-            const active = new Set(
-              tree.unlocks.filter((item) => item.path === path).map((item) => item.node),
-            );
-            return (
-              <Card key={path} style={{ gap: spacing.sm }}>
-                <AppText accessibilityRole="header" variant="h3">
-                  {text.names[index]}
-                </AppText>
-                {costs.map((cost, i) => {
-                  const node = i + 1;
-                  const effect =
-                    node === 5
-                      ? `${text.cosmetic}: ${titles[index]}`
-                      : node === 3
-                        ? text.special[index]
-                        : `+${node === 4 ? 10 : 5}% ${text.exp[index]}`;
-                  const reason = active.has(node)
-                    ? text.owned
-                    : i > 0 && !active.has(i)
-                      ? text.locked
-                      : cost > tree.points_available
-                        ? text.short
-                        : undefined;
-                  return (
-                    <View key={node} style={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
-                      <AppText variant="smallStrong">
-                        {node}. {effect}
-                      </AppText>
-                      <AppText tone="muted">
-                        {cost} {text.point}
-                        {reason ? ` · ${reason}` : ''}
-                      </AppText>
-                      {!reason && (
-                        <Button
-                          label={`${text.open} ${text.names[index]} ${node}`}
-                          disabled={busy || error || confirm}
-                          onPress={() => void change(path, node)}
-                        />
-                      )}
-                    </View>
-                  );
-                })}
-              </Card>
-            );
-          })}
-          <Card style={{ gap: spacing.sm }}>
-            <AppText>{tree.protein_balance} Protein</AppText>
-            {confirm && <AppText>{text.confirm}</AppText>}
-            <Button
-              label={text.reset}
-              variant="secondary"
-              disabled={busy || error || tree.protein_balance < 500 || !tree.unlocks.length}
-              onPress={() => (confirm ? void change() : setConfirm(true))}
-            />
-            {confirm && (
-              <Button
-                label={text.cancel}
-                variant="secondary"
-                disabled={busy}
-                onPress={() => setConfirm(false)}
-              />
-            )}
-          </Card>
-        </>
       )}
     </Screen>
   );
