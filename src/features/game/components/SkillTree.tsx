@@ -153,7 +153,7 @@ export function SkillTree({
             <AppText variant="small" tone="muted">
               {copy.effectsNote}
             </AppText>
-            <AppText variant="tiny" tone="dim">
+            <AppText variant="tiny" tone="muted">
               {tree.points_earned} {copy.earnedLabel}
             </AppText>
           </Card>
@@ -285,7 +285,7 @@ export function SkillTree({
               </View>
             </View>
             <View style={styles.relatedRow}>
-              <AppText variant="tiny" tone="dim">
+              <AppText variant="tiny" tone="muted">
                 {copy.related}
               </AppText>
               <Button
@@ -355,7 +355,7 @@ function NodeTile({
       : status === 'locked'
         ? copy.locked
         : copy.short;
-  const stateColor = active ? accent.fg : status === 'available' ? accent.fg : colors.textDim;
+  const stateColor = active ? accent.fg : status === 'available' ? accent.fg : colors.textMuted;
 
   return (
     <Pressable
@@ -385,13 +385,13 @@ function NodeTile({
         <Icon
           name={node === 5 ? (active ? 'star' : 'lock') : 'zap'}
           size={16}
-          color={status === 'locked' || status === 'short' ? colors.textDim : accent.fg}
+          color={status === 'locked' || status === 'short' ? colors.textMuted : accent.fg}
           strokeWidth={2}
         />
         <AppText variant="smallStrong" style={styles.nodeTitle} numberOfLines={2}>
           {title}
         </AppText>
-        <AppText variant="tiny" style={[styles.cost, { color: actionable ? accent.fg : colors.textDim }]}>
+        <AppText variant="tiny" style={[styles.cost, { color: actionable ? accent.fg : colors.textMuted }]}>
           {cost}
         </AppText>
       </View>
@@ -402,7 +402,7 @@ function NodeTile({
         {active ? (
           <Icon name="check" size={14} color={accent.fg} strokeWidth={2.2} />
         ) : status === 'locked' || status === 'short' ? (
-          <Icon name="lock" size={14} color={colors.textDim} strokeWidth={2} />
+          <Icon name="lock" size={14} color={colors.textMuted} strokeWidth={2} />
         ) : null}
       </View>
     </Pressable>
