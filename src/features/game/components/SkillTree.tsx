@@ -209,7 +209,7 @@ export function SkillTree({
                       ]}
                     >
                       <AppText variant="tiny" style={{ color: accent.fg }}>
-                        {unlocked} / 5
+                        {unlocked}/5
                       </AppText>
                     </View>
                   </View>
@@ -510,7 +510,7 @@ const styles = StyleSheet.create({
   },
   node: {
     flexGrow: 1,
-    minHeight: 72,
+    minHeight: 78,
     borderWidth: 1,
     borderRadius: radii.md,
     padding: spacing.sm,
@@ -531,8 +531,8 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   cost: {
-    fontSize: 10,
-    lineHeight: 14,
+    fontSize: 11,
+    lineHeight: 15,
   },
   nodeBottom: {
     flexDirection: 'row',
@@ -541,8 +541,8 @@ const styles = StyleSheet.create({
   },
   nodeDetail: {
     flex: 1,
-    fontSize: 10,
-    lineHeight: 14,
+    fontSize: 11,
+    lineHeight: 15,
   },
   manageCard: {
     gap: spacing.sm,
