@@ -69,17 +69,25 @@
   "invalidServing": "Masukkan ukuran porsi antara 1 dan 5000 g.",
   "saveFood": "Simpan makanan",
   "diary": {
-    "eyebrow": "Dev A · Nutrisi",
-    "title": "Diary nutrisi",
-    "description": "Catat makan, pantau makro, dan jaga total hari ini tetap jujur.",
+    "eyebrow": "Jurnal nutrisi",
+    "title": "Catat makan",
+    "titleDesktop": "Nutrisi",
+    "description": "Satu catatan juga dihitung sebagai aktivitas.",
+    "descriptionDesktop": "Bandingkan kalori dan makro yang tercatat dengan target harianmu.",
     "openFoods": "Database makanan",
     "previousDay": "Hari sebelumnya",
     "nextDay": "Hari berikutnya",
     "today": "Hari ini",
     "jumpToday": "Ke hari ini",
     "searchPlaceholder": "Nasi goreng, dada ayam, tempe…",
+    "progress": {
+      "title": "Progres nutrisi",
+      "titleDesktop": "Progres harian",
+      "caloriesLogged": "Kalori tercatat",
+      "remaining": "{percent}% target · sisa {value} kkal",
+      "over": "{percent}% target · {value} kkal lebih"
+    },
     "target": {
-      "title": "Target harian",
       "goals": {
         "cutting": "Cutting",
         "maintenance": "Maintenance",
@@ -94,10 +102,7 @@
       },
       "hideCalories": "Sembunyikan angka kalori",
       "showCalories": "Tampilkan angka kalori",
-      "caloriesHidden": "Kalori disembunyikan",
-      "caloriesVisible": "Tampilkan kalori",
       "ofCalories": "/ {target} kkal",
-      "remaining": "Sisa {value} kkal hari ini",
       "caloriesLabel": "Kalori hari ini",
       "hiddenHint": "Angka kalori disembunyikan. Makro tetap dipantau di bawah.",
       "protein": "Protein",
@@ -120,56 +125,61 @@
       "action": "Buka profil"
     },
     "disclaimer": "Target ini perkiraan untuk membantu perencanaan, bukan nasihat medis. Konsultasikan dengan profesional sebelum mengubah pola makan.",
-    "completion": {
-      "title": "Log lengkap",
-      "empty": "Log makanan lengkap berisi minimal 3 entri pada 2 waktu makan.",
-      "doneTitle": "Hari lengkap",
-      "doneBody": "{entries} entri pada {slots} waktu makan. Log lengkap juga memberi EXP makanan.",
-      "progress": "{entries} entri pada {slots} waktu makan. Log lengkap butuh minimal 3 entri pada 2 waktu makan."
-    },
-    "emptyTitle": "Belum ada makanan",
-    "emptyBody": "Tambah makan pertama, lalu total harian akan muncul di sini.",
-    "addFirst": "Tambah makanan pertama",
     "meals": {
       "breakfast": "Sarapan",
       "lunch": "Makan siang",
       "dinner": "Makan malam",
       "snack": "Camilan"
     },
-    "mealEmpty": "Belum ada catatan.",
-    "entryCount": "{count} entri",
-    "entryCountOne": "{count} entri",
     "mealKcal": "{value} kkal",
-    "addToMeal": "Tambah makanan",
-    "entry": {
-      "grams": "{value} g",
-      "serving": "{label} · {grams}",
-      "macros": "P {protein} g · K {carbs} g · L {fat} g",
-      "edit": "Ubah entri",
-      "delete": "Hapus entri"
+    "breakdown": {
+      "title": "Kalori per waktu makan",
+      "subtitle": "Dibandingkan dengan target harian"
     },
-    "dialog": {
-      "addTitle": "Tambah makanan ke {meal}",
-      "editTitle": "Ubah entri makanan",
-      "subtitle": "Cari di database, lalu pilih porsi dalam gram atau satuan rumah tangga.",
-      "editSubtitle": "Ubah porsi, satuan, atau waktu makan.",
-      "save": "Simpan entri",
-      "chooseFood": "Pilih makanan dulu.",
-      "search": "Cari makanan",
-      "searching": "Mencari makanan…",
-      "noResults": "Makanan tidak ditemukan. Coba nama lain dalam bahasa Indonesia atau Inggris.",
-      "resultMacros": "{kcal} kkal per 100 g · P {protein} g · K {carbs} g · L {fat} g",
-      "change": "Ganti",
-      "deletedFood": "Makanan ini sudah dihapus dari database. Salinan entri tetap disimpan.",
-      "quantity": "Porsi (g)",
-      "invalidQuantity": "Masukkan porsi antara 0,1 dan 5000 g.",
-      "quantityHint": "Boleh pakai koma atau titik, misalnya 62,5.",
+    "log": {
+      "title": "Catat makan",
+      "editTitle": "Ubah makanan",
+      "meal": "Waktu makan",
+      "menu": "Menu",
+      "menuPlaceholder": "Pilih makanan",
+      "changeFood": "Ganti makanan",
+      "portion": "Porsi (g)",
       "quickPick": "Satuan rumah tangga",
       "servingPick": "{label} ({grams} g)",
       "servingFallback": "1 porsi",
-      "previewKcal": "≈ {value} kkal",
-      "previewMacros": "P {protein} g · K {carbs} g · L {fat} g",
-      "meal": "Waktu makan"
+      "chooseFood": "Pilih makanan dulu.",
+      "invalidQuantity": "Masukkan porsi antara 0,1 dan 5000 g.",
+      "quantityHint": "Boleh pakai koma atau titik, misalnya 62,5.",
+      "deletedFood": "Makanan ini sudah dihapus dari database. Salinan entri tetap dipakai.",
+      "estimateLabel": "Estimasi · belum masuk total",
+      "estimateEmpty": "Pilih makanan dan isi porsi untuk melihat estimasi.",
+      "estimateKcal": "{value} kkal",
+      "estimateMacros": "Protein {protein} g · Karbo {carbs} g · Lemak {fat} g",
+      "save": "Simpan makanan",
+      "saving": "Menyimpan…",
+      "saveChanges": "Simpan perubahan",
+      "cancel": "Batal",
+      "saved": "Makanan tersimpan.",
+      "savedChanges": "Perubahan makanan tersimpan.",
+      "hint": "Total harian diperbarui setelah disimpan."
+    },
+    "picker": {
+      "title": "Pilih makanan",
+      "subtitle": "Cari nama makanan dalam bahasa Indonesia atau Inggris.",
+      "searchLabel": "Cari makanan",
+      "searching": "Mencari makanan…",
+      "noResults": "Makanan tidak ditemukan. Coba nama lain.",
+      "resultMacros": "{kcal} kkal per 100 g · P {protein} g · K {carbs} g · L {fat} g",
+      "manage": "Database makanan"
+    },
+    "logged": {
+      "title": "Tercatat hari ini",
+      "empty": "Belum ada catatan. Simpan makanan pertamamu di atas.",
+      "count": "{count} entri"
+    },
+    "entry": {
+      "edit": "Ubah entri",
+      "delete": "Hapus entri"
     },
     "delete": {
       "title": "Hapus entri ini?",
