@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "GymApp",
     "continue": "Lanjutkan",
     "back": "Kembali",
     "save": "Simpan",

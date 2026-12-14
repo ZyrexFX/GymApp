@@ -38,6 +38,17 @@ export function formatLongDate(value: Date, locale: Locale): string {
   });
 }
 
+/** Jam lokal 24 jam, mis. "07.15" di ID dan "07:15" di EN. */
+export function formatTime(value: Date | string, locale: Locale): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(date);
+}
+
 /** Tanggal lokal (YYYY-MM-DD) di zona waktu pengguna, bukan UTC. */
 export function toLocalDateString(value: Date, timeZone: string): string {
   try {

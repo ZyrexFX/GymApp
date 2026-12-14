@@ -48,3 +48,8 @@ supabase/.branches/
 # tooling
 coverage/
 .wrangler/
+
+# design references (mockup screenshots, not part of the app)
+mockup/
+mockups/
+Mockup Figma/

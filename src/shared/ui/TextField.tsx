@@ -4,6 +4,7 @@ import {
   type ComponentRef,
   type ReactNode,
 } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import {
   Pressable,
   StyleSheet,
@@ -13,7 +14,6 @@ import {
   type TextInputProps,
   type ViewStyle,
 } from 'react-native';
-import { AlertCircle, Eye, EyeOff } from 'lucide-react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, radii, type } from '@/shared/theme/tokens';
@@ -109,9 +109,9 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             ]}
           >
             {visible ? (
-              <EyeOff size={19} color={colors.textMuted} strokeWidth={2} />
+              <Icon name="eye-off" size={19} color={colors.textMuted} strokeWidth={2} />
             ) : (
-              <Eye size={19} color={colors.textMuted} strokeWidth={2} />
+              <Icon name="eye" size={19} color={colors.textMuted} strokeWidth={2} />
             )}
           </Pressable>
         ) : null}
@@ -119,7 +119,7 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
 
       {error ? (
         <View style={styles.messageRow} accessibilityLiveRegion="polite">
-          <AlertCircle size={14} color={colors.dangerSoft} strokeWidth={2} />
+          <Icon name="alert-circle" size={14} color={colors.dangerSoft} strokeWidth={2} />
           <AppText variant="tiny" style={styles.errorText}>
             {error}
           </AppText>

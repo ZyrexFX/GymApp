@@ -3,10 +3,11 @@ import {
   StyleSheet,
   useWindowDimensions,
   View,
+  type ScrollViewInstance,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import { layout, spacing } from '@/shared/theme/tokens';
 
@@ -23,10 +24,12 @@ export function Screen({
   children,
   scroll = true,
   contentStyle,
+  scrollRef,
 }: {
   children: ReactNode;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  scrollRef?: Ref<ScrollViewInstance>;
 }) {
   const { gutter } = useResponsive();
 
@@ -51,6 +54,7 @@ export function Screen({
 
   return (
     <ScrollView
+      ref={scrollRef}
       style={styles.fill}
       contentContainerStyle={styles.scrollContent}
       keyboardShouldPersistTaps="handled"

@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { AlertCircle, Check } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState, type ReactNode } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
@@ -43,7 +43,7 @@ export function ChoiceGroup({
       </View>
       {error ? (
         <View style={styles.messageRow} accessibilityLiveRegion="polite">
-          <AlertCircle size={14} color={colors.dangerSoft} strokeWidth={2} />
+          <Icon name="alert-circle" size={14} color={colors.dangerSoft} strokeWidth={2} />
           <AppText variant="tiny" style={styles.errorText}>
             {error}
           </AppText>
@@ -94,7 +94,7 @@ function ChoiceRow({
         ) : null}
       </View>
       <View style={[styles.radio, selected && styles.radioSelected]}>
-        {selected ? <Check size={13} color={colors.onPrimary} strokeWidth={3} /> : null}
+        {selected ? <Icon name="check" size={13} color={colors.onPrimary} strokeWidth={3} /> : null}
       </View>
     </Pressable>
   );

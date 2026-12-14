@@ -1,15 +1,36 @@
 {
-  "eyebrow": "Dev B · Rank",
   "title": "Rank kekuatan",
-  "description": "Tier dihitung dari e1RM squat, bench, dan deadlift dibanding berat badan.",
-  "status": "Fondasi siap",
-  "statusBody": "Ambang tier dan event latihan contoh sudah tersedia. Mesin rank menyusul.",
-  "branch": "feat/b-rank-engine",
-  "planned": [
-    "Epley e1RM untuk 1–10 repetisi",
-    "Rank aktif dari rasio terbaik 180 hari",
-    "Konfirmasi lonjakan e1RM di atas 20%"
-  ],
-  "exampleTitle": "Contoh dari PRD",
-  "example": "Pria 70 kg, bench 60 kg × 5 repetisi menjadi e1RM 70 kg dan rasio 1,00: Gold."
+  "description": "Tier dihitung server dari e1RM squat, bench, dan deadlift dibanding berat badan saat set dicatat.",
+  "refresh": "Muat ulang",
+  "loadError": "Rank belum bisa dimuat. Periksa koneksi lalu coba lagi.",
+  "noDataTitle": "Belum ada data rank",
+  "noDataBody": "Catat set squat, bench, atau deadlift dalam 180 hari terakhir. Berat badan harus tercatat maksimal 30 hari sebelum sesi.",
+  "goTraining": "Buka latihan",
+  "activeLabel": "Rank aktif",
+  "windowNote": "Rank aktif memakai rasio terbaik {days} hari terakhir.",
+  "allTimeLabel": "Rekor sepanjang waktu",
+  "ratioLabel": "Rasio",
+  "e1rmLabel": "e1RM",
+  "setLine": "{weight} x {reps} repetisi",
+  "achievedLabel": "Dicapai {date}",
+  "nextTier": "{gap} lagi ke {tier}",
+  "topTier": "Sudah di tier tertinggi.",
+  "noActive": "Belum ada rekor aktif",
+  "noActiveBody": "Belum ada set dalam 180 hari terakhir dengan berat badan yang valid.",
+  "noAllTime": "Belum ada rekor sepanjang waktu.",
+  "pendingTitle": "Perlu konfirmasi",
+  "pendingBody": "e1RM {e1rm} pada {date} naik lebih dari 20% dari rekor sebelumnya. Konfirmasi agar masuk rank.",
+  "confirm": "Konfirmasi rekor",
+  "confirming": "Mengonfirmasi",
+  "confirmError": "Konfirmasi gagal. Coba lagi.",
+  "policyMissingTitle": "Gender belum diisi",
+  "policyMissingBody": "Rank hanya memakai ambang pria dan wanita dari PRD, jadi tier masih Unranked. Rasio dan e1RM tetap dihitung.",
+  "policyUnsupportedTitle": "Ambang untuk gender ini belum tersedia",
+  "policyUnsupportedBody": "Rank tidak memakai ambang pria atau wanita secara diam-diam. Tier tetap Unranked sampai ambang resmi tersedia. Rasio dan e1RM tetap dihitung.",
+  "updatedLabel": "Diperbarui {date}",
+  "lifts": {
+    "squat": "Squat",
+    "bench": "Bench press",
+    "deadlift": "Deadlift"
+  }
 }

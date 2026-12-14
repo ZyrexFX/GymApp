@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
-import { ArrowLeft } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -26,7 +26,7 @@ export default function TermsScreen() {
               label={t('legal.back')}
               variant="ghost"
               size="sm"
-              icon={<ArrowLeft size={17} color={colors.textMuted} strokeWidth={2} />}
+              icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
               onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
             />
             <LanguageToggle />
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   },
   indexText: {
     color: colors.primary,
-    fontFamily: 'BarlowCondensed_700Bold',
+    fontFamily: fonts.displayBold,
     fontSize: 14,
   },
   text: {

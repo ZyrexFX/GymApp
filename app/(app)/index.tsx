@@ -1,22 +1,10 @@
 import { useRouter } from 'expo-router';
-import {
-  CheckCircle2,
-  ChevronRight,
-  Circle,
-  Dumbbell,
-  Flame,
-  Scale,
-  Settings,
-  Sparkles,
-  Store,
-  Trophy,
-  UsersRound,
-  Utensils,
-} from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useBodyWeight } from '@/features/training/hooks/useBodyWeight';
+import { useWorkoutSessions } from '@/features/training/hooks/useWorkoutSessions';
 import { WeightPanel } from '@/features/training/components/WeightPanel';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -35,11 +23,13 @@ export default function HomeScreen() {
   const { t, locale } = useI18n();
   const { profile } = useAuth();
   const weight = useBodyWeight();
+  const workouts = useWorkoutSessions();
   const router = useRouter();
   const { isDesktop } = useResponsive();
 
   const name = profile?.display_name ?? profile?.username ?? t('home.greetingFallback');
   const weightLogged = Boolean(weight.latest);
+  const workoutLogged = workouts.sessions.length > 0;
   const profileComplete = Boolean(
     profile?.gender &&
       profile?.birth_date &&
@@ -69,7 +59,7 @@ export default function HomeScreen() {
         <StatTile
           label={t('home.level.label')}
           value="1"
-          icon={<Sparkles size={16} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="star" size={16} color={colors.primary} strokeWidth={2} />}
           hint={t('home.level.hint')}
           accent
         />
@@ -77,13 +67,13 @@ export default function HomeScreen() {
           label={t('home.streak.label')}
           value="0"
           unit={t('home.streak.unit')}
-          icon={<Flame size={16} color={colors.primarySoft} strokeWidth={2} />}
+          icon={<Icon name="flame" size={16} color={colors.primarySoft} strokeWidth={2} />}
           hint={t('home.streak.hint')}
         />
         <StatTile
           label={t('home.rank.label')}
           value={t('home.rank.value')}
-          icon={<Trophy size={16} color={colors.accent} strokeWidth={2} />}
+          icon={<Icon name="trophy" size={16} color={colors.accent} strokeWidth={2} />}
           hint={t('home.rank.hint')}
         />
       </View>
@@ -104,7 +94,12 @@ export default function HomeScreen() {
                 label={profileComplete ? t('home.start.profileDone') : t('home.start.profile')}
                 onPress={() => router.push('/profile')}
               />
-              <StartStep done={false} label={t('home.start.workout')} hint={t('home.start.workoutSoon')} />
+              <StartStep
+                done={workoutLogged}
+                label={workoutLogged ? t('home.start.workoutDone') : t('home.start.workout')}
+                hint={workoutLogged ? undefined : t('home.start.workoutHint')}
+                onPress={() => router.push('/training')}
+              />
             </View>
           </Card>
 
@@ -115,37 +110,37 @@ export default function HomeScreen() {
             <View style={styles.quickGrid}>
               <QuickLink
                 href="/training"
-                icon={<Dumbbell size={18} color={colors.primary} strokeWidth={2} />}
+                icon={<Icon name="train" size={18} color={colors.primary} strokeWidth={2} />}
                 title={t('home.quick.training')}
                 description={t('home.quick.trainingDesc')}
               />
               <QuickLink
                 href="/nutrition"
-                icon={<Utensils size={18} color={colors.accent} strokeWidth={2} />}
+                icon={<Icon name="food" size={18} color={colors.accent} strokeWidth={2} />}
                 title={t('home.quick.nutrition')}
                 description={t('home.quick.nutritionDesc')}
               />
               <QuickLink
                 href="/rank"
-                icon={<Trophy size={18} color={colors.primarySoft} strokeWidth={2} />}
+                icon={<Icon name="trophy" size={18} color={colors.primarySoft} strokeWidth={2} />}
                 title={t('home.quick.rank')}
                 description={t('home.quick.rankDesc')}
               />
               <QuickLink
                 href="/store"
-                icon={<Store size={18} color={colors.warning} strokeWidth={2} />}
+                icon={<Icon name="store" size={18} color={colors.warning} strokeWidth={2} />}
                 title={t('home.quick.store')}
                 description={t('home.quick.storeDesc')}
               />
               <QuickLink
                 href="/social"
-                icon={<UsersRound size={18} color={colors.accentSoft} strokeWidth={2} />}
+                icon={<Icon name="users" size={18} color={colors.accentSoft} strokeWidth={2} />}
                 title={t('home.quick.friends')}
                 description={t('home.quick.friendsDesc')}
               />
               <QuickLink
                 href="/settings"
-                icon={<Settings size={18} color={colors.textMuted} strokeWidth={2} />}
+                icon={<Icon name="settings" size={18} color={colors.textMuted} strokeWidth={2} />}
                 title={t('home.quick.settings')}
                 description={t('home.quick.settingsDesc')}
               />
@@ -160,7 +155,7 @@ export default function HomeScreen() {
               {t('home.phase.body')}
             </AppText>
             <View style={styles.phaseIcon}>
-              <Scale size={22} color={colors.primary} strokeWidth={2} />
+              <Icon name="weight" size={22} color={colors.primary} strokeWidth={2} />
             </View>
           </Card>
         </View>
@@ -183,9 +178,9 @@ function StartStep({
   const content = (
     <View style={styles.stepRow}>
       {done ? (
-        <CheckCircle2 size={20} color={colors.accent} strokeWidth={2} />
+        <Icon name="check-circle" size={20} color={colors.accent} strokeWidth={2} />
       ) : (
-        <Circle size={20} color={colors.textDim} strokeWidth={2} />
+        <Icon name="circle" size={20} color={colors.textDim} strokeWidth={2} />
       )}
       <View style={styles.stepText}>
         <AppText variant="smallStrong" style={done ? styles.stepDone : undefined}>
@@ -194,7 +189,7 @@ function StartStep({
         {hint ? <AppText variant="tiny">{hint}</AppText> : null}
       </View>
       {onPress ? (
-        <ChevronRight size={16} color={colors.textDim} strokeWidth={2} />
+        <Icon name="arrow-right" size={16} color={colors.textDim} strokeWidth={2} />
       ) : null}
     </View>
   );
@@ -241,7 +236,7 @@ function QuickLink({
           <AppText variant="smallStrong">{title}</AppText>
           <AppText variant="tiny">{description}</AppText>
         </View>
-        <ChevronRight size={16} color={colors.textDim} strokeWidth={2} />
+        <Icon name="arrow-right" size={16} color={colors.textDim} strokeWidth={2} />
       </Card>
     </Pressable>
   );

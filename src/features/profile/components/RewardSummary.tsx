@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { Coins, Flame, Zap } from 'lucide-react-native';
 
+import { Icon } from '@/shared/ui/Icon';
 import type { RewardSummaryData } from '@/contracts';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
@@ -33,24 +33,24 @@ export function RewardSummary({ data = stub }: { data?: RewardSummaryData }) {
           <Badge
             label={`EXP ×${data.active_exp_boost_multiplier}`}
             tone="primary"
-            icon={<Zap size={11} color={colors.primarySoft} strokeWidth={2.4} />}
+            icon={<Icon name="zap" size={11} color={colors.primarySoft} strokeWidth={2.4} />}
           />
         ) : null}
       </View>
 
       <View style={styles.metrics}>
         <Metric
-          icon={<Zap size={16} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="zap" size={16} color={colors.primary} strokeWidth={2} />}
           label={t('units.exp')}
           value={formatNumber(data.exp_total, locale)}
         />
         <Metric
-          icon={<Coins size={16} color={colors.accent} strokeWidth={2} />}
+          icon={<Icon name="coins" size={16} color={colors.accent} strokeWidth={2} />}
           label={t('units.protein')}
           value={formatNumber(data.protein_balance, locale)}
         />
         <Metric
-          icon={<Flame size={16} color={colors.primarySoft} strokeWidth={2} />}
+          icon={<Icon name="flame" size={16} color={colors.primarySoft} strokeWidth={2} />}
           label={t('units.streak')}
           value={`${data.streak_days} ${t('units.days')}`}
         />
