@@ -1,7 +1,7 @@
 {
-  "eyebrow": "Dev B · Profil",
+  "eyebrow": "Identitas atlet",
   "title": "Profil",
-  "description": "Kartu profil, foto, dekorasi, dan showcase achievement.",
+  "description": "Dekorasi mengubah tampilanmu, bukan Rank-mu.",
   "status": "Fondasi siap",
   "statusBody": "View public_profile_cards dan komponen kartu sudah tersedia sebagai stub.",
   "branch": "feat/b-profile",
@@ -10,6 +10,86 @@
     "Title, frame, banner, dan maksimal 3 stiker",
     "Showcase 6 achievement"
   ],
+  "hero": {
+    "changePhoto": "Ganti foto profil",
+    "level": "Level {level}",
+    "levelExp": "Level {level} · {into} / {target} EXP",
+    "streak": "{days} hari",
+    "private": "Privat",
+    "sticker": "Stiker {index}"
+  },
+  "decorations": {
+    "title": "Dekorasi profil",
+    "owned": "{count} dimiliki",
+    "all": "Semua dekorasi",
+    "empty": "Belum ada dekorasi.",
+    "emptyBody": "Kunjungi Store untuk membuka frame, banner, dan lainnya.",
+    "openStore": "Buka Store",
+    "notEquipped": "Belum dipasang",
+    "equipped": "Terpasang",
+    "equip": "Pasang",
+    "change": "Ganti",
+    "loading": "Memuat dekorasi…",
+    "error": "Gagal memuat dekorasi."
+  },
+  "slots": {
+    "title": "Title",
+    "frame": "Frame",
+    "banner": "Banner",
+    "name_color": "Warna nama",
+    "background": "Latar",
+    "sticker_1": "Stiker 1",
+    "sticker_2": "Stiker 2",
+    "sticker_3": "Stiker 3",
+    "achievement": "Slot showcase {slot}"
+  },
+  "items": {
+    "rarity": { "common": "Umum", "rare": "Langka", "epic": "Epik" },
+    "kind": {
+      "frame": "frame",
+      "banner": "banner",
+      "name_color": "warna nama",
+      "background": "latar",
+      "sticker": "stiker"
+    },
+    "label": "{kind} {rarity}",
+    "skillFrame": "Frame {title}",
+    "empty": "Kamu belum punya {kind}."
+  },
+  "showcase": {
+    "title": "Showcase",
+    "count": "{count} / 6",
+    "empty": "Tambah pencapaian",
+    "loading": "Memuat pencapaian…",
+    "none": "Dapatkan pencapaian untuk mengisi showcase.",
+    "earned": "Diraih",
+    "notEarned": "Belum diraih",
+    "inSlot": "Di slot {slot}"
+  },
+  "streak": {
+    "title": "Bonus protein dari streak",
+    "body": "7 hari +50 · 30 hari +200 · 100 hari +500"
+  },
+  "shortcuts": {
+    "skillTree": "Skill tree",
+    "settings": "Pengaturan"
+  },
+  "picker": {
+    "choose": "Pilih {slot}",
+    "back": "Semua dekorasi",
+    "saving": "Menyimpan…",
+    "failed": "Perubahan gagal disimpan. Coba lagi.",
+    "removeCurrent": "Lepas {slot} saat ini"
+  },
+  "feedback": {
+    "saved": "Profil diperbarui.",
+    "photoSaved": "Foto profil diperbarui.",
+    "photoFailed": "Perubahan gagal. Coba lagi. Foto harus JPG, PNG, atau WebP maksimal 5 MB."
+  },
+  "errors": {
+    "card": "Gagal memuat kartu profil.",
+    "items": "Gagal memuat dekorasi."
+  },
   "card": {
     "level": "Level {level}",
     "streak": "Streak {days} hari",
