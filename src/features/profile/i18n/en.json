@@ -1,7 +1,7 @@
 {
-  "eyebrow": "Athlete ID",
+  "eyebrow": "Dev B · Profile",
   "title": "Profile",
-  "description": "Decorations change your look, not your Rank.",
+  "description": "Profile card, photo, decorations, and achievement showcase.",
   "status": "Foundation ready",
   "statusBody": "The public_profile_cards view and card components exist as stubs.",
   "branch": "feat/b-profile",
@@ -10,87 +10,6 @@
     "Title, frame, banner, and up to 3 stickers",
     "Showcase of 6 achievements"
   ],
-  "hero": {
-    "changePhoto": "Change profile photo",
-    "level": "Level {level}",
-    "levelExp": "Level {level} · {into} / {target} EXP",
-    "streak": "{days} days",
-    "private": "Private",
-    "sticker": "Sticker {index}"
-  },
-  "decorations": {
-    "title": "Profile decorations",
-    "owned": "{count} owned",
-    "all": "All decorations",
-    "empty": "No decorations yet.",
-    "emptyBody": "Visit the Store to unlock frames, banners, and more.",
-    "openStore": "Open Store",
-    "notEquipped": "Not equipped",
-    "equipped": "Equipped",
-    "equip": "Equip",
-    "change": "Change",
-    "loading": "Loading decorations…",
-    "error": "Could not load decorations."
-  },
-  "slots": {
-    "title": "Title",
-    "frame": "Frame",
-    "banner": "Banner",
-    "name_color": "Name color",
-    "background": "Background",
-    "sticker_1": "Sticker 1",
-    "sticker_2": "Sticker 2",
-    "sticker_3": "Sticker 3",
-    "achievement": "Showcase slot {slot}"
-  },
-  "items": {
-    "rarity": { "common": "Common", "rare": "Rare", "epic": "Epic" },
-    "kind": {
-      "title": "title",
-      "frame": "frame",
-      "banner": "banner",
-      "name_color": "name color",
-      "background": "background",
-      "sticker": "sticker"
-    },
-    "label": "{rarity} {kind}",
-    "skillFrame": "{title} frame",
-    "empty": "You do not own any {kind} yet."
-  },
-  "showcase": {
-    "title": "Showcase",
-    "count": "{count} / 6",
-    "empty": "Add achievement",
-    "loading": "Loading achievements…",
-    "none": "Earn achievements to fill your showcase.",
-    "earned": "Earned",
-    "notEarned": "Not earned",
-    "inSlot": "In slot {slot}"
-  },
-  "streak": {
-    "title": "Streak protein bonuses",
-    "milestone": "{days} days +{amount}"
-  },
-  "shortcuts": {
-    "skillTree": "Skill tree",
-    "settings": "Settings"
-  },
-  "picker": {
-    "choose": "Choose {slot}",
-    "back": "All decorations",
-    "saving": "Saving…",
-    "failed": "Could not save that change. Try again.",
-    "removeCurrent": "Remove current {slot}"
-  },
-  "feedback": {
-    "saved": "Profile updated.",
-    "photoSaved": "Profile photo updated.",
-    "photoFailed": "Could not complete the request. Try again. Photos must be JPG, PNG, or WebP up to 5 MB."
-  },
-  "errors": {
-    "card": "Could not load your profile card.",
-    "items": "Could not load your decorations."
-  },
   "card": {
     "level": "Level {level}",
     "streak": "{days}-day streak",

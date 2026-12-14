@@ -5,7 +5,14 @@
  */
 
 export type RankTier =
-  'Unranked' | 'Iron' | 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Diamond' | 'Elite';
+  | 'Unranked'
+  | 'Iron'
+  | 'Bronze'
+  | 'Silver'
+  | 'Gold'
+  | 'Platinum'
+  | 'Diamond'
+  | 'Elite';
 
 export type PublicProfileCard = {
   user_id: string;
@@ -19,7 +26,6 @@ export type PublicProfileCard = {
   bench_tier: string | null;
   deadlift_tier: string | null;
   streak: number | null;
-  cosmetics?: unknown;
 };
 
 /** Ringkasan reward untuk layar Dev A; angka berasal dari ledger Dev B. */

@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Icon } from '@/shared/ui/Icon';
+import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
@@ -12,25 +12,25 @@ const palettes: Record<Tone, { bg: string; border: string; fg: string; icon: Rea
     bg: colors.surfaceSunken,
     border: colors.border,
     fg: colors.textMuted,
-    icon: <Icon name="info" size={18} color={colors.textMuted} strokeWidth={2} />,
+    icon: <Info size={18} color={colors.textMuted} strokeWidth={2} />,
   },
   warning: {
-    bg: colors.warningSurface,
-    border: 'rgba(255, 209, 135, 0.34)',
+    bg: '#3A3220',
+    border: 'rgba(251, 191, 36, 0.4)',
     fg: colors.warning,
-    icon: <Icon name="warning" size={18} color={colors.warning} strokeWidth={2} />,
+    icon: <AlertTriangle size={18} color={colors.warning} strokeWidth={2} />,
   },
   danger: {
-    bg: colors.dangerSurface,
-    border: 'rgba(248, 113, 113, 0.34)',
+    bg: '#3A2024',
+    border: 'rgba(239, 68, 68, 0.4)',
     fg: colors.dangerSoft,
-    icon: <Icon name="x-circle" size={18} color={colors.dangerSoft} strokeWidth={2} />,
+    icon: <XCircle size={18} color={colors.dangerSoft} strokeWidth={2} />,
   },
   success: {
-    bg: colors.limeSurface,
-    border: 'rgba(216, 251, 103, 0.28)',
-    fg: colors.primary,
-    icon: <Icon name="check-circle" size={18} color={colors.primary} strokeWidth={2} />,
+    bg: '#173325',
+    border: 'rgba(34, 197, 94, 0.4)',
+    fg: colors.accentSoft,
+    icon: <CheckCircle2 size={18} color={colors.accentSoft} strokeWidth={2} />,
   },
 };
 

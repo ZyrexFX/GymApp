@@ -1,20 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radii } from '@/shared/theme/tokens';
+import { colors, radii } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
 
 type Tone = 'neutral' | 'primary' | 'accent' | 'danger' | 'warning';
 
 const tones: Record<Tone, { fg: string; bg: string; border: string }> = {
   neutral: { fg: colors.textMuted, bg: colors.surfaceSunken, border: colors.border },
-  primary: {
-    fg: colors.primary,
-    bg: colors.limeSurface,
-    border: 'rgba(216, 251, 103, 0.28)',
-  },
-  accent: { fg: colors.accentSoft, bg: '#1D2E1B', border: 'rgba(155, 224, 126, 0.32)' },
-  danger: { fg: colors.dangerSoft, bg: colors.dangerSurface, border: 'rgba(248, 113, 113, 0.34)' },
-  warning: { fg: colors.warning, bg: colors.warningSurface, border: 'rgba(255, 209, 135, 0.34)' },
+  primary: { fg: colors.primarySoft, bg: '#3A2C22', border: 'rgba(249, 115, 22, 0.4)' },
+  accent: { fg: colors.accentSoft, bg: '#173325', border: 'rgba(34, 197, 94, 0.4)' },
+  danger: { fg: colors.dangerSoft, bg: '#3A2024', border: 'rgba(239, 68, 68, 0.4)' },
+  warning: { fg: colors.warning, bg: '#3A3220', border: 'rgba(251, 191, 36, 0.4)' },
 };
 
 export function Badge({
@@ -58,9 +54,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   label: {
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.6,
-    fontFamily: fonts.bodySemiBold,
+    fontSize: 11,
+    lineHeight: 15,
+    letterSpacing: 0.9,
+    fontFamily: 'Barlow_600SemiBold',
   },
 });

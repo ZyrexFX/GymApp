@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Icon } from '@/shared/ui/Icon';
 import { useRouter } from 'expo-router';
+import { ArrowLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -70,7 +70,7 @@ export function AuthScaffold({
                   accessibilityLabel={t('common.back')}
                   style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
                 >
-                  <Icon name="arrow-left" size={20} color={colors.textMuted} strokeWidth={2} />
+                  <ArrowLeft size={20} color={colors.textMuted} strokeWidth={2} />
                   <AppText variant="smallStrong">{t('common.back')}</AppText>
                 </Pressable>
               ) : !isDesktop ? (

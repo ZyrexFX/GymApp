@@ -12,7 +12,6 @@ export function SegmentedControl<T extends string>({
   label,
   size = 'md',
   fullWidth = false,
-  testID,
 }: {
   options: { value: T; label: string }[];
   value: T;
@@ -20,7 +19,6 @@ export function SegmentedControl<T extends string>({
   label?: string;
   size?: 'sm' | 'md';
   fullWidth?: boolean;
-  testID?: string;
 }) {
   return (
     <View
@@ -35,7 +33,6 @@ export function SegmentedControl<T extends string>({
           selected={value === option.value}
           onPress={() => onChange(option.value)}
           size={size}
-          testID={testID ? `${testID}-${option.value}` : undefined}
         />
       ))}
     </View>
@@ -47,19 +44,16 @@ function Segment({
   selected,
   onPress,
   size,
-  testID,
 }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   size: 'sm' | 'md';
-  testID?: string;
 }) {
   const [focused, setFocused] = useState(false);
 
   return (
     <Pressable
-      testID={testID}
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ checked: selected }}

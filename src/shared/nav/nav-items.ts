@@ -1,4 +1,15 @@
-import type { IconName } from '@/shared/ui/Icon';
+import {
+  Dumbbell,
+  Gamepad2,
+  House,
+  Settings,
+  Store,
+  Trophy,
+  UserRound,
+  UsersRound,
+  Utensils,
+  type LucideIcon,
+} from 'lucide-react-native';
 
 export type NavKey =
   | 'home'
@@ -14,24 +25,24 @@ export type NavKey =
 export type NavItem = {
   key: NavKey;
   href: string;
-  icon: IconName;
+  icon: LucideIcon;
   group: 'main' | 'play' | 'you';
 };
 
 export const navItems: NavItem[] = [
-  { key: 'home', href: '/', icon: 'home', group: 'main' },
-  { key: 'training', href: '/training', icon: 'train', group: 'main' },
-  { key: 'nutrition', href: '/nutrition', icon: 'food', group: 'main' },
-  { key: 'social', href: '/social', icon: 'users', group: 'main' },
-  { key: 'rank', href: '/rank', icon: 'rank', group: 'play' },
-  { key: 'game', href: '/game', icon: 'gamepad', group: 'play' },
-  { key: 'store', href: '/store', icon: 'store', group: 'play' },
-  { key: 'profile', href: '/profile', icon: 'profile', group: 'you' },
-  { key: 'settings', href: '/settings', icon: 'settings', group: 'you' },
+  { key: 'home', href: '/', icon: House, group: 'main' },
+  { key: 'training', href: '/training', icon: Dumbbell, group: 'main' },
+  { key: 'nutrition', href: '/nutrition', icon: Utensils, group: 'main' },
+  { key: 'social', href: '/social', icon: UsersRound, group: 'main' },
+  { key: 'rank', href: '/rank', icon: Trophy, group: 'play' },
+  { key: 'game', href: '/game', icon: Gamepad2, group: 'play' },
+  { key: 'store', href: '/store', icon: Store, group: 'play' },
+  { key: 'profile', href: '/profile', icon: UserRound, group: 'you' },
+  { key: 'settings', href: '/settings', icon: Settings, group: 'you' },
 ];
 
 export const bottomNavItems: NavItem[] = navItems.filter((item) =>
-  ['home', 'training', 'rank', 'store', 'profile'].includes(item.key),
+  ['home', 'training', 'nutrition', 'social', 'game'].includes(item.key),
 );
 
 export const navGroups: { key: NavItem['group']; labelKey: string }[] = [
@@ -42,8 +53,5 @@ export const navGroups: { key: NavItem['group']; labelKey: string }[] = [
 
 export function isNavActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
-  if (href === '/training') {
-    return pathname === '/training' || pathname.startsWith('/workout');
-  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

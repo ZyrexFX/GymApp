@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Icon } from '@/shared/ui/Icon';
+import { ArrowLeft, ShieldCheck } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -34,7 +34,7 @@ export default function PrivacyScreen() {
               label={t('legal.back')}
               variant="ghost"
               size="sm"
-              icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
+              icon={<ArrowLeft size={17} color={colors.textMuted} strokeWidth={2} />}
               onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
             />
             <LanguageToggle />
@@ -54,7 +54,7 @@ export default function PrivacyScreen() {
               {sections.map((section) => (
                 <View key={section.title} style={styles.section}>
                   <View style={styles.sectionTitleRow}>
-                    <Icon name="shield-check" size={16} color={colors.accent} strokeWidth={2} />
+                    <ShieldCheck size={16} color={colors.accent} strokeWidth={2} />
                     <AppText variant="smallStrong">{section.title}</AppText>
                   </View>
                   <AppText variant="small" style={styles.sectionBody}>

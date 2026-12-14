@@ -1,9 +1,7 @@
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Icon } from '@/shared/ui/Icon';
-import { useCallback } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { UserRoundX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
-import { ProfilePosts } from '@/features/feed/components/ProfilePosts';
 import { FriendActions } from '@/features/profile/components/FriendActions';
 import { ProfileCard } from '@/features/profile/components/ProfileCard';
 import { usePublicProfileCard } from '@/features/profile/hooks/usePublicProfileCard';
@@ -25,20 +23,15 @@ export default function PublicProfileScreen() {
   const { profile } = useAuth();
   const router = useRouter();
   const { isDesktop } = useResponsive();
-  const { card, avatarUrl, loading, error, refresh } = usePublicProfileCard(userId);
-  useFocusEffect(
-    useCallback(() => {
-      void refresh();
-    }, [refresh]),
-  );
+  const { card, avatarUrl, loading, error } = usePublicProfileCard(userId);
   const isSelf = Boolean(profile?.id && profile.id === userId);
 
   return (
     <Screen>
       <PageHeader
         eyebrow={t('profile.public.eyebrow')}
-        title={(!loading && (card?.display_name ?? card?.username)) || t('profile.public.eyebrow')}
-        subtitle={!loading && card ? `@${card.username}` : undefined}
+        title={card?.display_name ?? card?.username ?? t('profile.public.eyebrow')}
+        subtitle={card ? `@${card.username}` : undefined}
         action={
           <Button
             label={t('profile.public.back')}
@@ -59,7 +52,7 @@ export default function PublicProfileScreen() {
         <InlineNotice tone="danger" body={t('errors.generic')} />
       ) : !card ? (
         <EmptyState
-          icon={<Icon name="user-x" size={26} color={colors.textMuted} strokeWidth={2} />}
+          icon={<UserRoundX size={26} color={colors.textMuted} strokeWidth={2} />}
           title={t('profile.public.notFoundTitle')}
           body={t('profile.public.notFoundBody')}
           actionLabel={t('notFound.action')}
@@ -69,7 +62,6 @@ export default function PublicProfileScreen() {
         <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
           <View style={styles.main}>
             <ProfileCard card={card} avatarUrl={avatarUrl} />
-            <ProfilePosts userId={card.user_id} isSelf={isSelf} />
           </View>
           <View style={[styles.side, isDesktop && styles.sideDesktop]}>
             {isSelf ? (
@@ -101,7 +93,6 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     maxWidth: 560,
-    gap: spacing.lg,
   },
   side: {
     width: '100%',
