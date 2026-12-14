@@ -1,9 +1,11 @@
 import { usePathname, useRouter } from 'expo-router';
+import { Flame, Settings as SettingsIcon } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Text,
   useWindowDimensions,
   View,
 } from 'react-native';
@@ -11,7 +13,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatLongDate } from '@/shared/i18n/format';
 import {
   bottomNavItems,
   isNavActive,
@@ -19,10 +20,10 @@ import {
   navItems,
   type NavItem,
 } from '@/shared/nav/nav-items';
-import { colors, fonts, layout, radii, spacing } from '@/shared/theme/tokens';
+import { colors, layout, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Avatar } from '@/shared/ui/Avatar';
-import { Icon } from '@/shared/ui/Icon';
+import { Badge } from '@/shared/ui/Badge';
 import { Logo } from '@/shared/ui/Logo';
 import { focusRing } from '@/shared/ui/styles';
 
@@ -36,10 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {isDesktop ? (
         <>
           <Sidebar />
-          <View style={styles.content}>
-            <DesktopTopBar />
-            {children}
-          </View>
+          <View style={styles.content}>{children}</View>
         </>
       ) : (
         <>
@@ -66,7 +64,7 @@ function Sidebar() {
         accessibilityLabel={t('nav.home')}
         style={styles.brand}
       >
-        <Logo size={26} wordmarkSize={22} />
+        <Logo size={34} wordmarkSize={26} />
       </Pressable>
 
       <ScrollView
@@ -97,27 +95,31 @@ function Sidebar() {
       </ScrollView>
 
       <View style={[styles.sidebarFooter, { paddingBottom: insets.bottom + spacing.md }]}>
+        <Badge label={t('nav.foundation')} tone="neutral" />
         <View style={styles.userCard}>
           <Avatar
             name={profile?.display_name ?? profile?.username ?? 'GymApp'}
             size={38}
-            ringColor={colors.primary}
+            ringColor={colors.borderStrong}
           />
           <View style={styles.userText}>
             <AppText variant="smallStrong" numberOfLines={1}>
               {profile?.display_name ?? profile?.username ?? t('profile.title')}
             </AppText>
             <AppText variant="tiny" numberOfLines={1}>
-              {profile ? `@${profile.username}` : t('nav.foundation')}
+              {profile ? `@${profile.username}` : ''}
             </AppText>
           </View>
           <Pressable
             onPress={() => router.navigate('/settings')}
             accessibilityRole="link"
             accessibilityLabel={t('nav.settings')}
-            style={({ pressed }) => [styles.iconButton, pressed && styles.pressedBg]}
+            style={({ pressed }) => [
+              styles.iconButton,
+              pressed && styles.pressedBg,
+            ]}
           >
-            <Icon name="settings" size={18} color={colors.textMuted} strokeWidth={2} />
+            <SettingsIcon size={19} color={colors.textMuted} strokeWidth={2} />
           </Pressable>
         </View>
       </View>
@@ -131,6 +133,7 @@ function SidebarItem({ item }: { item: NavItem }) {
   const router = useRouter();
   const [focused, setFocused] = useState(false);
   const active = isNavActive(pathname, item.href);
+  const Icon = item.icon;
 
   return (
     <Pressable
@@ -148,15 +151,15 @@ function SidebarItem({ item }: { item: NavItem }) {
       ]}
     >
       <Icon
-        name={item.icon}
         size={20}
         color={active ? colors.primary : colors.textDim}
-        strokeWidth={active ? 2.2 : 1.8}
+        strokeWidth={active ? 2.4 : 2}
       />
       <AppText
+        variant="smallStrong"
         style={[
           styles.sidebarLabel,
-          active ? styles.sidebarLabelActive : styles.sidebarLabelIdle,
+          active ? { color: colors.text } : { color: colors.textMuted },
         ]}
       >
         {t(`nav.${item.key}`)}
@@ -166,32 +169,11 @@ function SidebarItem({ item }: { item: NavItem }) {
   );
 }
 
-function DesktopTopBar() {
-  const { t, locale } = useI18n();
-  const pathname = usePathname();
-
-  const section =
-    navItems.find((item) => item.href !== '/' && isNavActive(pathname, item.href)) ?? null;
-  const label = section ? t(`nav.${section.key}`) : t('nav.home');
-
-  return (
-    <View style={styles.desktopTopBar}>
-      <AppText variant="small" style={styles.breadcrumb}>
-        <AppText variant="smallStrong">{t('common.appName')}</AppText>
-        <AppText variant="small" tone="dim">
-          {'  /  '}
-        </AppText>
-        <AppText variant="small">{label}</AppText>
-      </AppText>
-      <AppText variant="tiny">{formatLongDate(new Date(), locale)}</AppText>
-    </View>
-  );
-}
-
 function TopBar({ topInset }: { topInset: number }) {
   const { profile } = useAuth();
   const { t } = useI18n();
   const router = useRouter();
+  const { width } = useWindowDimensions();
 
   return (
     <View style={[styles.topBar, { paddingTop: topInset }]}>
@@ -202,17 +184,25 @@ function TopBar({ topInset }: { topInset: number }) {
           accessibilityLabel={t('nav.home')}
           style={styles.brand}
         >
-          <Logo size={24} wordmarkSize={21} />
+          <Logo size={28} wordmarkSize={22} />
         </Pressable>
 
         <View style={styles.topActions}>
+          {width >= 360 ? (
+            <View style={styles.streakChip}>
+              <Flame size={14} color={colors.primary} strokeWidth={2.2} />
+              <AppText variant="tiny" style={styles.streakText}>
+                0
+              </AppText>
+            </View>
+          ) : null}
           <Pressable
             onPress={() => router.navigate('/settings')}
             accessibilityRole="link"
             accessibilityLabel={t('nav.settings')}
             style={({ pressed }) => [styles.iconButton, pressed && styles.pressedBg]}
           >
-            <Icon name="settings" size={20} color={colors.textMuted} strokeWidth={2} />
+            <SettingsIcon size={20} color={colors.textMuted} strokeWidth={2} />
           </Pressable>
           <Pressable
             onPress={() => router.navigate('/profile')}
@@ -246,6 +236,7 @@ function BottomNav({ bottomInset }: { bottomInset: number }) {
       <View style={styles.bottomItems}>
         {bottomNavItems.map((item) => {
           const active = isNavActive(pathname, item.href);
+          const Icon = item.icon;
           return (
             <Pressable
               key={item.key}
@@ -253,23 +244,26 @@ function BottomNav({ bottomInset }: { bottomInset: number }) {
               accessibilityRole="tab"
               accessibilityLabel={t(`nav.${item.key}`)}
               accessibilityState={{ selected: active }}
-              style={({ pressed }) => [styles.bottomItem, pressed && styles.pressedBg]}
+              style={({ pressed }) => [
+                styles.bottomItem,
+                pressed && styles.pressedBg,
+              ]}
             >
+              {active ? <View style={styles.bottomIndicator} /> : null}
               <Icon
-                name={item.icon}
                 size={22}
                 color={active ? colors.primary : colors.textDim}
-                strokeWidth={active ? 2.2 : 1.8}
+                strokeWidth={active ? 2.4 : 2}
               />
-              <AppText
+              <Text
                 style={[
                   styles.bottomLabel,
-                  { color: active ? colors.primary : colors.textDim },
+                  { color: active ? colors.text : colors.textDim },
                 ]}
                 numberOfLines={1}
               >
                 {t(`nav.${item.key}`)}
-              </AppText>
+              </Text>
             </Pressable>
           );
         })}
@@ -293,8 +287,8 @@ const styles = StyleSheet.create({
   sidebar: {
     width: layout.sidebarWidth,
     borderRightWidth: 1,
-    borderRightColor: '#1F2326',
-    backgroundColor: colors.bgGlow,
+    borderRightColor: colors.border,
+    backgroundColor: colors.bgDeep,
     paddingHorizontal: spacing.md,
   },
   brand: {
@@ -315,11 +309,11 @@ const styles = StyleSheet.create({
   },
   groupLabel: {
     paddingHorizontal: 12,
-    fontSize: 10,
+    fontSize: 11,
     letterSpacing: 1.6,
   },
   groupItems: {
-    gap: 4,
+    gap: 2,
   },
   sidebarItem: {
     flexDirection: 'row',
@@ -327,27 +321,17 @@ const styles = StyleSheet.create({
     gap: 12,
     minHeight: 46,
     paddingHorizontal: 12,
-    borderRadius: radii.md,
+    borderRadius: radii.sm,
   },
   sidebarItemActive: {
-    backgroundColor: colors.limeSurface,
+    backgroundColor: colors.surfaceSunken,
   },
   sidebarLabel: {
     flex: 1,
-    fontFamily: fonts.bodyMedium,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  sidebarLabelActive: {
-    color: colors.primary,
-    fontFamily: fonts.bodySemiBold,
-  },
-  sidebarLabelIdle: {
-    color: colors.textMuted,
   },
   activeDot: {
-    width: 5,
-    height: 5,
+    width: 6,
+    height: 6,
     borderRadius: 3,
     backgroundColor: colors.primary,
   },
@@ -358,7 +342,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingTop: spacing.md,
     borderTopWidth: 1,
-    borderTopColor: '#242A2C',
+    borderTopColor: colors.border,
   },
   userCard: {
     flexDirection: 'row',
@@ -377,21 +361,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radii.sm,
   },
-  desktopTopBar: {
-    height: layout.topBarHeight,
-    paddingHorizontal: spacing.xl,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+  topBar: {
+    backgroundColor: colors.bgDeep,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
-  },
-  breadcrumb: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  topBar: {
-    backgroundColor: colors.bg,
   },
   topBarInner: {
     height: layout.topBarHeight,
@@ -405,6 +378,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 2,
   },
+  streakChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    height: 30,
+    borderRadius: radii.pill,
+    backgroundColor: '#3A2C22',
+    borderWidth: 1,
+    borderColor: 'rgba(249, 115, 22, 0.35)',
+    marginRight: 2,
+  },
+  streakText: {
+    color: colors.primarySoft,
+    fontFamily: 'Barlow_600SemiBold',
+  },
   avatarButton: {
     width: 44,
     height: 44,
@@ -413,7 +402,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.pill,
   },
   bottomBar: {
-    backgroundColor: colors.bg,
+    backgroundColor: colors.bgDeep,
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },
@@ -421,20 +410,28 @@ const styles = StyleSheet.create({
     height: layout.mobileNavHeight,
     flexDirection: 'row',
     alignItems: 'stretch',
-    paddingHorizontal: 8,
-    paddingTop: 6,
+    paddingHorizontal: 4,
   },
   bottomItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
+    gap: 3,
     minHeight: 48,
     borderRadius: radii.sm,
+    position: 'relative',
+  },
+  bottomIndicator: {
+    position: 'absolute',
+    top: 0,
+    width: 26,
+    height: 2,
+    borderRadius: 1,
+    backgroundColor: colors.primary,
   },
   bottomLabel: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: 10,
-    lineHeight: 13,
+    fontFamily: 'Barlow_500Medium',
+    fontSize: 11,
+    lineHeight: 14,
   },
 });

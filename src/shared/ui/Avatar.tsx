@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
-import { colors, fonts } from '@/shared/theme/tokens';
+import { colors } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
 
 function initials(name: string): string {
@@ -49,7 +49,7 @@ export function Avatar({
       ) : (
         <AppText
           style={{
-            fontFamily: fonts.displayBold,
+            fontFamily: 'BarlowCondensed_700Bold',
             fontSize: size * 0.36,
             lineHeight: size * 0.4,
             color: colors.primarySoft,
