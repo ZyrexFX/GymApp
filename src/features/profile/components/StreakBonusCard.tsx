@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';

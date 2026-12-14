@@ -63,7 +63,7 @@ const skillTitles: Record<string, string> = {
 
 // Aturan nyata di supabase/migrations/20261207090200_b_quest_streak.sql.
 // Tidak ada RPC untuk tabel ini, jadi nilai kebijakan disalin ke UI.
-export const STREAK_PROTEIN_MILESTONES: ReadonlyArray<{ days: number; amount: number }> = [
+export const STREAK_PROTEIN_MILESTONES: readonly { days: number; amount: number }[] = [
   { days: 7, amount: 50 },
   { days: 30, amount: 200 },
   { days: 100, amount: 500 },

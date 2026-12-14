@@ -35,7 +35,10 @@ function focusables(root: HTMLElement | null): HTMLElement[] {
 export function useDialogFocus({ visible, viewKey, openerId, contentId, onEscape }: Options) {
   const onEscapeRef = useRef(onEscape);
   const openerRef = useRef<HTMLElement | null>(null);
-  onEscapeRef.current = onEscape;
+
+  useEffect(() => {
+    onEscapeRef.current = onEscape;
+  }, [onEscape]);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || !visible) return;
