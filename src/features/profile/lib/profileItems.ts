@@ -148,6 +148,22 @@ export function achievementState(
   return usedElsewhere ? 'in-other-slot' : 'available';
 }
 
+const tierColors: Record<string, string> = {
+  Unranked: colors.textDim,
+  Iron: colors.textMuted,
+  Bronze: '#D9A06B',
+  Silver: '#CBD5E1',
+  Gold: colors.primary,
+  Platinum: '#7DD3FC',
+  Diamond: '#A5B4FC',
+  Elite: colors.accentSoft,
+};
+
+/** Warna tier yang sama dengan ProfileCard, termasuk fallback untuk tier tak dikenal. */
+export function tierAccent(tier: string | null): string {
+  return (tier && tierColors[tier]) || colors.textDim;
+}
+
 export function cosmeticAccent(item?: string | null): string | undefined {
   if (!item) return undefined;
   if (item.endsWith('_epic')) return colors.accentSoft;

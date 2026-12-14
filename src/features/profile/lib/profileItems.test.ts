@@ -7,6 +7,7 @@ import {
   itemsForSlot,
   ownedDecorationCount,
   slotKind,
+  tierAccent,
   type ProfileItem,
 } from './profileItems';
 
@@ -75,6 +76,13 @@ describe('profile item collection rules', () => {
       achievementState('first_session', items, { achievement_2: 'first_session' }, 'achievement_1'),
     ).toBe('in-other-slot');
     expect(achievementState('streak_30', items, {}, 'achievement_1')).toBe('not-earned');
+  });
+
+  it('colors known tiers and dims unknown ones', () => {
+    expect(tierAccent('Gold')).toBe('#D8FB67');
+    expect(tierAccent('Silver')).toBe('#CBD5E1');
+    expect(tierAccent(null)).toBe('#7C837C');
+    expect(tierAccent('Mythic')).toBe('#7C837C');
   });
 
   it('mirrors the real streak protein milestones', () => {
