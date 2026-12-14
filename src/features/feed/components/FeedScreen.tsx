@@ -1,5 +1,5 @@
-import { LifeBuoy, MessageSquarePlus, Share2 } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -65,7 +65,7 @@ export function FeedScreen({
       {allowComposer ? (
         <Card tone="accent" style={styles.composerCard}>
           <View style={styles.composerHead}>
-            <Share2 size={22} color={colors.primary} strokeWidth={2} />
+            <Icon name="share" size={22} color={colors.primary} strokeWidth={2} />
             <View style={styles.composerText}>
               <AppText variant="smallStrong">{t('social.feed.composer.promptTitle')}</AppText>
               <AppText variant="tiny">{t('social.feed.composer.promptBody')}</AppText>
@@ -74,7 +74,7 @@ export function FeedScreen({
           <Button
             label={t('social.feed.createAction')}
             size="sm"
-            icon={<MessageSquarePlus size={17} color={colors.onPrimary} strokeWidth={2} />}
+            icon={<Icon name="comment" size={17} color={colors.onPrimary} strokeWidth={2} />}
             onPress={() => {
               setFlash(null);
               setComposerOpen(true);
@@ -105,7 +105,7 @@ export function FeedScreen({
         </Card>
       ) : posts.length === 0 && !error ? (
         <EmptyState
-          icon={<Share2 size={30} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="share" size={30} color={colors.primary} strokeWidth={2} />}
           title={t(
             authorId ? 'social.feed.profile.emptyTitle' : 'social.feed.empty.title',
           )}
@@ -153,7 +153,7 @@ export function FeedScreen({
       {allowComposer ? (
         <Card tone="sunken" style={styles.supportCard}>
           <View style={styles.supportHead}>
-            <LifeBuoy size={19} color={colors.accentSoft} strokeWidth={2} />
+            <Icon name="life-buoy" size={19} color={colors.accentSoft} strokeWidth={2} />
             <AppText variant="smallStrong">{t('social.feed.support.title')}</AppText>
           </View>
           <AppText variant="tiny">{t('social.feed.support.body')}</AppText>

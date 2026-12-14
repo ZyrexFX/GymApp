@@ -1,5 +1,5 @@
-import { Ban, Check, UserMinus, UserPlus, X } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 
 import type { FriendActionsProps } from '@/contracts';
@@ -85,7 +85,7 @@ export function FriendActions({
               label={t('social.friends.actions.send')}
               variant="primary"
               size="sm"
-              icon={<UserPlus size={17} color={colors.onPrimary} strokeWidth={2} />}
+              icon={<Icon name="user-plus" size={17} color={colors.onPrimary} strokeWidth={2} />}
               loading={busy}
               disabled={loading}
               onPress={() => void run('send')}
@@ -98,7 +98,7 @@ export function FriendActions({
               label={t('social.friends.actions.cancel')}
               variant="secondary"
               size="sm"
-              icon={<X size={17} color={colors.text} strokeWidth={2} />}
+              icon={<Icon name="close" size={17} color={colors.text} strokeWidth={2} />}
               loading={busy}
               disabled={loading}
               onPress={() => void run('cancel')}
@@ -112,7 +112,7 @@ export function FriendActions({
                 label={t('social.friends.actions.accept')}
                 variant="primary"
                 size="sm"
-                icon={<Check size={17} color={colors.onPrimary} strokeWidth={2} />}
+                icon={<Icon name="check" size={17} color={colors.onPrimary} strokeWidth={2} />}
                 loading={busy}
                 disabled={loading}
                 onPress={() => void run('accept')}
@@ -134,7 +134,7 @@ export function FriendActions({
               label={t('social.friends.actions.remove')}
               variant="secondary"
               size="sm"
-              icon={<UserMinus size={17} color={colors.text} strokeWidth={2} />}
+              icon={<Icon name="user-minus" size={17} color={colors.text} strokeWidth={2} />}
               disabled={loading || busy}
               onPress={() => setConfirmAction('remove')}
               testID={`friend-action-remove-${userId}`}
@@ -158,7 +158,7 @@ export function FriendActions({
               label={t('social.friends.actions.block')}
               variant="ghost"
               size="sm"
-              icon={<Ban size={16} color={colors.textMuted} strokeWidth={2} />}
+              icon={<Icon name="ban" size={16} color={colors.textMuted} strokeWidth={2} />}
               disabled={loading || busy}
               onPress={() => setConfirmAction('block')}
               testID={`friend-action-block-${userId}`}

@@ -68,6 +68,24 @@ export type SavedWorkout = {
   sets: SavedWorkoutSet[];
 };
 
+/** Template latihan yang disimpan di perangkat. */
+export type WorkoutPresetSet = {
+  weightKg: string;
+  reps: string;
+};
+
+export type WorkoutPresetExercise = {
+  exercise: WorkoutExerciseInfo;
+  sets: WorkoutPresetSet[];
+};
+
+export type WorkoutPreset = {
+  id: string;
+  name: string;
+  exercises: WorkoutPresetExercise[];
+  updatedAt: string;
+};
+
 export type CardioType = 'walk' | 'run' | 'cycle' | 'swim' | 'row' | 'other';
 
 export const CARDIO_TYPES: CardioType[] = ['walk', 'run', 'cycle', 'swim', 'row', 'other'];

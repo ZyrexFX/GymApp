@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { CheckCircle2 } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -395,7 +395,7 @@ export default function OnboardingScreen() {
                 </View>
 
                 <View style={styles.privacyNote}>
-                  <CheckCircle2 size={16} color={colors.accent} strokeWidth={2} />
+                  <Icon name="check-circle" size={16} color={colors.accent} strokeWidth={2} />
                   <AppText variant="tiny" style={styles.privacyText}>
                     {t('onboarding.consent.note')}
                   </AppText>

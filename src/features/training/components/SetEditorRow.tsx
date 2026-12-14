@@ -1,12 +1,11 @@
-import { X } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
-import { Checkbox } from '@/shared/ui/Checkbox';
-import { TextField } from '@/shared/ui/TextField';
+import { Icon } from '@/shared/ui/Icon';
 import type { WorkoutSetDraft } from '../types';
+import { LogField } from './LogField';
 
 export function SetEditorRow({
   set,
@@ -22,88 +21,81 @@ export function SetEditorRow({
   onRemove: () => void;
 }) {
   const { t } = useI18n();
+  const number = String(index + 1).padStart(2, '0');
 
   return (
-    <View style={styles.card}>
-      <View style={styles.header}>
-        <AppText variant="tiny" tone="primarySoft">
-          {t('training.setNumber', { number: index + 1 })}
-        </AppText>
-        <Pressable
-          onPress={onRemove}
-          accessibilityRole="button"
-          accessibilityLabel={t('training.removeSet')}
-          style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
-        >
-          <X size={17} color={colors.textMuted} strokeWidth={2} />
-        </Pressable>
-      </View>
-
-      <View style={styles.inputs}>
-        <TextField
-          containerStyle={styles.field}
-          label={t('training.weight')}
-          value={set.weightKg}
-          onChangeText={(value) => onChange({ weightKg: value })}
-          placeholder="60"
-          keyboardType="decimal-pad"
-          inputMode="decimal"
-          error={error?.field === 'weight' ? error.message : undefined}
-        />
-        <TextField
-          containerStyle={styles.field}
-          label={t('training.reps')}
-          value={set.reps}
-          onChangeText={(value) => onChange({ reps: value })}
-          placeholder="5"
-          keyboardType="number-pad"
-          inputMode="numeric"
-          error={error?.field === 'reps' ? error.message : undefined}
-        />
-      </View>
-
-      <Checkbox
-        checked={set.completed}
-        onChange={(completed) => onChange({ completed })}
-        label={t('training.done')}
+    <View style={styles.row}>
+      <AppText style={styles.number}>{number}</AppText>
+      <LogField
+        containerStyle={styles.field}
+        label={t('training.loadLabel')}
+        value={set.weightKg}
+        onChangeText={(weightKg) => onChange({ weightKg })}
+        placeholder="0"
+        keyboardType="decimal-pad"
+        inputMode="decimal"
+        maxLength={6}
+        unit={t('units.kg')}
+        error={error?.field === 'weight' ? error.message : undefined}
+        accessibilityLabel={t('training.setWeightA11y', {
+          number: index + 1,
+        })}
       />
+      <LogField
+        containerStyle={styles.field}
+        label={t('training.reps')}
+        value={set.reps}
+        onChangeText={(reps) => onChange({ reps })}
+        placeholder="0"
+        keyboardType="number-pad"
+        inputMode="numeric"
+        maxLength={3}
+        error={error?.field === 'reps' ? error.message : undefined}
+        accessibilityLabel={t('training.setRepsA11y', {
+          number: index + 1,
+        })}
+      />
+      <Pressable
+        onPress={onRemove}
+        accessibilityRole="button"
+        accessibilityLabel={t('training.removeSet')}
+        style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
+      >
+        <Icon name="close" size={14} color={colors.textDim} strokeWidth={2} />
+      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    gap: spacing.sm,
-    padding: spacing.sm,
-    borderRadius: radii.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceSunken,
-  },
-  header: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: 24,
+    gap: spacing.xs,
+  },
+  number: {
+    width: 22,
+    textAlign: 'center',
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.primary,
+    fontVariant: ['tabular-nums'],
+  },
+  field: {
+    flex: 1,
+    minWidth: 0,
   },
   remove: {
-    width: 32,
-    height: 32,
+    width: 22,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.sm,
+    opacity: 0.7,
   },
   removePressed: {
     backgroundColor: colors.surfaceRaised,
-  },
-  inputs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  field: {
-    flexGrow: 1,
-    flexBasis: 120,
-    minWidth: 96,
+    opacity: 1,
   },
 });

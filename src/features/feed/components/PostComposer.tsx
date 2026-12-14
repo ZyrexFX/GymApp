@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
+import { Icon } from '@/shared/ui/Icon';
 import { Image } from 'expo-image';
-import { ImagePlus, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -246,7 +246,7 @@ export function PostComposer({
               accessibilityLabel={t('social.feed.composer.photoRemove')}
               style={styles.photoRemove}
             >
-              <X size={16} color={colors.text} strokeWidth={2} />
+              <Icon name="close" size={16} color={colors.text} strokeWidth={2} />
             </Pressable>
           </View>
         ) : null}
@@ -257,7 +257,7 @@ export function PostComposer({
           }
           variant="secondary"
           size="sm"
-          icon={<ImagePlus size={17} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="image-plus" size={17} color={colors.text} strokeWidth={2} />}
           loading={photoBusy}
           disabled={photoBusy || submitting}
           onPress={() => void pickPhoto()}

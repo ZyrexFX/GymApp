@@ -11,7 +11,7 @@ const backgrounds = {
   default: colors.surface,
   sunken: colors.surfaceSunken,
   raised: colors.surfaceRaised,
-  accent: '#3A2C22',
+  accent: colors.limeSurfaceSoft,
 };
 
 export function Card({ tone = 'default', padding = 'lg', style, ...rest }: Props) {
@@ -36,6 +36,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
   },
   accent: {
-    borderColor: 'rgba(249, 115, 22, 0.38)',
+    borderColor: 'rgba(216, 251, 103, 0.28)',
   },
 });

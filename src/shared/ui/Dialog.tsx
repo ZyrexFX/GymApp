@@ -6,7 +6,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import { X } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import type { ReactNode } from 'react';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -76,7 +76,7 @@ export function Dialog({
                   pressed && { backgroundColor: colors.surfaceSunken },
                 ]}
               >
-                <X size={20} color={colors.textMuted} strokeWidth={2} />
+                <Icon name="close" size={20} color={colors.textMuted} strokeWidth={2} />
               </Pressable>
             </View>
             {children}

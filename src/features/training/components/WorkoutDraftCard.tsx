@@ -1,6 +1,6 @@
-import { CloudUpload, Pencil, Trash2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
+import { Icon } from '@/shared/ui/Icon';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatDate } from '@/shared/i18n/format';
 import { colors, spacing } from '@/shared/theme/tokens';
@@ -70,21 +70,21 @@ export function WorkoutDraftCard({
           size="sm"
           loading={syncing}
           disabled={syncing}
-          icon={<CloudUpload size={15} color={colors.onPrimary} strokeWidth={2} />}
+          icon={<Icon name="upload" size={15} color={colors.onPrimary} strokeWidth={2} />}
           onPress={onSync}
         />
         <Button
           label={t('training.continueDraft')}
           variant="secondary"
           size="sm"
-          icon={<Pencil size={15} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="edit" size={15} color={colors.text} strokeWidth={2} />}
           onPress={onOpen}
         />
         <Button
           label={t('training.discard')}
           variant="ghost"
           size="sm"
-          icon={<Trash2 size={15} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="trash" size={15} color={colors.textMuted} strokeWidth={2} />}
           onPress={onDiscard}
           disabled={syncing}
         />

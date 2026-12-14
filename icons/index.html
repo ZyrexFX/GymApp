@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ikon Strive</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 20px 64px;
+        background: #F4F1E9;
+        color: #17181A;
+        font: 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+      }
+      main { max-width: 880px; margin: 0 auto; }
+      h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
+      p.lead { margin: 0 0 28px; color: #5B5D57; max-width: 60ch; }
+      h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; margin: 32px 0 12px; color: #5B5D57; }
+      ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+      li {
+        display: flex; align-items: center; gap: 10px;
+        padding: 10px 12px; background: #FFFEFA; border: 1px solid #DDD8CB; border-radius: 10px;
+      }
+      li span { font-size: 12.5px; color: #17181A; overflow-wrap: anywhere; }
+      img { flex: none; }
+      code { background: #FFFEFA; border: 1px solid #DDD8CB; border-radius: 5px; padding: 1px 5px; font-size: 13px; }
+      footer { margin-top: 36px; font-size: 13px; color: #5B5D57; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Ikon Strive</h1>
+      <p class="lead">
+        Semua ikon memakai kotak 24 &times; 24, garis 1.7, dan warna <code>currentColor</code>.
+        Warnanya ikut teks saat SVG ditulis langsung di JSX. Berkas di folder ini bisa juga dipakai lewat
+        <code>&lt;img src="./icons/name.svg"&gt;</code>.
+        <code>like.svg</code> adalah garis, <code>love.svg</code> adalah versi isi penuh untuk status aktif.
+      </p>
+
+      <h2>Dipakai di aplikasi (13)</h2>
+      <ul>
+      <li><img src="./today.svg" alt="" width="28" height="28" /><span>today</span></li>
+      <li><img src="./train.svg" alt="" width="28" height="28" /><span>train</span></li>
+      <li><img src="./routines.svg" alt="" width="28" height="28" /><span>routines</span></li>
+      <li><img src="./food.svg" alt="" width="28" height="28" /><span>food</span></li>
+      <li><img src="./progress.svg" alt="" width="28" height="28" /><span>progress</span></li>
+      <li><img src="./profile.svg" alt="" width="28" height="28" /><span>profile</span></li>
+      <li><img src="./sun.svg" alt="" width="28" height="28" /><span>sun</span></li>
+      <li><img src="./moon.svg" alt="" width="28" height="28" /><span>moon</span></li>
+      <li><img src="./plus.svg" alt="" width="28" height="28" /><span>plus</span></li>
+      <li><img src="./close.svg" alt="" width="28" height="28" /><span>close</span></li>
+      <li><img src="./trash.svg" alt="" width="28" height="28" /><span>trash</span></li>
+      <li><img src="./search.svg" alt="" width="28" height="28" /><span>search</span></li>
+      <li><img src="./check.svg" alt="" width="28" height="28" /><span>check</span></li>
+      </ul>
+
+      <h2>Belum dipakai (24, sebelum batch ini)</h2>
+      <ul>
+      <li><img src="./edit.svg" alt="" width="28" height="28" /><span>edit</span></li>
+      <li><img src="./calendar.svg" alt="" width="28" height="28" /><span>calendar</span></li>
+      <li><img src="./clock.svg" alt="" width="28" height="28" /><span>clock</span></li>
+      <li><img src="./timer.svg" alt="" width="28" height="28" /><span>timer</span></li>
+      <li><img src="./download.svg" alt="" width="28" height="28" /><span>download</span></li>
+      <li><img src="./upload.svg" alt="" width="28" height="28" /><span>upload</span></li>
+      <li><img src="./copy.svg" alt="" width="28" height="28" /><span>copy</span></li>
+      <li><img src="./arrow-left.svg" alt="" width="28" height="28" /><span>arrow-left</span></li>
+      <li><img src="./arrow-right.svg" alt="" width="28" height="28" /><span>arrow-right</span></li>
+      <li><img src="./chevron-down.svg" alt="" width="28" height="28" /><span>chevron-down</span></li>
+      <li><img src="./filter.svg" alt="" width="28" height="28" /><span>filter</span></li>
+      <li><img src="./flame.svg" alt="" width="28" height="28" /><span>flame</span></li>
+      <li><img src="./target.svg" alt="" width="28" height="28" /><span>target</span></li>
+      <li><img src="./trophy.svg" alt="" width="28" height="28" /><span>trophy</span></li>
+      <li><img src="./star.svg" alt="" width="28" height="28" /><span>star</span></li>
+      <li><img src="./info.svg" alt="" width="28" height="28" /><span>info</span></li>
+      <li><img src="./warning.svg" alt="" width="28" height="28" /><span>warning</span></li>
+      <li><img src="./refresh.svg" alt="" width="28" height="28" /><span>refresh</span></li>
+      <li><img src="./play.svg" alt="" width="28" height="28" /><span>play</span></li>
+      <li><img src="./menu.svg" alt="" width="28" height="28" /><span>menu</span></li>
+      <li><img src="./settings.svg" alt="" width="28" height="28" /><span>settings</span></li>
+      <li><img src="./share.svg" alt="" width="28" height="28" /><span>share</span></li>
+      <li><img src="./link.svg" alt="" width="28" height="28" /><span>link</span></li>
+      <li><img src="./logout.svg" alt="" width="28" height="28" /><span>logout</span></li>
+      </ul>
+
+      <h2>Ikon baru (11)</h2>
+      <ul>
+      <li><img src="./feeds.svg" alt="" width="28" height="28" /><span>feeds</span></li>
+      <li><img src="./store.svg" alt="" width="28" height="28" /><span>store</span></li>
+      <li><img src="./weight.svg" alt="" width="28" height="28" /><span>weight</span></li>
+      <li><img src="./breakfast.svg" alt="" width="28" height="28" /><span>breakfast</span></li>
+      <li><img src="./lunch.svg" alt="" width="28" height="28" /><span>lunch</span></li>
+      <li><img src="./dinner.svg" alt="" width="28" height="28" /><span>dinner</span></li>
+      <li><img src="./snacks.svg" alt="" width="28" height="28" /><span>snacks (cookie)</span></li>
+      <li><img src="./snacks-bitten.svg" alt="" width="28" height="28" /><span>snacks-bitten</span></li>
+      <li><img src="./share.svg" alt="" width="28" height="28" /><span>share</span></li>
+      <li><img src="./comment.svg" alt="" width="28" height="28" /><span>comment</span></li>
+      <li><img src="./like.svg" alt="" width="28" height="28" /><span>like</span></li>
+      <li><img src="./love.svg" alt="" width="28" height="28" /><span>love (isi penuh)</span></li>
+      </ul>
+
+      <footer>Halaman ini hanya pratinjau. Komponen aslinya ada di <code>src/components/ui.tsx</code>.</footer>
+    </main>
+  </body>
+</html>

@@ -69,17 +69,25 @@
   "invalidServing": "Enter a serving size between 1 and 5000 g.",
   "saveFood": "Save food",
   "diary": {
-    "eyebrow": "Dev A · Nutrition",
-    "title": "Nutrition diary",
-    "description": "Log meals, watch your macros, and keep today's totals honest.",
+    "eyebrow": "Nutrition log",
+    "title": "Log meal",
+    "titleDesktop": "Nutrition",
+    "description": "Logging a meal also counts as activity.",
+    "descriptionDesktop": "Compare logged calories and macros with your daily targets.",
     "openFoods": "Food database",
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",
     "jumpToday": "Jump to today",
     "searchPlaceholder": "Nasi goreng, chicken breast, tempeh…",
+    "progress": {
+      "title": "Nutrition progress",
+      "titleDesktop": "Daily progress",
+      "caloriesLogged": "Calories logged",
+      "remaining": "{percent}% of target · {value} kcal left",
+      "over": "{percent}% of target · {value} kcal over"
+    },
     "target": {
-      "title": "Daily target",
       "goals": {
         "cutting": "Cutting",
         "maintenance": "Maintenance",
@@ -94,10 +102,7 @@
       },
       "hideCalories": "Hide calorie numbers",
       "showCalories": "Show calorie numbers",
-      "caloriesHidden": "Calories hidden",
-      "caloriesVisible": "Show calories",
       "ofCalories": "/ {target} kcal",
-      "remaining": "{value} kcal left today",
       "caloriesLabel": "Calories today",
       "hiddenHint": "Calorie numbers are hidden. Macros are still tracked below.",
       "protein": "Protein",
@@ -120,56 +125,61 @@
       "action": "Open profile"
     },
     "disclaimer": "Targets are estimates to help you plan, not medical advice. Talk to a professional before changing your diet.",
-    "completion": {
-      "title": "Complete log",
-      "empty": "A complete food log is at least 3 entries across 2 meal times.",
-      "doneTitle": "Day complete",
-      "doneBody": "{entries} entries across {slots} meal times. A complete log also earns food EXP.",
-      "progress": "{entries} entries across {slots} meal times. A complete log needs at least 3 entries across 2 meal times."
-    },
-    "emptyTitle": "No food logged yet",
-    "emptyBody": "Add your first meal and the daily totals will update here.",
-    "addFirst": "Add first food",
     "meals": {
       "breakfast": "Breakfast",
       "lunch": "Lunch",
       "dinner": "Dinner",
       "snack": "Snack"
     },
-    "mealEmpty": "Nothing logged yet.",
-    "entryCount": "{count} entries",
-    "entryCountOne": "{count} entry",
     "mealKcal": "{value} kcal",
-    "addToMeal": "Add food",
-    "entry": {
-      "grams": "{value} g",
-      "serving": "{label} · {grams}",
-      "macros": "P {protein} g · C {carbs} g · F {fat} g",
-      "edit": "Edit entry",
-      "delete": "Delete entry"
+    "breakdown": {
+      "title": "Calories by meal",
+      "subtitle": "Compared with the daily target"
     },
-    "dialog": {
-      "addTitle": "Add food to {meal}",
-      "editTitle": "Edit food entry",
-      "subtitle": "Search the database, then choose a portion in grams or a household serving.",
-      "editSubtitle": "Adjust the portion, serving, or meal time.",
-      "save": "Save entry",
-      "chooseFood": "Choose a food first.",
-      "search": "Search food",
-      "searching": "Searching foods…",
-      "noResults": "No food found. Try another name in English or Indonesian.",
-      "resultMacros": "{kcal} kcal per 100 g · P {protein} g · C {carbs} g · F {fat} g",
-      "change": "Change",
-      "deletedFood": "This food was removed from the database. The saved copy is kept.",
-      "quantity": "Portion (g)",
-      "invalidQuantity": "Enter a portion between 0.1 and 5000 g.",
-      "quantityHint": "Use a comma or dot for decimals, e.g. 62.5.",
+    "log": {
+      "title": "Log meal",
+      "editTitle": "Edit meal",
+      "meal": "Meal",
+      "menu": "Menu",
+      "menuPlaceholder": "Choose a food",
+      "changeFood": "Change food",
+      "portion": "Portion (g)",
       "quickPick": "Household serving",
       "servingPick": "{label} ({grams} g)",
       "servingFallback": "1 serving",
-      "previewKcal": "≈ {value} kcal",
-      "previewMacros": "P {protein} g · C {carbs} g · F {fat} g",
-      "meal": "Meal"
+      "chooseFood": "Choose a food first.",
+      "invalidQuantity": "Enter a portion between 0.1 and 5000 g.",
+      "quantityHint": "Use a comma or dot for decimals, e.g. 62.5.",
+      "deletedFood": "This food was removed from the database. The saved copy is kept.",
+      "estimateLabel": "Estimate · not in totals yet",
+      "estimateEmpty": "Pick a food and enter a portion to see the estimate.",
+      "estimateKcal": "{value} kcal",
+      "estimateMacros": "Protein {protein} g · Carbs {carbs} g · Fat {fat} g",
+      "save": "Save meal",
+      "saving": "Saving…",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "saved": "Meal saved.",
+      "savedChanges": "Meal changes saved.",
+      "hint": "Daily totals update after you save."
+    },
+    "picker": {
+      "title": "Choose a food",
+      "subtitle": "Search by name in English or Indonesian.",
+      "searchLabel": "Search food",
+      "searching": "Searching foods…",
+      "noResults": "No food found. Try another name.",
+      "resultMacros": "{kcal} kcal per 100 g · P {protein} g · C {carbs} g · F {fat} g",
+      "manage": "Food database"
+    },
+    "logged": {
+      "title": "Logged today",
+      "empty": "Nothing logged yet. Save your first meal above.",
+      "count": "{count} entries"
+    },
+    "entry": {
+      "edit": "Edit entry",
+      "delete": "Delete entry"
     },
     "delete": {
       "title": "Delete this entry?",

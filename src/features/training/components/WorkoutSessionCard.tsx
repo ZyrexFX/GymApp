@@ -1,9 +1,9 @@
-import { CalendarDays, Pencil, Trash2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
+import { Icon } from '@/shared/ui/Icon';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatDate, formatNumber } from '@/shared/i18n/format';
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
@@ -44,9 +44,9 @@ export function WorkoutSessionCard({
     <Card style={styles.card}>
       <View style={styles.head}>
         <View style={styles.headText}>
-          <AppText variant="h3">{workout.name}</AppText>
+          <AppText style={styles.title}>{workout.name}</AppText>
           <View style={styles.dateRow}>
-            <CalendarDays size={14} color={colors.textDim} strokeWidth={2} />
+            <Icon name="calendar" size={14} color={colors.textDim} strokeWidth={2} />
             <AppText variant="tiny">
               {formatDate(workout.performedAt, locale, {
                 day: 'numeric',
@@ -98,14 +98,14 @@ export function WorkoutSessionCard({
           label={t('training.editSession')}
           variant="secondary"
           size="sm"
-          icon={<Pencil size={15} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="edit" size={15} color={colors.text} strokeWidth={2} />}
           onPress={onOpen}
         />
         <Button
           label={t('training.deleteSession')}
           variant="ghost"
           size="sm"
-          icon={<Trash2 size={15} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="trash" size={15} color={colors.textMuted} strokeWidth={2} />}
           onPress={onDelete}
         />
       </View>
@@ -115,7 +115,15 @@ export function WorkoutSessionCard({
 
 const styles = StyleSheet.create({
   card: {
-    gap: spacing.md,
+    gap: 10,
+    padding: 14,
+    borderRadius: radii.lg,
+  },
+  title: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 15,
+    lineHeight: 20,
+    color: colors.text,
   },
   head: {
     flexDirection: 'row',

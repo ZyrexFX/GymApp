@@ -1,14 +1,11 @@
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatLongDate } from '@/shared/i18n/format';
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { formatDate } from '@/shared/i18n/format';
+import { colors, fonts, radii } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
-import { Badge } from '@/shared/ui/Badge';
-import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
 import { focusRing } from '@/shared/ui/styles';
 import { dateFromLocalDate, shiftLocalDate } from '../lib/diary';
 
@@ -30,9 +27,10 @@ function NavButton({
       accessibilityLabel={label}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
+      hitSlop={4}
       style={({ pressed }) => [
         styles.navButton,
-        pressed && { backgroundColor: colors.surfaceSunken },
+        pressed && { backgroundColor: colors.surfaceRaised },
         focused ? focusRing : null,
       ]}
     >
@@ -41,6 +39,10 @@ function NavButton({
   );
 }
 
+/**
+ * Kontrol tanggal ringkas untuk header kartu progres. Tanggal yang sedang
+ * dibuka ditampilkan sebagai pil; ketuk pil untuk kembali ke hari ini.
+ */
 export function DateNavigator({
   localDate,
   today,
@@ -52,71 +54,75 @@ export function DateNavigator({
 }) {
   const { t, locale } = useI18n();
   const isToday = localDate === today;
+  const label = formatDate(dateFromLocalDate(localDate), locale, {
+    day: 'numeric',
+    month: 'short',
+  });
 
   return (
-    <Card padding="md" style={styles.card}>
+    <View style={[styles.pill, !isToday && styles.pillPast]}>
       <NavButton
         label={t('nutrition.diary.previousDay')}
         onPress={() => onChange(shiftLocalDate(localDate, -1))}
       >
-        <ChevronLeft size={20} color={colors.text} strokeWidth={2.2} />
+        <Icon name="arrow-left" size={14} color={colors.textMuted} strokeWidth={2.2} />
       </NavButton>
 
-      <View style={styles.center}>
-        <View style={styles.dateRow}>
-          <CalendarDays size={15} color={colors.primary} strokeWidth={2} />
-          <AppText variant="smallStrong" numberOfLines={1}>
-            {formatLongDate(dateFromLocalDate(localDate), locale)}
-          </AppText>
-          {isToday ? <Badge label={t('nutrition.diary.today')} tone="primary" /> : null}
-        </View>
-        {!isToday ? (
-          <Button
-            label={t('nutrition.diary.jumpToday')}
-            variant="ghost"
-            size="sm"
-            onPress={() => onChange(today)}
-          />
-        ) : null}
-      </View>
+      <Pressable
+        onPress={() => onChange(today)}
+        disabled={isToday}
+        accessibilityRole={isToday ? undefined : 'button'}
+        accessibilityLabel={isToday ? label : t('nutrition.diary.jumpToday')}
+        style={styles.dateLabel}
+      >
+        <AppText variant="tiny" style={isToday ? styles.todayText : styles.pastText}>
+          {isToday ? `${t('nutrition.diary.today')} · ${label}` : label}
+        </AppText>
+      </Pressable>
 
       <NavButton
         label={t('nutrition.diary.nextDay')}
         onPress={() => onChange(shiftLocalDate(localDate, 1))}
       >
-        <ChevronRight size={20} color={colors.text} strokeWidth={2.2} />
+        <Icon name="arrow-right" size={14} color={colors.textMuted} strokeWidth={2.2} />
       </NavButton>
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    alignSelf: 'flex-start',
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.28)',
+    backgroundColor: colors.limeSurface,
+    paddingHorizontal: 2,
+  },
+  pillPast: {
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceSunken,
   },
   navButton: {
-    width: 44,
-    height: 44,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radii.sm,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
+    borderRadius: radii.pill,
   },
-  center: {
-    flex: 1,
-    minWidth: 0,
-    alignItems: 'center',
-    gap: 2,
-  },
-  dateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  dateLabel: {
+    paddingHorizontal: 4,
+    minHeight: 30,
     justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: 6,
+  },
+  todayText: {
+    color: colors.primary,
+    fontFamily: fonts.bodySemiBold,
+  },
+  pastText: {
+    color: colors.textMuted,
+    fontFamily: fonts.bodySemiBold,
   },
 });
