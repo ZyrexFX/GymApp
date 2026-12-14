@@ -46,6 +46,7 @@
   "items": {
     "rarity": { "common": "Umum", "rare": "Langka", "epic": "Epik" },
     "kind": {
+      "title": "title",
       "frame": "frame",
       "banner": "banner",
       "name_color": "warna nama",

@@ -46,6 +46,7 @@
   "items": {
     "rarity": { "common": "Common", "rare": "Rare", "epic": "Epic" },
     "kind": {
+      "title": "title",
       "frame": "frame",
       "banner": "banner",
       "name_color": "name color",

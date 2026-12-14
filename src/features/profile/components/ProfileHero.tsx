@@ -81,7 +81,9 @@ export function ProfileHero({ card, avatarUrl, rewards, busy, onChangePhoto }: P
               {busy ? (
                 <ActivityIndicator size="small" color={colors.primary} />
               ) : (
-                <Icon name="image-plus" size={16} color={colors.primary} strokeWidth={2} />
+                <View style={styles.photoInner}>
+                  <Icon name="image-plus" size={15} color={colors.primary} strokeWidth={2} />
+                </View>
               )}
             </Pressable>
           </View>
@@ -123,19 +125,18 @@ export function ProfileHero({ card, avatarUrl, rewards, busy, onChangePhoto }: P
 
         {stickers.length > 0 ? (
           <View style={styles.stickers}>
-            {stickers.map(({ slot, index, item }) => (
-              <View
-                key={slot}
-                accessible
-                accessibilityLabel={`${t('profile.hero.sticker', { index })}: ${itemLabel(
-                  'sticker',
-                  item,
-                  locale,
-                )}`}
-              >
-                <Badge label={t('profile.hero.sticker', { index })} tone="primary" />
-              </View>
-            ))}
+            {stickers.map(({ slot, index, item }) => {
+              const label = itemLabel('sticker', item, locale);
+              return (
+                <View
+                  key={slot}
+                  accessible
+                  accessibilityLabel={`${t('profile.hero.sticker', { index })}: ${label}`}
+                >
+                  <Badge label={label} tone="primary" />
+                </View>
+              );
+            })}
           </View>
         ) : null}
       </View>
@@ -190,6 +191,16 @@ const styles = StyleSheet.create({
   },
   photoPressed: {
     opacity: 0.85,
+  },
+  photoInner: {
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.55)',
+    backgroundColor: colors.limeSurface,
   },
   identity: {
     flex: 1,
