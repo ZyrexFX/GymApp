@@ -1,201 +1,113 @@
 import { useFocusEffect, useRouter } from 'expo-router';
+import { Icon } from '@/shared/ui/Icon';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import type { RewardSummaryData } from '@/contracts';
 import { ProfilePosts } from '@/features/feed/components/ProfilePosts';
-import { ProfileDecorationsCard } from '@/features/profile/components/ProfileDecorationsCard';
-import { ProfileHero } from '@/features/profile/components/ProfileHero';
-import {
-  ProfilePickerDialog,
-  type PickerView,
-} from '@/features/profile/components/ProfilePickerDialog';
-import { ProfilePrivacyCard } from '@/features/profile/components/ProfilePrivacyCard';
-import { ProfileShortcuts } from '@/features/profile/components/ProfileShortcuts';
-import { ProfileShowcase } from '@/features/profile/components/ProfileShowcase';
+import { ProfileCard } from '@/features/profile/components/ProfileCard';
 import { RewardSummary } from '@/features/profile/components/RewardSummary';
-import { StreakBonusCard } from '@/features/profile/components/StreakBonusCard';
-import { useProfileCollection } from '@/features/profile/hooks/useProfileCollection';
 import { usePublicProfileCard } from '@/features/profile/hooks/usePublicProfileCard';
-import type { AchievementSlot, CosmeticSlot } from '@/features/profile/lib/profileItems';
+import { achievementKeys, achievementName } from '@/features/profile/i18n/achievements';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { uploadAvatar } from '@/shared/lib/image';
 import { supabase } from '@/shared/supabase/client';
-import { spacing } from '@/shared/theme/tokens';
+import { colors, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
+import { SectionHeader } from '@/shared/ui/SectionHeader';
 
 export default function ProfileScreen() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { profile, updateProfile } = useAuth();
+  const { card, avatarUrl, loading, error, refresh } = usePublicProfileCard(profile?.id);
   const router = useRouter();
   const { isDesktop } = useResponsive();
-  const { card, avatarUrl, loading: cardLoading, error: cardError, refresh } =
-    usePublicProfileCard(profile?.id);
-  const { items, rewards, loading: itemsLoading, error: itemsError, reload } =
-    useProfileCollection();
-
+  const id = locale === 'id';
+  const [items, setItems] = useState<{ kind: string; item: string }[]>();
+  const [rewards, setRewards] = useState<RewardSummaryData>();
+  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [photoError, setPhotoError] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<{ view: PickerView; openerId: string } | null>(null);
   const acting = useRef(false);
-
-  const cosmetics = (card?.cosmetics ?? {}) as Record<string, string>;
-  const dialogBusy = busy && Boolean(dialog);
-
+  const cosmetics = card?.cosmetics as Record<string, string> | undefined;
+  const reloadItems = useCallback(async (signal?: AbortSignal) => {
+    const award = supabase?.rpc('get_my_achievements');
+    const awarded = await (signal ? award?.abortSignal(signal) : award);
+    if (signal?.aborted) return;
+    if (!awarded || awarded.error) return setFailed(true);
+    const query = supabase?.rpc('get_my_profile_items');
+    const exp = supabase?.rpc('get_my_exp');
+    const [result, summary] = await Promise.all([
+      signal ? query?.abortSignal(signal) : query,
+      signal ? exp?.abortSignal(signal) : exp,
+    ]);
+    if (signal?.aborted) return;
+    if (!result?.data || result.error || !summary?.data || summary.error) return setFailed(true);
+    const snapshot = summary.data as {
+      current_level: number;
+      total_exp: number;
+      protein_balance: number;
+      current_streak: number;
+    };
+    const level = snapshot.current_level;
+    setRewards({
+      level,
+      exp_total: snapshot.total_exp,
+      exp_into_level: snapshot.total_exp - 50 * level * (level - 1),
+      exp_for_next_level: 100 * level,
+      protein_balance: snapshot.protein_balance,
+      streak_days: snapshot.current_streak,
+      active_exp_boost_multiplier: null,
+    });
+    setItems(result.data);
+    setFailed(false);
+  }, []);
   useFocusEffect(
     useCallback(() => {
       const controller = new AbortController();
-      void reload(controller.signal).then(() => {
+      void reloadItems(controller.signal).then(() => {
         if (!controller.signal.aborted) return refresh();
       });
       return () => controller.abort();
-    }, [reload, refresh]),
+    }, [reloadItems, refresh]),
   );
 
-  async function change(slot: CosmeticSlot | AchievementSlot, item: string | null) {
+  async function change(slot?: string, item?: string) {
     if (!supabase || !profile || acting.current) return;
     acting.current = true;
     setBusy(true);
-    setActionError(null);
-
+    setFailed(false);
     try {
-      const { data, error } = await supabase.rpc('set_my_profile_slot', {
-        p_slot: slot,
-        p_item: item ?? '',
-      });
-      if (error || !data) throw new Error('loadout_rejected');
-
+      if (slot) {
+        const { data, error: slotError } = await supabase.rpc('set_my_profile_slot', {
+          p_slot: slot,
+          p_item: item ?? '',
+        });
+        if (slotError || !data) throw new Error('loadout_rejected');
+      } else {
+        const selected = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ['images'],
+          exif: false,
+        });
+        if (selected.canceled) return;
+        const { path } = await uploadAvatar(supabase, profile.id, selected.assets[0]);
+        const { error: updateError } = await updateProfile({ avatar_url: path });
+        if (updateError) throw updateError;
+      }
       await refresh();
-      setDialog(null);
-      setNotice(t('profile.feedback.saved'));
     } catch {
-      setActionError(t('profile.picker.failed'));
+      setFailed(true);
     } finally {
       acting.current = false;
       setBusy(false);
     }
   }
-
-  async function changePhoto() {
-    if (!supabase || !profile || acting.current) return;
-    acting.current = true;
-    setBusy(true);
-    setPhotoError(null);
-    setNotice(null);
-
-    try {
-      const selected = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'],
-        exif: false,
-      });
-      if (selected.canceled) return;
-      const { path } = await uploadAvatar(supabase, profile.id, selected.assets[0]);
-      const { error: updateError } = await updateProfile({ avatar_url: path });
-      if (updateError) throw updateError;
-
-      await refresh();
-      setNotice(t('profile.feedback.photoSaved'));
-    } catch {
-      setPhotoError(t('profile.feedback.photoFailed'));
-    } finally {
-      acting.current = false;
-      setBusy(false);
-    }
-  }
-
-  function openSlot(slot: CosmeticSlot, openerId: string) {
-    setActionError(null);
-    setDialog({ view: { kind: 'slot', slot }, openerId });
-  }
-
-  function openAchievement(slot: AchievementSlot, openerId: string) {
-    setActionError(null);
-    setDialog({ view: { kind: 'achievement', slot }, openerId });
-  }
-
-  function openAll(openerId: string) {
-    setActionError(null);
-    setDialog({ view: { kind: 'hub' }, openerId });
-  }
-
-  function closeDialog() {
-    if (dialogBusy) return;
-    setDialog(null);
-    setActionError(null);
-  }
-
-  function openStore() {
-    setDialog(null);
-    setActionError(null);
-    router.push('/store');
-  }
-
-  const openPublic = () => {
-    if (profile) router.push(`/u/${profile.id}`);
-  };
-
-  const hero = (
-    <>
-      {cardLoading && !card ? (
-        <Card>
-          <AppText variant="small" tone="dim" accessibilityLiveRegion="polite">
-            {t('profile.public.loading')}
-          </AppText>
-        </Card>
-      ) : cardError && !card ? (
-        <Card style={styles.stack}>
-          <InlineNotice tone="danger" body={t('profile.errors.card')} />
-          <Button label={t('common.retry')} size="sm" onPress={() => void refresh()} />
-        </Card>
-      ) : card ? (
-        <ProfileHero
-          card={card}
-          avatarUrl={avatarUrl}
-          rewards={rewards}
-          busy={busy}
-          onChangePhoto={() => void changePhoto()}
-        />
-      ) : null}
-    </>
-  );
-
-  const decorations = (
-    <ProfileDecorationsCard
-      items={items}
-      loading={itemsLoading}
-      error={itemsError}
-      cosmetics={cosmetics}
-      onOpenSlot={openSlot}
-      onOpenAll={openAll}
-      onRetry={() => void reload()}
-      onOpenStore={openStore}
-    />
-  );
-
-  const showcase = (
-    <ProfileShowcase
-      items={items}
-      cosmetics={cosmetics}
-      loading={itemsLoading}
-      onOpenSlot={openAchievement}
-    />
-  );
-
-  const privacy = (
-    <ProfilePrivacyCard
-      note={t('profile.publicNote')}
-      viewLabel={t('profile.public.viewProfile')}
-      onView={openPublic}
-    />
-  );
 
   return (
     <Screen>
@@ -203,61 +115,192 @@ export default function ProfileScreen() {
         eyebrow={t('profile.eyebrow')}
         title={t('profile.title')}
         subtitle={t('profile.description')}
+        action={
+          <Button
+            label={t('profile.public.viewProfile')}
+            variant="secondary"
+            size="sm"
+            disabled={!profile}
+            onPress={() => profile && router.push(`/u/${profile.id}`)}
+          />
+        }
       />
-
-      {notice ? <InlineNotice tone="success" body={notice} /> : null}
-      {photoError ? <InlineNotice tone="danger" body={photoError} /> : null}
 
       <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
         <View style={styles.main}>
-          {hero}
-          {isDesktop ? showcase : decorations}
-          {!isDesktop ? showcase : null}
-          {!isDesktop ? (
-            <StreakBonusCard>
-              <ProfileShortcuts
-                onOpenSkills={() => router.push('/game')}
-                onOpenSettings={() => router.push('/settings')}
-              />
-            </StreakBonusCard>
-          ) : null}
-          {!isDesktop && rewards ? <RewardSummary data={rewards} /> : null}
-          {!isDesktop ? privacy : null}
+          <View style={styles.section}>
+            <SectionHeader title={t('profile.yourCard')} />
+            {loading ? (
+              <Card>
+                <AppText variant="small" tone="dim">
+                  {t('profile.public.loading')}
+                </AppText>
+              </Card>
+            ) : card ? (
+              <ProfileCard card={card} avatarUrl={avatarUrl} />
+            ) : (
+              <Card>
+                <AppText variant="small">{t('profile.statusBody')}</AppText>
+              </Card>
+            )}
+          </View>
+
+          {error ? <InlineNotice tone="danger" body={t('errors.generic')} /> : null}
+          <Card style={styles.section}>
+            <SectionHeader title={id ? 'Dekorasi profil' : 'Profile decorations'} />
+            <Button
+              label={id ? 'Ganti foto profil' : 'Change profile photo'}
+              disabled={busy}
+              onPress={() => void change()}
+            />
+            {failed && (
+              <>
+                <InlineNotice
+                  tone="danger"
+                  body={
+                    id
+                      ? 'Perubahan gagal. Coba lagi. Foto harus JPG, PNG, atau WebP maksimal 5 MB.'
+                      : 'Could not complete the request. Try again. Photos must be JPG, PNG, or WebP up to 5 MB.'
+                  }
+                />
+                <Button
+                  label={id ? 'Muat ulang koleksi' : 'Reload collection'}
+                  onPress={() => void reloadItems()}
+                />
+              </>
+            )}
+            {!items && !failed && (
+              <AppText accessibilityLiveRegion="polite">
+                {id ? 'Memuat koleksi…' : 'Loading collection…'}
+              </AppText>
+            )}
+            {items?.length === 0 && (
+              <AppText tone="muted">
+                {id ? 'Belum punya dekorasi untuk dipasang.' : 'No decorations to equip yet.'}
+              </AppText>
+            )}
+            {items && (
+              <View style={styles.section}>
+                <SectionHeader title={id ? 'Pencapaian' : 'Achievements'} />
+                {achievementKeys.map((key) => (
+                  <AppText key={key} tone="muted">
+                    {achievementName(key, locale)}:{' '}
+                    {items.some(({ kind, item }) => kind === 'achievement' && item === key)
+                      ? id
+                        ? 'Diraih'
+                        : 'Earned'
+                      : id
+                        ? 'Belum diraih'
+                        : 'Not earned'}
+                  </AppText>
+                ))}
+              </View>
+            )}
+            {(
+              [
+                'title',
+                'frame',
+                'banner',
+                'name_color',
+                'background',
+                'sticker_1',
+                'sticker_2',
+                'sticker_3',
+                'achievement_1',
+                'achievement_2',
+                'achievement_3',
+                'achievement_4',
+                'achievement_5',
+                'achievement_6',
+              ] as const
+            ).map((slot, index) => {
+              const group = slot.replace(/_[1-6]$/, '');
+              const options = items?.filter(({ kind }) => kind === group);
+              if (!options?.length) return null;
+              const label =
+                group === 'achievement'
+                  ? `${id ? 'Pajangan' : 'Showcase'} ${index - 7}`
+                  : (id
+                      ? [
+                          'Title',
+                          'Bingkai',
+                          'Banner',
+                          'Warna nama',
+                          'Latar',
+                          'Stiker 1',
+                          'Stiker 2',
+                          'Stiker 3',
+                        ]
+                      : [
+                          'Title',
+                          'Frame',
+                          'Banner',
+                          'Name color',
+                          'Background',
+                          'Sticker 1',
+                          'Sticker 2',
+                          'Sticker 3',
+                        ])[index];
+              return (
+                <View key={slot} style={{ gap: spacing.xs }}>
+                  <AppText variant="smallStrong">{label}</AppText>
+                  {options.map(({ item }) => {
+                    const equipped = cosmetics?.[slot] === item;
+                    const name =
+                      (
+                        {
+                          skill_strength: 'Ironclad',
+                          skill_endurance: 'Marathoner',
+                          skill_nutrition: 'Macro Master',
+                          skill_discipline: 'Unbroken',
+                        } as Record<string, string>
+                      )[item] ??
+                      (
+                        {
+                          common: id ? 'Umum' : 'Common',
+                          rare: id ? 'Langka' : 'Rare',
+                          epic: id ? 'Epik' : 'Epic',
+                        } as Record<string, string>
+                      )[item.split('_').at(-1) ?? ''] ??
+                      achievementName(item, locale);
+                    return (
+                      <Button
+                        key={item}
+                        variant="secondary"
+                        disabled={
+                          busy ||
+                          (!equipped &&
+                            index >= 5 &&
+                            Object.entries(cosmetics ?? {}).some(
+                              ([key, value]) => key.startsWith(`${group}_`) && value === item,
+                            ))
+                        }
+                        label={`${equipped ? (id ? 'Lepas' : 'Remove') : id ? 'Pasang' : 'Equip'} ${label}: ${name}`}
+                        onPress={() => void change(slot, equipped ? undefined : item)}
+                      />
+                    );
+                  })}
+                </View>
+              );
+            })}
+          </Card>
+
           {profile ? <ProfilePosts userId={profile.id} isSelf /> : null}
         </View>
 
-        {isDesktop ? (
-          <View style={styles.side}>
-            {decorations}
-            <StreakBonusCard />
-            {rewards ? <RewardSummary data={rewards} /> : null}
-            {privacy}
-          </View>
-        ) : null}
+        <View style={[styles.side, isDesktop && styles.sideDesktop]}>
+          {rewards && <RewardSummary data={rewards} />}
+          <Card tone="sunken" style={styles.privacyCard}>
+            <View style={styles.privacyHead}>
+              <Icon name="shield-check" size={18} color={colors.accent} strokeWidth={2} />
+              <AppText variant="smallStrong">{t('settings.privacy.title')}</AppText>
+            </View>
+            <AppText variant="tiny" style={styles.privacyBody}>
+              {t('profile.publicNote')}
+            </AppText>
+          </Card>
+        </View>
       </View>
-
-      <ProfilePickerDialog
-        visible={Boolean(dialog)}
-        view={dialog?.view ?? { kind: 'hub' }}
-        items={items ?? []}
-        cosmetics={cosmetics}
-        busy={dialogBusy}
-        error={actionError}
-        openerId={dialog?.openerId ?? null}
-        onClose={closeDialog}
-        onBack={() =>
-          setDialog((current) =>
-            current ? { view: { kind: 'hub' }, openerId: current.openerId } : current,
-          )
-        }
-        onOpenSlot={(slot) =>
-          setDialog((current) =>
-            current ? { view: { kind: 'slot', slot }, openerId: current.openerId } : current,
-          )
-        }
-        onSelect={(slot, item) => void change(slot, item)}
-        onOpenStore={openStore}
-      />
     </Screen>
   );
 }
@@ -276,11 +319,26 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   side: {
-    width: 366,
-    flexShrink: 0,
+    width: '100%',
     gap: spacing.lg,
   },
-  stack: {
+  sideDesktop: {
+    width: 360,
+    flexShrink: 0,
+  },
+  section: {
     gap: spacing.sm,
+  },
+  privacyCard: {
+    gap: spacing.sm,
+  },
+  privacyHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  privacyBody: {
+    color: colors.textMuted,
+    lineHeight: 19,
   },
 });
