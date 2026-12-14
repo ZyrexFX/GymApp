@@ -68,7 +68,7 @@
   },
   "streak": {
     "title": "Streak protein bonuses",
-    "body": "7 days +50 · 30 days +200 · 100 days +500"
+    "milestone": "{days} days +{amount}"
   },
   "shortcuts": {
     "skillTree": "Skill tree",

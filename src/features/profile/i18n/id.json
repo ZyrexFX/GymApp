@@ -68,7 +68,7 @@
   },
   "streak": {
     "title": "Bonus protein dari streak",
-    "body": "7 hari +50 · 30 hari +200 · 100 hari +500"
+    "milestone": "{days} hari +{amount}"
   },
   "shortcuts": {
     "skillTree": "Skill tree",
