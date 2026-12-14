@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
+import { Icon } from '@/shared/ui/Icon';
 import * as ImagePicker from 'expo-image-picker';
-import { ShieldCheck } from 'lucide-react-native';
 import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -292,7 +292,7 @@ export default function ProfileScreen() {
           {rewards && <RewardSummary data={rewards} />}
           <Card tone="sunken" style={styles.privacyCard}>
             <View style={styles.privacyHead}>
-              <ShieldCheck size={18} color={colors.accent} strokeWidth={2} />
+              <Icon name="shield-check" size={18} color={colors.accent} strokeWidth={2} />
               <AppText variant="smallStrong">{t('settings.privacy.title')}</AppText>
             </View>
             <AppText variant="tiny" style={styles.privacyBody}>

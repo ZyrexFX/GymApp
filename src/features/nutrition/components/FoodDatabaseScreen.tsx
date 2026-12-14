@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ChevronLeft, Plus, Search, SearchX } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -68,12 +68,12 @@ export function FoodDatabaseScreen() {
               <Button
                 label={t('nutrition.backToDiary')}
                 variant="ghost"
-                icon={<ChevronLeft size={17} color={colors.textMuted} strokeWidth={2.2} />}
+                icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2.2} />}
                 onPress={() => router.navigate('/nutrition')}
               />
               <Button
                 label={t('nutrition.addFood')}
-                icon={<Plus size={17} color={colors.onPrimary} strokeWidth={2.4} />}
+                icon={<Icon name="plus" size={17} color={colors.onPrimary} strokeWidth={2.4} />}
                 onPress={() => setDialogOpen(true)}
               />
             </View>
@@ -86,7 +86,7 @@ export function FoodDatabaseScreen() {
             value={query}
             onChangeText={setQuery}
             placeholder={t('nutrition.searchPlaceholder')}
-            icon={<Search size={18} color={colors.textDim} strokeWidth={2} />}
+            icon={<Icon name="search" size={18} color={colors.textDim} strokeWidth={2} />}
             autoCapitalize="none"
             autoCorrect={false}
             returnKeyType="search"
@@ -125,7 +125,7 @@ export function FoodDatabaseScreen() {
           </AppText>
         ) : visibleFoods.length === 0 ? (
           <EmptyState
-            icon={<SearchX size={30} color={colors.primary} strokeWidth={2} />}
+            icon={<Icon name="search-x" size={30} color={colors.primary} strokeWidth={2} />}
             title={t('nutrition.emptyTitle')}
             body={t('nutrition.emptyBody')}
             actionLabel={t('nutrition.addFood')}

@@ -1,15 +1,4 @@
-import {
-  Activity,
-  Anchor,
-  CalendarDays,
-  Footprints,
-  Pencil,
-  Route,
-  Sailboat,
-  Timer,
-  Trash2,
-} from 'lucide-react-native';
-import type { ComponentType } from 'react';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -21,16 +10,13 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import type { CardioType, SavedCardio } from '../types';
 
-const TYPE_ICONS: Record<
-  CardioType,
-  ComponentType<{ size?: number; color?: string; strokeWidth?: number }>
-> = {
-  walk: Footprints,
-  run: Activity,
-  cycle: Route,
-  swim: Anchor,
-  row: Sailboat,
-  other: Timer,
+const TYPE_ICONS: Record<CardioType, IconName> = {
+  walk: 'walk',
+  run: 'run',
+  cycle: 'cycle',
+  swim: 'swim',
+  row: 'row',
+  other: 'timer',
 };
 
 export function CardioCard({
@@ -43,18 +29,18 @@ export function CardioCard({
   onDelete: () => void;
 }) {
   const { t, locale } = useI18n();
-  const Icon = TYPE_ICONS[log.type];
+  const typeIcon = TYPE_ICONS[log.type];
 
   return (
     <Card style={styles.card}>
       <View style={styles.head}>
         <View style={styles.iconBox}>
-          <Icon size={20} color={colors.primary} strokeWidth={2} />
+          <Icon name={typeIcon} size={20} color={colors.primary} strokeWidth={2} />
         </View>
         <View style={styles.headText}>
           <AppText variant="h3">{t(`training.cardio.types.${log.type}`)}</AppText>
           <View style={styles.dateRow}>
-            <CalendarDays size={13} color={colors.textDim} strokeWidth={2} />
+            <Icon name="calendar" size={13} color={colors.textDim} strokeWidth={2} />
             <AppText variant="tiny">
               {formatDate(log.performedAt, locale, {
                 day: 'numeric',
@@ -87,14 +73,14 @@ export function CardioCard({
           label={t('training.editSession')}
           variant="secondary"
           size="sm"
-          icon={<Pencil size={15} color={colors.text} strokeWidth={2} />}
+          icon={<Icon name="edit" size={15} color={colors.text} strokeWidth={2} />}
           onPress={onEdit}
         />
         <Button
           label={t('training.cardio.delete')}
           variant="ghost"
           size="sm"
-          icon={<Trash2 size={15} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="trash" size={15} color={colors.textMuted} strokeWidth={2} />}
           onPress={onDelete}
         />
       </View>

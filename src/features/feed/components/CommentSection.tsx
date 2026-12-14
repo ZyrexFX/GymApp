@@ -1,5 +1,5 @@
-import { Send, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAvatarUrl } from '@/features/friends/hooks/useAvatarUrl';
@@ -97,7 +97,7 @@ export function CommentSection({
         <Button
           label={t('social.feed.comments.send')}
           size="sm"
-          icon={<Send size={16} color={colors.onPrimary} strokeWidth={2} />}
+          icon={<Icon name="send" size={16} color={colors.onPrimary} strokeWidth={2} />}
           loading={busy}
           disabled={busy || body.trim().length === 0}
           onPress={() => void submit()}
@@ -153,7 +153,7 @@ function CommentRow({
           testID={`feed-comment-delete-${comment.id}`}
           style={({ pressed }) => [styles.delete, pressed && styles.deletePressed]}
         >
-          <Trash2 size={15} color={colors.dangerSoft} strokeWidth={2} />
+          <Icon name="trash" size={15} color={colors.dangerSoft} strokeWidth={2} />
         </Pressable>
       ) : null}
     </View>

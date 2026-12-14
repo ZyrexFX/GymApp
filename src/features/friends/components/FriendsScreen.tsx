@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Search, UserPlus, UsersRound } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -141,7 +141,7 @@ export function FriendsScreen({ embedded = false }: { embedded?: boolean }) {
             label={t('social.friends.actions.send')}
             variant="secondary"
             size="sm"
-            icon={<UserPlus size={17} color={colors.text} strokeWidth={2} />}
+            icon={<Icon name="user-plus" size={17} color={colors.text} strokeWidth={2} />}
             loading={busy}
             disabled={busy}
             onPress={() => void actOnSearch(person, 'send')}
@@ -216,7 +216,7 @@ export function FriendsScreen({ embedded = false }: { embedded?: boolean }) {
             onChangeText={search.setQuery}
             autoCapitalize="none"
             autoCorrect={false}
-            icon={<Search size={18} color={colors.textDim} strokeWidth={2} />}
+            icon={<Icon name="search" size={18} color={colors.textDim} strokeWidth={2} />}
           />
 
           {searchError ? <InlineNotice tone="danger" body={searchError} /> : null}
@@ -356,7 +356,7 @@ export function FriendsScreen({ embedded = false }: { embedded?: boolean }) {
             </AppText>
           ) : friends.length === 0 ? (
             <EmptyState
-              icon={<UsersRound size={30} color={colors.primary} strokeWidth={2} />}
+              icon={<Icon name="users" size={30} color={colors.primary} strokeWidth={2} />}
               title={t('social.friends.empty.title')}
               body={t('social.friends.empty.body')}
             />

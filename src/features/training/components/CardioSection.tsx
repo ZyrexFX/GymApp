@@ -1,22 +1,34 @@
-import { Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors } from '@/shared/theme/tokens';
+import { formatNumber, toLocalDateString } from '@/shared/i18n/format';
+import { colors, fonts, radii } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
-import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
 import { Dialog } from '@/shared/ui/Dialog';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
-import { SectionHeader } from '@/shared/ui/SectionHeader';
 import { useCardioLogs } from '../hooks/useCardioLogs';
-import type { SavedCardio } from '../types';
-import { CardioCard } from './CardioCard';
+import type { CardioType, SavedCardio } from '../types';
 import { CardioDialog } from './CardioDialog';
 
+const TYPE_ICONS: Record<CardioType, IconName> = {
+  walk: 'walk',
+  run: 'run',
+  cycle: 'cycle',
+  swim: 'swim',
+  row: 'row',
+  other: 'timer',
+};
+
+/** Kartu cardio ringkas: total menit hari ini, daftar singkat, dan dialog catat. */
 export function CardioSection() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const { profile } = useAuth();
+  const timezone = profile?.timezone ?? 'UTC';
+  const today = toLocalDateString(new Date(), timezone);
   const { logs, loading, saving, error, save, remove } = useCardioLogs();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -24,6 +36,9 @@ export function CardioSection() {
   const [deleteTarget, setDeleteTarget] = useState<SavedCardio | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const todayLogs = logs.filter((log) => log.localDate === today);
+  const totalMinutes = todayLogs.reduce((total, log) => total + log.minutes, 0);
 
   function openCreate() {
     setEditing(null);
@@ -51,51 +66,62 @@ export function CardioSection() {
   }
 
   return (
-    <View style={styles.section}>
-      <SectionHeader
-        title={t('training.cardio.title')}
-        action={
-          logs.length > 0 ? (
-            <Badge label={t('training.cardio.count', { count: logs.length })} tone="neutral" />
-          ) : undefined
-        }
-      />
-      <View style={styles.intro}>
-        <AppText variant="tiny" style={styles.introText}>
-          {t('training.cardio.description')}
-        </AppText>
-        <Button
-          label={t('training.cardio.add')}
-          variant="secondary"
-          size="sm"
-          icon={<Plus size={15} color={colors.text} strokeWidth={2.4} />}
+    <>
+      <View style={styles.card}>
+        <Pressable
           onPress={openCreate}
-        />
-      </View>
+          accessibilityRole="button"
+          accessibilityLabel={t('training.cardio.add')}
+          style={({ pressed }) => [styles.main, pressed && styles.pressed]}
+        >
+          <View style={styles.head}>
+            <AppText style={styles.label}>{t('training.cardio.title')}</AppText>
+            <Icon name="plus" size={15} color={colors.textMuted} strokeWidth={2.2} />
+          </View>
+          <View style={styles.valueRow}>
+            <AppText style={styles.value}>
+              {loading ? '…' : formatNumber(totalMinutes, locale)}
+            </AppText>
+            <AppText style={styles.unit}>{t('units.min')}</AppText>
+          </View>
+        </Pressable>
 
-      {error ? (
-        <InlineNotice tone="danger" body={t('errors.generic')} />
-      ) : loading ? (
-        <AppText variant="small" tone="muted">
-          {t('common.loading')}
-        </AppText>
-      ) : logs.length === 0 ? (
-        <AppText variant="tiny">{t('training.cardio.empty')}</AppText>
-      ) : (
-        <View style={styles.list}>
-          {logs.map((log) => (
-            <CardioCard
-              key={log.id}
-              log={log}
-              onEdit={() => openEdit(log)}
-              onDelete={() => {
-                setDeleteError(null);
-                setDeleteTarget(log);
-              }}
-            />
-          ))}
-        </View>
-      )}
+        {error ? (
+          <InlineNotice tone="danger" body={t('errors.generic')} />
+        ) : todayLogs.length > 0 ? (
+          <View style={styles.logs}>
+            {todayLogs.slice(0, 3).map((log) => (
+              <View key={log.id} style={styles.logRow}>
+                <Pressable
+                  onPress={() => openEdit(log)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('training.cardio.editTitle')}
+                  style={({ pressed }) => [styles.logMain, pressed && styles.pressed]}
+                >
+                  <Icon name={TYPE_ICONS[log.type]} size={13} color={colors.textMuted} strokeWidth={2} />
+                  <AppText style={styles.logText} numberOfLines={1}>
+                    {t(`training.cardio.types.${log.type}`)}
+                  </AppText>
+                  <AppText style={styles.logMeta}>
+                    {t('training.cardio.minutesValue', { minutes: log.minutes })}
+                  </AppText>
+                </Pressable>
+                <Pressable
+                  onPress={() => {
+                    setDeleteError(null);
+                    setDeleteTarget(log);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('training.cardio.delete')}
+                  style={({ pressed }) => [styles.logRemove, pressed && styles.pressed]}
+                >
+                  <Icon name="close" size={12} color={colors.textDim} strokeWidth={2} />
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </View>
 
       <CardioDialog
         visible={dialogOpen}
@@ -137,25 +163,97 @@ export function CardioSection() {
         {deleteError ? <InlineNotice tone="danger" body={deleteError} /> : null}
         <AppText variant="tiny">{t('training.cardio.deleteEventHint')}</AppText>
       </Dialog>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  section: {
-    gap: 12,
+  card: {
+    flex: 1,
+    minWidth: 0,
+    gap: 8,
+    padding: 14,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  intro: {
+  main: {
+    gap: 4,
+    borderRadius: radii.sm,
+  },
+  pressed: {
+    backgroundColor: colors.surfaceRaised,
+  },
+  head: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexWrap: 'wrap',
+    justifyContent: 'space-between',
     gap: 8,
   },
-  introText: {
-    flex: 1,
-    minWidth: 160,
+  label: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.textMuted,
   },
-  list: {
-    gap: 10,
+  valueRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 6,
+  },
+  value: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 20,
+    lineHeight: 24,
+    color: colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  unit: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.textMuted,
+  },
+  logs: {
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: 6,
+    gap: 2,
+  },
+  logRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: radii.sm,
+  },
+  logMain: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 3,
+    borderRadius: radii.sm,
+  },
+  logText: {
+    flex: 1,
+    minWidth: 0,
+    fontFamily: fonts.bodyMedium,
+    fontSize: 11,
+    lineHeight: 15,
+    color: colors.textMuted,
+  },
+  logMeta: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 11,
+    lineHeight: 15,
+    color: colors.textDim,
+  },
+  logRemove: {
+    width: 22,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 6,
   },
 });

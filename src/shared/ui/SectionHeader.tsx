@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { ChevronRight } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
@@ -39,7 +39,7 @@ export function SectionHeader({
           <AppText variant="smallStrong" tone="primary">
             {actionLabel}
           </AppText>
-          <ChevronRight size={15} color={colors.primary} strokeWidth={2} />
+          <Icon name="arrow-right" size={15} color={colors.primary} strokeWidth={2} />
         </Pressable>
       ) : null}
     </View>

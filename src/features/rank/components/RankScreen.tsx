@@ -1,5 +1,4 @@
 import { useRouter } from 'expo-router';
-import { RefreshCw, Trophy } from 'lucide-react-native';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { layout, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { useResponsive } from '@/shared/ui/Screen';
 import { focusRing } from '@/shared/ui/styles';
@@ -81,7 +81,7 @@ export function RankScreen() {
               {loading ? (
                 <ActivityIndicator size="small" color={rankColors.body} />
               ) : (
-                <RefreshCw size={15} color={rankColors.body} strokeWidth={2} />
+                <Icon name="refresh" size={15} color={rankColors.body} strokeWidth={2} />
               )}
             </Pressable>
           </View>
@@ -151,7 +151,7 @@ export function RankScreen() {
 
         {!loading && !error && (!snapshot || !hasData) ? (
           <EmptyState
-            icon={<Trophy size={30} color={rankColors.accent} strokeWidth={2} />}
+            icon={<Icon name="trophy" size={30} color={rankColors.accent} strokeWidth={2} />}
             title={t('rank.noDataTitle')}
             body={t('rank.noDataBody')}
             actionLabel={t('rank.goTraining')}

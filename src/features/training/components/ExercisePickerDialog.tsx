@@ -1,5 +1,5 @@
-import { Search } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -57,7 +57,7 @@ export function ExercisePickerDialog({
         placeholder={t('training.searchExercise')}
         autoCapitalize="none"
         autoCorrect={false}
-        icon={<Search size={18} color={colors.textDim} strokeWidth={2} />}
+        icon={<Icon name="search" size={18} color={colors.textDim} strokeWidth={2} />}
       />
 
       {filtered.length === 0 ? (

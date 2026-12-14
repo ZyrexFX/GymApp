@@ -1,6 +1,6 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Icon } from '@/shared/ui/Icon';
 import { useCallback } from 'react';
-import { UserRoundX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { ProfilePosts } from '@/features/feed/components/ProfilePosts';
@@ -59,7 +59,7 @@ export default function PublicProfileScreen() {
         <InlineNotice tone="danger" body={t('errors.generic')} />
       ) : !card ? (
         <EmptyState
-          icon={<UserRoundX size={26} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="user-x" size={26} color={colors.textMuted} strokeWidth={2} />}
           title={t('profile.public.notFoundTitle')}
           body={t('profile.public.notFoundBody')}
           actionLabel={t('notFound.action')}

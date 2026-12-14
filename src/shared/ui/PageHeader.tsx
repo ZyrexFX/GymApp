@@ -18,10 +18,14 @@ export function PageHeader({
   return (
     <View style={styles.wrap}>
       <View style={styles.text}>
-        {eyebrow ? <AppText variant="eyebrow">{eyebrow}</AppText> : null}
+        {eyebrow ? (
+          <AppText variant="eyebrow" tone="primary">
+            {eyebrow}
+          </AppText>
+        ) : null}
         <AppText variant="h1">{title}</AppText>
         {subtitle ? (
-          <AppText variant="small" style={styles.subtitle}>
+          <AppText variant="small" tone="muted" style={styles.subtitle}>
             {subtitle}
           </AppText>
         ) : null}

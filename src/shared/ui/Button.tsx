@@ -1,4 +1,11 @@
-import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useState, type ReactNode } from 'react';
 
 import { colors, radii, type } from '@/shared/theme/tokens';
@@ -20,6 +27,7 @@ type Props = {
   fullWidth?: boolean;
   accessibilityHint?: string;
   testID?: string;
+  style?: StyleProp<ViewStyle>;
 };
 
 const backgrounds: Record<Variant, string> = {
@@ -55,6 +63,7 @@ export function Button({
   fullWidth = false,
   accessibilityHint,
   testID,
+  style,
 }: Props) {
   const [focused, setFocused] = useState(false);
   const isDisabled = disabled || loading;
@@ -88,6 +97,7 @@ export function Button({
         variant === 'ghost' ? styles.ghost : null,
         focused ? focusRing : null,
         isDisabled ? styles.disabled : null,
+        style,
       ]}
     >
       {loading ? (

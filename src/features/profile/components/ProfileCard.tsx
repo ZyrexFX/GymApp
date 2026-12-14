@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Flame } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 
 import type { ProfileCardProps, RankTier } from '@/contracts';
@@ -89,7 +89,7 @@ export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
 
       <View style={styles.foot}>
         <View style={styles.streak}>
-          <Flame size={16} color={colors.primary} strokeWidth={2} />
+          <Icon name="flame" size={16} color={colors.primary} strokeWidth={2} />
           <AppText variant="small">
             {card.streak === null ? hidden : t('profile.card.streak', { days: card.streak })}
           </AppText>

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ChevronLeft, Dumbbell, Plus, Save, Trash2 } from 'lucide-react-native';
+import { Icon } from '@/shared/ui/Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -342,11 +342,11 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
           label={t('training.backToTraining')}
           variant="ghost"
           size="sm"
-          icon={<ChevronLeft size={17} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
           onPress={goBack}
         />
         <EmptyState
-          icon={<Dumbbell size={30} color={colors.primary} strokeWidth={2} />}
+          icon={<Icon name="train" size={30} color={colors.primary} strokeWidth={2} />}
           title={t('training.notFoundTitle')}
           body={t('training.notFoundBody')}
           actionLabel={t('training.backToTraining')}
@@ -370,7 +370,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
           label={t('training.backToTraining')}
           variant="ghost"
           size="sm"
-          icon={<ChevronLeft size={17} color={colors.textMuted} strokeWidth={2} />}
+          icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
           onPress={goBack}
         />
 
@@ -381,7 +381,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
           action={
             <Button
               label={saving ? t('common.saving') : t('training.saveSession')}
-              icon={<Save size={16} color={colors.onPrimary} strokeWidth={2} />}
+              icon={<Icon name="save" size={16} color={colors.onPrimary} strokeWidth={2} />}
               loading={saving}
               disabled={saving}
               onPress={() => void handleSave()}
@@ -436,7 +436,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
                       label={t('training.addExercise')}
                       variant="secondary"
                       size="sm"
-                      icon={<Plus size={16} color={colors.text} strokeWidth={2} />}
+                      icon={<Icon name="plus" size={16} color={colors.text} strokeWidth={2} />}
                       onPress={() => setPickerOpen(true)}
                       disabled={exercisesLoading}
                     />
@@ -488,7 +488,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
                 label={t('training.deleteSession')}
                 variant="ghost"
                 size="sm"
-                icon={<Trash2 size={15} color={colors.textMuted} strokeWidth={2} />}
+                icon={<Icon name="trash" size={15} color={colors.textMuted} strokeWidth={2} />}
                 onPress={() => {
                   setDeleteError(null);
                   setDeleteOpen(true);

@@ -1,5 +1,4 @@
-import { ChefHat, Database, Scale, Trash2, UserRound } from 'lucide-react-native';
-import type { ComponentType } from 'react';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -12,13 +11,10 @@ import { Card } from '@/shared/ui/Card';
 import { foodAlternateName, foodName, servingKcal } from '../lib/food';
 import type { FoodSource, SavedFood } from '../types';
 
-const SOURCE_ICONS: Record<
-  FoodSource,
-  ComponentType<{ size?: number; color?: string; strokeWidth?: number }>
-> = {
-  usda: Database,
-  recipe: ChefHat,
-  custom: UserRound,
+const SOURCE_ICONS: Record<FoodSource, IconName> = {
+  usda: 'database',
+  recipe: 'food',
+  custom: 'profile',
 };
 
 const SOURCE_TONES: Record<FoodSource, 'neutral' | 'primary' | 'accent'> = {
@@ -36,7 +32,7 @@ function formatMacro(value: number, locale: 'en' | 'id'): string {
 
 export function FoodCard({ food, onDelete }: { food: SavedFood; onDelete?: () => void }) {
   const { t, locale } = useI18n();
-  const Icon = SOURCE_ICONS[food.source];
+  const sourceIcon = SOURCE_ICONS[food.source];
   const alternate = foodAlternateName(food, locale);
   const servingEnergy = servingKcal(food);
 
@@ -60,7 +56,7 @@ export function FoodCard({ food, onDelete }: { food: SavedFood; onDelete?: () =>
     <Card style={styles.card} testID={`food-card-${food.id}`}>
       <View style={styles.head}>
         <View style={styles.iconBox}>
-          <Icon size={20} color={colors.primary} strokeWidth={2} />
+          <Icon name={sourceIcon} size={20} color={colors.primary} strokeWidth={2} />
         </View>
         <View style={styles.headText}>
           <AppText variant="h3">{foodName(food, locale)}</AppText>
@@ -98,7 +94,7 @@ export function FoodCard({ food, onDelete }: { food: SavedFood; onDelete?: () =>
 
       {servingText ? (
         <View style={styles.servingRow}>
-          <Scale size={14} color={colors.textDim} strokeWidth={2} />
+          <Icon name="weight" size={14} color={colors.textDim} strokeWidth={2} />
           <AppText variant="tiny">
             {servingText}
             {servingEnergy !== null
@@ -116,7 +112,7 @@ export function FoodCard({ food, onDelete }: { food: SavedFood; onDelete?: () =>
             label={t('nutrition.deleteFood')}
             variant="ghost"
             size="sm"
-            icon={<Trash2 size={15} color={colors.textMuted} strokeWidth={2} />}
+            icon={<Icon name="trash" size={15} color={colors.textMuted} strokeWidth={2} />}
             onPress={onDelete}
           />
         </View>
