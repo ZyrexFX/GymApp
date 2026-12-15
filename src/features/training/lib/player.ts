@@ -1,0 +1,83 @@
+import type { WorkoutDraft } from '../types';
+import { parseSetWeight } from './workoutDraft';
+
+/** Kenaikan beban cepat di player. */
+export const WEIGHT_STEP_KG = 2.5;
+
+export function formatWeightInput(value: number): string {
+  if (!Number.isFinite(value)) return '';
+  const rounded = Math.round(value * 100) / 100;
+  return String(rounded);
+}
+
+/**
+ * Tambah atau kurangi beban dengan satu ketukan. Nilai kosong dianggap 0
+ * supaya tombol +2.5 langsung memberi beban awal yang masuk akal.
+ */
+export function adjustWeight(value: string, delta: number = WEIGHT_STEP_KG): string {
+  const current = parseSetWeight(value) ?? 0;
+  const next = Math.min(1000, Math.max(0, current + delta));
+  return formatWeightInput(next);
+}
+
+export function previousWeightForSet(
+  draft: WorkoutDraft,
+  exerciseDraftId: string,
+  setDraftId: string,
+): string | null {
+  const exerciseIndex = draft.exercises.findIndex((block) => block.id === exerciseDraftId);
+  if (exerciseIndex < 0) return null;
+
+  const block = draft.exercises[exerciseIndex];
+  const setIndex = block.sets.findIndex((set) => set.id === setDraftId);
+
+  for (let index = setIndex - 1; index >= 0; index -= 1) {
+    if (block.sets[index].weightKg.trim() !== '') return block.sets[index].weightKg;
+  }
+
+  for (let index = exerciseIndex - 1; index >= 0; index -= 1) {
+    const sets = draft.exercises[index].sets;
+    for (let cursor = sets.length - 1; cursor >= 0; cursor -= 1) {
+      if (sets[cursor].weightKg.trim() !== '') return sets[cursor].weightKg;
+    }
+  }
+
+  return null;
+}
+
+export type PlayerProgress = {
+  exerciseIndex: number;
+  exerciseCount: number;
+  completedSets: number;
+  totalSets: number;
+  ratio: number;
+};
+
+export function playerProgress(draft: WorkoutDraft, exerciseIndex: number): PlayerProgress {
+  const exercises = draft.exercises;
+  const totalSets = exercises.reduce((total, block) => total + block.sets.length, 0);
+  const completedSets = exercises.reduce(
+    (total, block) => total + block.sets.filter((set) => set.completed).length,
+    0,
+  );
+
+  return {
+    exerciseIndex: Math.max(0, Math.min(exercises.length - 1, exerciseIndex)),
+    exerciseCount: exercises.length,
+    completedSets,
+    totalSets,
+    ratio: totalSets === 0 ? 0 : completedSets / totalSets,
+  };
+}
+
+/** Pilih beban awal untuk set baru: salinan set terakhir, atau kosong. */
+export function lastWeightOfExercise(draft: WorkoutDraft, exerciseDraftId: string): string {
+  const block = draft.exercises.find((exercise) => exercise.id === exerciseDraftId);
+  if (!block) return '';
+
+  for (let index = block.sets.length - 1; index >= 0; index -= 1) {
+    if (block.sets[index].weightKg.trim() !== '') return block.sets[index].weightKg;
+  }
+
+  return '';
+}

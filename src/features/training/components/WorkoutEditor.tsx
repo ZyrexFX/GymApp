@@ -20,7 +20,8 @@ import { Screen, useResponsive } from '@/shared/ui/Screen';
 import { SectionHeader } from '@/shared/ui/SectionHeader';
 import { TextField } from '@/shared/ui/TextField';
 import { useExercises } from '../hooks/useExercises';
-import { deleteWorkout, getWorkout, isSessionNotFound, pushWorkoutDraft } from '../lib/workoutApi';
+import { deleteWorkout, getWorkout, isSessionNotFound } from '../lib/workoutApi';
+import { saveWorkoutWithSummary } from '../lib/workoutSave';
 import { exerciseRowToInfo } from '../lib/exercise';
 import { readWorkoutDraft, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import {
@@ -279,7 +280,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
       setStorageError(true);
     }
 
-    const result = await pushWorkoutDraft(finalDraft);
+    const result = await saveWorkoutWithSummary(finalDraft);
     setSaving(false);
 
     if (result.error) {
@@ -300,7 +301,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     } catch {
       // The session is already on the server; a stale draft would be harmless.
     }
-    router.replace('/training');
+    router.replace(`/workout-summary/${finalDraft.id}`);
   }
 
   async function handleDelete() {
@@ -460,7 +461,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
 
           <View style={[styles.side, isDesktop && styles.sideDesktop]}>
             <Card style={styles.summaryCard}>
-              <SectionHeader title={t('training.summary')} />
+              <SectionHeader title={t('training.summaryTitle')} />
               <View>
                 <InfoRow label={t('training.date')} value={performedLabel} />
                 <InfoRow

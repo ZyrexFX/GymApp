@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatDate, formatNumber, toLocalDateString } from '@/shared/i18n/format';
+import { formatDate, toLocalDateString } from '@/shared/i18n/format';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
@@ -21,12 +21,11 @@ import { useExercises } from '../hooks/useExercises';
 import { exerciseRowToInfo } from '../lib/exercise';
 import { applyPresetToDraft, presetFromDraft } from '../lib/workoutPresets';
 import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
-import { pushWorkoutDraft } from '../lib/workoutApi';
+import { saveWorkoutWithSummary } from '../lib/workoutSave';
 import {
   createExerciseDraft,
   createSetDraft,
   createWorkoutDraft,
-  summaryOfDraft,
   touchWorkoutDraft,
   validateWorkoutDraft,
   type WorkoutValidationError,
@@ -81,7 +80,6 @@ export function TrainingScreen() {
   const [validation, setValidation] = useState<WorkoutValidationError | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
-  const [savedSummary, setSavedSummary] = useState<ReturnType<typeof summaryOfDraft> | null>(null);
   const [storageError, setStorageError] = useState(false);
 
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -241,7 +239,7 @@ export function TrainingScreen() {
   })();
 
   async function handleSave() {
-    if (!draft || saving || savedSummary) return;
+    if (!draft || saving) return;
 
     const check = validateWorkoutDraft(draft);
     if (check.error) {
@@ -250,7 +248,6 @@ export function TrainingScreen() {
       return;
     }
 
-    const summary = summaryOfDraft(draft);
     const finalDraft = touchWorkoutDraft({
       ...draft,
       name: draft.name.trim() || t('training.defaultName'),
@@ -267,7 +264,7 @@ export function TrainingScreen() {
       setStorageError(true);
     }
 
-    const result = await pushWorkoutDraft(finalDraft);
+    const result = await saveWorkoutWithSummary(finalDraft);
     setSaving(false);
 
     if (result.error) {
@@ -282,17 +279,9 @@ export function TrainingScreen() {
     }
 
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    setSavedSummary(summary);
     setDraft(createWorkoutDraft({ localDate: today }));
     void refreshSessions();
-  }
-
-  function startAnother() {
-    setSavedSummary(null);
-    setSaveNotice(null);
-    setValidation(null);
-    setPresetNotice(null);
-    setDraft(createWorkoutDraft({ localDate: today }));
+    router.replace(`/workout-summary/${finalDraft.id}`);
   }
 
   function usePreset(preset: WorkoutPreset) {
@@ -302,11 +291,34 @@ export function TrainingScreen() {
       queuePersist(next);
       return next;
     });
-    setSavedSummary(null);
     setValidation(null);
     setSaveNotice(null);
     setPresetPickerOpen(false);
     showPresetNotice(t('training.presets.applied', { name: preset.name }));
+  }
+
+  function startPreset(preset: WorkoutPreset) {
+    if (!draft) return;
+    const next = touchWorkoutDraft(applyPresetToDraft(draft, preset));
+
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    setDraft(next);
+    setValidation(null);
+    setSaveNotice(null);
+    setPresetPickerOpen(false);
+    void writeWorkoutDraft(next).catch(() => setStorageError(true));
+    router.push(`/play?draftId=${next.id}`);
+  }
+
+  async function startPlayer() {
+    if (!draft || draft.exercises.length === 0) return;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    try {
+      await writeWorkoutDraft(draft);
+    } catch {
+      setStorageError(true);
+    }
+    router.push(`/play?draftId=${draft.id}`);
   }
 
   function showPresetNotice(message: string, tone: 'success' | 'warning' = 'success') {
@@ -400,7 +412,7 @@ export function TrainingScreen() {
   }
 
   const otherDrafts = drafts.filter((item) => item.localDate !== today);
-  const canCreatePreset = Boolean(draft && draft.exercises.length > 0 && !savedSummary);
+  const canCreatePreset = Boolean(draft && draft.exercises.length > 0);
   const dateLabel = formatDate(new Date(), locale, { day: 'numeric', month: 'long' });
 
   const sessionContent = (
@@ -424,42 +436,6 @@ export function TrainingScreen() {
           <AppText variant="small" tone="muted">
             {t('common.loading')}
           </AppText>
-        ) : savedSummary ? (
-          <View style={styles.summary}>
-            <View style={styles.summaryIcon}>
-              <Icon name="check-circle" size={26} color={colors.primary} strokeWidth={2} />
-            </View>
-            <View style={styles.summaryText}>
-              <AppText variant="h2">{t('training.savedTitle')}</AppText>
-              <AppText variant="small">{t('training.savedBody')}</AppText>
-            </View>
-            <View style={styles.stats}>
-              <View style={styles.stat}>
-                <AppText style={styles.statValue}>
-                  {formatNumber(savedSummary.exerciseCount, locale)}
-                </AppText>
-                <AppText style={styles.statLabel}>{t('training.exerciseCountShort')}</AppText>
-              </View>
-              <View style={styles.stat}>
-                <AppText style={styles.statValue}>
-                  {formatNumber(savedSummary.setCount, locale)}
-                </AppText>
-                <AppText style={styles.statLabel}>{t('training.sets')}</AppText>
-              </View>
-              <View style={styles.stat}>
-                <AppText style={styles.statValue}>
-                  {formatNumber(savedSummary.volumeKg, locale, { maximumFractionDigits: 1 })}
-                </AppText>
-                <AppText style={styles.statLabel}>{t('training.volumeKg')}</AppText>
-              </View>
-            </View>
-            <Button
-              label={t('training.logAnother')}
-              onPress={startAnother}
-              fullWidth
-              icon={<Icon name="plus" size={16} color={colors.onPrimary} strokeWidth={2.4} />}
-            />
-          </View>
         ) : (
           <>
             {draft.exercises.length === 0 ? (
@@ -509,6 +485,14 @@ export function TrainingScreen() {
               </AppText>
             </View>
 
+            <Button
+              label={t('training.startPlayer')}
+              variant="secondary"
+              onPress={() => void startPlayer()}
+              disabled={draft.exercises.length === 0}
+              fullWidth
+              icon={<Icon name="play" size={17} color={colors.primary} strokeWidth={2.2} />}
+            />
             <Button
               label={t('training.saveSession')}
               onPress={() => void handleSave()}
@@ -568,6 +552,7 @@ export function TrainingScreen() {
                 loading={presets.loading}
                 onCreate={openPresetCreate}
                 onUse={usePreset}
+                onStart={startPreset}
                 onEdit={(preset) => setPresetEditing(preset)}
                 onDuplicate={(preset) => void duplicatePreset(preset)}
               />
@@ -661,6 +646,7 @@ export function TrainingScreen() {
         visible={presetPickerOpen}
         presets={presets.presets}
         onUse={usePreset}
+        onStart={startPreset}
         onDelete={(preset) => {
           setPresetPickerOpen(false);
           setPresetDelete(preset);
@@ -856,50 +842,6 @@ const styles = StyleSheet.create({
   },
   noteBody: {
     color: colors.textMuted,
-  },
-  summary: {
-    alignItems: 'center',
-    gap: spacing.md,
-    paddingVertical: spacing.md,
-  },
-  summaryIcon: {
-    width: 52,
-    height: 52,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.pill,
-    backgroundColor: colors.limeSurface,
-  },
-  summaryText: {
-    alignItems: 'center',
-    gap: 4,
-  },
-  stats: {
-    flexDirection: 'row',
-    gap: spacing.xs,
-    alignSelf: 'stretch',
-  },
-  stat: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 2,
-    paddingVertical: 10,
-    borderRadius: radii.md,
-    backgroundColor: colors.surfaceRaised,
-  },
-  statValue: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 18,
-    lineHeight: 22,
-    color: colors.text,
-    fontVariant: ['tabular-nums'],
-  },
-  statLabel: {
-    fontFamily: fonts.bodyMedium,
-    fontSize: 10,
-    lineHeight: 14,
-    color: colors.textMuted,
-    textAlign: 'center',
   },
   section: {
     gap: spacing.sm,

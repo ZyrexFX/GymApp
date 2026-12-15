@@ -1,56 +1,66 @@
 {
   "eyebrow": "Ringkasan hari ini",
-  "greeting": "Halo, {name}.",
-  "greetingFallback": "Halo, atlet.",
-  "date": "{date}",
-  "level": {
-    "label": "Level",
-    "value": "Level {level}",
-    "progress": "{current} / {total} EXP",
-    "next": "{remaining} EXP menuju Level {next}",
-    "hint": "EXP datang dari set, sesi, cardio, quest, dan log makanan."
+  "greeting": "Hai, {name}.",
+  "greetingFallback": "Hai, atlet.",
+  "subtitle": "Pantau latihan, nutrisi, dan progres gamemu hari ini.",
+  "hero": {
+    "label": "Progres aktivitas",
+    "level": "Level {level}",
+    "expProgress": "{current} / {total} EXP",
+    "remaining": "{exp} EXP menuju level berikutnya",
+    "streakDays": "Streak · {days} hari",
+    "baseExp": "EXP dasar hari ini",
+    "baseExpValue": "{earned} / {cap} EXP"
   },
-  "streak": {
-    "label": "Streak",
-    "value": "{days}",
-    "unit": "hari",
-    "hint": "Aktif hari ini untuk memulai streak.",
-    "active": "Streak berjalan. Jangan putus."
+  "quests": {
+    "title": "Quest harian",
+    "progress": "{done} / {total}",
+    "names": {
+      "activity_sets": "Selesaikan 1 sesi",
+      "activity_cardio": "Lakukan kardio",
+      "nutrition_meals": "Catat 1 makanan",
+      "light_weigh_in": "Timbang berat badan",
+      "light_cardio": "Lakukan 10 menit kardio"
+    },
+    "done": "Selesai · +{exp} EXP · +{protein} Protein",
+    "reward": "+{exp} EXP",
+    "incomplete": "Belum selesai",
+    "reset": "Reset harian · 00.00",
+    "empty": "Quest harian muncul setelah sinkron pertama.",
+    "progressSets": "{count} / 12 set",
+    "progressMeals": "{count} / 3 waktu makan",
+    "progressWeighIn": "{count} / 1 timbang",
+    "progressCardio": "{minutes} / 10 menit",
+    "progressCardioAny": "{minutes} menit"
+  },
+  "nutrition": {
+    "title": "Nutrisi hari ini",
+    "value": "{current} / {target} kkal",
+    "hidden": "Kalori disembunyikan",
+    "hiddenHint": "Target {target} kkal tetap dipantau.",
+    "percentLabel": "{percent}% target",
+    "overLabel": "{percent}% · melebihi target",
+    "remainingHint": "Sisa {remaining} kkal",
+    "overHint": "Lebih {over} kkal dari target",
+    "proteinLine": "Protein {current} / {target} g",
+    "cta": "Lihat catatan makan",
+    "noTargetBody": "Lengkapi profil agar target harian bisa dihitung.",
+    "setTarget": "Atur target nutrisi"
   },
   "rank": {
-    "label": "Rank kekuatan",
-    "value": "Unranked",
-    "hint": "Catat squat, bench, atau deadlift untuk memulai.",
-    "cta": "Lihat rank"
+    "title": "Rank kekuatan",
+    "detail": "Detail",
+    "lifts": {
+      "squat": "Squat",
+      "bench": "Bench press",
+      "deadlift": "Deadlift"
+    },
+    "emptyHint": "Catat squat, bench, atau deadlift untuk memulai rank."
   },
-  "start": {
-    "title": "Mulai dari sini",
-    "body": "Fondasi sudah siap. Langkah-langkah ini membuat datamu berguna.",
-    "weight": "Catat berat badan",
-    "weightDone": "Berat badan tercatat",
-    "profile": "Lengkapi profil",
-    "profileDone": "Profil lengkap",
-    "workout": "Catat latihan pertama",
-    "workoutDone": "Latihan tercatat",
-    "workoutHint": "Buka tab latihan untuk mulai."
-  },
-  "quick": {
-    "title": "Ke mana selanjutnya?",
-    "training": "Latihan",
-    "trainingDesc": "Sesi, set, dan cardio.",
-    "nutrition": "Nutrisi",
-    "nutritionDesc": "Target dan diary makanan.",
-    "rank": "Rank",
-    "rankDesc": "Tier squat, bench, deadlift.",
-    "store": "Store",
-    "storeDesc": "Power-up dan dekorasi.",
-    "friends": "Teman",
-    "friendsDesc": "Feed dan reaksi.",
-    "settings": "Pengaturan",
-    "settingsDesc": "Bahasa, privasi, akun."
-  },
-  "phase": {
-    "label": "Fondasi fase 0",
-    "body": "Auth, onboarding, navigasi, tema, dan kontrak data sudah aktif. Modul fitur menyusul per branch."
+  "actions": {
+    "title": "Aksi cepat",
+    "logWorkout": "Catat latihan",
+    "logMeal": "Catat makan",
+    "hint": "Hari ini dapat sekitar {exp} EXP"
   }
 }
