@@ -1,161 +1,156 @@
 import { useRouter } from 'expo-router';
-import { Icon } from '@/shared/ui/Icon';
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 
+import { estimateDailyExp } from '@/features/game/lib/dailyExp';
+import { useGameSummary } from '@/features/game/hooks/useGameSummary';
+import type { GameQuestKey } from '@/features/game/types';
+import {
+  ActivityHero,
+  BaseExpCard,
+} from '@/features/home/components/ActivityHero';
+import { DailyQuestsCard } from '@/features/home/components/DailyQuestsCard';
+import { NutritionTodayCard } from '@/features/home/components/NutritionTodayCard';
+import { StrengthRankCard } from '@/features/home/components/StrengthRankCard';
+import { sumDayTotals } from '@/features/nutrition/lib/diary';
+import { useFoodDiary } from '@/features/nutrition/hooks/useFoodDiary';
+import { useNutritionTarget } from '@/features/nutrition/hooks/useNutritionTarget';
+import { useRank } from '@/features/rank/hooks/useRank';
 import { useBodyWeight } from '@/features/training/hooks/useBodyWeight';
+import { useCardioLogs } from '@/features/training/hooks/useCardioLogs';
 import { useWorkoutSessions } from '@/features/training/hooks/useWorkoutSessions';
-import { WeightPanel } from '@/features/training/components/WeightPanel';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatLongDate } from '@/shared/i18n/format';
+import { formatLongDate, toLocalDateString } from '@/shared/i18n/format';
 import { isSupabaseConfigured } from '@/shared/supabase/client';
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
+import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
+import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
 import { SectionHeader } from '@/shared/ui/SectionHeader';
-import { StatTile } from '@/shared/ui/StatTile';
 
 export default function HomeScreen() {
   const { t, locale } = useI18n();
   const { profile } = useAuth();
-  const weight = useBodyWeight();
-  const workouts = useWorkoutSessions();
   const router = useRouter();
   const { isDesktop } = useResponsive();
 
+  const game = useGameSummary();
+  const rank = useRank();
+  const workouts = useWorkoutSessions();
+  const cardio = useCardioLogs();
+  const weight = useBodyWeight();
+  const timezone = profile?.timezone ?? 'UTC';
+  const today = toLocalDateString(new Date(), timezone);
+  const diary = useFoodDiary(today);
+  const nutrition = useNutritionTarget();
+
   const name = profile?.display_name ?? profile?.username ?? t('home.greetingFallback');
-  const weightLogged = Boolean(weight.latest);
-  const workoutLogged = workouts.sessions.length > 0;
-  const profileComplete = Boolean(
-    profile?.gender &&
-      profile?.birth_date &&
-      profile?.height_cm &&
-      profile?.goal &&
-      profile?.activity_level &&
-      profile?.onboarded_at,
+  const totals = sumDayTotals(diary.entries);
+
+  const daily = useMemo(() => {
+    const todaySessions = workouts.sessions.filter((session) => session.localDate === today);
+    const todayCardio = cardio.logs.filter((log) => log.localDate === today);
+    const mealSlots = new Set(diary.entries.map((entry) => entry.mealSlot));
+
+    return estimateDailyExp({
+      sessionSetCounts: todaySessions.map(
+        (session) => session.sets.filter((set) => set.completed).length,
+      ),
+      cardioMinutes: todayCardio.map((log) => log.minutes),
+      foodEntryCount: diary.entries.length,
+      foodMealSlots: mealSlots.size,
+      completedQuests: game.summary?.completedQuests ?? 0,
+    });
+  }, [workouts.sessions, cardio.logs, diary.entries, game.summary?.completedQuests, today]);
+
+  const todaySets = workouts.sessions
+    .filter((session) => session.localDate === today)
+    .reduce(
+      (total, session) => total + session.sets.filter((set) => set.completed).length,
+      0,
+    );
+  const todayCardioMinutes = cardio.logs
+    .filter((log) => log.localDate === today)
+    .reduce((total, log) => total + log.minutes, 0);
+  const todayMealSlots = new Set(diary.entries.map((entry) => entry.mealSlot)).size;
+  const weighedToday = Boolean(
+    weight.latest && weight.latest.local_date === today,
   );
+
+  const questProgress: Partial<Record<GameQuestKey, string>> = {
+    activity_sets: t('home.quests.progressSets', { count: todaySets }),
+    activity_cardio: t('home.quests.progressCardioAny', { minutes: todayCardioMinutes }),
+    nutrition_meals: t('home.quests.progressMeals', { count: todayMealSlots }),
+    light_weigh_in: t('home.quests.progressWeighIn', { count: weighedToday ? 1 : 0 }),
+    light_cardio: t('home.quests.progressCardio', { minutes: todayCardioMinutes }),
+  };
 
   return (
     <Screen>
       <PageHeader
         eyebrow={t('home.eyebrow')}
         title={t('home.greeting', { name })}
-        subtitle={formatLongDate(new Date(), locale)}
+        subtitle={`${formatLongDate(new Date(), locale)} · ${t('home.subtitle')}`}
       />
 
       {!isSupabaseConfigured ? (
-        <InlineNotice
-          tone="warning"
-          title={t('supabase.title')}
-          body={t('supabase.body')}
-        />
+        <InlineNotice tone="warning" title={t('supabase.title')} body={t('supabase.body')} />
       ) : null}
 
-      <View style={[styles.stats, isDesktop && styles.statsDesktop]}>
-        <StatTile
-          label={t('home.level.label')}
-          value="1"
-          icon={<Icon name="star" size={16} color={colors.primary} strokeWidth={2} />}
-          hint={t('home.level.hint')}
-          accent
-        />
-        <StatTile
-          label={t('home.streak.label')}
-          value="0"
-          unit={t('home.streak.unit')}
-          icon={<Icon name="flame" size={16} color={colors.primarySoft} strokeWidth={2} />}
-          hint={t('home.streak.hint')}
-        />
-        <StatTile
-          label={t('home.rank.label')}
-          value={t('home.rank.value')}
-          icon={<Icon name="trophy" size={16} color={colors.accent} strokeWidth={2} />}
-          hint={t('home.rank.hint')}
-        />
-      </View>
+      <ActivityHero summary={game.summary} daily={daily} isDesktop={isDesktop} />
+
+      {!isDesktop ? <BaseExpCard daily={daily} /> : null}
 
       <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
         <View style={styles.mainColumn}>
-          <Card style={styles.startCard}>
-            <SectionHeader title={t('home.start.title')} />
-            <AppText variant="tiny">{t('home.start.body')}</AppText>
-            <View style={styles.stepList}>
-              <StartStep
-                done={weightLogged}
-                label={weightLogged ? t('home.start.weightDone') : t('home.start.weight')}
-                onPress={() => router.push('/training')}
-              />
-              <StartStep
-                done={profileComplete}
-                label={profileComplete ? t('home.start.profileDone') : t('home.start.profile')}
-                onPress={() => router.push('/profile')}
-              />
-              <StartStep
-                done={workoutLogged}
-                label={workoutLogged ? t('home.start.workoutDone') : t('home.start.workout')}
-                hint={workoutLogged ? undefined : t('home.start.workoutHint')}
-                onPress={() => router.push('/training')}
-              />
-            </View>
-          </Card>
+          <DailyQuestsCard
+            quests={game.summary?.quests ?? []}
+            completedQuests={game.summary?.completedQuests ?? 0}
+            progress={questProgress}
+            loading={game.loading}
+          />
 
-          <WeightPanel weight={weight} />
-
-          <View style={styles.quickBlock}>
-            <SectionHeader title={t('home.quick.title')} />
-            <View style={styles.quickGrid}>
-              <QuickLink
-                href="/training"
-                icon={<Icon name="train" size={18} color={colors.primary} strokeWidth={2} />}
-                title={t('home.quick.training')}
-                description={t('home.quick.trainingDesc')}
-              />
-              <QuickLink
-                href="/nutrition"
-                icon={<Icon name="food" size={18} color={colors.accent} strokeWidth={2} />}
-                title={t('home.quick.nutrition')}
-                description={t('home.quick.nutritionDesc')}
-              />
-              <QuickLink
-                href="/rank"
-                icon={<Icon name="trophy" size={18} color={colors.primarySoft} strokeWidth={2} />}
-                title={t('home.quick.rank')}
-                description={t('home.quick.rankDesc')}
-              />
-              <QuickLink
-                href="/store"
-                icon={<Icon name="store" size={18} color={colors.warning} strokeWidth={2} />}
-                title={t('home.quick.store')}
-                description={t('home.quick.storeDesc')}
-              />
-              <QuickLink
-                href="/social"
-                icon={<Icon name="users" size={18} color={colors.accentSoft} strokeWidth={2} />}
-                title={t('home.quick.friends')}
-                description={t('home.quick.friendsDesc')}
-              />
-              <QuickLink
-                href="/settings"
-                icon={<Icon name="settings" size={18} color={colors.textMuted} strokeWidth={2} />}
-                title={t('home.quick.settings')}
-                description={t('home.quick.settingsDesc')}
-              />
-            </View>
-          </View>
+          <NutritionTodayCard
+            target={nutrition.target}
+            totals={totals}
+            hideCalories={nutrition.hideCalories}
+            loading={nutrition.loading}
+            onOpen={() => router.push('/nutrition')}
+          />
         </View>
 
         <View style={[styles.sideColumn, isDesktop && styles.sideColumnDesktop]}>
-          <Card tone="accent" style={styles.phaseCard}>
-            <AppText variant="eyebrow">{t('home.phase.label')}</AppText>
-            <AppText variant="small" style={styles.phaseBody}>
-              {t('home.phase.body')}
-            </AppText>
-            <View style={styles.phaseIcon}>
-              <Icon name="weight" size={22} color={colors.primary} strokeWidth={2} />
+          <StrengthRankCard
+            snapshot={rank.snapshot}
+            loading={rank.loading}
+            onOpen={() => router.push('/rank')}
+          />
+
+          <Card style={styles.actionsCard}>
+            <SectionHeader title={t('home.actions.title')} />
+            <Button
+              label={t('home.actions.logWorkout')}
+              onPress={() => router.push('/training')}
+              fullWidth
+              icon={<Icon name="train" size={18} color={colors.onPrimary} strokeWidth={2.2} />}
+            />
+            <Button
+              label={t('home.actions.logMeal')}
+              variant="secondary"
+              onPress={() => router.push('/nutrition')}
+              fullWidth
+              icon={<Icon name="food" size={18} color={colors.primary} strokeWidth={2.2} />}
+            />
+            <View style={styles.actionsHint}>
+              <Icon name="zap" size={14} color={colors.gold} strokeWidth={2} />
+              <AppText variant="tiny">
+                {t('home.actions.hint', { exp: daily.totalExp })}
+              </AppText>
             </View>
           </Card>
         </View>
@@ -164,93 +159,7 @@ export default function HomeScreen() {
   );
 }
 
-function StartStep({
-  done,
-  label,
-  hint,
-  onPress,
-}: {
-  done: boolean;
-  label: string;
-  hint?: string;
-  onPress?: () => void;
-}) {
-  const content = (
-    <View style={styles.stepRow}>
-      {done ? (
-        <Icon name="check-circle" size={20} color={colors.accent} strokeWidth={2} />
-      ) : (
-        <Icon name="circle" size={20} color={colors.textDim} strokeWidth={2} />
-      )}
-      <View style={styles.stepText}>
-        <AppText variant="smallStrong" style={done ? styles.stepDone : undefined}>
-          {label}
-        </AppText>
-        {hint ? <AppText variant="tiny">{hint}</AppText> : null}
-      </View>
-      {onPress ? (
-        <Icon name="arrow-right" size={16} color={colors.textDim} strokeWidth={2} />
-      ) : null}
-    </View>
-  );
-
-  if (!onPress) {
-    return <View style={styles.stepRowWrap}>{content}</View>;
-  }
-
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => [styles.stepRowWrap, pressed && styles.pressed]}
-    >
-      {content}
-    </Pressable>
-  );
-}
-
-function QuickLink({
-  href,
-  icon,
-  title,
-  description,
-}: {
-  href: string;
-  icon: ReactNode;
-  title: string;
-  description: string;
-}) {
-  const router = useRouter();
-
-  return (
-    <Pressable
-      onPress={() => router.push(href)}
-      accessibilityRole="link"
-      accessibilityLabel={title}
-      style={({ pressed }) => [styles.quickLink, pressed && styles.pressed]}
-    >
-      <Card tone="sunken" padding="md" style={styles.quickCard}>
-        <View style={styles.quickIcon}>{icon}</View>
-        <View style={styles.quickText}>
-          <AppText variant="smallStrong">{title}</AppText>
-          <AppText variant="tiny">{description}</AppText>
-        </View>
-        <Icon name="arrow-right" size={16} color={colors.textDim} strokeWidth={2} />
-      </Card>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  stats: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  statsDesktop: {
-    flexWrap: 'nowrap',
-  },
   columns: {
     gap: spacing.lg,
   },
@@ -260,95 +169,27 @@ const styles = StyleSheet.create({
   },
   mainColumn: {
     flex: 1,
-    gap: spacing.lg,
     minWidth: 0,
+    gap: spacing.lg,
   },
   sideColumn: {
     width: '100%',
     gap: spacing.lg,
   },
   sideColumnDesktop: {
-    width: 320,
+    width: 360,
     flexShrink: 0,
   },
-  startCard: {
+  actionsCard: {
     gap: spacing.sm,
   },
-  stepList: {
-    gap: 4,
-    marginTop: spacing.xs,
-  },
-  stepRowWrap: {
+  actionsHint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingTop: spacing.xs,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
     borderRadius: radii.sm,
-  },
-  stepRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    minHeight: 48,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  stepText: {
-    flex: 1,
-    gap: 1,
-  },
-  stepDone: {
-    color: colors.textMuted,
-  },
-  quickBlock: {
-    gap: spacing.sm,
-  },
-  quickGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  quickLink: {
-    flexGrow: 1,
-    flexBasis: 220,
-    borderRadius: radii.lg,
-  },
-  quickCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    minHeight: 76,
-  },
-  quickIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: radii.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  quickText: {
-    flex: 1,
-    gap: 2,
-  },
-  phaseCard: {
-    gap: spacing.sm,
-    minHeight: 180,
-    justifyContent: 'space-between',
-  },
-  phaseBody: {
-    color: colors.textMuted,
-    flex: 1,
-  },
-  phaseIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: radii.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surfaceSunken,
-    borderWidth: 1,
-    borderColor: 'rgba(249, 115, 22, 0.35)',
-  },
-  pressed: {
-    opacity: 0.85,
   },
 });

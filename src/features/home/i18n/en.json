@@ -2,55 +2,65 @@
   "eyebrow": "Today at a glance",
   "greeting": "Hey, {name}.",
   "greetingFallback": "Hey, athlete.",
-  "date": "{date}",
-  "level": {
-    "label": "Level",
-    "value": "Level {level}",
-    "progress": "{current} / {total} EXP",
-    "next": "{remaining} EXP to Level {next}",
-    "hint": "EXP comes from sets, sessions, cardio, quests, and food logs."
+  "subtitle": "Track training, nutrition, and game progress today.",
+  "hero": {
+    "label": "Activity progress",
+    "level": "Level {level}",
+    "expProgress": "{current} / {total} EXP",
+    "remaining": "{exp} EXP to the next level",
+    "streakDays": "Streak · {days} days",
+    "baseExp": "Base EXP today",
+    "baseExpValue": "{earned} / {cap} EXP"
   },
-  "streak": {
-    "label": "Streak",
-    "value": "{days}",
-    "unit": "days",
-    "hint": "Get active today to start a streak.",
-    "active": "Streak alive. Keep it going."
+  "quests": {
+    "title": "Daily quests",
+    "progress": "{done} / {total}",
+    "names": {
+      "activity_sets": "Finish one workout",
+      "activity_cardio": "Do some cardio",
+      "nutrition_meals": "Log one meal",
+      "light_weigh_in": "Weigh in",
+      "light_cardio": "Do 10 minutes of cardio"
+    },
+    "done": "Done · +{exp} EXP · +{protein} Protein",
+    "reward": "+{exp} EXP",
+    "incomplete": "Not done yet",
+    "reset": "Daily reset · 00:00",
+    "empty": "Daily quests appear after the first sync.",
+    "progressSets": "{count} / 12 sets",
+    "progressMeals": "{count} / 3 meal slots",
+    "progressWeighIn": "{count} / 1 weigh-in",
+    "progressCardio": "{minutes} / 10 min",
+    "progressCardioAny": "{minutes} min"
+  },
+  "nutrition": {
+    "title": "Today's nutrition",
+    "value": "{current} / {target} kcal",
+    "hidden": "Calories hidden",
+    "hiddenHint": "Target {target} kcal stays tracked.",
+    "percentLabel": "{percent}% of target",
+    "overLabel": "{percent}% · over target",
+    "remainingHint": "{remaining} kcal left",
+    "overHint": "{over} kcal over target",
+    "proteinLine": "Protein {current} / {target} g",
+    "cta": "View food log",
+    "noTargetBody": "Complete your profile so daily targets can be calculated.",
+    "setTarget": "Set nutrition target"
   },
   "rank": {
-    "label": "Strength rank",
-    "value": "Unranked",
-    "hint": "Log a squat, bench, or deadlift to begin.",
-    "cta": "View rank"
+    "title": "Strength rank",
+    "detail": "Details",
+    "lifts": {
+      "squat": "Squat",
+      "bench": "Bench press",
+      "deadlift": "Deadlift"
+    },
+    "emptyHint": "Log a squat, bench, or deadlift to start your rank."
   },
-  "start": {
-    "title": "Start here",
-    "body": "The foundation is ready. These steps make your data useful.",
-    "weight": "Log body weight",
-    "weightDone": "Body weight logged",
-    "profile": "Complete your profile",
-    "profileDone": "Profile complete",
-    "workout": "Log your first workout",
-    "workoutDone": "Workout logged",
-    "workoutHint": "Open the training tab to start."
-  },
-  "quick": {
-    "title": "Where to next?",
-    "training": "Training",
-    "trainingDesc": "Sessions, sets, and cardio.",
-    "nutrition": "Nutrition",
-    "nutritionDesc": "Targets and food diary.",
-    "rank": "Rank",
-    "rankDesc": "Squat, bench, deadlift tiers.",
-    "store": "Store",
-    "storeDesc": "Power-ups and decorations.",
-    "friends": "Friends",
-    "friendsDesc": "Feed and reactions.",
-    "settings": "Settings",
-    "settingsDesc": "Language, privacy, account."
-  },
-  "phase": {
-    "label": "Foundation phase 0",
-    "body": "Auth, onboarding, navigation, theme, and data contracts are live. Feature modules follow per branch."
+  "actions": {
+    "title": "Quick actions",
+    "logWorkout": "Log workout",
+    "logMeal": "Log meal",
+    "hint": "Earned about {exp} EXP today"
   }
 }
