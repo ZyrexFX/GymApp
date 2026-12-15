@@ -1,9 +1,9 @@
-import { Coins } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
 import { AppText } from '@/shared/ui/AppText';
+import { Icon } from '@/shared/ui/Icon';
 import { offerState, type StoreOffer } from '../store';
 import { shortfall } from '../lib/storePresentation';
 import { storeColors, storeType } from '../lib/storeTheme';
@@ -66,7 +66,7 @@ export function StoreOfferCard({
       </View>
 
       <View style={styles.priceRow}>
-        <Coins size={13} color={storeColors.gold} strokeWidth={2} />
+        <Icon name="coins" size={13} color={storeColors.gold} strokeWidth={2} />
         <AppText style={storeType.price}>
           {formatNumber(offer.price, locale)}{' '}
           <AppText style={storeType.priceUnit}>{t('store.protein')}</AppText>

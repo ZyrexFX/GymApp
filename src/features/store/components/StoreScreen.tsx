@@ -1,5 +1,4 @@
 import { useFocusEffect } from 'expo-router';
-import { AlertTriangle, CheckCircle2, Clock, Coins, Info, XCircle } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -17,6 +16,7 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { supabase } from '@/shared/supabase/client';
 import { layout } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import type { StoreActivation, StoreItem, StoreOffer, StoreSnapshot } from '../store';
 import { formatCountdown, splitRows, storeSku } from '../lib/storePresentation';
 import { storeColors, storeType } from '../lib/storeTheme';
@@ -248,7 +248,7 @@ export function StoreScreen() {
                 <View style={styles.balanceGroup}>
                   <AppText style={storeType.label}>{t('store.balance')}</AppText>
                   <View style={styles.balanceValueRow}>
-                    <Coins size={16} color={storeColors.gold} strokeWidth={2} />
+                    <Icon name="coins" size={16} color={storeColors.gold} strokeWidth={2} />
                     <AppText style={storeType.balanceValue}>
                       {number(store.protein_balance)}
                     </AppText>
@@ -258,7 +258,7 @@ export function StoreScreen() {
                 <View style={[styles.balanceGroup, styles.balanceRight]}>
                   <AppText style={storeType.label}>{t('store.refreshIn')}</AppText>
                   <View style={styles.balanceValueRow}>
-                    <Clock size={14} color={storeColors.muted} strokeWidth={2} />
+                    <Icon name="clock" size={14} color={storeColors.muted} strokeWidth={2} />
                     <AppText style={storeType.countdown}>
                       {formatCountdown(store.refresh_at, now)}
                     </AppText>
@@ -458,33 +458,36 @@ function StoreNotice({
   onAction?: () => void;
   style?: StyleProp<ViewStyle>;
 }) {
-  const palette = {
+  const palettes = {
     success: {
       background: storeColors.successBg,
       border: storeColors.successBorder,
       foreground: storeColors.success,
-      icon: CheckCircle2,
+      icon: 'check-circle',
     },
     info: {
       background: storeColors.infoBg,
       border: storeColors.infoBorder,
       foreground: storeColors.muted,
-      icon: Info,
+      icon: 'info',
     },
     warning: {
       background: storeColors.warningBg,
       border: storeColors.warningBorder,
       foreground: storeColors.warning,
-      icon: AlertTriangle,
+      icon: 'warning',
     },
     danger: {
       background: storeColors.dangerBg,
       border: storeColors.dangerBorder,
       foreground: storeColors.danger,
-      icon: XCircle,
+      icon: 'x-circle',
     },
-  }[tone];
-  const Icon = palette.icon;
+  } as const satisfies Record<
+    NoticeTone,
+    { background: string; border: string; foreground: string; icon: IconName }
+  >;
+  const palette = palettes[tone];
 
   return (
     <View
@@ -495,7 +498,7 @@ function StoreNotice({
         style,
       ]}
     >
-      <Icon size={18} color={palette.foreground} strokeWidth={2} />
+      <Icon name={palette.icon} size={18} color={palette.foreground} strokeWidth={2} />
       <View style={styles.noticeBody}>
         <AppText style={[storeType.small, { color: palette.foreground }]}>{body}</AppText>
         {actionLabel && onAction ? (
