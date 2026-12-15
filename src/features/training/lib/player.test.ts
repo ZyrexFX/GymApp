@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  createExerciseDraft,
+  createSetDraft,
+  createWorkoutDraft,
+} from '@/features/training/lib/workoutDraft';
+import type { WorkoutExerciseInfo } from '@/features/training/types';
+import {
+  adjustWeight,
+  lastWeightOfExercise,
+  playerProgress,
+  previousWeightForSet,
+} from './player';
+
+const squat: WorkoutExerciseInfo = {
+  id: '11111111-1111-4111-8111-111111111111',
+  slug: 'back_squat',
+  nameEn: 'Back squat',
+  nameId: 'Back squat',
+  liftKey: 'squat',
+};
+
+const bench: WorkoutExerciseInfo = {
+  id: '22222222-2222-4222-8222-222222222222',
+  slug: 'bench_press',
+  nameEn: 'Bench press',
+  nameId: 'Bench press',
+  liftKey: 'bench',
+};
+
+function buildDraft() {
+  const squatSets = [
+    { ...createSetDraft({ weightKg: '95', reps: '5' }), completed: true },
+    createSetDraft({ weightKg: '', reps: '5' }),
+  ];
+  const benchSets = [createSetDraft({ weightKg: '', reps: '8' })];
+
+  const draft = {
+    ...createWorkoutDraft({ localDate: '2026-12-14' }),
+    exercises: [
+      createExerciseDraft(squat, squatSets),
+      createExerciseDraft(bench, benchSets),
+    ],
+  };
+
+  return draft;
+}
+
+describe('adjustWeight', () => {
+  it('adds 2.5 kg from an empty field', () => {
+    expect(adjustWeight('')).toBe('2.5');
+  });
+
+  it('handles decimals without floating point noise', () => {
+    expect(adjustWeight('95', 2.5)).toBe('97.5');
+    expect(adjustWeight('97.5', 2.5)).toBe('100');
+  });
+
+  it('never drops below zero or above the set limit', () => {
+    expect(adjustWeight('0', -2.5)).toBe('0');
+    expect(adjustWeight('999', 2.5)).toBe('1000');
+  });
+});
+
+describe('previousWeightForSet', () => {
+  it('uses the previous set of the same exercise', () => {
+    const draft = buildDraft();
+    const setId = draft.exercises[0].sets[1].id;
+    expect(previousWeightForSet(draft, draft.exercises[0].id, setId)).toBe('95');
+  });
+
+  it('falls back to the last set of the previous exercise', () => {
+    const draft = buildDraft();
+    const setId = draft.exercises[1].sets[0].id;
+    expect(previousWeightForSet(draft, draft.exercises[1].id, setId)).toBe('95');
+  });
+
+  it('returns null when no earlier weight exists', () => {
+    const draft = buildDraft();
+    const setId = draft.exercises[0].sets[0].id;
+    expect(previousWeightForSet(draft, draft.exercises[0].id, setId)).toBeNull();
+  });
+});
+
+describe('playerProgress', () => {
+  it('counts completed sets across exercises', () => {
+    const draft = buildDraft();
+    const progress = playerProgress(draft, 0);
+    expect(progress.exerciseCount).toBe(2);
+    expect(progress.completedSets).toBe(1);
+    expect(progress.totalSets).toBe(3);
+    expect(progress.ratio).toBeCloseTo(1 / 3);
+  });
+
+  it('clamps the exercise index', () => {
+    const draft = buildDraft();
+    expect(playerProgress(draft, 9).exerciseIndex).toBe(1);
+    expect(playerProgress(draft, -4).exerciseIndex).toBe(0);
+  });
+});
+
+describe('lastWeightOfExercise', () => {
+  it('returns the last filled weight of the exercise', () => {
+    const draft = buildDraft();
+    expect(lastWeightOfExercise(draft, draft.exercises[0].id)).toBe('95');
+    expect(lastWeightOfExercise(draft, draft.exercises[1].id)).toBe('');
+  });
+});

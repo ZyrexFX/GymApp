@@ -14,6 +14,7 @@ export function PresetLibrary({
   loading,
   onCreate,
   onUse,
+  onStart,
   onEdit,
   onDuplicate,
 }: {
@@ -21,6 +22,7 @@ export function PresetLibrary({
   loading: boolean;
   onCreate: () => void;
   onUse: (preset: WorkoutPreset) => void;
+  onStart?: (preset: WorkoutPreset) => void;
   onEdit: (preset: WorkoutPreset) => void;
   onDuplicate: (preset: WorkoutPreset) => void;
 }) {
@@ -126,6 +128,22 @@ export function PresetLibrary({
                   >
                     <AppText style={styles.useLabel}>{t('training.presets.use')}</AppText>
                   </Pressable>
+                  {onStart ? (
+                    <Pressable
+                      onPress={() => onStart(preset)}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('training.presets.startNamed', {
+                        name: preset.name,
+                      })}
+                      style={({ pressed }) => [
+                        styles.startAction,
+                        pressed && styles.startPressed,
+                      ]}
+                    >
+                      <Icon name="play" size={13} color={colors.onPrimary} strokeWidth={2.2} />
+                      <AppText style={styles.startLabel}>{t('training.presets.start')}</AppText>
+                    </Pressable>
+                  ) : null}
                 </View>
               </View>
             );
@@ -252,6 +270,25 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: colors.primary,
+  },
+  startAction: {
+    minHeight: 34,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    marginLeft: 2,
+    borderRadius: radii.sm,
+    backgroundColor: colors.primary,
+  },
+  startPressed: {
+    backgroundColor: colors.primarySoft,
+  },
+  startLabel: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.onPrimary,
   },
   pressed: {
     backgroundColor: colors.surfaceRaised,

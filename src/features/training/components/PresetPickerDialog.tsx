@@ -13,12 +13,14 @@ export function PresetPickerDialog({
   visible,
   presets,
   onUse,
+  onStart,
   onDelete,
   onClose,
 }: {
   visible: boolean;
   presets: WorkoutPreset[];
   onUse: (preset: WorkoutPreset) => void;
+  onStart?: (preset: WorkoutPreset) => void;
   onDelete: (preset: WorkoutPreset) => void;
   onClose: () => void;
 }) {
@@ -64,6 +66,18 @@ export function PresetPickerDialog({
                   </View>
                   <Icon name="arrow-right" size={16} color={colors.textDim} strokeWidth={2} />
                 </Pressable>
+                {onStart ? (
+                  <Pressable
+                    onPress={() => onStart(preset)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('training.presets.startNamed', {
+                      name: preset.name,
+                    })}
+                    style={({ pressed }) => [styles.start, pressed && styles.rowPressed]}
+                  >
+                    <Icon name="play" size={16} color={colors.onPrimary} strokeWidth={2.2} />
+                  </Pressable>
+                ) : null}
                 <Pressable
                   onPress={() => onDelete(preset)}
                   accessibilityRole="button"
@@ -128,6 +142,14 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 15,
     color: colors.textMuted,
+  },
+  start: {
+    width: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderLeftWidth: 1,
+    borderLeftColor: 'rgba(216, 251, 103, 0.24)',
+    backgroundColor: colors.primary,
   },
   delete: {
     width: 44,
