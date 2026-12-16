@@ -57,7 +57,11 @@ export function StrengthRankCard({
                 <Icon name="rank" size={18} color={tierColor(tier)} strokeWidth={2} />
               </View>
               <View style={styles.text}>
-                <AppText variant="tiny" numberOfLines={1}>
+                <AppText
+                  variant="tiny"
+                  numberOfLines={1}
+                  style={styles.label}
+                >
                   {t(`home.rank.lifts.${lift}`)}
                 </AppText>
                 <AppText
@@ -88,17 +92,14 @@ const styles = StyleSheet.create({
   },
   grid: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: spacing.xs,
   },
   tile: {
-    flexGrow: 1,
-    flexBasis: 150,
+    flex: 1,
     minWidth: 0,
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: spacing.sm,
+    gap: 6,
+    paddingHorizontal: 6,
     paddingVertical: 10,
     borderRadius: radii.md,
     backgroundColor: colors.surfaceSunken,
@@ -106,21 +107,24 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   iconBox: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
     backgroundColor: colors.surface,
   },
   text: {
-    flex: 1,
-    minWidth: 0,
+    width: '100%',
+    alignItems: 'center',
     gap: 1,
   },
   tier: {
     fontFamily: fonts.bodySemiBold,
     fontSize: 14,
     lineHeight: 18,
+  },
+  label: {
+    textAlign: 'center',
   },
 });
