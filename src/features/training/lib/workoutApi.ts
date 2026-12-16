@@ -23,7 +23,7 @@ type RawSet = {
 };
 
 const SET_SELECT =
-  'id, session_id, exercise_id, position, weight_kg, reps, completed, exercises(id, slug, name_en, name_id, lift_key)';
+  'id, session_id, exercise_id, position, weight_kg, reps, completed, exercises(id, slug, name_en, name_id, lift_key, gif_url)';
 
 function toError(error: unknown): Error {
   if (error instanceof Error) return error;
@@ -56,6 +56,7 @@ function normalizeExercise(value: unknown): WorkoutExerciseInfo | null {
     nameEn: row.name_en,
     nameId: row.name_id,
     liftKey,
+    gifUrl: typeof row.gif_url === 'string' && row.gif_url.length > 0 ? row.gif_url : null,
   };
 }
 

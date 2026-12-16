@@ -9,8 +9,11 @@ import type { WorkoutExerciseInfo } from '@/features/training/types';
 import {
   adjustWeight,
   lastWeightOfExercise,
+  MAX_SESSION_SECONDS,
   playerProgress,
   previousWeightForSet,
+  sessionStartedAt,
+  workoutElapsedSeconds,
 } from './player';
 
 const squat: WorkoutExerciseInfo = {
@@ -105,5 +108,36 @@ describe('lastWeightOfExercise', () => {
     const draft = buildDraft();
     expect(lastWeightOfExercise(draft, draft.exercises[0].id)).toBe('95');
     expect(lastWeightOfExercise(draft, draft.exercises[1].id)).toBe('');
+  });
+});
+
+describe('session timer', () => {
+  const now = new Date('2026-12-15T10:00:00.000Z');
+
+  it('starts the clock when the draft has no start time', () => {
+    const draft = createWorkoutDraft({ localDate: '2026-12-15', now });
+    expect(sessionStartedAt(draft, now)).toBe(now.toISOString());
+  });
+
+  it('keeps a recent start time', () => {
+    const started = new Date(now.getTime() - 5 * 60 * 1000).toISOString();
+    const draft = { ...createWorkoutDraft({ localDate: '2026-12-15', now }), startedAt: started };
+    expect(sessionStartedAt(draft, now)).toBe(started);
+  });
+
+  it('restarts a stale session clock', () => {
+    const stale = new Date(now.getTime() - (MAX_SESSION_SECONDS + 60) * 1000).toISOString();
+    const draft = { ...createWorkoutDraft({ localDate: '2026-12-15', now }), startedAt: stale };
+    expect(sessionStartedAt(draft, now)).toBe(now.toISOString());
+  });
+
+  it('computes elapsed seconds and clamps the result', () => {
+    const started = new Date(now.getTime() - 75 * 1000).toISOString();
+    expect(workoutElapsedSeconds(started, now)).toBe(75);
+    expect(workoutElapsedSeconds(null, now)).toBe(0);
+    expect(workoutElapsedSeconds(new Date(now.getTime() + 60_000).toISOString(), now)).toBe(0);
+
+    const ancient = new Date(now.getTime() - 48 * 3600 * 1000).toISOString();
+    expect(workoutElapsedSeconds(ancient, now)).toBe(MAX_SESSION_SECONDS);
   });
 });

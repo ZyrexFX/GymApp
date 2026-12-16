@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '@/shared/ui/Icon';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -89,6 +90,20 @@ export function ExercisePickerDialog({
                   used ? styles.rowUsed : null,
                 ]}
               >
+                <View style={styles.thumb}>
+                  {exercise.gif_url ? (
+                    <Image
+                      source={{ uri: exercise.gif_url }}
+                      style={styles.thumbImage}
+                      contentFit="cover"
+                      transition={120}
+                      loading="eager"
+                      accessibilityIgnoresInvertColors
+                    />
+                  ) : (
+                    <Icon name="train" size={18} color={colors.textDim} strokeWidth={1.9} />
+                  )}
+                </View>
                 <View style={styles.rowText}>
                   <AppText variant="smallStrong">
                     {exerciseDisplayName(
@@ -139,6 +154,21 @@ const styles = StyleSheet.create({
   },
   rowUsed: {
     opacity: 0.55,
+  },
+  thumb: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  thumbImage: {
+    width: '100%',
+    height: '100%',
   },
   rowText: {
     flex: 1,

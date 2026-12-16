@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(35);
+select plan(37);
 
 -- ---------------------------------------------------------------------------
 -- Struktur dan katalog
@@ -56,7 +56,17 @@ select has_function(
   'hapus sesi ada'
 );
 
-select is((select count(*)::integer from public.exercises), 12, 'katalog berisi 12 exercise');
+select is((select count(*)::integer from public.exercises), 72, 'katalog berisi 72 exercise');
+select is(
+  (select count(*)::integer from public.exercises where gif_url is not null),
+  72,
+  'semua exercise punya GIF demo dari ExerciseDB'
+);
+select is(
+  (select count(*)::integer from public.exercises where gif_url !~ '^https://static\.exercisedb\.dev/media/.+\.gif$'),
+  0,
+  'URL GIF memakai host ExerciseDB'
+);
 select is(
   (select count(*)::integer from public.exercises where lift_key is not null),
   3,

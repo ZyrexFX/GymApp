@@ -203,6 +203,7 @@ export type Database = {
         Row: {
           category: string;
           created_at: string;
+          gif_url: string | null;
           id: string;
           is_compound: boolean;
           lift_key: string | null;
@@ -214,6 +215,7 @@ export type Database = {
         Insert: {
           category?: string;
           created_at?: string;
+          gif_url?: string | null;
           id?: string;
           is_compound?: boolean;
           lift_key?: string | null;
@@ -224,6 +226,7 @@ export type Database = {
         Update: {
           category?: string;
           created_at?: string;
+          gif_url?: string | null;
           id?: string;
           is_compound?: boolean;
           lift_key?: string | null;

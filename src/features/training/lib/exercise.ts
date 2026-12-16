@@ -13,6 +13,7 @@ export function exerciseRowToInfo(row: ExerciseRow): WorkoutExerciseInfo {
     nameEn: row.name_en,
     nameId: row.name_id,
     liftKey,
+    gifUrl: typeof row.gif_url === 'string' && row.gif_url.length > 0 ? row.gif_url : null,
   };
 }
 

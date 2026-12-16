@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -11,7 +12,7 @@ import {
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { toLocalDateString } from '@/shared/i18n/format';
+import { formatClock, toLocalDateString } from '@/shared/i18n/format';
 import { colors, fonts, layout, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Badge } from '@/shared/ui/Badge';
@@ -28,6 +29,9 @@ import {
   lastWeightOfExercise,
   playerProgress,
   previousWeightForSet,
+  REP_PRESETS,
+  sessionStartedAt,
+  workoutElapsedSeconds,
 } from '../lib/player';
 import {
   createSetDraft,
@@ -84,6 +88,18 @@ export function ExercisePlayerScreen({
 
   const pagerRef = useRef<ScrollViewInstance>(null);
 
+  /** Pastikan timer sesi berjalan sejak player dibuka, lalu simpan penandanya. */
+  function startSessionClock(next: WorkoutDraft): WorkoutDraft {
+    const startedAt = sessionStartedAt(next);
+    if (next.startedAt === startedAt) return next;
+
+    const started = touchWorkoutDraft({ ...next, startedAt });
+    void writeWorkoutDraft(started).catch(() => {
+      // Timer tetap jalan walau draft gagal disimpan.
+    });
+    return started;
+  }
+
   useEffect(() => {
     let active = true;
 
@@ -95,7 +111,7 @@ export function ExercisePlayerScreen({
           const local = await readWorkoutDraft(draftId);
           if (local) {
             if (!active) return;
-            setDraft(local);
+            setDraft(startSessionClock(local));
             setLoading(false);
             return;
           }
@@ -111,7 +127,7 @@ export function ExercisePlayerScreen({
           return;
         }
 
-        setDraft(draftFromSavedWorkout(result.workout));
+        setDraft(startSessionClock(draftFromSavedWorkout(result.workout)));
         setLoading(false);
         return;
       }
@@ -128,10 +144,12 @@ export function ExercisePlayerScreen({
         }
 
         const base = createWorkoutDraft({ localDate: today });
-        setDraft({
-          ...applyPresetToDraft(base, preset),
-          name: preset.name,
-        });
+        setDraft(
+          startSessionClock({
+            ...applyPresetToDraft(base, preset),
+            name: preset.name,
+          }),
+        );
         setLoading(false);
         return;
       }
@@ -146,14 +164,17 @@ export function ExercisePlayerScreen({
     };
   }, [draftId, presetId, timezone, userId]);
 
-  useEffect(() => {
-    if (!rest) return;
+  const hasDraft = draft !== null;
 
-    const timer = setInterval(() => setNow(currentMs()), 500);
+  useEffect(() => {
+    if (!hasDraft) return;
+
+    const timer = setInterval(() => setNow(currentMs()), 1000);
     return () => clearInterval(timer);
-  }, [rest]);
+  }, [hasDraft]);
 
   const restSeconds = rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
+  const elapsedSeconds = draft ? workoutElapsedSeconds(draft.startedAt, new Date(now)) : 0;
 
   useEffect(() => {
     if (rest && restSeconds <= 0) setRest(null);
@@ -365,6 +386,12 @@ export function ExercisePlayerScreen({
         </View>
 
         <View style={styles.headerMeta}>
+          <View style={styles.timerChip}>
+            <Icon name="timer" size={12} color={colors.primary} strokeWidth={2.2} />
+            <AppText style={styles.timerText} accessibilityLabel={t('training.player.duration')}>
+              {formatClock(elapsedSeconds)}
+            </AppText>
+          </View>
           <AppText variant="tiny" tone="muted">
             {t('training.player.exerciseOf', {
               current: index + 1,
@@ -435,6 +462,19 @@ export function ExercisePlayerScreen({
                   />
                 ) : null}
               </View>
+
+              {block.exercise.gifUrl ? (
+                <View style={styles.demoCard}>
+                  <Image
+                    source={{ uri: block.exercise.gifUrl }}
+                    style={styles.demoImage}
+                    contentFit="contain"
+                    transition={150}
+                    loading="eager"
+                    accessibilityLabel={exerciseDisplayName(block.exercise, locale)}
+                  />
+                </View>
+              ) : null}
 
               <View style={styles.setList}>
                 {block.sets.map((set, setIndex) => {
@@ -563,6 +603,44 @@ export function ExercisePlayerScreen({
                           })}
                         />
                       </View>
+
+                      <View style={styles.repPresets}>
+                        <AppText variant="tiny" tone="dim">
+                          {t('training.player.quickReps')}
+                        </AppText>
+                        <View style={styles.repChipRow}>
+                          {REP_PRESETS.map((preset) => {
+                            const active = set.reps === String(preset);
+                            return (
+                              <Pressable
+                                key={preset}
+                                onPress={() =>
+                                  changeSet(block.id, set.id, { reps: String(preset) })
+                                }
+                                accessibilityRole="button"
+                                accessibilityState={{ selected: active }}
+                                accessibilityLabel={t('training.player.setReps', {
+                                  reps: preset,
+                                })}
+                                style={({ pressed }) => [
+                                  styles.repChip,
+                                  active && styles.repChipActive,
+                                  pressed && styles.pressed,
+                                ]}
+                              >
+                                <AppText
+                                  style={[
+                                    styles.repChipText,
+                                    active && styles.repChipTextActive,
+                                  ]}
+                                >
+                                  {preset}
+                                </AppText>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      </View>
                     </Card>
                   );
                 })}
@@ -680,6 +758,25 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 1,
   },
+  timerChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginBottom: 2,
+    borderRadius: radii.pill,
+    backgroundColor: colors.limeSurface,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.28)',
+  },
+  timerText: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.primary,
+    fontVariant: ['tabular-nums'],
+  },
   progressWrap: {
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.sm,
@@ -738,6 +835,50 @@ const styles = StyleSheet.create({
   },
   setList: {
     gap: spacing.sm,
+  },
+  demoCard: {
+    height: 190,
+    borderRadius: radii.md,
+    backgroundColor: colors.surfaceSunken,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  demoImage: {
+    width: '100%',
+    height: '100%',
+  },
+  repPresets: {
+    gap: 6,
+  },
+  repChipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  repChip: {
+    minWidth: 44,
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+    backgroundColor: colors.surfaceSunken,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  repChipActive: {
+    backgroundColor: colors.limeSurface,
+    borderColor: colors.primary,
+  },
+  repChipText: {
+    fontFamily: fonts.bodySemiBold,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  repChipTextActive: {
+    color: colors.primary,
   },
   setCard: {
     gap: spacing.sm,

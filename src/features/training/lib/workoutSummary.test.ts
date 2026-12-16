@@ -151,6 +151,15 @@ describe('buildWorkoutSummary', () => {
     expect(summary.personalBests).toEqual([]);
   });
 
+  it('records how long the session ran', () => {
+    const draft = { ...draftWithSets(['80'], ['5']), startedAt: '2026-12-14T08:00:00Z' };
+    const summary = buildWorkoutSummary(input({ draft }));
+
+    expect(summary.durationSeconds).toBe(10 * 60);
+    expect(isWorkoutSummary(summary)).toBe(true);
+    expect(isWorkoutSummary({ ...summary, durationSeconds: '10m' })).toBe(false);
+  });
+
   it('falls back to zero rewards when snapshots are unavailable', () => {
     const summary = buildWorkoutSummary(
       input({ beforeExp: null, afterExp: null, beforeRank: null, afterRank: null }),

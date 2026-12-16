@@ -49,6 +49,17 @@ export function formatTime(value: Date | string, locale: Locale): string {
   }).format(date);
 }
 
+/** Durasi sebagai jam:menit:detik, mis. "48:12" atau "1:04:33". */
+export function formatClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const seconds = safe % 60;
+  const ss = String(seconds).padStart(2, '0');
+  if (hours > 0) return `${hours}:${String(minutes).padStart(2, '0')}:${ss}`;
+  return `${minutes}:${ss}`;
+}
+
 /** Tanggal lokal (YYYY-MM-DD) di zona waktu pengguna, bukan UTC. */
 export function toLocalDateString(value: Date, timeZone: string): string {
   try {

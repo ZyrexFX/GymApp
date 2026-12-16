@@ -13,6 +13,8 @@ export type WorkoutExerciseInfo = {
   nameEn: string;
   nameId: string;
   liftKey: LiftKey | null;
+  /** URL GIF demo gerakan dari katalog. Boleh kosong untuk data lama. */
+  gifUrl?: string | null;
 };
 
 export type WorkoutSetInput = {
@@ -43,6 +45,8 @@ export type WorkoutDraft = {
   localDate: string;
   performedAt: string;
   recordedAt: string;
+  /** Waktu mulai sesi di player, dipakai untuk timer total latihan. */
+  startedAt?: string | null;
   exercises: WorkoutExerciseDraft[];
   updatedAt: string;
 };

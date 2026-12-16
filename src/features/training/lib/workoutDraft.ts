@@ -89,6 +89,7 @@ export function createWorkoutDraft({
     localDate,
     performedAt: timestamp,
     recordedAt: timestamp,
+    startedAt: null,
     exercises: [],
     updatedAt: timestamp,
   };
@@ -228,6 +229,9 @@ export function isWorkoutDraft(value: unknown): value is WorkoutDraft {
     typeof draft.localDate === 'string' &&
     typeof draft.performedAt === 'string' &&
     typeof draft.recordedAt === 'string' &&
+    (draft.startedAt === undefined ||
+      draft.startedAt === null ||
+      typeof draft.startedAt === 'string') &&
     typeof draft.updatedAt === 'string' &&
     Array.isArray(draft.exercises) &&
     draft.exercises.every(isExerciseDraft)
@@ -255,6 +259,9 @@ function isExerciseInfo(value: unknown): value is WorkoutExerciseInfo {
     typeof exercise.slug === 'string' &&
     typeof exercise.nameEn === 'string' &&
     typeof exercise.nameId === 'string' &&
+    (exercise.gifUrl === undefined ||
+      exercise.gifUrl === null ||
+      typeof exercise.gifUrl === 'string') &&
     (exercise.liftKey === null ||
       exercise.liftKey === 'squat' ||
       exercise.liftKey === 'bench' ||

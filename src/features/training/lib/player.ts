@@ -4,6 +4,12 @@ import { parseSetWeight } from './workoutDraft';
 /** Kenaikan beban cepat di player. */
 export const WEIGHT_STEP_KG = 2.5;
 
+/** Pilihan repetisi cepat di player. */
+export const REP_PRESETS = [5, 6, 10, 12] as const;
+
+/** Sesi lebih lama dari ini dianggap draft basi, timer dimulai ulang. */
+export const MAX_SESSION_SECONDS = 12 * 60 * 60;
+
 export function formatWeightInput(value: number): string {
   if (!Number.isFinite(value)) return '';
   const rounded = Math.round(value * 100) / 100;
@@ -80,4 +86,37 @@ export function lastWeightOfExercise(draft: WorkoutDraft, exerciseDraftId: strin
   }
 
   return '';
+}
+
+/**
+ * Penanda mulai sesi. Draft lama atau draft yang menganggur lebih dari
+ * MAX_SESSION_SECONDS dimulai ulang supaya timer tidak meledak.
+ */
+export function sessionStartedAt(draft: WorkoutDraft, now = new Date()): string {
+  const started = draft.startedAt ? Date.parse(draft.startedAt) : Number.NaN;
+  const elapsed = now.getTime() - started;
+
+  if (
+    Number.isFinite(started) &&
+    elapsed >= 0 &&
+    elapsed <= MAX_SESSION_SECONDS * 1000
+  ) {
+    return draft.startedAt as string;
+  }
+
+  return now.toISOString();
+}
+
+/** Detik berlalu sejak sesi dimulai, dibatasi MAX_SESSION_SECONDS. */
+export function workoutElapsedSeconds(
+  startedAt: string | null | undefined,
+  now = new Date(),
+): number {
+  if (!startedAt) return 0;
+  const started = Date.parse(startedAt);
+  if (!Number.isFinite(started)) return 0;
+
+  const elapsed = Math.floor((now.getTime() - started) / 1000);
+  if (elapsed <= 0) return 0;
+  return Math.min(elapsed, MAX_SESSION_SECONDS);
 }

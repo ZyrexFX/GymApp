@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import type { GameQuestKey } from '@/features/game/types';
 import { levelProgress } from '@/features/game/lib/gameSummary';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatDate, formatNumber, formatWeight } from '@/shared/i18n/format';
+import { formatClock, formatDate, formatNumber, formatWeight } from '@/shared/i18n/format';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Badge } from '@/shared/ui/Badge';
@@ -37,6 +37,7 @@ type BasicStats = {
   volumeKg: number;
   name: string;
   localDate: string;
+  durationSeconds?: number;
 };
 
 function statsFromSummary(summary: WorkoutSessionSummary): BasicStats {
@@ -47,6 +48,7 @@ function statsFromSummary(summary: WorkoutSessionSummary): BasicStats {
     volumeKg: summary.volumeKg,
     name: summary.name,
     localDate: summary.localDate,
+    durationSeconds: summary.durationSeconds,
   };
 }
 
@@ -245,6 +247,12 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                 value={formatNumber(stats.volumeKg, locale, { maximumFractionDigits: 1 })}
                 label={t('training.summary.volume')}
               />
+              {stats.durationSeconds && stats.durationSeconds > 0 ? (
+                <Stat
+                  value={formatClock(stats.durationSeconds)}
+                  label={t('training.summary.duration')}
+                />
+              ) : null}
             </View>
             <AppText variant="tiny" tone="dim">
               {formatDate(stats.localDate, locale, {

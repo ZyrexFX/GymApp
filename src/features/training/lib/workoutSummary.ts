@@ -4,6 +4,7 @@ import type { GameQuest, GameSummary } from '@/features/game/types';
 import { rankLiftOrder, type RankLiftKey, type RankSnapshot } from '@/features/rank/types';
 import type { RankTier } from '@/contracts';
 import type { WorkoutDraft } from '../types';
+import { MAX_SESSION_SECONDS } from './player';
 import { summaryOfDraft } from './workoutDraft';
 
 export type WorkoutPersonalBest = {
@@ -37,6 +38,8 @@ export type WorkoutSessionSummary = {
   quests: GameQuest[];
   streak: number;
   personalBests: WorkoutPersonalBest[];
+  /** Durasi sesi di player. Kosong untuk ringkasan lama. */
+  durationSeconds?: number;
 };
 
 export type WorkoutSummaryInput = {
@@ -120,7 +123,19 @@ export function buildWorkoutSummary(input: WorkoutSummaryInput): WorkoutSessionS
     quests: afterExp?.quests ?? beforeExp?.quests ?? [],
     streak: afterExp?.currentStreak ?? beforeExp?.currentStreak ?? 0,
     personalBests: collectPersonalBests(input.beforeRank, input.afterRank),
+    durationSeconds: sessionSeconds(input.draft, input.savedAt),
   };
+}
+
+/** Detik dari mulai sesi sampai disimpan, dibatasi 12 jam. */
+function sessionSeconds(draft: WorkoutDraft, savedAt: string): number {
+  const started = draft.startedAt ? Date.parse(draft.startedAt) : Number.NaN;
+  const saved = Date.parse(savedAt);
+  if (!Number.isFinite(started) || !Number.isFinite(saved)) return 0;
+
+  const elapsed = Math.floor((saved - started) / 1000);
+  if (elapsed <= 0) return 0;
+  return Math.min(elapsed, MAX_SESSION_SECONDS);
 }
 
 function isPersonalBest(value: unknown): value is WorkoutPersonalBest {
@@ -173,6 +188,8 @@ export function isWorkoutSummary(value: unknown): value is WorkoutSessionSummary
     Array.isArray(summary.quests) &&
     summary.quests.every(isQuest) &&
     typeof summary.streak === 'number' &&
+    (summary.durationSeconds === undefined ||
+      typeof summary.durationSeconds === 'number') &&
     Array.isArray(summary.personalBests) &&
     summary.personalBests.every(isPersonalBest)
   );

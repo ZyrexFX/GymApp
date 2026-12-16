@@ -203,6 +203,15 @@ describe('isWorkoutDraft', () => {
     expect(isWorkoutDraft(JSON.parse(JSON.stringify(draft)))).toBe(true);
   });
 
+  it('accepts optional session start and exercise GIF fields', () => {
+    const draft = {
+      ...draftWith([createExerciseDraft({ ...bench, gifUrl: 'https://example.test/demo.gif' })]),
+      startedAt: '2026-12-14T08:00:00.000Z',
+    };
+    expect(isWorkoutDraft(draft)).toBe(true);
+    expect(isWorkoutDraft({ ...draft, startedAt: 123 })).toBe(false);
+  });
+
   it('rejects corrupted or older payloads', () => {
     expect(isWorkoutDraft(null)).toBe(false);
     expect(isWorkoutDraft({ version: 0 })).toBe(false);
