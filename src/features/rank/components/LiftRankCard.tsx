@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { Trophy } from 'lucide-react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import type { Locale } from '@/shared/i18n/types';
 import { fonts, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { formatAchievedAt, formatGapKg } from '../lib/rankFormat';
@@ -16,7 +16,13 @@ import {
   tierPalette,
 } from '../lib/rankPresentation';
 import { rankColors, rankType } from '../lib/rankTheme';
-import type { RankLift } from '../types';
+import type { RankLift, RankLiftKey } from '../types';
+
+const liftIcons: Record<RankLiftKey, IconName> = {
+  squat: 'lift-squat',
+  bench: 'lift-bench',
+  deadlift: 'lift-deadlift',
+};
 
 export function LiftRankCard({
   lift,
@@ -50,7 +56,12 @@ export function LiftRankCard({
     <View style={[styles.card, isDesktop && styles.cardDesktop]}>
       <View style={[styles.header, isDesktop && styles.headerDesktop]}>
         <View style={[styles.iconTile, isDesktop && styles.iconTileDesktop]}>
-          <Trophy size={isDesktop ? 18 : 22} color={accent} strokeWidth={2} />
+          <Icon
+            name={liftIcons[lift.lift]}
+            size={isDesktop ? 18 : 22}
+            color={accent}
+            strokeWidth={2}
+          />
         </View>
         <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
           {t(`rank.lifts.${lift.lift}`)}

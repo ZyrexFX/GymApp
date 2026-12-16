@@ -42,8 +42,8 @@ export type IconProps = Omit<SvgProps, 'color' | 'fill' | 'stroke'> & {
 };
 
 /**
- * Ikon garis dari folder `icons/`.
- * Semua bentuk memakai kotak 24×24, `currentColor` diganti warna prop,
+ * Ikon garis dari folder `icons/` dan aset fitur yang terdaftar.
+ * Setiap ikon memakai viewBox dari definisinya, `currentColor` diganti warna prop,
  * dan goresan membulat supaya konsisten dengan set desain.
  */
 export function Icon({
@@ -103,7 +103,7 @@ export function Icon({
     <Svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox={definition.viewBox}
       fill={baseFill}
       stroke={baseStroke}
       strokeWidth={baseStrokeWidth}

@@ -1,14 +1,21 @@
 import { createElement } from 'react';
-import { Frame, Gem, Image, Palette, Sticker, Wallpaper, Zap } from 'lucide-react-native';
+import { Frame, Gem, Image, Palette, Sticker, Wallpaper } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
+import { Icon, type IconName } from '@/shared/ui/Icon';
 import type { StoreItem } from '../store';
 import { storeSku } from '../lib/storePresentation';
 import { storeColors } from '../lib/storeTheme';
 
-type StoreIcon = typeof Zap;
+type LucideIcon = typeof Gem;
 
-const decorationIcons: Record<string, StoreIcon> = {
+const powerUpIcons: Record<string, IconName> = {
+  exp_boost: 'item-exp-boost',
+  quest_reroll: 'item-quest-reroll',
+  streak_shield: 'item-streak-shield',
+};
+
+const decorationIcons: Record<string, LucideIcon> = {
   frame: Frame,
   banner: Image,
   sticker: Sticker,
@@ -22,11 +29,6 @@ const tints = {
   epic: { background: storeColors.epicTile, foreground: storeColors.epicIcon },
 } as const;
 
-export function storeItemIcon(item: Pick<StoreItem, 'sku' | 'kind'>): StoreIcon {
-  if (item.kind === 'power_up') return Zap;
-  return decorationIcons[storeSku(item)] ?? Gem;
-}
-
 export function StoreItemIcon({
   item,
   size = 32,
@@ -35,6 +37,10 @@ export function StoreItemIcon({
   size?: number;
 }) {
   const tint = tints[item.rarity];
+  const sku = storeSku(item);
+  const glyph = item.kind === 'power_up' ? (powerUpIcons[sku] ?? 'zap') : null;
+  const Decoration = decorationIcons[sku] ?? Gem;
+  const iconSize = Math.round(size * 0.5);
 
   return (
     <View
@@ -48,11 +54,15 @@ export function StoreItemIcon({
         },
       ]}
     >
-      {createElement(storeItemIcon(item), {
-        size: Math.round(size * 0.5),
-        color: tint.foreground,
-        strokeWidth: 2,
-      })}
+      {glyph ? (
+        <Icon name={glyph} size={iconSize} color={tint.foreground} strokeWidth={2} />
+      ) : (
+        createElement(Decoration, {
+          size: iconSize,
+          color: tint.foreground,
+          strokeWidth: 2,
+        })
+      )}
     </View>
   );
 }
