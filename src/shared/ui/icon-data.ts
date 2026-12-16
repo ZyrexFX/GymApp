@@ -940,87 +940,6 @@ export const iconDefinitions = {
       }
     ]
   },
-  "lift-bench": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 4.8H20.5M5.5 2V7.6M18.5 2V7.6M8.8 4.8V12.6M15.2 4.8V12.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 15.4H20.5",
-          "strokeWidth": "3.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 18.4V21.5M16.5 18.4V21.5"
-        }
-      }
-    ]
-  },
-  "lift-deadlift": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 3.4V9.2M9.2 6L12 3.4L14.8 6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 15.4H21M5 11V20M19 11V20"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 20.5H16.5",
-          "opacity": ".55"
-        }
-      }
-    ]
-  },
-  "lift-squat": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 5H20.5M5.5 2.2V7.8M18.5 2.2V7.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 11.4L12 15.8L16 11.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 20.5H16.5",
-          "opacity": ".55"
-        }
-      }
-    ]
-  },
   "like": {
     "viewBox": "0 0 24 24",
     "fill": "none",
@@ -1239,6 +1158,460 @@ export const iconDefinitions = {
         "tag": "path",
         "props": {
           "d": "M7 15.5l4-4.5 3.5 3 5-7"
+        }
+      }
+    ]
+  },
+  "rank-bronze-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "rect",
+        "props": {
+          "transform": "rotate(45 15.4 9.4)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "x": "8.6",
+          "y": "5.6",
+          "width": "13.6",
+          "height": "7.6",
+          "rx": "2"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "d": "M5.8 20L13 12.8"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-diamond-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "d": "M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "1.6",
+          "d": "M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-elite-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 37 C13.2 36.6 10.8 35.2 9 32.2"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 37 C13.2 36.6 10.8 35.2 9 32.2"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z",
+          "fill": "currentColor",
+          "stroke": "none"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "d": "M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "1.8",
+          "d": "M4.4 21.2H19.6"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-gold-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "circle",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "cx": "12",
+          "cy": "12",
+          "r": "4.4"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "d": "M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-iron-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "d": "M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-platinum-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "strokeWidth": "2",
+          "transform": "translate(64 0) scale(-1 1)",
+          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "d": "M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-silver-1": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "fill": "currentColor",
+          "fillOpacity": ".08"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
+          "strokeWidth": "1",
+          "opacity": ".3"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "2.400",
+          "fill": "currentColor",
+          "fillOpacity": ".12",
+          "d": "M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(22.500 18.700) scale(0.7917)",
+          "strokeWidth": "1.6",
+          "d": "M17.8 5.2V8.4M16.2 6.8H19.4"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32.00 40.8V46.4",
+          "strokeWidth": "2.2"
+        }
+      }
+    ]
+  },
+  "rank-unranked": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "2.25",
+    "shapes": [
+      {
+        "tag": "path",
+        "props": {
+          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
+          "strokeDasharray": "3.2 3.6"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "d": "M27.5 30H36.5",
+          "strokeWidth": "2",
+          "opacity": ".6"
         }
       }
     ]

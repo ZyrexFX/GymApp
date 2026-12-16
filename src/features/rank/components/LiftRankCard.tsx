@@ -5,7 +5,7 @@ import type { Locale } from '@/shared/i18n/types';
 import { fonts, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
-import { Icon, type IconName } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { formatAchievedAt, formatGapKg } from '../lib/rankFormat';
@@ -13,16 +13,11 @@ import {
   formatRatioDisplay,
   formatSignedKg,
   rankProgress,
+  tierBadgeIcon,
   tierPalette,
 } from '../lib/rankPresentation';
 import { rankColors, rankType } from '../lib/rankTheme';
-import type { RankLift, RankLiftKey } from '../types';
-
-const liftIcons: Record<RankLiftKey, IconName> = {
-  squat: 'lift-squat',
-  bench: 'lift-bench',
-  deadlift: 'lift-deadlift',
-};
+import type { RankLift } from '../types';
 
 export function LiftRankCard({
   lift,
@@ -42,7 +37,8 @@ export function LiftRankCard({
   const allTime = lift.all_time;
   const pending = lift.pending;
   const confirming = pending ? confirmingId === pending.record_id : false;
-  const accent = tierPalette(active?.tier).accent;
+  const activeTier = active?.tier ?? 'Unranked';
+  const accent = tierPalette(activeTier).accent;
   const allTimeAccent = tierPalette(allTime?.tier).accent;
   const nextTier = active && active.tier !== 'Unranked' ? lift.next_tier : null;
   const gapLabel = nextTier
@@ -57,10 +53,9 @@ export function LiftRankCard({
       <View style={[styles.header, isDesktop && styles.headerDesktop]}>
         <View style={[styles.iconTile, isDesktop && styles.iconTileDesktop]}>
           <Icon
-            name={liftIcons[lift.lift]}
-            size={isDesktop ? 18 : 22}
+            name={tierBadgeIcon(activeTier)}
+            size={isDesktop ? 34 : 42}
             color={accent}
-            strokeWidth={2}
           />
         </View>
         <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
@@ -68,7 +63,7 @@ export function LiftRankCard({
         </AppText>
         <View style={styles.badge}>
           <AppText style={[rankType.badge, { color: accent }]} numberOfLines={1}>
-            {active?.tier ?? 'Unranked'}
+            {activeTier}
           </AppText>
         </View>
       </View>
@@ -190,24 +185,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    minHeight: 44,
+    minHeight: 48,
   },
   headerDesktop: {
-    minHeight: 36,
+    minHeight: 40,
     gap: 8,
   },
   iconTile: {
-    width: 44,
-    height: 44,
-    borderRadius: 10,
+    width: 48,
+    height: 48,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: rankColors.chip,
   },
   iconTileDesktop: {
-    width: 34,
-    height: 34,
-    borderRadius: 9,
+    width: 40,
+    height: 40,
+    borderRadius: 10,
   },
   title: {
     flex: 1,

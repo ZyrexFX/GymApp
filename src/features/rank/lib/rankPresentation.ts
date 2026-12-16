@@ -1,5 +1,6 @@
 import type { RankTier } from '@/contracts';
 import type { Locale } from '@/shared/i18n/types';
+import type { IconName } from '@/shared/ui/Icon';
 
 import type { RankLift, RankNextTier, RankRecord } from '../types';
 
@@ -12,6 +13,17 @@ const TIER_ACCENTS: Record<RankTier, string> = {
   Platinum: '#B8E0D0',
   Diamond: '#A9D8FF',
   Elite: '#FFB86B',
+};
+
+const TIER_BADGES: Record<RankTier, IconName> = {
+  Unranked: 'rank-unranked',
+  Iron: 'rank-iron-1',
+  Bronze: 'rank-bronze-1',
+  Silver: 'rank-silver-1',
+  Gold: 'rank-gold-1',
+  Platinum: 'rank-platinum-1',
+  Diamond: 'rank-diamond-1',
+  Elite: 'rank-elite-1',
 };
 
 function intlLocale(locale: Locale): string {
@@ -57,6 +69,10 @@ export function rankProgress(active: RankRecord | null, nextTier: RankNextTier |
 
 export function tierPalette(tier: RankTier | null | undefined): { accent: string } {
   return { accent: TIER_ACCENTS[tier ?? 'Unranked'] ?? TIER_ACCENTS.Unranked };
+}
+
+export function tierBadgeIcon(tier: RankTier | null | undefined): IconName {
+  return TIER_BADGES[tier ?? 'Unranked'] ?? TIER_BADGES.Unranked;
 }
 
 export function formatRatioDisplay(value: number | null, locale: Locale): string {

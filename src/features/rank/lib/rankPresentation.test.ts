@@ -6,6 +6,7 @@ import {
   formatSignedKg,
   rankProgress,
   summarizeBodyWeight,
+  tierBadgeIcon,
   tierPalette,
 } from './rankPresentation';
 
@@ -117,5 +118,23 @@ describe('tierPalette', () => {
   it('uses a muted accent for unranked values', () => {
     expect(tierPalette(null).accent).toBe('#ACB4AD');
     expect(tierPalette('Unranked').accent).toBe('#ACB4AD');
+  });
+});
+
+describe('tierBadgeIcon', () => {
+  it('maps each tier to its shield badge', () => {
+    expect(tierBadgeIcon('Iron')).toBe('rank-iron-1');
+    expect(tierBadgeIcon('Bronze')).toBe('rank-bronze-1');
+    expect(tierBadgeIcon('Silver')).toBe('rank-silver-1');
+    expect(tierBadgeIcon('Gold')).toBe('rank-gold-1');
+    expect(tierBadgeIcon('Platinum')).toBe('rank-platinum-1');
+    expect(tierBadgeIcon('Diamond')).toBe('rank-diamond-1');
+    expect(tierBadgeIcon('Elite')).toBe('rank-elite-1');
+  });
+
+  it('uses the unranked shield when no tier is available', () => {
+    expect(tierBadgeIcon('Unranked')).toBe('rank-unranked');
+    expect(tierBadgeIcon(null)).toBe('rank-unranked');
+    expect(tierBadgeIcon(undefined)).toBe('rank-unranked');
   });
 });
