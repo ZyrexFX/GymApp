@@ -21,7 +21,7 @@ function parseAttributes(raw, { root = false } = {}) {
   while ((match = pattern.exec(raw)) !== null) {
     const [, name, value] = match;
     if (name === 'xmlns') continue;
-    if (root && (name === 'width' || name === 'height' || name === 'viewBox')) continue;
+    if (root && (name === 'width' || name === 'height')) continue;
     props[camelCase(name)] = value;
   }
   return props;

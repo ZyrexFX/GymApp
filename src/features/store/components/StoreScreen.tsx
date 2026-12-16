@@ -248,7 +248,7 @@ export function StoreScreen() {
                 <View style={styles.balanceGroup}>
                   <AppText style={storeType.label}>{t('store.balance')}</AppText>
                   <View style={styles.balanceValueRow}>
-                    <Icon name="coins" size={16} color={storeColors.gold} strokeWidth={2} />
+                    <Icon name="currency-protein-sm" size={16} color={storeColors.gold} strokeWidth={2} />
                     <AppText style={storeType.balanceValue}>
                       {number(store.protein_balance)}
                     </AppText>

@@ -382,6 +382,42 @@ export const iconDefinitions = {
       }
     ]
   },
+  "currency-protein-sm": {
+    "viewBox": "0 0 64 64",
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidth": "3.6",
+    "shapes": [
+      {
+        "tag": "circle",
+        "props": {
+          "cx": "32",
+          "cy": "32",
+          "r": "27.5",
+          "strokeWidth": "3.6",
+          "fill": "currentColor",
+          "fillOpacity": ".12"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(32 32) rotate(-30)",
+          "d": "M-6.70 11.50 C-4.50 4.02 -5.90 -4.02 -3.70 -11.50 M3.70 11.50 C5.90 4.02 4.50 -4.02 6.70 -11.50",
+          "strokeWidth": "3.0",
+          "opacity": "0.5"
+        }
+      },
+      {
+        "tag": "path",
+        "props": {
+          "transform": "translate(32 32) rotate(-30)",
+          "d": "M-14.10 -11.50 C-12.99 -4.02 -7.81 4.02 -6.70 11.50 M-3.70 -11.50 C-2.59 -4.02 2.59 4.02 3.70 11.50 M6.70 -11.50 C7.81 -4.02 12.99 4.02 14.10 11.50",
+          "strokeWidth": "4.6"
+        }
+      }
+    ]
+  },
   "cycle": {
     "viewBox": "0 0 24 24",
     "fill": "none",
