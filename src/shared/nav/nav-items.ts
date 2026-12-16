@@ -31,7 +31,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const bottomNavItems: NavItem[] = navItems.filter((item) =>
-  ['home', 'training', 'rank', 'store', 'profile'].includes(item.key),
+  ['home', 'training', 'nutrition', 'rank', 'store', 'profile'].includes(item.key),
 );
 
 export const navGroups: { key: NavItem['group']; labelKey: string }[] = [
@@ -43,7 +43,11 @@ export const navGroups: { key: NavItem['group']; labelKey: string }[] = [
 export function isNavActive(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
   if (href === '/training') {
-    return pathname === '/training' || pathname.startsWith('/workout');
+    return (
+      pathname === '/training' ||
+      pathname.startsWith('/workout') ||
+      pathname.startsWith('/play')
+    );
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
