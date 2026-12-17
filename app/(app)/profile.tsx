@@ -18,6 +18,7 @@ import { StreakBonusCard } from '@/features/profile/components/StreakBonusCard';
 import { useProfileCollection } from '@/features/profile/hooks/useProfileCollection';
 import { usePublicProfileCard } from '@/features/profile/hooks/usePublicProfileCard';
 import type { AchievementSlot, CosmeticSlot } from '@/features/profile/lib/profileItems';
+import { WorkoutHistorySection } from '@/features/training/components/WorkoutHistorySection';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { uploadAvatar } from '@/shared/lib/image';
@@ -213,6 +214,7 @@ export default function ProfileScreen() {
           {hero}
           {isDesktop ? showcase : decorations}
           {!isDesktop ? showcase : null}
+          <WorkoutHistorySection />
           {!isDesktop ? (
             <StreakBonusCard>
               <ProfileShortcuts

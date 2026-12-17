@@ -172,7 +172,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
 
   function goBack() {
     if (router.canGoBack()) router.back();
-    else router.replace('/training');
+    else router.replace('/profile');
   }
 
   function changeSet(
@@ -329,7 +329,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     }
     setDeleting(false);
     setDeleteOpen(false);
-    router.replace('/training');
+    router.replace('/profile');
   }
 
   if (loading) {
@@ -340,7 +340,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     return (
       <Screen>
         <Button
-          label={t('training.backToTraining')}
+          label={t('training.backToProfile')}
           variant="ghost"
           size="sm"
           icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
@@ -350,7 +350,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
           icon={<Icon name="train" size={30} color={colors.primary} strokeWidth={2} />}
           title={t('training.notFoundTitle')}
           body={t('training.notFoundBody')}
-          actionLabel={t('training.backToTraining')}
+          actionLabel={t('training.backToProfile')}
           onAction={goBack}
         />
       </Screen>
@@ -368,7 +368,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     <>
       <Screen>
         <Button
-          label={t('training.backToTraining')}
+          label={t('training.backToProfile')}
           variant="ghost"
           size="sm"
           icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2} />}
