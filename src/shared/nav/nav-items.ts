@@ -25,13 +25,13 @@ export const navItems: NavItem[] = [
   { key: 'social', href: '/social', icon: 'users', group: 'main' },
   { key: 'rank', href: '/rank', icon: 'rank', group: 'play' },
   { key: 'game', href: '/game', icon: 'gamepad', group: 'play' },
-  { key: 'store', href: '/store', icon: 'store', group: 'play' },
   { key: 'profile', href: '/profile', icon: 'profile', group: 'you' },
   { key: 'settings', href: '/settings', icon: 'settings', group: 'you' },
 ];
 
+// Navbar bawah mobile: Store pindah ke section Rank, slotnya dipakai Social.
 export const bottomNavItems: NavItem[] = navItems.filter((item) =>
-  ['home', 'training', 'nutrition', 'rank', 'store', 'profile'].includes(item.key),
+  ['home', 'training', 'nutrition', 'social', 'rank', 'profile'].includes(item.key),
 );
 
 export const navGroups: { key: NavItem['group']; labelKey: string }[] = [

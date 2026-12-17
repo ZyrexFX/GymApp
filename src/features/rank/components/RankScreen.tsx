@@ -123,6 +123,42 @@ export function RankScreen() {
           )}
         </View>
 
+        <View style={[styles.shortcuts, isDesktop && styles.shortcutsDesktop]}>
+          <Pressable
+            onPress={() => router.push('/store')}
+            accessibilityRole="button"
+            accessibilityLabel={t('rank.storeCta')}
+            testID="rank-open-store"
+            style={({ pressed }) => [styles.shortcut, pressed && styles.shortcutPressed]}
+          >
+            <View style={styles.shortcutIcon}>
+              <Icon name="store" size={18} color={rankColors.accent} strokeWidth={2} />
+            </View>
+            <View style={styles.shortcutText}>
+              <AppText style={rankType.howToItemTitle}>{t('rank.storeCta')}</AppText>
+              <AppText style={rankType.meta}>{t('rank.storeHint')}</AppText>
+            </View>
+            <Icon name="arrow-right" size={16} color={rankColors.body} strokeWidth={2} />
+          </Pressable>
+
+          <Pressable
+            onPress={() => router.push('/game')}
+            accessibilityRole="button"
+            accessibilityLabel={t('rank.skillTreeCta')}
+            testID="rank-open-skill-tree"
+            style={({ pressed }) => [styles.shortcut, pressed && styles.shortcutPressed]}
+          >
+            <View style={styles.shortcutIcon}>
+              <Icon name="gamepad" size={18} color={rankColors.accent} strokeWidth={2} />
+            </View>
+            <View style={styles.shortcutText}>
+              <AppText style={rankType.howToItemTitle}>{t('rank.skillTreeCta')}</AppText>
+              <AppText style={rankType.meta}>{t('rank.skillTreeHint')}</AppText>
+            </View>
+            <Icon name="arrow-right" size={16} color={rankColors.body} strokeWidth={2} />
+          </Pressable>
+        </View>
+
         {error ? (
           error === 'not_configured' ? (
             <InlineNotice tone="warning" body={t('errors.notConfigured')} />
@@ -267,6 +303,43 @@ const styles = StyleSheet.create({
     ...rankType.subtitle,
     marginTop: 5,
     marginBottom: 22,
+  },
+  shortcuts: {
+    gap: 8,
+    marginBottom: spacing.md,
+  },
+  shortcutsDesktop: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
+  shortcut: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: rankColors.cardBorder,
+    backgroundColor: rankColors.card,
+  },
+  shortcutPressed: {
+    backgroundColor: rankColors.chip,
+  },
+  shortcutIcon: {
+    width: 34,
+    height: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    backgroundColor: rankColors.footnote,
+  },
+  shortcutText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
   },
   chips: {
     flexDirection: 'row',

@@ -44,6 +44,10 @@
   "policyUnsupportedTitle": "Thresholds are not available for this gender",
   "policyUnsupportedBody": "Rank never silently uses male or female thresholds. The tier stays Unranked until official thresholds exist. Ratio and e1RM are still calculated.",
   "updatedLabel": "Updated {date}",
+  "storeCta": "Open store",
+  "storeHint": "Spend Protein on frames, cosmetics, and boosts.",
+  "skillTreeCta": "Open skill tree",
+  "skillTreeHint": "Spend skill points on activity bonuses and frames.",
   "lifts": {
     "squat": "Squat",
     "bench": "Bench press",

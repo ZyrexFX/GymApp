@@ -172,7 +172,11 @@ function DesktopTopBar() {
 
   const section =
     navItems.find((item) => item.href !== '/' && isNavActive(pathname, item.href)) ?? null;
-  const label = section ? t(`nav.${section.key}`) : t('nav.home');
+  const label = section
+    ? t(`nav.${section.key}`)
+    : pathname === '/store' || pathname.startsWith('/store/')
+      ? t('nav.store')
+      : t('nav.home');
 
   return (
     <View style={styles.desktopTopBar}>

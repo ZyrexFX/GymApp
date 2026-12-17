@@ -44,6 +44,10 @@
   "policyUnsupportedTitle": "Ambang untuk gender ini belum tersedia",
   "policyUnsupportedBody": "Rank tidak memakai ambang pria atau wanita secara diam-diam. Tier tetap Unranked sampai ambang resmi tersedia. Rasio dan e1RM tetap dihitung.",
   "updatedLabel": "Diperbarui {date}",
+  "storeCta": "Buka store",
+  "storeHint": "Belanjakan Protein untuk frame, kosmetik, dan boost.",
+  "skillTreeCta": "Buka skill tree",
+  "skillTreeHint": "Pakai poin skill untuk bonus aktivitas dan frame.",
   "lifts": {
     "squat": "Squat",
     "bench": "Bench press",
