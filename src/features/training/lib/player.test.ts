@@ -11,7 +11,10 @@ import {
   lastWeightOfExercise,
   MAX_SESSION_SECONDS,
   playerProgress,
+  previousSetForSet,
   previousWeightForSet,
+  QUICK_WEIGHT_ADDS,
+  REP_PRESETS,
   sessionStartedAt,
   workoutElapsedSeconds,
 } from './player';
@@ -63,6 +66,55 @@ describe('adjustWeight', () => {
   it('never drops below zero or above the set limit', () => {
     expect(adjustWeight('0', -2.5)).toBe('0');
     expect(adjustWeight('999', 2.5)).toBe('1000');
+  });
+
+  it('supports the active-session quick add steps', () => {
+    expect(QUICK_WEIGHT_ADDS).toEqual([2.5, 5, 10]);
+    expect(adjustWeight('', 10)).toBe('10');
+    expect(adjustWeight('95', 5)).toBe('100');
+  });
+});
+
+describe('quick rep presets', () => {
+  it('includes 5, 6, 8, 10, and 12 reps', () => {
+    expect(REP_PRESETS).toEqual([5, 6, 8, 10, 12]);
+  });
+});
+
+describe('previousSetForSet', () => {
+  it('copies both weight and reps from the previous set', () => {
+    const draft = buildDraft();
+    draft.exercises[0].sets[0].reps = '8';
+    const setId = draft.exercises[0].sets[1].id;
+    expect(previousSetForSet(draft, draft.exercises[0].id, setId)).toEqual({
+      weightKg: '95',
+      reps: '8',
+    });
+  });
+
+  it('combines the nearest weight and reps when one field is missing', () => {
+    const draft = buildDraft();
+    const setId = draft.exercises[0].sets[1].id;
+    expect(previousSetForSet(draft, draft.exercises[0].id, setId)).toEqual({
+      weightKg: '95',
+      reps: '5',
+    });
+  });
+
+  it('falls back to the previous exercise when the current set is first', () => {
+    const draft = buildDraft();
+    draft.exercises[1].sets[0].reps = '8';
+    const setId = draft.exercises[1].sets[0].id;
+    expect(previousSetForSet(draft, draft.exercises[1].id, setId)).toEqual({
+      weightKg: '95',
+      reps: '5',
+    });
+  });
+
+  it('returns null when there is no previous filled set', () => {
+    const draft = buildDraft();
+    const setId = draft.exercises[0].sets[0].id;
+    expect(previousSetForSet(draft, draft.exercises[0].id, setId)).toBeNull();
   });
 });
 

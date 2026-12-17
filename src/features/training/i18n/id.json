@@ -264,7 +264,11 @@
     "cancelTitle": "Batalkan sesi aktif?",
     "cancelBody": "Semua exercise dan set di sesi ini akan dibuang dan tidak tersimpan.",
     "keepGoing": "Lanjutkan latihan",
-    "finishFirst": "Selesaikan atau batalkan sesi latihan aktif dulu sebelum memulai rutinitas."
+    "finishFirst": "Selesaikan atau batalkan sesi latihan aktif dulu sebelum memulai rutinitas.",
+    "quickAddWeight": "Tambah {amount} kg",
+    "setReps": "Isi repetisi {reps}",
+    "copyPrevious": "Salin sebelumnya",
+    "copyPreviousA11y": "Salin beban dan repetisi dari set atau exercise sebelumnya ke set {number}"
   },
   "finishPrompt": {
     "title": "Simpan sebagai rutinitas?",
@@ -274,6 +278,20 @@
     "save": "Simpan rutinitas",
     "skip": "Tidak sekarang",
     "saving": "Menyimpan…"
+  },
+  "finishShare": {
+    "title": "Bagikan sesi ini ke Social?",
+    "body": "Sesi sudah tersimpan. Unggah ke feed social agar teman bisa melihat ringkasan latihan yang disusun server.",
+    "captionLabel": "Caption (opsional)",
+    "captionPlaceholder": "Bagaimana sesi tadi?",
+    "visibilityLabel": "Siapa yang bisa melihat?",
+    "visibilityFriendsHint": "Teman bisa melihat dan memberi reaksi pada post ini.",
+    "visibilityPrivateHint": "Hanya kamu yang bisa melihat post ini.",
+    "note": "Posting tidak memberi EXP.",
+    "share": "Unggah ke feed",
+    "sharing": "Mengunggah…",
+    "skip": "Tidak sekarang",
+    "error": "Sesi gagal diunggah ke feed. Coba lagi atau lewati."
   },
   "routine": {
     "eyebrow": "Rutinitas",

@@ -9,7 +9,7 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
-import { workoutElapsedSeconds } from '../lib/player';
+import { workoutElapsedSeconds, previousSetForSet } from '../lib/player';
 import { summaryOfDraft } from '../lib/workoutDraft';
 import type { WorkoutDraft, WorkoutSetDraft } from '../types';
 import { ExerciseBlockEditor, type SetFieldError } from './ExerciseBlockEditor';
@@ -44,6 +44,7 @@ export function ActiveWorkoutView({
   notice,
   saving,
   onChangeSet,
+  onCopyPreviousSet,
   onRemoveSet,
   onAddSet,
   onRemoveExercise,
@@ -56,6 +57,7 @@ export function ActiveWorkoutView({
   notice: { tone: 'warning' | 'danger' | 'success'; body: string } | null;
   saving: boolean;
   onChangeSet: (exerciseDraftId: string, setId: string, patch: Partial<WorkoutSetDraft>) => void;
+  onCopyPreviousSet: (exerciseDraftId: string, setId: string) => void;
   onRemoveSet: (exerciseDraftId: string, setId: string) => void;
   onAddSet: (exerciseDraftId: string) => void;
   onRemoveExercise: (exerciseDraftId: string) => void;
@@ -115,7 +117,10 @@ export function ActiveWorkoutView({
               key={block.id}
               block={block}
               errors={setErrors}
+              quickAdd
+              canCopyPreviousSet={(setId) => Boolean(previousSetForSet(draft, block.id, setId))}
               onChangeSet={(setId, patch) => onChangeSet(block.id, setId, patch)}
+              onCopyPreviousSet={(setId) => onCopyPreviousSet(block.id, setId)}
               onRemoveSet={(setId) => onRemoveSet(block.id, setId)}
               onAddSet={() => onAddSet(block.id)}
               onRemoveExercise={() => onRemoveExercise(block.id)}

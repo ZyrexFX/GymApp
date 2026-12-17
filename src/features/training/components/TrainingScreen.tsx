@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { toLocalDateString } from '@/shared/i18n/format';
@@ -19,7 +20,7 @@ import { useExercises } from '../hooks/useExercises';
 import { useWorkoutDrafts } from '../hooks/useWorkoutDrafts';
 import { useWorkoutPresets } from '../hooks/useWorkoutPresets';
 import { exerciseRowToInfo } from '../lib/exercise';
-import { sessionStartedAt } from '../lib/player';
+import { previousSetForSet, sessionStartedAt } from '../lib/player';
 import {
   createExerciseDraft,
   createSetDraft,
@@ -42,6 +43,7 @@ import { CardioSection } from './CardioSection';
 import { ExercisePickerDialog } from './ExercisePickerDialog';
 import { RoutineView } from './RoutineView';
 import { SavePresetPromptDialog } from './SavePresetPromptDialog';
+import { ShareWorkoutPromptDialog, type WorkoutShareInput } from './ShareWorkoutPromptDialog';
 import { WeightPanel } from './WeightPanel';
 import { WorkoutDraftCard } from './WorkoutDraftCard';
 
@@ -94,9 +96,12 @@ export function TrainingScreen() {
   const [syncError, setSyncError] = useState(false);
 
   const [finishDraft, setFinishDraft] = useState<WorkoutDraft | null>(null);
+  const [finishStage, setFinishStage] = useState<'routine' | 'share' | null>(null);
   const [finishInitialName, setFinishInitialName] = useState('');
   const [finishSaving, setFinishSaving] = useState(false);
   const [finishError, setFinishError] = useState<string | null>(null);
+  const [finishShareSaving, setFinishShareSaving] = useState(false);
+  const [finishShareError, setFinishShareError] = useState<string | null>(null);
 
   const initialized = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -227,6 +232,32 @@ export function TrainingScreen() {
           : block,
       ),
     }));
+  }
+
+  function copyPreviousSet(exerciseDraftId: string, setId: string) {
+    updateDraft((current) => {
+      const previous = previousSetForSet(current, exerciseDraftId, setId);
+      if (!previous) return current;
+
+      const patch: Partial<WorkoutSetDraft> = {};
+      if (previous.weightKg.trim() !== '') patch.weightKg = previous.weightKg;
+      if (previous.reps.trim() !== '') patch.reps = previous.reps;
+      if (Object.keys(patch).length === 0) return current;
+
+      return {
+        ...current,
+        exercises: current.exercises.map((block) =>
+          block.id === exerciseDraftId
+            ? {
+                ...block,
+                sets: block.sets.map((set) =>
+                  set.id === setId ? { ...set, ...patch } : set,
+                ),
+              }
+            : block,
+        ),
+      };
+    });
   }
 
   function removeSet(exerciseDraftId: string, setId: string) {
@@ -461,16 +492,54 @@ export function TrainingScreen() {
     setCancelOpen(false);
     setFinishInitialName(originalName);
     setFinishError(null);
+    setFinishShareError(null);
+    setFinishShareSaving(false);
     setFinishDraft(finalDraft);
+    setFinishStage('routine');
     void refreshDrafts();
   }
 
-  function navigateFromFinish() {
+  function finishNextToShare() {
     if (finishSaving) return;
+    setFinishError(null);
+    setFinishShareError(null);
+    setFinishStage('share');
+  }
+
+  function closeFinishFlow() {
     const id = finishDraft?.id;
     setFinishDraft(null);
+    setFinishStage(null);
     setFinishError(null);
+    setFinishShareError(null);
+    setFinishShareSaving(false);
     if (id) router.replace(`/workout-summary/${id}`);
+  }
+
+  async function shareFinishedWorkout(input: WorkoutShareInput) {
+    if (!finishDraft || finishShareSaving) return;
+    setFinishShareSaving(true);
+    setFinishShareError(null);
+
+    const result = await createPost({
+      caption: input.caption,
+      visibility: input.visibility,
+      photoPath: null,
+      workoutSessionId: finishDraft.id,
+    });
+
+    setFinishShareSaving(false);
+
+    if (result.error) {
+      setFinishShareError(
+        isContentBlocked(result.error)
+          ? t('social.feed.contentBlocked')
+          : t('training.finishShare.error'),
+      );
+      return;
+    }
+
+    closeFinishFlow();
   }
 
   async function saveFinishedAsPreset(name: string) {
@@ -486,11 +555,10 @@ export function TrainingScreen() {
       return;
     }
 
-    const id = finishDraft.id;
-    setFinishDraft(null);
     setFinishError(null);
+    setFinishShareError(null);
     setSelectedPresetId(preset.id);
-    router.replace(`/workout-summary/${id}`);
+    setFinishStage('share');
   }
 
   async function confirmCancel() {
@@ -554,6 +622,7 @@ export function TrainingScreen() {
           notice={activeNotice}
           saving={saving}
           onChangeSet={changeSet}
+          onCopyPreviousSet={copyPreviousSet}
           onRemoveSet={removeSet}
           onAddSet={addSet}
           onRemoveExercise={removeExercise}
@@ -743,12 +812,22 @@ export function TrainingScreen() {
       />
 
       <SavePresetPromptDialog
-        visible={Boolean(finishDraft)}
+        visible={Boolean(finishDraft) && finishStage === 'routine'}
         initialName={finishInitialName}
         saving={finishSaving}
         serverError={finishError}
-        onSkip={navigateFromFinish}
+        onSkip={finishNextToShare}
         onSubmit={(name) => void saveFinishedAsPreset(name)}
+      />
+
+      <ShareWorkoutPromptDialog
+        visible={Boolean(finishDraft) && finishStage === 'share'}
+        saving={finishShareSaving}
+        serverError={finishShareError}
+        onSkip={() => {
+          if (!finishShareSaving) closeFinishFlow();
+        }}
+        onShare={(input) => void shareFinishedWorkout(input)}
       />
     </>
   );

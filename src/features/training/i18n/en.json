@@ -264,7 +264,11 @@
     "cancelTitle": "Cancel the active session?",
     "cancelBody": "All exercises and sets in this session will be discarded and not saved.",
     "keepGoing": "Keep training",
-    "finishFirst": "Finish or cancel the active workout before starting a routine."
+    "finishFirst": "Finish or cancel the active workout before starting a routine.",
+    "quickAddWeight": "Add {amount} kg",
+    "setReps": "Set reps to {reps}",
+    "copyPrevious": "Copy previous",
+    "copyPreviousA11y": "Copy weight and reps from the previous set or exercise to set {number}"
   },
   "finishPrompt": {
     "title": "Save as a routine?",
@@ -274,6 +278,20 @@
     "save": "Save routine",
     "skip": "Not now",
     "saving": "Saving…"
+  },
+  "finishShare": {
+    "title": "Share this session to Social?",
+    "body": "Your session is saved. Upload it to the social feed so friends can see the server-built workout summary.",
+    "captionLabel": "Caption (optional)",
+    "captionPlaceholder": "How did the session go?",
+    "visibilityLabel": "Who can see this?",
+    "visibilityFriendsHint": "Friends can see and react to this post.",
+    "visibilityPrivateHint": "Only you can see this post.",
+    "note": "Posting does not grant EXP.",
+    "share": "Upload to feed",
+    "sharing": "Uploading…",
+    "skip": "Not now",
+    "error": "Could not upload this session to the feed. Try again or skip."
   },
   "routine": {
     "eyebrow": "Routine",

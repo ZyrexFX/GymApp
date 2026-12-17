@@ -18,14 +18,21 @@ export type SetFieldError = {
 export function ExerciseBlockEditor({
   block,
   errors,
+  quickAdd = false,
+  canCopyPreviousSet,
   onChangeSet,
+  onCopyPreviousSet,
   onRemoveSet,
   onAddSet,
   onRemoveExercise,
 }: {
   block: WorkoutExerciseDraft;
   errors: SetFieldError[];
+  /** Tombol tambah beban/repetisi dan salin cepat untuk sesi aktif. */
+  quickAdd?: boolean;
+  canCopyPreviousSet?: (setId: string) => boolean;
   onChangeSet: (setId: string, patch: Partial<WorkoutSetDraft>) => void;
+  onCopyPreviousSet?: (setId: string) => void;
   onRemoveSet: (setId: string) => void;
   onAddSet: () => void;
   onRemoveExercise: () => void;
@@ -74,7 +81,12 @@ export function ExerciseBlockEditor({
                 set={set}
                 index={index}
                 error={error ? { field: error.field, message: error.message } : undefined}
+                quickAdd={quickAdd}
+                canCopyPrevious={Boolean(
+                  quickAdd && onCopyPreviousSet && canCopyPreviousSet?.(set.id),
+                )}
                 onChange={(patch) => onChangeSet(set.id, patch)}
+                onCopyPrevious={() => onCopyPreviousSet?.(set.id)}
                 onRemove={() => onRemoveSet(set.id)}
               />
             );

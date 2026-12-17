@@ -4,8 +4,11 @@ import { parseSetWeight } from './workoutDraft';
 /** Kenaikan beban cepat di player. */
 export const WEIGHT_STEP_KG = 2.5;
 
-/** Pilihan repetisi cepat di player. */
-export const REP_PRESETS = [5, 6, 10, 12] as const;
+/** Tombol tambah beban cepat di sesi latihan aktif. */
+export const QUICK_WEIGHT_ADDS = [2.5, 5, 10] as const;
+
+/** Pilihan repetisi cepat di player dan sesi latihan aktif. */
+export const REP_PRESETS = [5, 6, 8, 10, 12] as const;
 
 /** Sesi lebih lama dari ini dianggap draft basi, timer dimulai ulang. */
 export const MAX_SESSION_SECONDS = 12 * 60 * 60;
@@ -24,6 +27,54 @@ export function adjustWeight(value: string, delta: number = WEIGHT_STEP_KG): str
   const current = parseSetWeight(value) ?? 0;
   const next = Math.min(1000, Math.max(0, current + delta));
   return formatWeightInput(next);
+}
+
+/**
+ * Ambil beban dan repetisi dari set terdekat yang sudah terisi di exercise
+ * yang sama, lalu mundur ke exercise sebelumnya. Dipakai tombol salin cepat.
+ */
+export function previousSetForSet(
+  draft: WorkoutDraft,
+  exerciseDraftId: string,
+  setDraftId: string,
+): { weightKg: string; reps: string } | null {
+  const exerciseIndex = draft.exercises.findIndex((block) => block.id === exerciseDraftId);
+  if (exerciseIndex < 0) return null;
+
+  const block = draft.exercises[exerciseIndex];
+  const setIndex = block.sets.findIndex((set) => set.id === setDraftId);
+  if (setIndex < 0) return null;
+
+  let weightKg: string | null = null;
+  let reps: string | null = null;
+
+  const visit = (candidate: { weightKg: string; reps: string }) => {
+    if (weightKg === null && candidate.weightKg.trim() !== '') {
+      weightKg = candidate.weightKg;
+    }
+    if (reps === null && candidate.reps.trim() !== '') {
+      reps = candidate.reps;
+    }
+  };
+
+  for (let index = setIndex - 1; index >= 0; index -= 1) {
+    visit(block.sets[index]);
+    if (weightKg !== null && reps !== null) break;
+  }
+
+  if (weightKg === null || reps === null) {
+    for (let index = exerciseIndex - 1; index >= 0; index -= 1) {
+      const sets = draft.exercises[index].sets;
+      for (let cursor = sets.length - 1; cursor >= 0; cursor -= 1) {
+        visit(sets[cursor]);
+        if (weightKg !== null && reps !== null) break;
+      }
+      if (weightKg !== null && reps !== null) break;
+    }
+  }
+
+  if (weightKg === null && reps === null) return null;
+  return { weightKg: weightKg ?? '', reps: reps ?? '' };
 }
 
 export function previousWeightForSet(
