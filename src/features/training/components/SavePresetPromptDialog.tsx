@@ -1,43 +1,35 @@
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Dialog } from '@/shared/ui/Dialog';
+import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { TextField } from '@/shared/ui/TextField';
 
-export function PresetNameDialog({
+export function SavePresetPromptDialog({
   visible,
-  title,
-  subtitle,
-  initialValue,
-  confirmLabel,
+  initialName,
   saving,
-  onClose,
+  serverError,
+  onSkip,
   onSubmit,
-  onDelete,
 }: {
   visible: boolean;
-  title: string;
-  subtitle?: string;
-  initialValue: string;
-  confirmLabel: string;
-  saving?: boolean;
-  onClose: () => void;
+  initialName: string;
+  saving: boolean;
+  serverError: string | null;
+  onSkip: () => void;
   onSubmit: (name: string) => void;
-  onDelete?: () => void;
 }) {
   const { t } = useI18n();
-  const [name, setName] = useState(initialValue);
+  const [name, setName] = useState(initialName);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (visible) {
-      setName(initialValue);
-      setError(null);
-    }
-  }, [visible, initialValue]);
+    if (!visible) return;
+    setName(initialName);
+    setError(null);
+  }, [visible, initialName]);
 
   function submit() {
     const trimmed = name.trim();
@@ -51,20 +43,20 @@ export function PresetNameDialog({
   return (
     <Dialog
       visible={visible}
-      title={title}
-      subtitle={subtitle}
-      onClose={onClose}
+      title={t('training.finishPrompt.title')}
+      subtitle={t('training.finishPrompt.body')}
+      onClose={onSkip}
       dismissible={!saving}
       footer={
         <>
           <Button
-            label={t('common.cancel')}
+            label={t('training.finishPrompt.skip')}
             variant="ghost"
-            onPress={onClose}
+            onPress={onSkip}
             disabled={saving}
           />
           <Button
-            label={confirmLabel}
+            label={saving ? t('training.finishPrompt.saving') : t('training.finishPrompt.save')}
             onPress={submit}
             loading={saving}
             disabled={saving}
@@ -72,34 +64,21 @@ export function PresetNameDialog({
         </>
       }
     >
+      {serverError ? <InlineNotice tone="danger" body={serverError} /> : null}
       <TextField
-        label={t('training.presets.nameLabel')}
+        label={t('training.finishPrompt.nameLabel')}
         value={name}
         onChangeText={(value) => {
           setName(value);
           setError(null);
         }}
-        placeholder={t('training.presets.namePlaceholder')}
+        placeholder={t('training.finishPrompt.namePlaceholder')}
         error={error ?? undefined}
         maxLength={60}
         autoFocus
         returnKeyType="done"
         onSubmitEditing={submit}
       />
-      {onDelete ? (
-        <View style={{ gap: 6 }}>
-          <Button
-            label={t('training.presets.delete')}
-            variant="ghost"
-            size="sm"
-            onPress={onDelete}
-            disabled={saving}
-          />
-          <AppText variant="tiny" style={{ textAlign: 'center' }}>
-            {t('training.presets.deleteBody', { name: initialValue })}
-          </AppText>
-        </View>
-      ) : null}
     </Dialog>
   );
 }

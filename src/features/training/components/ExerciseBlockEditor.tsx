@@ -4,8 +4,9 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Icon } from '@/shared/ui/Icon';
-import { exerciseDisplayName } from '../lib/exercise';
+import { exerciseDescription, exerciseDisplayName } from '../lib/exercise';
 import type { WorkoutExerciseDraft, WorkoutSetDraft } from '../types';
+import { ExerciseMediaRow } from './ExerciseMediaRow';
 import { SetEditorRow } from './SetEditorRow';
 
 export type SetFieldError = {
@@ -31,13 +32,16 @@ export function ExerciseBlockEditor({
 }) {
   const { t, locale } = useI18n();
   const name = exerciseDisplayName(block.exercise, locale);
+  const hasMedia = Boolean(
+    block.exercise.gifUrl ||
+      exerciseDescription(block.exercise, locale) ||
+      block.exercise.targetMuscles?.length ||
+      block.exercise.equipments?.length,
+  );
 
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <View style={styles.iconBox}>
-          <Icon name="train" size={20} color={colors.primary} strokeWidth={2.2} />
-        </View>
         <AppText style={styles.title} numberOfLines={2}>
           {name}
         </AppText>
@@ -55,6 +59,8 @@ export function ExerciseBlockEditor({
           <Icon name="trash" size={15} color={colors.textDim} strokeWidth={2} />
         </Pressable>
       </View>
+
+      {hasMedia ? <ExerciseMediaRow exercise={block.exercise} /> : null}
 
       {block.sets.length === 0 ? (
         <AppText variant="tiny">{t('training.noSets')}</AppText>
@@ -103,16 +109,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  iconBox: {
-    width: 38,
-    height: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 11,
-    backgroundColor: colors.limeSurface,
-    borderWidth: 1,
-    borderColor: 'rgba(216, 251, 103, 0.22)',
-  },
   title: {
     flex: 1,
     minWidth: 0,
@@ -134,8 +130,8 @@ const styles = StyleSheet.create({
     color: colors.primary,
   },
   remove: {
-    width: 28,
-    height: 28,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.sm,

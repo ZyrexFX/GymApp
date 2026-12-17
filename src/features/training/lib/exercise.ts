@@ -14,7 +14,28 @@ export function exerciseRowToInfo(row: ExerciseRow): WorkoutExerciseInfo {
     nameId: row.name_id,
     liftKey,
     gifUrl: typeof row.gif_url === 'string' && row.gif_url.length > 0 ? row.gif_url : null,
+    descriptionEn:
+      typeof row.description_en === 'string' && row.description_en.length > 0
+        ? row.description_en
+        : null,
+    descriptionId:
+      typeof row.description_id === 'string' && row.description_id.length > 0
+        ? row.description_id
+        : null,
+    targetMuscles: Array.isArray(row.target_muscles) ? row.target_muscles : [],
+    equipments: Array.isArray(row.equipments) ? row.equipments : [],
   };
+}
+
+export function exerciseDescription(
+  exercise: Pick<WorkoutExerciseInfo, 'descriptionEn' | 'descriptionId'>,
+  locale: Locale,
+): string {
+  const preferred =
+    locale === 'id'
+      ? exercise.descriptionId || exercise.descriptionEn
+      : exercise.descriptionEn || exercise.descriptionId;
+  return typeof preferred === 'string' ? preferred.trim() : '';
 }
 
 export function exerciseDisplayName(

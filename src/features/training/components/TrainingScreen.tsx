@@ -4,24 +4,22 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatDate, toLocalDateString } from '@/shared/i18n/format';
+import { toLocalDateString } from '@/shared/i18n/format';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
 import { Dialog } from '@/shared/ui/Dialog';
 import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { PageHeader } from '@/shared/ui/PageHeader';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
 import { useBodyWeight } from '../hooks/useBodyWeight';
+import { useExercises } from '../hooks/useExercises';
 import { useWorkoutDrafts } from '../hooks/useWorkoutDrafts';
 import { useWorkoutPresets } from '../hooks/useWorkoutPresets';
-import { useWorkoutSessions } from '../hooks/useWorkoutSessions';
-import { useExercises } from '../hooks/useExercises';
 import { exerciseRowToInfo } from '../lib/exercise';
-import { applyPresetToDraft, presetFromDraft } from '../lib/workoutPresets';
-import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
-import { saveWorkoutWithSummary } from '../lib/workoutSave';
+import { sessionStartedAt } from '../lib/player';
 import {
   createExerciseDraft,
   createSetDraft,
@@ -30,26 +28,36 @@ import {
   validateWorkoutDraft,
   type WorkoutValidationError,
 } from '../lib/workoutDraft';
+import { applyPresetToDraft, presetFromDraft } from '../lib/workoutPresets';
+import { saveWorkoutWithSummary } from '../lib/workoutSave';
+import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import type {
   ExerciseRow,
-  SavedWorkout,
   WorkoutDraft,
   WorkoutPreset,
   WorkoutSetDraft,
 } from '../types';
+import { ActiveWorkoutView } from './ActiveWorkoutView';
 import { CardioSection } from './CardioSection';
-import { ExerciseBlockEditor, type SetFieldError } from './ExerciseBlockEditor';
 import { ExercisePickerDialog } from './ExercisePickerDialog';
-import { PresetLibrary } from './PresetLibrary';
-import { PresetNameDialog } from './PresetNameDialog';
-import { PresetPanel } from './PresetPanel';
-import { PresetPickerDialog } from './PresetPickerDialog';
+import { RoutineView } from './RoutineView';
+import { SavePresetPromptDialog } from './SavePresetPromptDialog';
 import { WeightPanel } from './WeightPanel';
 import { WorkoutDraftCard } from './WorkoutDraftCard';
-import { WorkoutSessionCard } from './WorkoutSessionCard';
+
+type Tab = 'workout' | 'routine';
+
+function sameStringList(
+  left: string[] | null | undefined,
+  right: string[] | null | undefined,
+): boolean {
+  const a = left ?? [];
+  const b = right ?? [];
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
 
 export function TrainingScreen() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const { profile } = useAuth();
   const router = useRouter();
   const { isDesktop } = useResponsive();
@@ -60,20 +68,17 @@ export function TrainingScreen() {
   const { exercises } = useExercises();
   const presets = useWorkoutPresets();
   const {
-    sessions,
-    loading: sessionsLoading,
-    error: sessionsError,
-    refresh: refreshSessions,
-    remove: removeSession,
-  } = useWorkoutSessions();
-  const {
     drafts,
     syncing,
     error: draftError,
+    refresh: refreshDrafts,
     syncDraft,
     syncAll,
     discard,
   } = useWorkoutDrafts();
+
+  const [tab, setTab] = useState<Tab>('workout');
+  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
 
   const [draft, setDraft] = useState<WorkoutDraft | null>(null);
   const [loadingDraft, setLoadingDraft] = useState(true);
@@ -83,36 +88,53 @@ export function TrainingScreen() {
   const [storageError, setStorageError] = useState(false);
 
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [presetPickerOpen, setPresetPickerOpen] = useState(false);
-  const [presetCreateOpen, setPresetCreateOpen] = useState(false);
-  const [presetEditing, setPresetEditing] = useState<WorkoutPreset | null>(null);
-  const [presetDelete, setPresetDelete] = useState<WorkoutPreset | null>(null);
-  const [presetSaving, setPresetSaving] = useState(false);
-  const [presetNotice, setPresetNotice] = useState<string | null>(null);
-  const [presetNoticeTone, setPresetNoticeTone] = useState<'success' | 'warning'>('success');
-
-  const [deleteTarget, setDeleteTarget] = useState<SavedWorkout | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [syncingId, setSyncingId] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState(false);
+
+  const [finishDraft, setFinishDraft] = useState<WorkoutDraft | null>(null);
+  const [finishInitialName, setFinishInitialName] = useState('');
+  const [finishSaving, setFinishSaving] = useState(false);
+  const [finishError, setFinishError] = useState<string | null>(null);
 
   const initialized = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestDraft = useRef<WorkoutDraft | null>(null);
 
-  const queuePersist = useCallback((next: WorkoutDraft) => {
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    if (next.exercises.length === 0) return;
+  useEffect(() => {
+    latestDraft.current = draft;
+  }, [draft]);
 
-    saveTimer.current = setTimeout(() => {
-      void writeWorkoutDraft(next)
-        .then(() => setStorageError(false))
-        .catch(() => setStorageError(true));
-    }, 400);
+  const clearPersistTimer = useCallback(() => {
+    if (saveTimer.current) {
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+    }
   }, []);
+
+  const queuePersist = useCallback(
+    (next: WorkoutDraft) => {
+      clearPersistTimer();
+      saveTimer.current = setTimeout(() => {
+        saveTimer.current = null;
+        void writeWorkoutDraft(next)
+          .then(() => setStorageError(false))
+          .catch(() => setStorageError(true));
+      }, 400);
+    },
+    [clearPersistTimer],
+  );
 
   useEffect(
     () => () => {
-      if (saveTimer.current) clearTimeout(saveTimer.current);
+      if (saveTimer.current) {
+        clearTimeout(saveTimer.current);
+        const pending = latestDraft.current;
+        if (pending?.startedAt) {
+          void writeWorkoutDraft(pending).catch(() => undefined);
+        }
+      }
     },
     [],
   );
@@ -124,16 +146,63 @@ export function TrainingScreen() {
     void (async () => {
       try {
         const stored = await listWorkoutDrafts();
-        const todays = stored.find((item) => item.localDate === today);
-        setDraft(todays ?? createWorkoutDraft({ localDate: today }));
+        const active = stored
+          .filter((item) => Boolean(item.startedAt))
+          .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))[0];
+        if (active) {
+          const now = new Date();
+          const restored = touchWorkoutDraft(
+            { ...active, startedAt: sessionStartedAt(active, now) },
+            now,
+          );
+          setDraft(restored);
+        } else {
+          setDraft(null);
+        }
+        setStorageError(false);
       } catch {
         setStorageError(true);
-        setDraft(createWorkoutDraft({ localDate: today }));
+        setDraft(null);
       } finally {
         setLoadingDraft(false);
       }
     })();
-  }, [today]);
+  }, []);
+
+  // Draft/preset lama bisa belum membawa deskripsi, otot, dan alat. Segarkan dari katalog
+  // begitu katalog selesai dimuat supaya kartu exercise tetap lengkap.
+  useEffect(() => {
+    if (!draft || exercises.length === 0) return;
+    const rowById = new Map(exercises.map((row) => [row.id, exerciseRowToInfo(row)]));
+    let changed = false;
+    const blocks = draft.exercises.map((block) => {
+      const fresh = rowById.get(block.exercise.id);
+      if (!fresh) return block;
+      const current = block.exercise;
+      const same =
+        fresh.slug === current.slug &&
+        fresh.nameEn === current.nameEn &&
+        fresh.nameId === current.nameId &&
+        fresh.liftKey === current.liftKey &&
+        (fresh.gifUrl ?? null) === (current.gifUrl ?? null) &&
+        (fresh.descriptionEn ?? null) === (current.descriptionEn ?? null) &&
+        (fresh.descriptionId ?? null) === (current.descriptionId ?? null) &&
+        sameStringList(fresh.targetMuscles, current.targetMuscles) &&
+        sameStringList(fresh.equipments, current.equipments);
+      if (same) return block;
+      changed = true;
+      return { ...block, exercise: fresh };
+    });
+    if (!changed) return;
+    setDraft((current) =>
+      current && current.id === draft.id ? { ...current, exercises: blocks } : current,
+    );
+  }, [draft, exercises]);
+
+  function changeTab(next: Tab) {
+    setTab(next);
+    setPickerOpen(false);
+  }
 
   function updateDraft(updater: (current: WorkoutDraft) => WorkoutDraft) {
     setDraft((current) => {
@@ -224,21 +293,128 @@ export function TrainingScreen() {
   }
 
   const setErrors = (() => {
-    if (!validation) return [] as SetFieldError[];
+    if (!validation) return [];
     if (validation.code === 'invalid_weight') {
       return [
-        { setId: validation.setDraftId, field: 'weight' as const, message: t('training.invalidWeight') },
+        {
+          setId: validation.setDraftId,
+          field: 'weight' as const,
+          message: t('training.invalidWeight'),
+        },
       ];
     }
     if (validation.code === 'invalid_reps') {
       return [
-        { setId: validation.setDraftId, field: 'reps' as const, message: t('training.invalidReps') },
+        {
+          setId: validation.setDraftId,
+          field: 'reps' as const,
+          message: t('training.invalidReps'),
+        },
       ];
     }
-    return [] as SetFieldError[];
+    return [];
   })();
 
-  async function handleSave() {
+  function startEmptyWorkout() {
+    const now = new Date();
+    const fresh = touchWorkoutDraft(
+      {
+        ...createWorkoutDraft({ localDate: today, now }),
+        startedAt: now.toISOString(),
+      },
+      now,
+    );
+    clearPersistTimer();
+    setDraft(fresh);
+    setValidation(null);
+    setSaveNotice(null);
+    setCancelOpen(false);
+    setPickerOpen(false);
+    setTab('workout');
+    void writeWorkoutDraft(fresh)
+      .then(() => {
+        setStorageError(false);
+        return refreshDrafts();
+      })
+      .catch(() => setStorageError(true));
+  }
+
+  function startFromPreset(preset: WorkoutPreset) {
+    if (draft) {
+      setTab('workout');
+      setSaveNotice(t('training.active.finishFirst'));
+      return;
+    }
+
+    const now = new Date();
+    const hydrated: WorkoutPreset = {
+      ...preset,
+      exercises: preset.exercises.map((item) => {
+        const row = exercises.find((exercise) => exercise.id === item.exercise.id);
+        return {
+          ...item,
+          exercise: row ? exerciseRowToInfo(row) : item.exercise,
+        };
+      }),
+    };
+    const base = createWorkoutDraft({ localDate: today, now });
+    const applied = applyPresetToDraft(base, hydrated, now);
+    const started = touchWorkoutDraft(
+      {
+        ...applied,
+        startedAt: now.toISOString(),
+        performedAt: now.toISOString(),
+        localDate: today,
+      },
+      now,
+    );
+
+    clearPersistTimer();
+    setDraft(started);
+    setSelectedPresetId(preset.id);
+    setTab('workout');
+    setValidation(null);
+    setSaveNotice(null);
+    setPickerOpen(false);
+    void writeWorkoutDraft(started)
+      .then(() => {
+        setStorageError(false);
+        return refreshDrafts();
+      })
+      .catch(() => setStorageError(true));
+  }
+
+  function continueDraft(item: WorkoutDraft) {
+    if (draft) {
+      setTab('workout');
+      setSaveNotice(t('training.active.finishFirst'));
+      return;
+    }
+
+    const now = new Date();
+    const resumed = touchWorkoutDraft(
+      {
+        ...item,
+        startedAt: sessionStartedAt(item, now),
+      },
+      now,
+    );
+
+    clearPersistTimer();
+    setDraft(resumed);
+    setTab('workout');
+    setValidation(null);
+    setSaveNotice(null);
+    setPickerOpen(false);
+    void writeWorkoutDraft(resumed)
+      .then(() => {
+        setStorageError(false);
+        return refreshDrafts();
+      })
+      .catch(() => setStorageError(true));
+  }
+
+  async function handleFinish() {
     if (!draft || saving) return;
 
     const check = validateWorkoutDraft(draft);
@@ -248,9 +424,10 @@ export function TrainingScreen() {
       return;
     }
 
+    const originalName = draft.name.trim();
     const finalDraft = touchWorkoutDraft({
       ...draft,
-      name: draft.name.trim() || t('training.defaultName'),
+      name: originalName || t('training.defaultName'),
     });
 
     setValidation(null);
@@ -272,369 +449,265 @@ export function TrainingScreen() {
       return;
     }
 
+    clearPersistTimer();
     try {
       await removeWorkoutDraft(finalDraft.id);
     } catch {
       // The session is already on the server; a stale local draft is harmless.
     }
 
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    setDraft(createWorkoutDraft({ localDate: today }));
-    void refreshSessions();
-    router.replace(`/workout-summary/${finalDraft.id}`);
+    setDraft(null);
+    setPickerOpen(false);
+    setCancelOpen(false);
+    setFinishInitialName(originalName);
+    setFinishError(null);
+    setFinishDraft(finalDraft);
+    void refreshDrafts();
   }
 
-  function usePreset(preset: WorkoutPreset) {
-    setDraft((current) => {
-      if (!current) return current;
-      const next = applyPresetToDraft(current, preset);
-      queuePersist(next);
-      return next;
-    });
-    setValidation(null);
-    setSaveNotice(null);
-    setPresetPickerOpen(false);
-    showPresetNotice(t('training.presets.applied', { name: preset.name }));
+  function navigateFromFinish() {
+    if (finishSaving) return;
+    const id = finishDraft?.id;
+    setFinishDraft(null);
+    setFinishError(null);
+    if (id) router.replace(`/workout-summary/${id}`);
   }
 
-  function startPreset(preset: WorkoutPreset) {
-    if (!draft) return;
-    const next = touchWorkoutDraft(applyPresetToDraft(draft, preset));
+  async function saveFinishedAsPreset(name: string) {
+    if (!finishDraft || finishSaving) return;
+    setFinishSaving(true);
+    setFinishError(null);
+    const preset = presetFromDraft(finishDraft, name);
+    const result = await presets.save(preset);
+    setFinishSaving(false);
 
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    setDraft(next);
-    setValidation(null);
-    setSaveNotice(null);
-    setPresetPickerOpen(false);
-    void writeWorkoutDraft(next).catch(() => setStorageError(true));
-    router.push(`/play?draftId=${next.id}`);
+    if (result.error) {
+      setFinishError(t('training.routine.error'));
+      return;
+    }
+
+    const id = finishDraft.id;
+    setFinishDraft(null);
+    setFinishError(null);
+    setSelectedPresetId(preset.id);
+    router.replace(`/workout-summary/${id}`);
   }
 
-  async function startPlayer() {
-    if (!draft || draft.exercises.length === 0) return;
-    if (saveTimer.current) clearTimeout(saveTimer.current);
+  async function confirmCancel() {
+    if (!draft || cancelling) return;
+    setCancelling(true);
+    clearPersistTimer();
     try {
-      await writeWorkoutDraft(draft);
+      await removeWorkoutDraft(draft.id);
+      setStorageError(false);
     } catch {
       setStorageError(true);
-    }
-    router.push(`/play?draftId=${draft.id}`);
-  }
-
-  function showPresetNotice(message: string, tone: 'success' | 'warning' = 'success') {
-    setPresetNoticeTone(tone);
-    setPresetNotice(message);
-  }
-
-  function openPresetCreate() {
-    if (!draft || draft.exercises.length === 0) {
-      showPresetNotice(t('training.presets.addFirst'), 'warning');
+      setCancelling(false);
+      setCancelOpen(false);
       return;
     }
-    setPresetCreateOpen(true);
+    setDraft(null);
+    setCancelling(false);
+    setCancelOpen(false);
+    setValidation(null);
+    setSaveNotice(null);
+    setPickerOpen(false);
+    void refreshDrafts();
   }
 
-  async function createPreset(name: string) {
-    if (!draft) return;
-    setPresetSaving(true);
-    const preset = presetFromDraft(draft, name);
-    const result = await presets.save(preset);
-    setPresetSaving(false);
-
-    if (result.error) {
-      setPresetNotice(t('training.presets.error'));
-      return;
-    }
-    setPresetCreateOpen(false);
-    showPresetNotice(t('training.presets.saved', { name: preset.name }));
-  }
-
-  async function renamePreset(name: string) {
-    if (!presetEditing) return;
-    setPresetSaving(true);
-    const result = await presets.rename(presetEditing.id, name);
-    setPresetSaving(false);
-
-    if (result.error) {
-      setPresetNotice(t('training.presets.error'));
-      return;
-    }
-    setPresetEditing(null);
-    showPresetNotice(t('training.presets.renamed', { name }));
-  }
-
-  async function duplicatePreset(preset: WorkoutPreset) {
-    const result = await presets.duplicate(preset);
-    if (result.error) {
-      setPresetNotice(t('training.presets.error'));
-      return;
-    }
-    showPresetNotice(t('training.presets.duplicated', { name: preset.name }));
-  }
-
-  async function confirmPresetDelete() {
-    if (!presetDelete) return;
-    const name = presetDelete.name;
-    const result = await presets.remove(presetDelete.id);
-    setPresetDelete(null);
-    if (result.error) {
-      setPresetNotice(t('training.presets.error'));
-      return;
-    }
-    showPresetNotice(t('training.presets.deleted', { name }));
-  }
-
-  async function confirmDelete() {
-    if (!deleteTarget || deleting) return;
-
-    setDeleting(true);
-    setDeleteError(null);
-    const result = await removeSession(deleteTarget);
-    setDeleting(false);
-
-    if (result.error) {
-      setDeleteError(t('training.deleteError'));
-      return;
-    }
-    setDeleteTarget(null);
-  }
-
-  async function handleSync(draftItem: WorkoutDraft) {
-    setSyncingId(draftItem.id);
-    const result = await syncDraft(draftItem);
+  async function handleSync(item: WorkoutDraft) {
+    setSyncingId(item.id);
+    setSyncError(false);
+    const result = await syncDraft(item);
     setSyncingId(null);
-    if (!result.error) await refreshSessions();
+    if (result.error) setSyncError(true);
   }
 
   async function handleSyncAll() {
-    const result = await syncAll();
-    if (result.synced > 0) await refreshSessions();
+    setSyncError(false);
+    await syncAll();
   }
 
-  const otherDrafts = drafts.filter((item) => item.localDate !== today);
-  const canCreatePreset = Boolean(draft && draft.exercises.length > 0);
-  const dateLabel = formatDate(new Date(), locale, { day: 'numeric', month: 'long' });
+  const activeNotice = validation
+    ? { tone: 'danger' as const, body: validationText(validation) }
+    : saveNotice
+      ? { tone: 'warning' as const, body: saveNotice }
+      : storageError
+        ? { tone: 'warning' as const, body: t('training.storageError') }
+        : null;
 
-  const sessionContent = (
-    <>
-      {isDesktop ? (
-        <View style={styles.sessionHeader}>
-          <View style={styles.sessionHeading}>
-            <AppText style={styles.sessionTitle}>{t('training.sessionTitle')}</AppText>
-          </View>
-          <AppText style={styles.sessionDate}>{dateLabel}</AppText>
-        </View>
-      ) : null}
+  const pendingDrafts = drafts.filter((item) => item.id !== draft?.id);
+  const pendingCount = pendingDrafts.length;
 
-      <View style={styles.sessionBody}>
-        {presetNotice ? <InlineNotice tone={presetNoticeTone} body={presetNotice} /> : null}
-        {saveNotice ? <InlineNotice tone="warning" body={saveNotice} /> : null}
-        {storageError ? <InlineNotice tone="warning" body={t('training.storageError')} /> : null}
-        {validation ? <InlineNotice tone="danger" body={validationText(validation)} /> : null}
-
-        {loadingDraft || !draft ? (
+  const workoutTab = (
+    <View style={styles.tabContent}>
+      {loadingDraft ? (
+        <Card>
           <AppText variant="small" tone="muted">
             {t('common.loading')}
           </AppText>
-        ) : (
-          <>
-            {draft.exercises.length === 0 ? (
-              <View style={styles.emptyBlock}>
-                <Icon name="train" size={24} color={colors.textDim} strokeWidth={1.8} />
-                <AppText variant="small" tone="muted" style={styles.emptyText}>
-                  {t('training.emptyLog')}
-                </AppText>
-              </View>
-            ) : (
-              <View style={styles.blocks}>
-                {draft.exercises.map((block) => (
-                  <ExerciseBlockEditor
-                    key={block.id}
-                    block={block}
-                    errors={setErrors}
-                    onChangeSet={(setId, patch) => changeSet(block.id, setId, patch)}
-                    onRemoveSet={(setId) => removeSet(block.id, setId)}
-                    onAddSet={() => addSet(block.id)}
-                    onRemoveExercise={() => removeExercise(block.id)}
-                  />
-                ))}
-              </View>
-            )}
-
-            <Pressable
-              onPress={() => setPickerOpen(true)}
-              accessibilityRole="button"
-              accessibilityLabel={t('training.addExercise')}
-              style={({ pressed }) => [styles.addExercise, pressed && styles.addExercisePressed]}
-            >
-              <Icon name="plus" size={17} color={colors.text} strokeWidth={2.2} />
-              <AppText variant="smallStrong" style={styles.addExerciseLabel}>
-                {t('training.addExercise')}
-              </AppText>
-            </Pressable>
-
-            <View style={styles.quickRow}>
-              <CardioSection />
-              <WeightPanel weight={weight} compact />
-            </View>
-
-            <View style={styles.note}>
-              <AppText style={styles.noteTitle}>{t('training.calcTitle')}</AppText>
-              <AppText variant="small" style={styles.noteBody}>
-                {t('training.calcBody')}
-              </AppText>
-            </View>
-
+        </Card>
+      ) : draft ? (
+        <ActiveWorkoutView
+          draft={draft}
+          setErrors={setErrors}
+          notice={activeNotice}
+          saving={saving}
+          onChangeSet={changeSet}
+          onRemoveSet={removeSet}
+          onAddSet={addSet}
+          onRemoveExercise={removeExercise}
+          onAddExercise={() => setPickerOpen(true)}
+          onFinish={() => void handleFinish()}
+          onCancel={() => setCancelOpen(true)}
+        />
+      ) : (
+        <Card tone="accent" style={[styles.hero, isDesktop && styles.heroDesktop]}>
+          <View style={styles.heroIcon}>
+            <Icon name="train" size={26} color={colors.primary} strokeWidth={2} />
+          </View>
+          <View style={styles.heroText}>
+            <AppText variant="eyebrow" tone="primary">
+              {t('training.start.eyebrow')}
+            </AppText>
+            <AppText variant="h2">{t('training.start.title')}</AppText>
+            <AppText variant="small" tone="muted" style={styles.heroBody}>
+              {t('training.start.body')}
+            </AppText>
+          </View>
+          <View style={[styles.heroActions, isDesktop && styles.heroActionsDesktop]}>
             <Button
-              label={t('training.startPlayer')}
+              label={t('training.start.action')}
+              onPress={startEmptyWorkout}
+              testID="start-empty-workout"
+              icon={<Icon name="play" size={17} color={colors.onPrimary} strokeWidth={2.2} />}
+            />
+            <Button
+              label={t('training.start.viewRoutines')}
               variant="secondary"
-              onPress={() => void startPlayer()}
-              disabled={draft.exercises.length === 0}
-              fullWidth
-              icon={<Icon name="play" size={17} color={colors.primary} strokeWidth={2.2} />}
+              onPress={() => changeTab('routine')}
+              testID="view-routines"
+              icon={<Icon name="routines" size={16} color={colors.text} strokeWidth={2} />}
             />
+          </View>
+        </Card>
+      )}
+
+      {!loadingDraft && pendingCount > 0 ? (
+        <View style={styles.section}>
+          <View style={styles.sectionHead}>
+            <AppText style={styles.sectionTitle}>{t('training.pendingTitle')}</AppText>
             <Button
-              label={t('training.saveSession')}
-              onPress={() => void handleSave()}
-              loading={saving}
-              disabled={saving}
-              fullWidth
-              icon={<Icon name="arrow-right" size={18} color={colors.onPrimary} strokeWidth={2.2} />}
+              label={syncing ? t('training.syncing') : t('training.syncAll')}
+              variant="ghost"
+              size="sm"
+              loading={syncing}
+              disabled={syncing}
+              onPress={() => void handleSyncAll()}
             />
-            <Button
-              label={t('training.presets.saveAsPreset')}
-              variant="secondary"
-              onPress={() => setPresetCreateOpen(true)}
-              disabled={!canCreatePreset}
-              fullWidth
+          </View>
+          <AppText variant="tiny" tone="muted">
+            {t('training.pendingBody')}
+          </AppText>
+          {draftError || syncError ? (
+            <InlineNotice tone="warning" body={t('training.syncError')} />
+          ) : null}
+          {pendingDrafts.map((item) => (
+            <WorkoutDraftCard
+              key={item.id}
+              draft={item}
+              syncing={syncing || syncingId === item.id}
+              onOpen={() => continueDraft(item)}
+              onSync={() => void handleSync(item)}
+              onDiscard={() => void discard(item.id)}
             />
-          </>
-        )}
-      </View>
-    </>
+          ))}
+        </View>
+      ) : null}
+
+      {!loadingDraft ? (
+        <View style={styles.section}>
+          <AppText style={styles.sectionTitle}>{t('training.start.quickTitle')}</AppText>
+          <View style={styles.quickRow}>
+            <CardioSection />
+            <WeightPanel weight={weight} compact />
+          </View>
+          <View style={styles.note}>
+            <AppText style={styles.noteTitle}>{t('training.calcTitle')}</AppText>
+            <AppText variant="small" style={styles.noteBody}>
+              {t('training.calcBody')}
+            </AppText>
+          </View>
+        </View>
+      ) : null}
+    </View>
   );
 
   return (
     <>
       <Screen>
         <PageHeader
-          eyebrow={t('training.logEyebrow')}
-          title={isDesktop ? t('training.logTitleDesktop') : t('training.logTitle')}
-          subtitle={
-            isDesktop
-              ? t('training.logSubtitleDesktop')
-              : t('training.sessionToday', { date: dateLabel })
-          }
-          action={
-            isDesktop && canCreatePreset ? (
-              <Button
-                label={t('training.presets.create')}
-                onPress={openPresetCreate}
-                icon={<Icon name="plus" size={16} color={colors.onPrimary} strokeWidth={2.4} />}
-              />
-            ) : undefined
-          }
+          eyebrow={t('training.eyebrow')}
+          title={t('training.title')}
+          subtitle={t('training.description')}
         />
 
-        {!isDesktop ? (
-          <PresetPanel
-            count={presets.presets.length}
-            onChoose={() => setPresetPickerOpen(true)}
-            onCreate={openPresetCreate}
-          />
-        ) : null}
-
-        <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
-          {isDesktop ? (
-            <View style={styles.library}>
-              <PresetLibrary
-                presets={presets.presets}
-                loading={presets.loading}
-                onCreate={openPresetCreate}
-                onUse={usePreset}
-                onStart={startPreset}
-                onEdit={(preset) => setPresetEditing(preset)}
-                onDuplicate={(preset) => void duplicatePreset(preset)}
-              />
-            </View>
-          ) : null}
-
-          <View style={[styles.session, isDesktop ? styles.sessionDesktop : null]}>
-            {sessionContent}
-          </View>
-        </View>
-
-        {otherDrafts.length > 0 ? (
-          <View style={styles.section}>
-            <View style={styles.sectionHead}>
-              <AppText style={styles.sectionTitle}>{t('training.pendingTitle')}</AppText>
-              <Button
-                label={syncing ? t('training.syncing') : t('training.syncAll')}
-                variant="ghost"
-                size="sm"
-                loading={syncing}
-                disabled={syncing}
-                onPress={() => void handleSyncAll()}
-              />
-            </View>
-            <AppText variant="tiny">{t('training.pendingBody')}</AppText>
-            {draftError ? <InlineNotice tone="warning" body={t('training.syncError')} /> : null}
-            {otherDrafts.map((item) => (
-              <WorkoutDraftCard
-                key={item.id}
-                draft={item}
-                syncing={syncing || syncingId === item.id}
-                onOpen={() => router.push(`/workout/${item.id}`)}
-                onSync={() => void handleSync(item)}
-                onDiscard={() => void discard(item.id)}
-              />
-            ))}
-          </View>
-        ) : null}
-
-        <View style={styles.section}>
-          <View style={styles.sectionHead}>
-            <AppText style={styles.sectionTitle}>{t('training.recent')}</AppText>
-            {sessions.length > 0 ? (
-              <AppText style={styles.sectionCount}>
-                {t('training.sessionCount', { count: sessions.length })}
-              </AppText>
-            ) : null}
-          </View>
-
-          {sessionsError ? (
-            <InlineNotice tone="danger" body={t('errors.generic')} />
-          ) : sessionsLoading ? (
-            <AppText variant="small" tone="muted">
-              {t('common.loading')}
-            </AppText>
-          ) : sessions.length === 0 ? (
-            <View style={styles.historyEmpty}>
-              <AppText variant="small" tone="muted">
-                {t('training.noSessionsBody')}
-              </AppText>
-            </View>
-          ) : (
-            <View style={styles.history}>
-              {sessions.map((workout) => (
-                <WorkoutSessionCard
-                  key={workout.id}
-                  workout={workout}
-                  onOpen={() => router.push(`/workout/${workout.id}`)}
-                  onDelete={() => {
-                    setDeleteError(null);
-                    setDeleteTarget(workout);
-                  }}
+        <View style={styles.tabs}>
+          {(['workout', 'routine'] as const).map((item) => {
+            const active = tab === item;
+            return (
+              <Pressable
+                key={item}
+                onPress={() => changeTab(item)}
+                accessibilityRole="button"
+                accessibilityLabel={t(`training.tabs.${item}`)}
+                accessibilityState={{ selected: active }}
+                testID={`training-tab-${item}`}
+                style={({ pressed }) => [
+                  styles.tab,
+                  active && styles.tabActive,
+                  pressed && !active && styles.tabPressed,
+                ]}
+              >
+                <Icon
+                  name={item === 'workout' ? 'train' : 'routines'}
+                  size={17}
+                  color={active ? colors.primary : colors.textMuted}
+                  strokeWidth={2.1}
                 />
-              ))}
-            </View>
-          )}
+                <AppText variant="smallStrong" tone={active ? 'primary' : 'muted'}>
+                  {t(`training.tabs.${item}`)}
+                </AppText>
+              </Pressable>
+            );
+          })}
         </View>
+
+        {tab === 'routine' ? (
+          <View style={styles.tabContent}>
+            {presets.error ? (
+              <InlineNotice tone="warning" body={t('training.routine.error')} />
+            ) : null}
+            <RoutineView
+              presets={presets.presets}
+              loading={presets.loading}
+              exercises={exercises}
+              selectedPresetId={selectedPresetId}
+              onSelectPreset={setSelectedPresetId}
+              onSave={presets.save}
+              onRemove={presets.remove}
+              onDuplicate={presets.duplicate}
+              onStart={startFromPreset}
+            />
+          </View>
+        ) : (
+          workoutTab
+        )}
       </Screen>
 
       {draft ? (
         <ExercisePickerDialog
-          visible={pickerOpen}
+          visible={pickerOpen && tab === 'workout'}
           exercises={exercises}
           usedExerciseIds={draft.exercises.map((block) => block.exercise.id)}
           onSelect={addExercise}
@@ -642,182 +715,126 @@ export function TrainingScreen() {
         />
       ) : null}
 
-      <PresetPickerDialog
-        visible={presetPickerOpen}
-        presets={presets.presets}
-        onUse={usePreset}
-        onStart={startPreset}
-        onDelete={(preset) => {
-          setPresetPickerOpen(false);
-          setPresetDelete(preset);
-        }}
-        onClose={() => setPresetPickerOpen(false)}
-      />
-
-      <PresetNameDialog
-        visible={presetCreateOpen}
-        title={t('training.presets.createTitle')}
-        subtitle={t('training.presets.createBody')}
-        initialValue={draft?.name ?? ''}
-        confirmLabel={t('common.save')}
-        saving={presetSaving}
-        onClose={() => setPresetCreateOpen(false)}
-        onSubmit={(name) => void createPreset(name)}
-      />
-
-      <PresetNameDialog
-        visible={Boolean(presetEditing)}
-        title={t('training.presets.renameTitle')}
-        subtitle={t('training.presets.renameBody')}
-        initialValue={presetEditing?.name ?? ''}
-        confirmLabel={t('training.presets.renameConfirm')}
-        saving={presetSaving}
-        onClose={() => setPresetEditing(null)}
-        onSubmit={(name) => void renamePreset(name)}
-        onDelete={() => {
-          if (!presetEditing) return;
-          setPresetDelete(presetEditing);
-          setPresetEditing(null);
-        }}
-      />
-
       <Dialog
-        visible={Boolean(presetDelete)}
-        title={t('training.presets.deleteTitle')}
-        subtitle={t('training.presets.deleteBody', { name: presetDelete?.name ?? '' })}
-        onClose={() => setPresetDelete(null)}
+        visible={cancelOpen}
+        title={t('training.active.cancelTitle')}
+        subtitle={t('training.active.cancelBody')}
+        onClose={() => {
+          if (!cancelling) setCancelOpen(false);
+        }}
+        dismissible={!cancelling}
         footer={
           <>
             <Button
-              label={t('common.cancel')}
+              label={t('training.active.keepGoing')}
               variant="ghost"
-              onPress={() => setPresetDelete(null)}
+              onPress={() => setCancelOpen(false)}
+              disabled={cancelling}
             />
             <Button
-              label={t('training.presets.delete')}
+              label={t('training.active.cancel')}
               variant="danger"
-              onPress={() => void confirmPresetDelete()}
+              onPress={() => void confirmCancel()}
+              loading={cancelling}
+              disabled={cancelling}
             />
           </>
         }
       />
 
-      <Dialog
-        visible={Boolean(deleteTarget)}
-        title={t('training.deleteTitle')}
-        subtitle={t('training.deleteBody', {
-          name: deleteTarget?.name ?? t('training.defaultName'),
-        })}
-        onClose={() => setDeleteTarget(null)}
-        dismissible={!deleting}
-        footer={
-          <>
-            <Button
-              label={t('common.cancel')}
-              variant="ghost"
-              onPress={() => setDeleteTarget(null)}
-              disabled={deleting}
-            />
-            <Button
-              label={deleting ? t('training.deleting') : t('training.deleteSession')}
-              variant="danger"
-              onPress={() => void confirmDelete()}
-              loading={deleting}
-              disabled={deleting}
-            />
-          </>
-        }
-      >
-        {deleteError ? <InlineNotice tone="danger" body={deleteError} /> : null}
-        <AppText variant="tiny">{t('training.deleteEventHint')}</AppText>
-      </Dialog>
+      <SavePresetPromptDialog
+        visible={Boolean(finishDraft)}
+        initialName={finishInitialName}
+        saving={finishSaving}
+        serverError={finishError}
+        onSkip={navigateFromFinish}
+        onSubmit={(name) => void saveFinishedAsPreset(name)}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  columns: {
-    gap: spacing.lg,
-  },
-  columnsDesktop: {
+  tabs: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  library: {
-    flex: 1,
-    minWidth: 0,
-  },
-  session: {
-    minWidth: 0,
-  },
-  sessionDesktop: {
-    flex: 1,
+    alignItems: 'center',
+    gap: 4,
+    alignSelf: 'flex-start',
+    padding: 4,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
-    backgroundColor: colors.surface,
-    padding: spacing.md,
+    backgroundColor: colors.surfaceSunken,
+  },
+  tab: {
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingHorizontal: spacing.md,
+    borderRadius: 12,
+  },
+  tabActive: {
+    backgroundColor: colors.limeSurface,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.28)',
+  },
+  tabPressed: {
+    backgroundColor: colors.surfaceRaised,
+  },
+  tabContent: {
+    gap: spacing.lg,
+  },
+  hero: {
+    gap: spacing.sm + 2,
+  },
+  heroDesktop: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
   },
-  sessionHeader: {
+  heroIcon: {
+    width: 54,
+    height: 54,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.24)',
+    backgroundColor: colors.bgDeep,
+  },
+  heroText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 4,
+  },
+  heroBody: {
+    maxWidth: 600,
+  },
+  heroActions: {
+    gap: spacing.xs,
+  },
+  heroActionsDesktop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  section: {
+    gap: spacing.sm,
+  },
+  sectionHead: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm,
-    paddingHorizontal: spacing.xxs,
   },
-  sessionHeading: {
-    flex: 1,
-    minWidth: 0,
-  },
-  sessionTitle: {
+  sectionTitle: {
     fontFamily: fonts.bodySemiBold,
     fontSize: 18,
     lineHeight: 24,
     letterSpacing: -0.2,
     color: colors.text,
-  },
-  sessionDate: {
-    fontFamily: fonts.bodyMedium,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.primary,
-  },
-  sessionBody: {
-    gap: spacing.md,
-  },
-  blocks: {
-    gap: spacing.sm,
-  },
-  emptyBlock: {
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingVertical: spacing.xl,
-    paddingHorizontal: spacing.md,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: colors.borderStrong,
-  },
-  emptyText: {
-    textAlign: 'center',
-  },
-  addExercise: {
-    minHeight: 52,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.xs,
-    borderRadius: radii.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  addExercisePressed: {
-    backgroundColor: colors.surfaceRaised,
-  },
-  addExerciseLabel: {
-    fontSize: 15,
   },
   quickRow: {
     flexDirection: 'row',
@@ -842,37 +859,5 @@ const styles = StyleSheet.create({
   },
   noteBody: {
     color: colors.textMuted,
-  },
-  section: {
-    gap: spacing.sm,
-  },
-  sectionHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  sectionTitle: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: 18,
-    lineHeight: 24,
-    letterSpacing: -0.2,
-    color: colors.text,
-  },
-  sectionCount: {
-    fontFamily: fonts.bodyMedium,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.textMuted,
-  },
-  history: {
-    gap: spacing.xs,
-  },
-  historyEmpty: {
-    padding: spacing.md,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderStyle: 'dashed',
   },
 });

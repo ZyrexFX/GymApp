@@ -15,6 +15,12 @@ export type WorkoutExerciseInfo = {
   liftKey: LiftKey | null;
   /** URL GIF demo gerakan dari katalog. Boleh kosong untuk data lama. */
   gifUrl?: string | null;
+  /** Deskripsi singkat cara melakukan gerakan (dwibahasa). */
+  descriptionEn?: string | null;
+  descriptionId?: string | null;
+  /** Otot target dan alat dari detail ExerciseDB. */
+  targetMuscles?: string[] | null;
+  equipments?: string[] | null;
 };
 
 export type WorkoutSetInput = {

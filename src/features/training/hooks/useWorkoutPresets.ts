@@ -80,8 +80,10 @@ export function useWorkoutPresets() {
 
   const duplicate = useCallback(
     async (preset: WorkoutPreset) => {
-      const next = [duplicatePreset(preset), ...presets];
-      return persist(next);
+      const copy = duplicatePreset(preset);
+      const next = [copy, ...presets];
+      const result = await persist(next);
+      return { ...result, preset: copy };
     },
     [persist, presets],
   );

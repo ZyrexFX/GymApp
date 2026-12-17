@@ -23,7 +23,7 @@ type RawSet = {
 };
 
 const SET_SELECT =
-  'id, session_id, exercise_id, position, weight_kg, reps, completed, exercises(id, slug, name_en, name_id, lift_key, gif_url)';
+  'id, session_id, exercise_id, position, weight_kg, reps, completed, exercises(id, slug, name_en, name_id, lift_key, gif_url, description_en, description_id, target_muscles, equipments)';
 
 function toError(error: unknown): Error {
   if (error instanceof Error) return error;
@@ -57,6 +57,16 @@ function normalizeExercise(value: unknown): WorkoutExerciseInfo | null {
     nameId: row.name_id,
     liftKey,
     gifUrl: typeof row.gif_url === 'string' && row.gif_url.length > 0 ? row.gif_url : null,
+    descriptionEn:
+      typeof row.description_en === 'string' && row.description_en.length > 0
+        ? row.description_en
+        : null,
+    descriptionId:
+      typeof row.description_id === 'string' && row.description_id.length > 0
+        ? row.description_id
+        : null,
+    targetMuscles: Array.isArray(row.target_muscles) ? row.target_muscles : [],
+    equipments: Array.isArray(row.equipments) ? row.equipments : [],
   };
 }
 

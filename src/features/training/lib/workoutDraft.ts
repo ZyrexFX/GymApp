@@ -250,6 +250,10 @@ function isExerciseDraft(value: unknown): value is WorkoutExerciseDraft {
   );
 }
 
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
 function isExerciseInfo(value: unknown): value is WorkoutExerciseInfo {
   if (typeof value !== 'object' || value === null) return false;
   const exercise = value as Partial<WorkoutExerciseInfo>;
@@ -262,6 +266,18 @@ function isExerciseInfo(value: unknown): value is WorkoutExerciseInfo {
     (exercise.gifUrl === undefined ||
       exercise.gifUrl === null ||
       typeof exercise.gifUrl === 'string') &&
+    (exercise.descriptionEn === undefined ||
+      exercise.descriptionEn === null ||
+      typeof exercise.descriptionEn === 'string') &&
+    (exercise.descriptionId === undefined ||
+      exercise.descriptionId === null ||
+      typeof exercise.descriptionId === 'string') &&
+    (exercise.targetMuscles === undefined ||
+      exercise.targetMuscles === null ||
+      isStringArray(exercise.targetMuscles)) &&
+    (exercise.equipments === undefined ||
+      exercise.equipments === null ||
+      isStringArray(exercise.equipments)) &&
     (exercise.liftKey === null ||
       exercise.liftKey === 'squat' ||
       exercise.liftKey === 'bench' ||
