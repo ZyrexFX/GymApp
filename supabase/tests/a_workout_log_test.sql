@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(37);
+select plan(39);
 
 -- ---------------------------------------------------------------------------
 -- Struktur dan katalog
@@ -71,6 +71,18 @@ select is(
   (select count(*)::integer from public.exercises where lift_key is not null),
   3,
   'tiga lift rank ditandai'
+);
+select is(
+  (select count(*)::integer from public.exercises
+    where coalesce(description_en, '') = '' or coalesce(description_id, '') = ''),
+  0,
+  'semua exercise punya deskripsi Inggris dan Indonesia'
+);
+select is(
+  (select count(*)::integer from public.exercises
+    where cardinality(target_muscles) = 0 or cardinality(equipments) = 0),
+  0,
+  'semua exercise punya otot target dan alat'
 );
 
 -- ---------------------------------------------------------------------------

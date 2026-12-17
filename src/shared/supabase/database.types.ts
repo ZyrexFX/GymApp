@@ -203,6 +203,9 @@ export type Database = {
         Row: {
           category: string;
           created_at: string;
+          description_en: string | null;
+          description_id: string | null;
+          equipments: string[];
           gif_url: string | null;
           id: string;
           is_compound: boolean;
@@ -210,11 +213,15 @@ export type Database = {
           name_en: string;
           name_id: string;
           slug: string;
+          target_muscles: string[];
         };
         ComputedFields: never;
         Insert: {
           category?: string;
           created_at?: string;
+          description_en?: string | null;
+          description_id?: string | null;
+          equipments?: string[];
           gif_url?: string | null;
           id?: string;
           is_compound?: boolean;
@@ -222,10 +229,14 @@ export type Database = {
           name_en: string;
           name_id: string;
           slug: string;
+          target_muscles?: string[];
         };
         Update: {
           category?: string;
           created_at?: string;
+          description_en?: string | null;
+          description_id?: string | null;
+          equipments?: string[];
           gif_url?: string | null;
           id?: string;
           is_compound?: boolean;
@@ -233,6 +244,7 @@ export type Database = {
           name_en?: string;
           name_id?: string;
           slug?: string;
+          target_muscles?: string[];
         };
         Relationships: [];
       };
