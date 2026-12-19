@@ -28,7 +28,9 @@
     "profile": {
       "title": "Progress posts",
       "emptyTitle": "No progress posts yet",
-      "emptyBody": "Finished workouts and progress photos will appear here."
+      "emptyBody": "Finished workouts and progress photos will appear here.",
+      "showAll": "See all posts ({count})",
+      "showLess": "Show fewer posts"
     },
     "post": {
       "photoAlt": "Post photo"

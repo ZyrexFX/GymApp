@@ -11,7 +11,7 @@ export function ProfilePosts({ userId, isSelf }: { userId: string; isSelf: boole
   return (
     <View style={styles.section}>
       <SectionHeader title={t('social.feed.profile.title')} />
-      <FeedScreen authorId={userId} embedded allowComposer={isSelf} />
+      <FeedScreen authorId={userId} embedded allowComposer={isSelf} collapseAfter={3} />
     </View>
   );
 }

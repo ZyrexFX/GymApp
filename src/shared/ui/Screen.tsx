@@ -25,11 +25,17 @@ export function Screen({
   scroll = true,
   contentStyle,
   scrollRef,
+  onScroll,
+  overlay,
 }: {
   children: ReactNode;
   scroll?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
   scrollRef?: Ref<ScrollViewInstance>;
+  /** Offset vertikal scroll untuk header/timer yang menempel di viewport. */
+  onScroll?: (offsetY: number) => void;
+  /** Lapisan di atas konten yang tidak ikut ter-scroll (mis. timer sticky). */
+  overlay?: ReactNode;
 }) {
   const { gutter } = useResponsive();
 
@@ -48,20 +54,42 @@ export function Screen({
     </View>
   );
 
+  const overlayLayer = overlay ? (
+    <View
+      pointerEvents="box-none"
+      style={[styles.overlay, { paddingHorizontal: gutter }]}
+      testID="screen-overlay"
+    >
+      <View pointerEvents="box-none" style={styles.overlayInner}>
+        {overlay}
+      </View>
+    </View>
+  ) : null;
+
   if (!scroll) {
-    return <View style={styles.fill}>{inner}</View>;
+    return (
+      <View style={styles.fill}>
+        {inner}
+        {overlayLayer}
+      </View>
+    );
   }
 
   return (
-    <ScrollView
-      ref={scrollRef}
-      style={styles.fill}
-      contentContainerStyle={styles.scrollContent}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-    >
-      {inner}
-    </ScrollView>
+    <View style={styles.fill}>
+      <ScrollView
+        ref={scrollRef}
+        style={styles.fill}
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        onScroll={onScroll ? (event) => onScroll(event.nativeEvent.contentOffset.y) : undefined}
+        scrollEventThrottle={onScroll ? 16 : undefined}
+      >
+        {inner}
+      </ScrollView>
+      {overlayLayer}
+    </View>
   );
 }
 
@@ -79,5 +107,17 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
     paddingBottom: spacing.xxl,
     gap: spacing.lg,
+  },
+  overlay: {
+    position: 'absolute',
+    top: spacing.xs,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    zIndex: 20,
+  },
+  overlayInner: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
   },
 });

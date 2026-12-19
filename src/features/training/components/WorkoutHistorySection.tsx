@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, spacing } from '@/shared/theme/tokens';
+import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -14,6 +14,8 @@ import { useWorkoutSessions } from '../hooks/useWorkoutSessions';
 import type { SavedWorkout } from '../types';
 import { WorkoutSessionCard } from './WorkoutSessionCard';
 
+const COLLAPSED_HISTORY_COUNT = 3;
+
 /** Riwayat sesi latihan yang selesai. Hanya tampil di tab Profil. */
 export function WorkoutHistorySection() {
   const { t } = useI18n();
@@ -23,6 +25,10 @@ export function WorkoutHistorySection() {
   const [deleteTarget, setDeleteTarget] = useState<SavedWorkout | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  const visibleSessions = expanded ? sessions : sessions.slice(0, COLLAPSED_HISTORY_COUNT);
+  const canCollapse = sessions.length > COLLAPSED_HISTORY_COUNT;
 
   async function confirmDelete() {
     if (!deleteTarget || deleting) return;
@@ -76,18 +82,43 @@ export function WorkoutHistorySection() {
           </AppText>
         </Card>
       ) : (
-        <View style={styles.list}>
-          {sessions.map((workout) => (
-            <WorkoutSessionCard
-              key={workout.id}
-              workout={workout}
-              onOpen={() => router.push(`/workout/${workout.id}`)}
-              onDelete={() => {
-                setDeleteError(null);
-                setDeleteTarget(workout);
-              }}
-            />
-          ))}
+        <View style={styles.listWrap}>
+          <View style={styles.list}>
+            {visibleSessions.map((workout) => (
+              <WorkoutSessionCard
+                key={workout.id}
+                workout={workout}
+                onOpen={() => router.push(`/workout/${workout.id}`)}
+                onDelete={() => {
+                  setDeleteError(null);
+                  setDeleteTarget(workout);
+                }}
+              />
+            ))}
+          </View>
+          {canCollapse ? (
+            <Pressable
+              onPress={() => setExpanded((current) => !current)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded }}
+              accessibilityLabel={
+                expanded
+                  ? t('training.history.showLess')
+                  : t('training.history.showAll', { count: sessions.length })
+              }
+              testID="workout-history-toggle"
+              style={({ pressed }) => [styles.toggle, pressed && styles.togglePressed]}
+            >
+              <AppText variant="smallStrong" tone="primary">
+                {expanded
+                  ? t('training.history.showLess')
+                  : t('training.history.showAll', { count: sessions.length })}
+              </AppText>
+              <View style={[styles.toggleChevron, expanded && styles.toggleChevronOpen]}>
+                <Icon name="chevron-down" size={16} color={colors.primary} strokeWidth={2.4} />
+              </View>
+            </Pressable>
+          ) : null}
         </View>
       )}
 
@@ -152,7 +183,35 @@ const styles = StyleSheet.create({
     backgroundColor: colors.limeSurface,
     marginBottom: 2,
   },
+  listWrap: {
+    gap: spacing.sm,
+  },
   list: {
     gap: spacing.xs,
+  },
+  toggle: {
+    alignSelf: 'center',
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 8,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.3)',
+    backgroundColor: colors.limeSurface,
+  },
+  togglePressed: {
+    backgroundColor: colors.surfaceRaised,
+  },
+  toggleChevron: {
+    width: 18,
+    height: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toggleChevronOpen: {
+    transform: [{ rotate: '180deg' }],
   },
 });

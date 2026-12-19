@@ -366,6 +366,8 @@
     "empty": "No workout history yet.",
     "emptyBody": "Sessions finished from the Workout tab will show up here.",
     "loading": "Loading history…",
-    "error": "Could not load workout history."
+    "error": "Could not load workout history.",
+    "showAll": "See full history ({count})",
+    "showLess": "Show fewer sessions"
   }
 }

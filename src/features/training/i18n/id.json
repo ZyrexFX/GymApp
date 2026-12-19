@@ -366,6 +366,8 @@
     "empty": "Belum ada riwayat latihan.",
     "emptyBody": "Sesi yang selesai dari tab Latihan akan muncul di sini.",
     "loading": "Memuat riwayat…",
-    "error": "Gagal memuat riwayat latihan."
+    "error": "Gagal memuat riwayat latihan.",
+    "showAll": "Lihat riwayat lengkap ({count})",
+    "showLess": "Tampilkan lebih sedikit"
   }
 }

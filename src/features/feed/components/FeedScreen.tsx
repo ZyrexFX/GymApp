@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Icon } from '@/shared/ui/Icon';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, spacing } from '@/shared/theme/tokens';
+import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -18,17 +18,19 @@ import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { ReportDialog } from './ReportDialog';
 
-const SUPPORT_EMAIL =
-  process.env.EXPO_PUBLIC_SUPPORT_EMAIL?.trim() || 'support@gymapp.app';
+const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL?.trim() || 'support@gymapp.app';
 
 export function FeedScreen({
   authorId = null,
   embedded = false,
   allowComposer = false,
+  collapseAfter,
 }: {
   authorId?: string | null;
   embedded?: boolean;
   allowComposer?: boolean;
+  /** Batasi jumlah post yang tampil pertama; sisanya lewat tombol panah ke bawah. */
+  collapseAfter?: number;
 }) {
   const { t } = useI18n();
   const {
@@ -49,6 +51,12 @@ export function FeedScreen({
   const [reportTarget, setReportTarget] = useState<{ type: 'post'; id: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<FeedPost | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  const canCollapse = typeof collapseAfter === 'number' && posts.length > collapseAfter;
+  const collapsed = canCollapse && !expanded;
+  const visiblePosts =
+    collapsed && typeof collapseAfter === 'number' ? posts.slice(0, collapseAfter) : posts;
 
   async function runDelete() {
     if (!confirmDelete) return;
@@ -106,16 +114,14 @@ export function FeedScreen({
       ) : posts.length === 0 && !error ? (
         <EmptyState
           icon={<Icon name="share" size={30} color={colors.primary} strokeWidth={2} />}
-          title={t(
-            authorId ? 'social.feed.profile.emptyTitle' : 'social.feed.empty.title',
-          )}
+          title={t(authorId ? 'social.feed.profile.emptyTitle' : 'social.feed.empty.title')}
           body={t(authorId ? 'social.feed.profile.emptyBody' : 'social.feed.empty.body')}
           actionLabel={allowComposer ? t('social.feed.createAction') : undefined}
           onAction={allowComposer ? () => setComposerOpen(true) : undefined}
         />
       ) : (
         <View style={styles.list}>
-          {posts.map((post) => (
+          {visiblePosts.map((post) => (
             <PostCard
               key={post.id}
               post={post}
@@ -133,19 +139,39 @@ export function FeedScreen({
             />
           ))}
 
-          {hasMore ? (
+          {hasMore && (!canCollapse || expanded) ? (
             <Button
-              label={
-                loadingMore
-                  ? t('social.feed.loadingMore')
-                  : t('social.feed.loadMore')
-              }
+              label={loadingMore ? t('social.feed.loadingMore') : t('social.feed.loadMore')}
               variant="secondary"
               loading={loadingMore}
               disabled={loadingMore}
               onPress={() => void loadMore()}
               testID="feed-load-more"
             />
+          ) : null}
+
+          {canCollapse ? (
+            <Pressable
+              onPress={() => setExpanded((current) => !current)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded }}
+              accessibilityLabel={
+                expanded
+                  ? t('social.feed.profile.showLess')
+                  : t('social.feed.profile.showAll', { count: posts.length })
+              }
+              testID="feed-collapse-toggle"
+              style={({ pressed }) => [styles.collapseToggle, pressed && styles.collapsePressed]}
+            >
+              <AppText variant="smallStrong" tone="primary">
+                {expanded
+                  ? t('social.feed.profile.showLess')
+                  : t('social.feed.profile.showAll', { count: posts.length })}
+              </AppText>
+              <View style={[styles.collapseChevron, expanded && styles.collapseChevronOpen]}>
+                <Icon name="chevron-down" size={16} color={colors.primary} strokeWidth={2.4} />
+              </View>
+            </Pressable>
           ) : null}
         </View>
       )}
@@ -207,9 +233,7 @@ export function FeedScreen({
             />
             <Button
               label={
-                busyPostId
-                  ? t('social.feed.actions.working')
-                  : t('social.feed.actions.delete')
+                busyPostId ? t('social.feed.actions.working') : t('social.feed.actions.delete')
               }
               variant="danger"
               loading={Boolean(busyPostId)}
@@ -265,6 +289,31 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: spacing.md,
+  },
+  collapseToggle: {
+    alignSelf: 'center',
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 8,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.3)',
+    backgroundColor: colors.limeSurface,
+  },
+  collapsePressed: {
+    backgroundColor: colors.surfaceRaised,
+  },
+  collapseChevron: {
+    width: 18,
+    height: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  collapseChevronOpen: {
+    transform: [{ rotate: '180deg' }],
   },
   supportCard: {
     gap: spacing.sm,

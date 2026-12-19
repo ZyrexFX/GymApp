@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { useAuth } from '@/shared/auth/AuthProvider';
@@ -22,7 +22,14 @@ import { useExercises } from '../hooks/useExercises';
 import { useWorkoutDrafts } from '../hooks/useWorkoutDrafts';
 import { useWorkoutPresets } from '../hooks/useWorkoutPresets';
 import { exerciseRowToInfo } from '../lib/exercise';
-import { previousSetForSet, sessionStartedAt } from '../lib/player';
+import {
+  extendRestState,
+  previousSetForSet,
+  sessionStartedAt,
+  startRestState,
+  subtractRestState,
+  type RestState,
+} from '../lib/player';
 import {
   createExerciseDraft,
   createSetDraft,
@@ -43,6 +50,7 @@ import { SavePresetPromptDialog } from './SavePresetPromptDialog';
 import { ShareWorkoutPromptDialog, type WorkoutShareInput } from './ShareWorkoutPromptDialog';
 import { WeightPanel } from './WeightPanel';
 import { WorkoutDraftCard } from './WorkoutDraftCard';
+import { WorkoutStickyDock } from './WorkoutStickyDock';
 
 type Tab = 'workout' | 'routine';
 
@@ -79,8 +87,12 @@ export function TrainingScreen() {
 
   const [tab, setTab] = useState<Tab>('workout');
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
+  /** Preset asal sesi aktif; sesi dari rutinitas tidak perlu ditawari simpan rutinitas lagi. */
+  const [sessionPresetId, setSessionPresetId] = useState<string | null>(null);
 
   const [draft, setDraft] = useState<WorkoutDraft | null>(null);
+  const [rest, setRest] = useState<RestState | null>(null);
+  const [showStickyTimers, setShowStickyTimers] = useState(false);
   const [loadingDraft, setLoadingDraft] = useState(true);
   const [validation, setValidation] = useState<WorkoutValidationError | null>(null);
   const [saving, setSaving] = useState(false);
@@ -104,10 +116,61 @@ export function TrainingScreen() {
   const initialized = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestDraft = useRef<WorkoutDraft | null>(null);
+  const scrollYRef = useRef(0);
+  const stickyMetricsRef = useRef({ tabContentY: 0, timerHeaderHeight: 0 });
+  const stickyVisibleRef = useRef(false);
 
   useEffect(() => {
     latestDraft.current = draft;
   }, [draft]);
+
+  useEffect(() => {
+    setRest(null);
+  }, [draft?.id]);
+
+  const applyStickyForScroll = useCallback((offsetY: number) => {
+    scrollYRef.current = offsetY;
+    const { tabContentY, timerHeaderHeight } = stickyMetricsRef.current;
+    // Muncul begitu header timer mulai keluar ke atas layar supaya timer latihan
+    // dan rest timer tidak pernah hilang dari pandangan saat scroll.
+    const next = timerHeaderHeight > 0 && offsetY > tabContentY - 4;
+    if (next !== stickyVisibleRef.current) {
+      stickyVisibleRef.current = next;
+      setShowStickyTimers(next);
+    }
+  }, []);
+
+  const handleTimerHeaderLayout = useCallback(
+    (height: number) => {
+      stickyMetricsRef.current.timerHeaderHeight = height;
+      applyStickyForScroll(scrollYRef.current);
+    },
+    [applyStickyForScroll],
+  );
+
+  const handleTabContentLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      stickyMetricsRef.current.tabContentY = event.nativeEvent.layout.y;
+      applyStickyForScroll(scrollYRef.current);
+    },
+    [applyStickyForScroll],
+  );
+
+  const handleRestStart = useCallback(() => {
+    setRest(startRestState());
+  }, []);
+
+  const handleRestExtend = useCallback(() => {
+    setRest((current) => (current ? extendRestState(current) : current));
+  }, []);
+
+  const handleRestSubtract = useCallback(() => {
+    setRest((current) => (current ? subtractRestState(current) : current));
+  }, []);
+
+  const handleRestClear = useCallback(() => {
+    setRest(null);
+  }, []);
 
   const clearPersistTimer = useCallback(() => {
     if (saveTimer.current) {
@@ -352,6 +415,8 @@ export function TrainingScreen() {
     );
     clearPersistTimer();
     setDraft(fresh);
+    setRest(null);
+    setSessionPresetId(null);
     setValidation(null);
     setSaveNotice(null);
     setCancelOpen(false);
@@ -397,6 +462,8 @@ export function TrainingScreen() {
 
     clearPersistTimer();
     setDraft(started);
+    setRest(null);
+    setSessionPresetId(preset.id);
     setSelectedPresetId(preset.id);
     setTab('workout');
     setValidation(null);
@@ -428,6 +495,8 @@ export function TrainingScreen() {
 
     clearPersistTimer();
     setDraft(resumed);
+    setRest(null);
+    setSessionPresetId(null);
     setTab('workout');
     setValidation(null);
     setSaveNotice(null);
@@ -442,6 +511,7 @@ export function TrainingScreen() {
 
   async function handleFinish() {
     if (!draft || saving) return;
+    const fromPreset = sessionPresetId !== null;
 
     const check = validateWorkoutDraft(draft);
     if (check.error) {
@@ -483,6 +553,8 @@ export function TrainingScreen() {
     }
 
     setDraft(null);
+    setRest(null);
+    setSessionPresetId(null);
     setPickerOpen(false);
     setCancelOpen(false);
     setFinishInitialName(originalName);
@@ -490,7 +562,7 @@ export function TrainingScreen() {
     setFinishShareError(null);
     setFinishShareSaving(false);
     setFinishDraft(finalDraft);
-    setFinishStage('routine');
+    setFinishStage(fromPreset ? 'share' : 'routine');
     void refreshDrafts();
   }
 
@@ -589,6 +661,8 @@ export function TrainingScreen() {
       return;
     }
     setDraft(null);
+    setRest(null);
+    setSessionPresetId(null);
     setCancelling(false);
     setCancelOpen(false);
     setValidation(null);
@@ -621,8 +695,21 @@ export function TrainingScreen() {
   const pendingDrafts = drafts.filter((item) => item.id !== draft?.id);
   const pendingCount = pendingDrafts.length;
 
+  const stickyDock =
+    tab === 'workout' && draft && !loadingDraft ? (
+      <WorkoutStickyDock
+        visible={showStickyTimers}
+        startedAt={draft.startedAt}
+        rest={rest}
+        onRestAdd={handleRestExtend}
+        onRestSubtract={handleRestSubtract}
+        onRestSkip={handleRestClear}
+        onRestExpire={handleRestClear}
+      />
+    ) : null;
+
   const workoutTab = (
-    <View style={styles.tabContent}>
+    <View style={styles.tabContent} onLayout={handleTabContentLayout}>
       {loadingDraft ? (
         <Card>
           <AppText variant="small" tone="muted">
@@ -635,6 +722,13 @@ export function TrainingScreen() {
           setErrors={setErrors}
           notice={activeNotice}
           saving={saving}
+          rest={rest}
+          onRestStart={handleRestStart}
+          onRestExtend={handleRestExtend}
+          onRestSubtract={handleRestSubtract}
+          onRestSkip={handleRestClear}
+          onRestExpire={handleRestClear}
+          onTimerHeaderLayout={handleTimerHeaderLayout}
           onChangeSet={changeSet}
           onCopyPreviousSet={copyPreviousSet}
           onRemoveSet={removeSet}
@@ -728,7 +822,7 @@ export function TrainingScreen() {
 
   return (
     <>
-      <Screen>
+      <Screen onScroll={applyStickyForScroll} overlay={stickyDock}>
         <PageHeader
           eyebrow={t('training.eyebrow')}
           title={t('training.title')}

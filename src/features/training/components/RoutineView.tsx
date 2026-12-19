@@ -13,6 +13,7 @@ import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { SectionHeader } from '@/shared/ui/SectionHeader';
 import { TextField } from '@/shared/ui/TextField';
 import { exerciseDisplayName, exerciseRowToInfo } from '../lib/exercise';
+import { previousSetInBlocks } from '../lib/player';
 import { presetFromDraft, summaryOfPreset } from '../lib/workoutPresets';
 import {
   createExerciseDraft,
@@ -59,9 +60,10 @@ function blocksFromPreset(
 function formatPresetSet(set: WorkoutPresetSet, locale: 'id' | 'en'): string {
   const weightText = set.weightKg.trim();
   const weightNumber = Number(weightText.replace(',', '.'));
-  const weight = Number.isFinite(weightNumber) && weightText.length > 0
-    ? formatNumber(weightNumber, locale, { maximumFractionDigits: 1 })
-    : weightText || '—';
+  const weight =
+    Number.isFinite(weightNumber) && weightText.length > 0
+      ? formatNumber(weightNumber, locale, { maximumFractionDigits: 1 })
+      : weightText || '—';
   const reps = set.reps.trim() || '—';
   return `${weight} kg × ${reps}`;
 }
@@ -84,9 +86,7 @@ export function RoutineView({
   onSelectPreset: (presetId: string | null) => void;
   onSave: (preset: WorkoutPreset) => Promise<{ error: Error | null }>;
   onRemove: (presetId: string) => Promise<{ error: Error | null }>;
-  onDuplicate: (
-    preset: WorkoutPreset,
-  ) => Promise<{ error: Error | null; preset?: WorkoutPreset }>;
+  onDuplicate: (preset: WorkoutPreset) => Promise<{ error: Error | null; preset?: WorkoutPreset }>;
   onStart: (preset: WorkoutPreset) => void;
 }) {
   const { t, locale } = useI18n();
@@ -98,15 +98,12 @@ export function RoutineView({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [duplicating, setDuplicating] = useState(false);
-  const [notice, setNotice] = useState<{ tone: 'success' | 'warning'; body: string } | null>(
-    null,
-  );
+  const [notice, setNotice] = useState<{ tone: 'success' | 'warning'; body: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<WorkoutPreset | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const selected =
-    presets.find((preset) => preset.id === selectedPresetId) ?? presets[0] ?? null;
+  const selected = presets.find((preset) => preset.id === selectedPresetId) ?? presets[0] ?? null;
   const exerciseById = new Map(exercises.map((row) => [row.id, exerciseRowToInfo(row)]));
   const resolveExercise = (exercise: WorkoutExerciseInfo): WorkoutExerciseInfo =>
     exerciseById.get(exercise.id) ?? exercise;
@@ -212,6 +209,30 @@ export function RoutineView({
           : block,
       ),
     }));
+  }
+
+  function copyPreviousSet(blockId: string, setId: string) {
+    updateBuilder((current) => {
+      const previous = previousSetInBlocks(current.blocks, blockId, setId);
+      if (!previous) return current;
+
+      const patch: Partial<WorkoutSetDraft> = {};
+      if (previous.weightKg.trim() !== '') patch.weightKg = previous.weightKg;
+      if (previous.reps.trim() !== '') patch.reps = previous.reps;
+      if (Object.keys(patch).length === 0) return current;
+
+      return {
+        ...current,
+        blocks: current.blocks.map((block) =>
+          block.id === blockId
+            ? {
+                ...block,
+                sets: block.sets.map((set) => (set.id === setId ? { ...set, ...patch } : set)),
+              }
+            : block,
+        ),
+      };
+    });
   }
 
   function addSet(blockId: string) {
@@ -393,9 +414,7 @@ export function RoutineView({
             {t('training.routine.eyebrow')}
           </AppText>
           <AppText variant="h2">
-            {builder.mode === 'edit'
-              ? t('training.routine.editTitle')
-              : t('training.routine.new')}
+            {builder.mode === 'edit' ? t('training.routine.editTitle') : t('training.routine.new')}
           </AppText>
         </View>
 
@@ -412,9 +431,7 @@ export function RoutineView({
             maxLength={60}
           />
 
-          {validation ? (
-            <InlineNotice tone="danger" body={validationText(validation)} />
-          ) : null}
+          {validation ? <InlineNotice tone="danger" body={validationText(validation)} /> : null}
           {saveError ? <InlineNotice tone="danger" body={saveError} /> : null}
 
           <View style={styles.exerciseSection}>
@@ -445,7 +462,12 @@ export function RoutineView({
                     key={block.id}
                     block={block}
                     errors={setErrors}
+                    quickAdd
+                    canCopyPreviousSet={(setId) =>
+                      Boolean(previousSetInBlocks(builder.blocks, block.id, setId))
+                    }
                     onChangeSet={(setId, patch) => changeSet(block.id, setId, patch)}
+                    onCopyPreviousSet={(setId) => copyPreviousSet(block.id, setId)}
                     onRemoveSet={(setId) => removeSet(block.id, setId)}
                     onAddSet={() => addSet(block.id)}
                     onRemoveExercise={() => removeExercise(block.id)}
@@ -514,12 +536,7 @@ export function RoutineView({
               {selected ? selected.name : t('training.routine.selectEmpty')}
             </AppText>
           </View>
-          <View
-            style={[
-              styles.chevron,
-              menuOpen ? { transform: [{ rotate: '180deg' }] } : null,
-            ]}
-          >
+          <View style={[styles.chevron, menuOpen ? { transform: [{ rotate: '180deg' }] } : null]}>
             <Icon name="chevron-down" size={18} color={colors.textMuted} strokeWidth={2} />
           </View>
         </Pressable>
@@ -619,10 +636,7 @@ export function RoutineView({
 
           <View style={styles.presetList}>
             {detailExercises.map((item, index) => (
-              <View
-                key={`${item.exercise.id}-${index}`}
-                style={styles.presetItem}
-              >
+              <View key={`${item.exercise.id}-${index}`} style={styles.presetItem}>
                 <View style={styles.presetItemHead}>
                   <AppText variant="smallStrong" numberOfLines={2} style={styles.presetItemTitle}>
                     {exerciseDisplayName(item.exercise, locale)}
@@ -643,9 +657,7 @@ export function RoutineView({
                         <AppText style={styles.setChipIndex}>
                           {String(setIndex + 1).padStart(2, '0')}
                         </AppText>
-                        <AppText style={styles.setChipText}>
-                          {formatPresetSet(set, locale)}
-                        </AppText>
+                        <AppText style={styles.setChipText}>{formatPresetSet(set, locale)}</AppText>
                       </View>
                     ))}
                   </View>

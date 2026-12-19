@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
@@ -6,6 +7,11 @@ import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Icon } from '@/shared/ui/Icon';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
+import { restSecondsRemaining, type RestState } from '../lib/player';
+
+function currentMs(): number {
+  return Date.now();
+}
 
 function clock(seconds: number): string {
   const safe = Math.max(0, Math.round(seconds));
@@ -73,6 +79,45 @@ export function RestTimer({
       </View>
       <ProgressBar value={seconds / safeTotal} height={6} />
     </View>
+  );
+}
+
+/** Rest timer hidup: menghitung sisa detik sendiri dan memanggil onExpire saat habis. */
+export function LiveRestTimer({
+  rest,
+  onAdd,
+  onSubtract,
+  onSkip,
+  onExpire,
+}: {
+  rest: RestState;
+  onAdd: () => void;
+  onSubtract: () => void;
+  onSkip: () => void;
+  onExpire: () => void;
+}) {
+  const [now, setNow] = useState(() => currentMs());
+
+  useEffect(() => {
+    setNow(currentMs());
+    const timer = setInterval(() => setNow(currentMs()), 1000);
+    return () => clearInterval(timer);
+  }, [rest.endsAt]);
+
+  const seconds = restSecondsRemaining(rest, now);
+
+  useEffect(() => {
+    if (seconds <= 0) onExpire();
+  }, [seconds, onExpire]);
+
+  return (
+    <RestTimer
+      seconds={seconds}
+      total={rest.total}
+      onAdd={onAdd}
+      onSubtract={onSubtract}
+      onSkip={onSkip}
+    />
   );
 }
 

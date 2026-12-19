@@ -1,61 +1,32 @@
-import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatClock, formatNumber } from '@/shared/i18n/format';
-import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
+import { formatNumber } from '@/shared/i18n/format';
+import { colors, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
-import {
-  extendRestState,
-  previousSetForSet,
-  restSecondsRemaining,
-  startRestState,
-  subtractRestState,
-  workoutElapsedSeconds,
-  type RestState,
-} from '../lib/player';
+import { previousSetForSet, type RestState } from '../lib/player';
 import { summaryOfDraft } from '../lib/workoutDraft';
 import type { WorkoutDraft, WorkoutSetDraft } from '../types';
 import { ExerciseBlockEditor, type SetFieldError } from './ExerciseBlockEditor';
-import { RestTimer } from './RestTimer';
-
-function currentMs(): number {
-  return Date.now();
-}
-
-/** Timer dipisah agar detak per detik tidak merender ulang kartu exercise dan input. */
-function WorkoutTimer({ startedAt }: { startedAt?: string | null }) {
-  const { t } = useI18n();
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const timer = setInterval(() => setNow(currentMs()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const elapsedSeconds = workoutElapsedSeconds(startedAt, new Date(now));
-
-  return (
-    <View
-      style={styles.timerChip}
-      accessibilityLabel={t('training.active.timer')}
-      accessibilityLiveRegion="polite"
-    >
-      <Icon name="timer" size={14} color={colors.primary} strokeWidth={2.2} />
-      <AppText style={styles.timerText}>{formatClock(elapsedSeconds)}</AppText>
-    </View>
-  );
-}
+import { LiveRestTimer } from './RestTimer';
+import { WorkoutTimerChip } from './WorkoutTimerChip';
 
 export function ActiveWorkoutView({
   draft,
   setErrors,
   notice,
   saving,
+  rest,
+  onRestStart,
+  onRestExtend,
+  onRestSubtract,
+  onRestSkip,
+  onRestExpire,
+  onTimerHeaderLayout,
   onChangeSet,
   onCopyPreviousSet,
   onRemoveSet,
@@ -69,6 +40,13 @@ export function ActiveWorkoutView({
   setErrors: SetFieldError[];
   notice: { tone: 'warning' | 'danger' | 'success'; body: string } | null;
   saving: boolean;
+  rest: RestState | null;
+  onRestStart: () => void;
+  onRestExtend: () => void;
+  onRestSubtract: () => void;
+  onRestSkip: () => void;
+  onRestExpire: () => void;
+  onTimerHeaderLayout?: (height: number) => void;
   onChangeSet: (exerciseDraftId: string, setId: string, patch: Partial<WorkoutSetDraft>) => void;
   onCopyPreviousSet: (exerciseDraftId: string, setId: string) => void;
   onRemoveSet: (exerciseDraftId: string, setId: string) => void;
@@ -82,27 +60,6 @@ export function ActiveWorkoutView({
   const summary = summaryOfDraft(draft);
   const title = draft.name.trim() || t('training.defaultName');
 
-  const [rest, setRest] = useState<RestState | null>(null);
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    if (!rest) return;
-    const timer = setInterval(() => setNow(currentMs()), 1000);
-    return () => clearInterval(timer);
-  }, [rest]);
-
-  const restSeconds = rest ? restSecondsRemaining(rest, now) : 0;
-
-  useEffect(() => {
-    if (rest && restSeconds <= 0) setRest(null);
-  }, [rest, restSeconds]);
-
-  function startRest() {
-    const started = currentMs();
-    setNow(started);
-    setRest(startRestState(started));
-  }
-
   function toggleSetComplete(exerciseDraftId: string, setId: string) {
     const target = draft.exercises
       .find((block) => block.id === exerciseDraftId)
@@ -110,42 +67,47 @@ export function ActiveWorkoutView({
     if (!target) return;
 
     onChangeSet(exerciseDraftId, setId, { completed: !target.completed });
-    if (!target.completed) startRest();
+    if (!target.completed) onRestStart();
   }
 
   return (
     <View style={styles.root}>
-      <Card tone="accent" style={styles.headerCard}>
-        <View style={styles.headerRow}>
-          <View style={styles.headerText}>
-            <AppText variant="eyebrow" tone="primary">
-              {t('training.active.eyebrow')}
-            </AppText>
-            <AppText variant="h2" numberOfLines={1}>
-              {title}
-            </AppText>
-            <AppText variant="tiny" tone="muted">
-              {t('training.active.summary', {
-                exercises: summary.exerciseCount,
-                completed: summary.completedCount,
-                sets: summary.setCount,
-                volume: formatNumber(summary.volumeKg, locale, { maximumFractionDigits: 1 }),
-              })}
-            </AppText>
+      <View
+        style={styles.timerHeader}
+        onLayout={(event) => onTimerHeaderLayout?.(event.nativeEvent.layout.height)}
+      >
+        <Card tone="accent" style={styles.headerCard}>
+          <View style={styles.headerRow}>
+            <View style={styles.headerText}>
+              <AppText variant="eyebrow" tone="primary">
+                {t('training.active.eyebrow')}
+              </AppText>
+              <AppText variant="h2" numberOfLines={1}>
+                {title}
+              </AppText>
+              <AppText variant="tiny" tone="muted">
+                {t('training.active.summary', {
+                  exercises: summary.exerciseCount,
+                  completed: summary.completedCount,
+                  sets: summary.setCount,
+                  volume: formatNumber(summary.volumeKg, locale, { maximumFractionDigits: 1 }),
+                })}
+              </AppText>
+            </View>
+            <WorkoutTimerChip startedAt={draft.startedAt} />
           </View>
-          <WorkoutTimer startedAt={draft.startedAt} />
-        </View>
-      </Card>
+        </Card>
 
-      {rest ? (
-        <RestTimer
-          seconds={restSeconds}
-          total={rest.total}
-          onAdd={() => setRest((current) => (current ? extendRestState(current) : current))}
-          onSubtract={() => setRest((current) => (current ? subtractRestState(current) : current))}
-          onSkip={() => setRest(null)}
-        />
-      ) : null}
+        {rest ? (
+          <LiveRestTimer
+            rest={rest}
+            onAdd={onRestExtend}
+            onSubtract={onRestSubtract}
+            onSkip={onRestSkip}
+            onExpire={onRestExpire}
+          />
+        ) : null}
+      </View>
 
       {notice ? <InlineNotice tone={notice.tone} body={notice.body} /> : null}
 
@@ -223,6 +185,9 @@ const styles = StyleSheet.create({
   root: {
     gap: spacing.md,
   },
+  timerHeader: {
+    gap: spacing.md,
+  },
   headerCard: {
     padding: spacing.md,
   },
@@ -235,24 +200,6 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     gap: 2,
-  },
-  timerChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: radii.pill,
-    backgroundColor: colors.bgDeep,
-    borderWidth: 1,
-    borderColor: 'rgba(216, 251, 103, 0.32)',
-  },
-  timerText: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: 13,
-    lineHeight: 17,
-    color: colors.primary,
-    fontVariant: ['tabular-nums'],
   },
   blocks: {
     gap: spacing.sm,

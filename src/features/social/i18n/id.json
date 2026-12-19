@@ -28,7 +28,9 @@
     "profile": {
       "title": "Post progres",
       "emptyTitle": "Belum ada post progres",
-      "emptyBody": "Latihan selesai dan foto progres akan muncul di sini."
+      "emptyBody": "Latihan selesai dan foto progres akan muncul di sini.",
+      "showAll": "Lihat semua post ({count})",
+      "showLess": "Tampilkan lebih sedikit"
     },
     "post": {
       "photoAlt": "Foto post"

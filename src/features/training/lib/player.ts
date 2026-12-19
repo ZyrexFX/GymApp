@@ -1,4 +1,4 @@
-import type { WorkoutDraft } from '../types';
+import type { WorkoutDraft, WorkoutExerciseDraft } from '../types';
 import { parseSetWeight } from './workoutDraft';
 
 /** Kenaikan beban cepat di player. */
@@ -71,15 +71,15 @@ export function adjustWeight(value: string, delta: number = WEIGHT_STEP_KG): str
  * Ambil beban dan repetisi dari set terdekat yang sudah terisi di exercise
  * yang sama, lalu mundur ke exercise sebelumnya. Dipakai tombol salin cepat.
  */
-export function previousSetForSet(
-  draft: WorkoutDraft,
+export function previousSetInBlocks(
+  exercises: WorkoutExerciseDraft[],
   exerciseDraftId: string,
   setDraftId: string,
 ): { weightKg: string; reps: string } | null {
-  const exerciseIndex = draft.exercises.findIndex((block) => block.id === exerciseDraftId);
+  const exerciseIndex = exercises.findIndex((block) => block.id === exerciseDraftId);
   if (exerciseIndex < 0) return null;
 
-  const block = draft.exercises[exerciseIndex];
+  const block = exercises[exerciseIndex];
   const setIndex = block.sets.findIndex((set) => set.id === setDraftId);
   if (setIndex < 0) return null;
 
@@ -102,7 +102,7 @@ export function previousSetForSet(
 
   if (weightKg === null || reps === null) {
     for (let index = exerciseIndex - 1; index >= 0; index -= 1) {
-      const sets = draft.exercises[index].sets;
+      const sets = exercises[index].sets;
       for (let cursor = sets.length - 1; cursor >= 0; cursor -= 1) {
         visit(sets[cursor]);
         if (weightKg !== null && reps !== null) break;
@@ -113,6 +113,14 @@ export function previousSetForSet(
 
   if (weightKg === null && reps === null) return null;
   return { weightKg: weightKg ?? '', reps: reps ?? '' };
+}
+
+export function previousSetForSet(
+  draft: WorkoutDraft,
+  exerciseDraftId: string,
+  setDraftId: string,
+): { weightKg: string; reps: string } | null {
+  return previousSetInBlocks(draft.exercises, exerciseDraftId, setDraftId);
 }
 
 export function previousWeightForSet(
