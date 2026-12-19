@@ -9,10 +9,23 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
-import { workoutElapsedSeconds, previousSetForSet } from '../lib/player';
+import {
+  extendRestState,
+  previousSetForSet,
+  restSecondsRemaining,
+  startRestState,
+  subtractRestState,
+  workoutElapsedSeconds,
+  type RestState,
+} from '../lib/player';
 import { summaryOfDraft } from '../lib/workoutDraft';
 import type { WorkoutDraft, WorkoutSetDraft } from '../types';
 import { ExerciseBlockEditor, type SetFieldError } from './ExerciseBlockEditor';
+import { RestTimer } from './RestTimer';
+
+function currentMs(): number {
+  return Date.now();
+}
 
 /** Timer dipisah agar detak per detik tidak merender ulang kartu exercise dan input. */
 function WorkoutTimer({ startedAt }: { startedAt?: string | null }) {
@@ -20,7 +33,7 @@ function WorkoutTimer({ startedAt }: { startedAt?: string | null }) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const timer = setInterval(() => setNow(currentMs()), 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -69,6 +82,37 @@ export function ActiveWorkoutView({
   const summary = summaryOfDraft(draft);
   const title = draft.name.trim() || t('training.defaultName');
 
+  const [rest, setRest] = useState<RestState | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!rest) return;
+    const timer = setInterval(() => setNow(currentMs()), 1000);
+    return () => clearInterval(timer);
+  }, [rest]);
+
+  const restSeconds = rest ? restSecondsRemaining(rest, now) : 0;
+
+  useEffect(() => {
+    if (rest && restSeconds <= 0) setRest(null);
+  }, [rest, restSeconds]);
+
+  function startRest() {
+    const started = currentMs();
+    setNow(started);
+    setRest(startRestState(started));
+  }
+
+  function toggleSetComplete(exerciseDraftId: string, setId: string) {
+    const target = draft.exercises
+      .find((block) => block.id === exerciseDraftId)
+      ?.sets.find((set) => set.id === setId);
+    if (!target) return;
+
+    onChangeSet(exerciseDraftId, setId, { completed: !target.completed });
+    if (!target.completed) startRest();
+  }
+
   return (
     <View style={styles.root}>
       <Card tone="accent" style={styles.headerCard}>
@@ -83,6 +127,7 @@ export function ActiveWorkoutView({
             <AppText variant="tiny" tone="muted">
               {t('training.active.summary', {
                 exercises: summary.exerciseCount,
+                completed: summary.completedCount,
                 sets: summary.setCount,
                 volume: formatNumber(summary.volumeKg, locale, { maximumFractionDigits: 1 }),
               })}
@@ -91,6 +136,16 @@ export function ActiveWorkoutView({
           <WorkoutTimer startedAt={draft.startedAt} />
         </View>
       </Card>
+
+      {rest ? (
+        <RestTimer
+          seconds={restSeconds}
+          total={rest.total}
+          onAdd={() => setRest((current) => (current ? extendRestState(current) : current))}
+          onSubtract={() => setRest((current) => (current ? subtractRestState(current) : current))}
+          onSkip={() => setRest(null)}
+        />
+      ) : null}
 
       {notice ? <InlineNotice tone={notice.tone} body={notice.body} /> : null}
 
@@ -121,6 +176,7 @@ export function ActiveWorkoutView({
               canCopyPreviousSet={(setId) => Boolean(previousSetForSet(draft, block.id, setId))}
               onChangeSet={(setId, patch) => onChangeSet(block.id, setId, patch)}
               onCopyPreviousSet={(setId) => onCopyPreviousSet(block.id, setId)}
+              onToggleSetComplete={(setId) => toggleSetComplete(block.id, setId)}
               onRemoveSet={(setId) => onRemoveSet(block.id, setId)}
               onAddSet={() => onAddSet(block.id)}
               onRemoveExercise={() => onRemoveExercise(block.id)}

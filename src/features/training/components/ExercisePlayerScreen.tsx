@@ -26,12 +26,17 @@ import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { exerciseDisplayName } from '../lib/exercise';
 import {
   adjustWeight,
+  extendRestState,
   lastWeightOfExercise,
   playerProgress,
   previousWeightForSet,
   REP_PRESETS,
+  restSecondsRemaining,
   sessionStartedAt,
+  startRestState,
+  subtractRestState,
   workoutElapsedSeconds,
+  type RestState,
 } from '../lib/player';
 import {
   createSetDraft,
@@ -48,14 +53,6 @@ import { readWorkoutDraft, removeWorkoutDraft, writeWorkoutDraft } from '../lib/
 import type { WorkoutDraft, WorkoutExerciseDraft, WorkoutSetDraft } from '../types';
 import { LogField } from './LogField';
 import { RestTimer } from './RestTimer';
-
-const REST_SECONDS = 90;
-const REST_STEP_SECONDS = 15;
-
-type RestState = {
-  endsAt: number;
-  total: number;
-};
 
 function currentMs(): number {
   return Date.now();
@@ -173,7 +170,7 @@ export function ExercisePlayerScreen({
     return () => clearInterval(timer);
   }, [hasDraft]);
 
-  const restSeconds = rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
+  const restSeconds = rest ? restSecondsRemaining(rest, now) : 0;
   const elapsedSeconds = draft ? workoutElapsedSeconds(draft.startedAt, new Date(now)) : 0;
 
   useEffect(() => {
@@ -183,18 +180,15 @@ export function ExercisePlayerScreen({
   function startRest(): void {
     const startedAt = currentMs();
     setNow(startedAt);
-    setRest({ endsAt: startedAt + REST_SECONDS * 1000, total: REST_SECONDS });
+    setRest(startRestState(startedAt));
   }
 
   function extendRest(): void {
-    setRest((current) =>
-      current
-        ? {
-            endsAt: current.endsAt + REST_STEP_SECONDS * 1000,
-            total: current.total + REST_STEP_SECONDS,
-          }
-        : current,
-    );
+    setRest((current) => (current ? extendRestState(current) : current));
+  }
+
+  function subtractRest(): void {
+    setRest((current) => (current ? subtractRestState(current) : current));
   }
 
   function updateDraft(updater: (current: WorkoutDraft) => WorkoutDraft): void {
@@ -423,9 +417,7 @@ export function ExercisePlayerScreen({
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={(event) => {
-          const next = Math.round(
-            event.nativeEvent.contentOffset.x / Math.max(1, pagerWidth),
-          );
+          const next = Math.round(event.nativeEvent.contentOffset.x / Math.max(1, pagerWidth));
           setIndex(Math.max(0, Math.min(draft.exercises.length - 1, next)));
         }}
         style={styles.pager}
@@ -456,10 +448,7 @@ export function ExercisePlayerScreen({
                   </AppText>
                 </View>
                 {block.exercise.liftKey ? (
-                  <Badge
-                    label={t(`home.rank.lifts.${block.exercise.liftKey}`)}
-                    tone="primary"
-                  />
+                  <Badge label={t(`home.rank.lifts.${block.exercise.liftKey}`)} tone="primary" />
                 ) : null}
               </View>
 
@@ -525,9 +514,7 @@ export function ExercisePlayerScreen({
                             label={t('training.loadLabel')}
                             unit="kg"
                             value={set.weightKg}
-                            onChangeText={(weightKg) =>
-                              changeSet(block.id, set.id, { weightKg })
-                            }
+                            onChangeText={(weightKg) => changeSet(block.id, set.id, { weightKg })}
                             inputMode="decimal"
                             maxLength={6}
                             accessibilityLabel={t('training.setWeightA11y', {
@@ -543,12 +530,14 @@ export function ExercisePlayerScreen({
                               }
                               accessibilityRole="button"
                               accessibilityLabel={t('training.player.quickAdd')}
-                              style={({ pressed }) => [
-                                styles.quickChip,
-                                pressed && styles.pressed,
-                              ]}
+                              style={({ pressed }) => [styles.quickChip, pressed && styles.pressed]}
                             >
-                              <Icon name="plus" size={13} color={colors.primary} strokeWidth={2.4} />
+                              <Icon
+                                name="plus"
+                                size={13}
+                                color={colors.primary}
+                                strokeWidth={2.4}
+                              />
                               <AppText style={styles.quickChipText}>2.5</AppText>
                             </Pressable>
 
@@ -584,7 +573,12 @@ export function ExercisePlayerScreen({
                                   pressed && styles.pressed,
                                 ]}
                               >
-                                <Icon name="trash" size={13} color={colors.textDim} strokeWidth={2} />
+                                <Icon
+                                  name="trash"
+                                  size={13}
+                                  color={colors.textDim}
+                                  strokeWidth={2}
+                                />
                               </Pressable>
                             ) : null}
                           </View>
@@ -629,10 +623,7 @@ export function ExercisePlayerScreen({
                                 ]}
                               >
                                 <AppText
-                                  style={[
-                                    styles.repChipText,
-                                    active && styles.repChipTextActive,
-                                  ]}
+                                  style={[styles.repChipText, active && styles.repChipTextActive]}
                                 >
                                   {preset}
                                 </AppText>
@@ -666,6 +657,7 @@ export function ExercisePlayerScreen({
             seconds={restSeconds}
             total={rest.total}
             onAdd={extendRest}
+            onSubtract={subtractRest}
             onSkip={() => setRest(null)}
           />
         ) : null}
@@ -701,9 +693,7 @@ export function ExercisePlayerScreen({
               onPress={() => void finish()}
               loading={saving}
               disabled={saving}
-              icon={
-                <Icon name="check" size={18} color={colors.onPrimary} strokeWidth={2.6} />
-              }
+              icon={<Icon name="check" size={18} color={colors.onPrimary} strokeWidth={2.6} />}
               style={styles.footerButton}
             />
           ) : (

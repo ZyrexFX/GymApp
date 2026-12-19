@@ -22,6 +22,7 @@ export function ExerciseBlockEditor({
   canCopyPreviousSet,
   onChangeSet,
   onCopyPreviousSet,
+  onToggleSetComplete,
   onRemoveSet,
   onAddSet,
   onRemoveExercise,
@@ -33,6 +34,8 @@ export function ExerciseBlockEditor({
   canCopyPreviousSet?: (setId: string) => boolean;
   onChangeSet: (setId: string, patch: Partial<WorkoutSetDraft>) => void;
   onCopyPreviousSet?: (setId: string) => void;
+  /** Tombol tandai selesai set untuk sesi aktif. */
+  onToggleSetComplete?: (setId: string) => void;
   onRemoveSet: (setId: string) => void;
   onAddSet: () => void;
   onRemoveExercise: () => void;
@@ -41,9 +44,9 @@ export function ExerciseBlockEditor({
   const name = exerciseDisplayName(block.exercise, locale);
   const hasMedia = Boolean(
     block.exercise.gifUrl ||
-      exerciseDescription(block.exercise, locale) ||
-      block.exercise.targetMuscles?.length ||
-      block.exercise.equipments?.length,
+    exerciseDescription(block.exercise, locale) ||
+    block.exercise.targetMuscles?.length ||
+    block.exercise.equipments?.length,
   );
 
   return (
@@ -87,6 +90,9 @@ export function ExerciseBlockEditor({
                 )}
                 onChange={(patch) => onChangeSet(set.id, patch)}
                 onCopyPrevious={() => onCopyPreviousSet?.(set.id)}
+                onToggleComplete={
+                  onToggleSetComplete ? () => onToggleSetComplete(set.id) : undefined
+                }
                 onRemove={() => onRemoveSet(set.id)}
               />
             );

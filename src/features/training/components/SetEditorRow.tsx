@@ -17,6 +17,7 @@ export function SetEditorRow({
   canCopyPrevious = false,
   onChange,
   onCopyPrevious,
+  onToggleComplete,
   onRemove,
 }: {
   set: WorkoutSetDraft;
@@ -26,6 +27,8 @@ export function SetEditorRow({
   canCopyPrevious?: boolean;
   onChange: (patch: Partial<WorkoutSetDraft>) => void;
   onCopyPrevious?: () => void;
+  /** Tampilkan tombol selesai set. Hanya untuk sesi latihan aktif. */
+  onToggleComplete?: () => void;
   onRemove: () => void;
 }) {
   const { t, locale } = useI18n();
@@ -115,6 +118,28 @@ export function SetEditorRow({
             </View>
           ) : null}
         </View>
+        {onToggleComplete ? (
+          <Pressable
+            onPress={onToggleComplete}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: set.completed }}
+            accessibilityLabel={t(
+              set.completed ? 'training.active.undoSet' : 'training.active.completeSet',
+              { number: index + 1 },
+            )}
+            testID={`set-${number}-complete`}
+            style={({ pressed }) => [styles.check, pressed && styles.checkPressed]}
+          >
+            <View style={[styles.checkCircle, set.completed && styles.checkCircleDone]}>
+              <Icon
+                name="check"
+                size={15}
+                color={set.completed ? colors.onPrimary : colors.textDim}
+                strokeWidth={2.6}
+              />
+            </View>
+          </Pressable>
+        ) : null}
         <Pressable
           onPress={onRemove}
           accessibilityRole="button"
@@ -236,6 +261,30 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 13,
     color: colors.textMuted,
+  },
+  check: {
+    width: 30,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.sm,
+  },
+  checkCircle: {
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surfaceSunken,
+  },
+  checkCircleDone: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
+  },
+  checkPressed: {
+    backgroundColor: colors.surfaceRaised,
   },
   remove: {
     width: 22,

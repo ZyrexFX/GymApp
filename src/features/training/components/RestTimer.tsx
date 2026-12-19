@@ -18,11 +18,13 @@ export function RestTimer({
   seconds,
   total,
   onAdd,
+  onSubtract,
   onSkip,
 }: {
   seconds: number;
   total: number;
   onAdd: () => void;
+  onSubtract: () => void;
   onSkip: () => void;
 }) {
   const { t } = useI18n();
@@ -47,20 +49,29 @@ export function RestTimer({
         </View>
         <View style={styles.actions}>
           <Button
+            label={t('training.player.restSubtract')}
+            variant="ghost"
+            size="sm"
+            onPress={onSubtract}
+            testID="rest-subtract"
+          />
+          <Button
             label={t('training.player.restAdd')}
             variant="ghost"
             size="sm"
             onPress={onAdd}
+            testID="rest-add"
           />
           <Button
             label={t('training.player.restSkip')}
             variant="secondary"
             size="sm"
             onPress={onSkip}
+            testID="rest-skip"
           />
         </View>
       </View>
-      <ProgressBar value={seconds / safeTotal} height={6} /> 
+      <ProgressBar value={seconds / safeTotal} height={6} />
     </View>
   );
 }

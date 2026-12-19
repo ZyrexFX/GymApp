@@ -60,9 +60,7 @@ function parsePresets(raw: string | null): WorkoutPreset[] {
 
 export async function listWorkoutPresets(userId: string | null): Promise<WorkoutPreset[]> {
   const raw = await AsyncStorage.getItem(presetKey(userId));
-  return parsePresets(raw).sort((left, right) =>
-    right.updatedAt.localeCompare(left.updatedAt),
-  );
+  return parsePresets(raw).sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
 }
 
 export async function writeWorkoutPresets(
@@ -88,7 +86,7 @@ export function presetFromDraft(
   };
 }
 
-/** Terapkan preset ke draft: latihan diganti, set baru selalu ditandai selesai. */
+/** Terapkan preset ke draft: latihan diganti, set baru mulai belum selesai. */
 export function applyPresetToDraft(
   draft: WorkoutDraft,
   preset: WorkoutPreset,
@@ -101,10 +99,8 @@ export function applyPresetToDraft(
       createExerciseDraft(
         block.exercise,
         block.sets.length > 0
-          ? block.sets.map((set) =>
-              createSetDraft({ weightKg: set.weightKg, reps: set.reps, completed: true }),
-            )
-          : [createSetDraft({ completed: true })],
+          ? block.sets.map((set) => createSetDraft({ weightKg: set.weightKg, reps: set.reps }))
+          : [createSetDraft()],
       ),
     ),
     updatedAt: now.toISOString(),

@@ -13,6 +13,44 @@ export const REP_PRESETS = [5, 6, 8, 10, 12] as const;
 /** Sesi lebih lama dari ini dianggap draft basi, timer dimulai ulang. */
 export const MAX_SESSION_SECONDS = 12 * 60 * 60;
 
+/** Rest timer default antar set: 1 menit 30 detik. */
+export const REST_SECONDS = 90;
+
+/** Satu ketukan tambah/kurang rest timer. */
+export const REST_STEP_SECONDS = 15;
+
+export type RestState = {
+  endsAt: number;
+  total: number;
+};
+
+export function startRestState(now = Date.now()): RestState {
+  return { endsAt: now + REST_SECONDS * 1000, total: REST_SECONDS };
+}
+
+/** Sisa detik rest timer, dibulatkan ke atas dan tidak pernah negatif. */
+export function restSecondsRemaining(rest: RestState, now = Date.now()): number {
+  return Math.max(0, Math.ceil((rest.endsAt - now) / 1000));
+}
+
+export function extendRestState(rest: RestState, step = REST_STEP_SECONDS): RestState {
+  return {
+    endsAt: rest.endsAt + step * 1000,
+    total: rest.total + step,
+  };
+}
+
+/**
+ * Kurangi rest timer. Sisa waktu bisa habis; total ikut turun agar progress
+ * bar tetap masuk akal dan tidak pernah di bawah satu detik.
+ */
+export function subtractRestState(rest: RestState, step = REST_STEP_SECONDS): RestState {
+  return {
+    endsAt: rest.endsAt - step * 1000,
+    total: Math.max(1, rest.total - step),
+  };
+}
+
 export function formatWeightInput(value: number): string {
   if (!Number.isFinite(value)) return '';
   const rounded = Math.round(value * 100) / 100;
@@ -147,11 +185,7 @@ export function sessionStartedAt(draft: WorkoutDraft, now = new Date()): string 
   const started = draft.startedAt ? Date.parse(draft.startedAt) : Number.NaN;
   const elapsed = now.getTime() - started;
 
-  if (
-    Number.isFinite(started) &&
-    elapsed >= 0 &&
-    elapsed <= MAX_SESSION_SECONDS * 1000
-  ) {
+  if (Number.isFinite(started) && elapsed >= 0 && elapsed <= MAX_SESSION_SECONDS * 1000) {
     return draft.startedAt as string;
   }
 

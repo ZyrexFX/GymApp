@@ -8,6 +8,7 @@ import {
 import type { WorkoutExerciseInfo } from '@/features/training/types';
 import {
   adjustWeight,
+  extendRestState,
   lastWeightOfExercise,
   MAX_SESSION_SECONDS,
   playerProgress,
@@ -15,7 +16,12 @@ import {
   previousWeightForSet,
   QUICK_WEIGHT_ADDS,
   REP_PRESETS,
+  REST_SECONDS,
+  REST_STEP_SECONDS,
+  restSecondsRemaining,
   sessionStartedAt,
+  startRestState,
+  subtractRestState,
   workoutElapsedSeconds,
 } from './player';
 
@@ -44,10 +50,7 @@ function buildDraft() {
 
   const draft = {
     ...createWorkoutDraft({ localDate: '2026-12-14' }),
-    exercises: [
-      createExerciseDraft(squat, squatSets),
-      createExerciseDraft(bench, benchSets),
-    ],
+    exercises: [createExerciseDraft(squat, squatSets), createExerciseDraft(bench, benchSets)],
   };
 
   return draft;
@@ -160,6 +163,39 @@ describe('lastWeightOfExercise', () => {
     const draft = buildDraft();
     expect(lastWeightOfExercise(draft, draft.exercises[0].id)).toBe('95');
     expect(lastWeightOfExercise(draft, draft.exercises[1].id)).toBe('');
+  });
+});
+
+describe('rest timer', () => {
+  const now = Date.parse('2026-12-15T10:00:00.000Z');
+
+  it('defaults to 90 seconds', () => {
+    expect(REST_SECONDS).toBe(90);
+    expect(REST_STEP_SECONDS).toBe(15);
+    const rest = startRestState(now);
+    expect(rest.total).toBe(90);
+    expect(restSecondsRemaining(rest, now)).toBe(90);
+  });
+
+  it('adds 15 seconds to remaining time and total', () => {
+    const rest = extendRestState(startRestState(now));
+    expect(rest.total).toBe(105);
+    expect(restSecondsRemaining(rest, now)).toBe(105);
+  });
+
+  it('subtracts 15 seconds and never drops below zero', () => {
+    const rest = startRestState(now);
+    const shorter = subtractRestState(rest);
+    expect(shorter.total).toBe(75);
+    expect(restSecondsRemaining(shorter, now)).toBe(75);
+
+    const nearlyDone = { endsAt: now + 5_000, total: 90 };
+    expect(restSecondsRemaining(subtractRestState(nearlyDone), now)).toBe(0);
+  });
+
+  it('rounds remaining seconds up', () => {
+    expect(restSecondsRemaining({ endsAt: now + 1_001, total: 90 }, now)).toBe(2);
+    expect(restSecondsRemaining({ endsAt: now - 1, total: 90 }, now)).toBe(0);
   });
 });
 

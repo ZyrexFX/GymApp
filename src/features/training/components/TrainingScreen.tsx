@@ -6,6 +6,8 @@ import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { toLocalDateString } from '@/shared/i18n/format';
+import { removePostPhoto, uploadPreparedPostPhoto } from '@/shared/lib/image';
+import { supabase } from '@/shared/supabase/client';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
@@ -32,12 +34,7 @@ import {
 import { applyPresetToDraft, presetFromDraft } from '../lib/workoutPresets';
 import { saveWorkoutWithSummary } from '../lib/workoutSave';
 import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
-import type {
-  ExerciseRow,
-  WorkoutDraft,
-  WorkoutPreset,
-  WorkoutSetDraft,
-} from '../types';
+import type { ExerciseRow, WorkoutDraft, WorkoutPreset, WorkoutSetDraft } from '../types';
 import { ActiveWorkoutView } from './ActiveWorkoutView';
 import { CardioSection } from './CardioSection';
 import { ExercisePickerDialog } from './ExercisePickerDialog';
@@ -60,10 +57,11 @@ function sameStringList(
 
 export function TrainingScreen() {
   const { t } = useI18n();
-  const { profile } = useAuth();
+  const { session, profile } = useAuth();
   const router = useRouter();
   const { isDesktop } = useResponsive();
   const timezone = profile?.timezone ?? 'UTC';
+  const userId = session?.user.id ?? null;
   const today = toLocalDateString(new Date(), timezone);
 
   const weight = useBodyWeight();
@@ -250,9 +248,7 @@ export function TrainingScreen() {
           block.id === exerciseDraftId
             ? {
                 ...block,
-                sets: block.sets.map((set) =>
-                  set.id === setId ? { ...set, ...patch } : set,
-                ),
+                sets: block.sets.map((set) => (set.id === setId ? { ...set, ...patch } : set)),
               }
             : block,
         ),
@@ -284,7 +280,6 @@ export function TrainingScreen() {
             createSetDraft({
               weightKg: last?.weightKg ?? '',
               reps: last?.reps ?? '',
-              completed: true,
             }),
           ],
         };
@@ -304,7 +299,7 @@ export function TrainingScreen() {
       ...current,
       exercises: [
         ...current.exercises,
-        createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft({ completed: true })]),
+        createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft()]),
       ],
     }));
     setPickerOpen(false);
@@ -518,19 +513,37 @@ export function TrainingScreen() {
 
   async function shareFinishedWorkout(input: WorkoutShareInput) {
     if (!finishDraft || finishShareSaving) return;
+    if (!supabase || !userId) {
+      setFinishShareError(t('training.finishShare.error'));
+      return;
+    }
+
     setFinishShareSaving(true);
     setFinishShareError(null);
+
+    let photoPath: string | null = null;
+    if (input.photo) {
+      try {
+        photoPath = await uploadPreparedPostPhoto(supabase, userId, input.photo);
+      } catch {
+        setFinishShareSaving(false);
+        setFinishShareError(t('social.feed.composer.photoUploadError'));
+        return;
+      }
+    }
 
     const result = await createPost({
       caption: input.caption,
       visibility: input.visibility,
-      photoPath: null,
+      photoPath,
       workoutSessionId: finishDraft.id,
     });
 
-    setFinishShareSaving(false);
-
     if (result.error) {
+      if (photoPath) {
+        await removePostPhoto(supabase, photoPath).catch(() => undefined);
+      }
+      setFinishShareSaving(false);
       setFinishShareError(
         isContentBlocked(result.error)
           ? t('social.feed.contentBlocked')
@@ -539,6 +552,7 @@ export function TrainingScreen() {
       return;
     }
 
+    setFinishShareSaving(false);
     closeFinishFlow();
   }
 
