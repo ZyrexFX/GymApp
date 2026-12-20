@@ -263,12 +263,15 @@ export function RoutineView({
     }));
   }
 
-  function addExercise(exercise: ExerciseRow) {
+  function addExercises(selected: ExerciseRow[]) {
+    if (selected.length === 0) return;
     updateBuilder((current) => ({
       ...current,
       blocks: [
         ...current.blocks,
-        createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft({ completed: true })]),
+        ...selected.map((exercise) =>
+          createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft({ completed: true })]),
+        ),
       ],
     }));
     setPickerOpen(false);
@@ -505,7 +508,7 @@ export function RoutineView({
           visible={pickerOpen}
           exercises={exercises}
           usedExerciseIds={builder.blocks.map((block) => block.exercise.id)}
-          onSelect={addExercise}
+          onSelect={addExercises}
           onClose={() => setPickerOpen(false)}
         />
         {deleteDialog}

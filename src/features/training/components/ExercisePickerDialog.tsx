@@ -34,13 +34,14 @@ export function ExercisePickerDialog({
   visible: boolean;
   exercises: ExerciseRow[];
   usedExerciseIds: string[];
-  onSelect: (exercise: ExerciseRow) => void;
+  onSelect: (exercises: ExerciseRow[]) => void;
   onClose: () => void;
 }) {
   const { t, locale } = useI18n();
   const { height: windowHeight } = useWindowDimensions();
   const [search, setSearch] = useState('');
-  const [muscleKey, setMuscleKey] = useState<string | null>(null);
+  const [muscleKeys, setMuscleKeys] = useState<string[]>([]);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [railX, setRailX] = useState(0);
   const [railViewport, setRailViewport] = useState(0);
   const [railContent, setRailContent] = useState(0);
@@ -49,12 +50,13 @@ export function ExercisePickerDialog({
   useEffect(() => {
     if (!visible) return;
     setSearch('');
-    setMuscleKey(null);
+    setMuscleKeys([]);
+    setSelectedIds([]);
     setRailX(0);
     railRef.current?.scrollTo({ x: 0, animated: false });
   }, [visible]);
 
-  const muscleKeys = useMemo(() => {
+  const muscleOptions = useMemo(() => {
     const keys = availableExerciseMuscleKeys(exercises);
     return keys.sort((left, right) => {
       const leftLabel = t(`training.muscles.${left}`);
@@ -64,9 +66,18 @@ export function ExercisePickerDialog({
   }, [exercises, locale, t]);
 
   const filtered = useMemo(
-    () => filterExerciseCatalog(exercises, { search, muscleKey }),
-    [exercises, search, muscleKey],
+    () => filterExerciseCatalog(exercises, { search, muscleKeys }),
+    [exercises, search, muscleKeys],
   );
+
+  const selectedExercises = useMemo(() => {
+    const used = new Set(usedExerciseIds);
+    const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+    return selectedIds
+      .filter((id) => !used.has(id))
+      .map((id) => byId.get(id))
+      .filter((exercise): exercise is ExerciseRow => Boolean(exercise));
+  }, [exercises, selectedIds, usedExerciseIds]);
 
   const railStep = Math.max(180, railViewport * 0.72);
   const canScrollLeft = railX > 2;
@@ -74,10 +85,37 @@ export function ExercisePickerDialog({
   // Sisakan ruang untuk header dialog, search, filter otot, footer, dan margin viewport.
   const listMaxHeight = Math.max(140, Math.min(320, windowHeight - 390));
 
+  const addLabel =
+    selectedExercises.length === 0
+      ? t('training.addExercise')
+      : selectedExercises.length === 1
+        ? t('training.addSelectedOne')
+        : t('training.addSelectedMany', { count: selectedExercises.length });
+
   function scrollMuscleRail(direction: -1 | 1) {
     const max = Math.max(0, railContent - railViewport);
     const next = Math.min(max, Math.max(0, railX + direction * railStep));
     railRef.current?.scrollTo({ x: next, animated: true });
+  }
+
+  function toggleMuscleKey(key: string) {
+    setMuscleKeys((current) =>
+      current.includes(key) ? current.filter((value) => value !== key) : [...current, key],
+    );
+  }
+
+  function toggleExercise(exercise: ExerciseRow) {
+    if (usedExerciseIds.includes(exercise.id)) return;
+    setSelectedIds((current) =>
+      current.includes(exercise.id)
+        ? current.filter((id) => id !== exercise.id)
+        : [...current, exercise.id],
+    );
+  }
+
+  function addSelected() {
+    if (selectedExercises.length === 0) return;
+    onSelect(selectedExercises);
   }
 
   return (
@@ -86,7 +124,27 @@ export function ExercisePickerDialog({
       title={t('training.chooseExercise')}
       subtitle={t('training.chooseExerciseBody')}
       onClose={onClose}
-      footer={<Button label={t('common.close')} variant="ghost" onPress={onClose} />}
+      footer={
+        <>
+          <Button
+            label={t('common.close')}
+            variant="ghost"
+            onPress={onClose}
+            testID="exercise-picker-close"
+          />
+          <Button
+            label={addLabel}
+            onPress={addSelected}
+            disabled={selectedExercises.length === 0}
+            testID="exercise-picker-add"
+            icon={
+              selectedExercises.length > 0 ? (
+                <Icon name="plus" size={16} color={colors.onPrimary} strokeWidth={2.4} />
+              ) : undefined
+            }
+          />
+        </>
+      }
     >
       <TextField
         label={t('common.search')}
@@ -156,34 +214,39 @@ export function ExercisePickerDialog({
             contentContainerStyle={styles.muscleRailContent}
           >
             <Pressable
-              onPress={() => setMuscleKey(null)}
-              accessibilityRole="button"
+              onPress={() => setMuscleKeys([])}
+              accessibilityRole="checkbox"
               accessibilityLabel={t('training.muscleFilterAllA11y')}
-              accessibilityState={{ selected: muscleKey === null }}
+              accessibilityState={{ checked: muscleKeys.length === 0 }}
+              aria-checked={muscleKeys.length === 0}
               testID="exercise-muscle-filter-all"
               style={({ pressed }) => [
                 styles.muscleChip,
-                muscleKey === null && styles.muscleChipActive,
+                muscleKeys.length === 0 && styles.muscleChipActive,
                 pressed && styles.muscleChipPressed,
               ]}
             >
               <AppText
-                style={[styles.muscleChipText, muscleKey === null && styles.muscleChipTextActive]}
+                style={[
+                  styles.muscleChipText,
+                  muscleKeys.length === 0 && styles.muscleChipTextActive,
+                ]}
               >
                 {t('training.muscleFilterAll')}
               </AppText>
             </Pressable>
 
-            {muscleKeys.map((key) => {
+            {muscleOptions.map((key) => {
               const label = t(`training.muscles.${key}`);
-              const selected = muscleKey === key;
+              const selected = muscleKeys.includes(key);
               return (
                 <Pressable
                   key={key}
-                  onPress={() => setMuscleKey(key)}
-                  accessibilityRole="button"
+                  onPress={() => toggleMuscleKey(key)}
+                  accessibilityRole="checkbox"
                   accessibilityLabel={t('training.muscleFilterA11y', { muscle: label })}
-                  accessibilityState={{ selected }}
+                  accessibilityState={{ checked: selected }}
+                  aria-checked={selected}
                   testID={`exercise-muscle-filter-${key}`}
                   style={({ pressed }) => [
                     styles.muscleChip,
@@ -224,7 +287,9 @@ export function ExercisePickerDialog({
 
       {filtered.length === 0 ? (
         <AppText variant="small" tone="muted" style={styles.empty}>
-          {muscleKey ? t('training.noExerciseResultsFilter') : t('training.noExerciseResults')}
+          {muscleKeys.length > 0
+            ? t('training.noExerciseResultsFilter')
+            : t('training.noExerciseResults')}
         </AppText>
       ) : (
         <ScrollView
@@ -234,24 +299,25 @@ export function ExercisePickerDialog({
         >
           {filtered.map((exercise) => {
             const used = usedExerciseIds.includes(exercise.id);
+            const selected = !used && selectedIds.includes(exercise.id);
             const liftKey = exercise.lift_key;
 
             return (
               <Pressable
                 key={exercise.id}
-                onPress={() => {
-                  if (!used) onSelect(exercise);
-                }}
+                onPress={() => toggleExercise(exercise)}
                 disabled={used}
-                accessibilityRole="button"
+                accessibilityRole="checkbox"
                 accessibilityLabel={exerciseDisplayName(
                   { nameEn: exercise.name_en, nameId: exercise.name_id },
                   locale,
                 )}
-                accessibilityState={{ disabled: used }}
+                accessibilityState={{ checked: selected, disabled: used }}
+                aria-checked={selected}
                 testID={`exercise-option-${exercise.slug}`}
                 style={({ pressed }) => [
                   styles.row,
+                  selected && styles.rowSelected,
                   pressed && !used ? styles.rowPressed : null,
                   used ? styles.rowUsed : null,
                 ]}
@@ -284,6 +350,13 @@ export function ExercisePickerDialog({
                 </View>
                 {liftKey ? <Badge label={t(`training.lifts.${liftKey}`)} tone="primary" /> : null}
                 {used ? <Badge label={t('training.added')} tone="neutral" /> : null}
+                {!used ? (
+                  <View style={[styles.check, selected && styles.checkSelected]}>
+                    {selected ? (
+                      <Icon name="check" size={14} color={colors.onPrimary} strokeWidth={2.6} />
+                    ) : null}
+                  </View>
+                ) : null}
               </Pressable>
             );
           })}
@@ -387,6 +460,10 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surfaceSunken,
   },
+  rowSelected: {
+    borderColor: 'rgba(216, 251, 103, 0.42)',
+    backgroundColor: colors.limeSurfaceSoft,
+  },
   rowPressed: {
     backgroundColor: colors.surfaceRaised,
   },
@@ -411,6 +488,20 @@ const styles = StyleSheet.create({
   rowText: {
     flex: 1,
     gap: 2,
+  },
+  check: {
+    width: 22,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.pill,
+    borderWidth: 1.5,
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surfaceSunken,
+  },
+  checkSelected: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   },
   empty: {
     paddingVertical: spacing.md,

@@ -123,26 +123,56 @@ describe('filterExerciseCatalog', () => {
   ];
 
   it('filters by normalized target muscle alias', () => {
+    expect(
+      filterExerciseCatalog(rows, { muscleKeys: ['pectorals'] }).map((row) => row.slug),
+    ).toEqual(['bench_press', 'dumbbell_fly']);
+    expect(
+      filterExerciseCatalog(rows, { muscleKeys: ['latissimus'] }).map((row) => row.slug),
+    ).toEqual(['pull_up']);
+  });
+
+  it('unions multiple selected muscle filters and ignores duplicate matches', () => {
+    expect(
+      filterExerciseCatalog(rows, { muscleKeys: ['latissimus', 'glutes'] }).map((row) => row.slug),
+    ).toEqual(['back_squat', 'pull_up']);
+    expect(
+      filterExerciseCatalog(rows, { muscleKeys: ['pectorals', 'deltoids'] }).map((row) => row.slug),
+    ).toEqual(['bench_press', 'dumbbell_fly']);
+    expect(
+      filterExerciseCatalog(rows, {
+        muscleKeys: ['latissimus dorsi', '  ', 'pectorals'],
+      }).map((row) => row.slug),
+    ).toEqual(['bench_press', 'pull_up', 'dumbbell_fly']);
+  });
+
+  it('combines name search with multiple target muscle filters', () => {
+    expect(
+      filterExerciseCatalog(rows, {
+        search: 'dumbbell',
+        muscleKeys: ['pectorals', 'deltoids'],
+      }).map((row) => row.slug),
+    ).toEqual(['dumbbell_fly']);
+    expect(
+      filterExerciseCatalog(rows, { search: 'squat', muscleKeys: ['pectorals', 'deltoids'] }),
+    ).toEqual([]);
+    expect(
+      filterExerciseCatalog(rows, { search: 'pull', muscleKeys: ['latissimus'] }).map(
+        (row) => row.slug,
+      ),
+    ).toEqual(['pull_up']);
+  });
+
+  it('keeps every exercise when the search and muscle filters are empty', () => {
+    expect(filterExerciseCatalog(rows)).toHaveLength(4);
+    expect(filterExerciseCatalog(rows, { search: '  ', muscleKeys: [] })).toHaveLength(4);
+    expect(filterExerciseCatalog(rows, { muscleKeys: ['  '] })).toHaveLength(4);
+  });
+
+  it('still accepts the legacy single muscleKey filter', () => {
     expect(filterExerciseCatalog(rows, { muscleKey: 'pectorals' }).map((row) => row.slug)).toEqual([
       'bench_press',
       'dumbbell_fly',
     ]);
-    expect(filterExerciseCatalog(rows, { muscleKey: 'latissimus' }).map((row) => row.slug)).toEqual(
-      ['pull_up'],
-    );
-  });
-
-  it('combines name search with the target muscle filter', () => {
-    expect(
-      filterExerciseCatalog(rows, { search: 'dumbbell', muscleKey: 'pectorals' }).map(
-        (row) => row.slug,
-      ),
-    ).toEqual(['dumbbell_fly']);
-    expect(filterExerciseCatalog(rows, { search: 'squat', muscleKey: 'pectorals' })).toEqual([]);
-  });
-
-  it('keeps every exercise when the search and muscle filter are empty', () => {
-    expect(filterExerciseCatalog(rows)).toHaveLength(4);
     expect(filterExerciseCatalog(rows, { search: '  ', muscleKey: null })).toHaveLength(4);
   });
 });

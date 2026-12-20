@@ -232,10 +232,14 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     }));
   }
 
-  function addExercise(exercise: ExerciseRow) {
+  function addExercises(selected: ExerciseRow[]) {
+    if (selected.length === 0) return;
     updateDraft((current) => ({
       ...current,
-      exercises: [...current.exercises, createExerciseDraft(exerciseRowToInfo(exercise))],
+      exercises: [
+        ...current.exercises,
+        ...selected.map((exercise) => createExerciseDraft(exerciseRowToInfo(exercise))),
+      ],
     }));
     setPickerOpen(false);
   }
@@ -505,7 +509,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
         visible={pickerOpen}
         exercises={exercises}
         usedExerciseIds={draft.exercises.map((block) => block.exercise.id)}
-        onSelect={addExercise}
+        onSelect={addExercises}
         onClose={() => setPickerOpen(false)}
       />
 

@@ -357,12 +357,15 @@ export function TrainingScreen() {
     }));
   }
 
-  function addExercise(exercise: ExerciseRow) {
+  function addExercises(selected: ExerciseRow[]) {
+    if (selected.length === 0) return;
     updateDraft((current) => ({
       ...current,
       exercises: [
         ...current.exercises,
-        createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft()]),
+        ...selected.map((exercise) =>
+          createExerciseDraft(exerciseRowToInfo(exercise), [createSetDraft()]),
+        ),
       ],
     }));
     setPickerOpen(false);
@@ -887,7 +890,7 @@ export function TrainingScreen() {
           visible={pickerOpen && tab === 'workout'}
           exercises={exercises}
           usedExerciseIds={draft.exercises.map((block) => block.exercise.id)}
-          onSelect={addExercise}
+          onSelect={addExercises}
           onClose={() => setPickerOpen(false)}
         />
       ) : null}

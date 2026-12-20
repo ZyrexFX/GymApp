@@ -19,6 +19,7 @@ export function exerciseDetailKey(value: string): string {
 export type ExerciseCatalogFilter = {
   search?: string;
   muscleKey?: string | null;
+  muscleKeys?: string[];
 };
 
 /** Daftar grup otot target unik yang tersedia di katalog exercise. */
@@ -35,18 +36,27 @@ export function availableExerciseMuscleKeys(
   return Array.from(keys).sort();
 }
 
-/** Filter katalog berdasarkan nama (EN/ID/slug) dan grup otot target. */
+/** Filter katalog berdasarkan nama (EN/ID/slug) dan satu atau beberapa grup otot target. */
 export function filterExerciseCatalog(
   exercises: ExerciseRow[],
   filter: ExerciseCatalogFilter = {},
 ): ExerciseRow[] {
   const query = filter.search?.trim().toLowerCase() ?? '';
-  const muscleKey = filter.muscleKey?.trim() ?? '';
+  const selectedMuscles = new Set<string>();
+  for (const value of [
+    ...(filter.muscleKeys ?? []),
+    ...(filter.muscleKey ? [filter.muscleKey] : []),
+  ]) {
+    const key = exerciseDetailKey(value);
+    if (key) selectedMuscles.add(key);
+  }
 
   return exercises.filter((exercise) => {
     if (
-      muscleKey &&
-      !(exercise.target_muscles ?? []).some((muscle) => exerciseDetailKey(muscle) === muscleKey)
+      selectedMuscles.size > 0 &&
+      !(exercise.target_muscles ?? []).some((muscle) =>
+        selectedMuscles.has(exerciseDetailKey(muscle)),
+      )
     ) {
       return false;
     }
