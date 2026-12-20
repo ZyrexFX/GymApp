@@ -5,29 +5,8 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Icon } from '@/shared/ui/Icon';
-import { exerciseDescription, exerciseDisplayName } from '../lib/exercise';
+import { exerciseDescription, exerciseDetailKey, exerciseDisplayName } from '../lib/exercise';
 import type { WorkoutExerciseInfo } from '../types';
-
-const MUSCLE_KEYS: Record<string, string> = {
-  'cardiovascular system': 'cardiovascular',
-  'latissimus dorsi': 'latissimus',
-  'upper back': 'upper_back',
-};
-
-const EQUIPMENT_KEYS: Record<string, string> = {
-  'ab wheel': 'ab_wheel',
-  'leverage machine': 'leverage_machine',
-  'sled machine': 'sled_machine',
-};
-
-function detailKey(value: string): string {
-  const normalized = value.trim().toLowerCase();
-  return (
-    MUSCLE_KEYS[normalized] ??
-    EQUIPMENT_KEYS[normalized] ??
-    normalized.replace(/[^a-z0-9]+/g, '_')
-  );
-}
 
 export function ExerciseMediaRow({
   exercise,
@@ -43,10 +22,10 @@ export function ExerciseMediaRow({
   const equipments = exercise.equipments ?? [];
 
   const musclesLabel = targetMuscles
-    .map((value) => t(`training.muscles.${detailKey(value)}`))
+    .map((value) => t(`training.muscles.${exerciseDetailKey(value)}`))
     .join(', ');
   const equipmentLabel = equipments
-    .map((value) => t(`training.equipments.${detailKey(value)}`))
+    .map((value) => t(`training.equipments.${exerciseDetailKey(value)}`))
     .join(', ');
 
   return (

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ExerciseRow } from '../types';
-import { exerciseDescription, exerciseRowToInfo } from './exercise';
+import {
+  availableExerciseMuscleKeys,
+  exerciseDescription,
+  exerciseDetailKey,
+  exerciseRowToInfo,
+  filterExerciseCatalog,
+} from './exercise';
 
 function exerciseRow(patch: Partial<ExerciseRow> = {}): ExerciseRow {
   return {
@@ -54,6 +60,90 @@ describe('exerciseRowToInfo', () => {
     expect(info.descriptionId).toBeNull();
     expect(info.targetMuscles).toEqual([]);
     expect(info.equipments).toEqual([]);
+  });
+});
+
+describe('exerciseDetailKey', () => {
+  it('maps catalog muscle and equipment aliases to stable translation keys', () => {
+    expect(exerciseDetailKey('Latissimus Dorsi')).toBe('latissimus');
+    expect(exerciseDetailKey('upper back')).toBe('upper_back');
+    expect(exerciseDetailKey('cardiovascular system')).toBe('cardiovascular');
+    expect(exerciseDetailKey('leverage machine')).toBe('leverage_machine');
+    expect(exerciseDetailKey('ab wheel')).toBe('ab_wheel');
+  });
+
+  it('slugifies values without a known alias', () => {
+    expect(exerciseDetailKey('Rear Deltoids')).toBe('rear_deltoids');
+    expect(exerciseDetailKey('  sled machine  ')).toBe('sled_machine');
+  });
+});
+
+describe('availableExerciseMuscleKeys', () => {
+  it('returns unique normalized muscle keys from the catalog', () => {
+    const rows = [
+      exerciseRow({ target_muscles: ['glutes', 'upper back'] }),
+      exerciseRow({ target_muscles: ['glutes', 'latissimus dorsi'] }),
+      exerciseRow({ target_muscles: [] }),
+    ];
+
+    expect(availableExerciseMuscleKeys(rows)).toEqual(['glutes', 'latissimus', 'upper_back']);
+  });
+});
+
+describe('filterExerciseCatalog', () => {
+  const rows = [
+    exerciseRow({
+      id: '1',
+      slug: 'back_squat',
+      name_en: 'Back squat',
+      name_id: 'Back squat',
+      target_muscles: ['glutes'],
+    }),
+    exerciseRow({
+      id: '2',
+      slug: 'bench_press',
+      name_en: 'Bench press',
+      name_id: 'Bench press',
+      target_muscles: ['pectorals'],
+    }),
+    exerciseRow({
+      id: '3',
+      slug: 'pull_up',
+      name_en: 'Pull-up',
+      name_id: 'Pull-up',
+      target_muscles: ['latissimus dorsi'],
+    }),
+    exerciseRow({
+      id: '4',
+      slug: 'dumbbell_fly',
+      name_en: 'Dumbbell fly',
+      name_id: 'Dumbbell fly',
+      target_muscles: ['pectorals', 'deltoids'],
+    }),
+  ];
+
+  it('filters by normalized target muscle alias', () => {
+    expect(filterExerciseCatalog(rows, { muscleKey: 'pectorals' }).map((row) => row.slug)).toEqual([
+      'bench_press',
+      'dumbbell_fly',
+    ]);
+    expect(filterExerciseCatalog(rows, { muscleKey: 'latissimus' }).map((row) => row.slug)).toEqual(
+      ['pull_up'],
+    );
+  });
+
+  it('combines name search with the target muscle filter', () => {
+    expect(
+      filterExerciseCatalog(rows, { search: 'dumbbell', muscleKey: 'pectorals' }).map(
+        (row) => row.slug,
+      ),
+    ).toEqual(['dumbbell_fly']);
+    expect(filterExerciseCatalog(rows, { search: 'squat', muscleKey: 'pectorals' })).toEqual([]);
+  });
+
+  it('keeps every exercise when the search and muscle filter are empty', () => {
+    expect(filterExerciseCatalog(rows)).toHaveLength(4);
+    expect(filterExerciseCatalog(rows, { search: '  ', muscleKey: null })).toHaveLength(4);
   });
 });
 

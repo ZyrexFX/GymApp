@@ -1,6 +1,62 @@
 import type { Locale } from '@/shared/i18n/types';
 import type { ExerciseRow, LiftKey, WorkoutExerciseInfo } from '../types';
 
+const DETAIL_KEY_ALIASES: Record<string, string> = {
+  'cardiovascular system': 'cardiovascular',
+  'latissimus dorsi': 'latissimus',
+  'upper back': 'upper_back',
+  'ab wheel': 'ab_wheel',
+  'leverage machine': 'leverage_machine',
+  'sled machine': 'sled_machine',
+};
+
+/** Ubah nama otot/alat dari katalog menjadi key terjemahan yang stabil. */
+export function exerciseDetailKey(value: string): string {
+  const normalized = value.trim().toLowerCase();
+  return DETAIL_KEY_ALIASES[normalized] ?? normalized.replace(/[^a-z0-9]+/g, '_');
+}
+
+export type ExerciseCatalogFilter = {
+  search?: string;
+  muscleKey?: string | null;
+};
+
+/** Daftar grup otot target unik yang tersedia di katalog exercise. */
+export function availableExerciseMuscleKeys(
+  exercises: Pick<ExerciseRow, 'target_muscles'>[],
+): string[] {
+  const keys = new Set<string>();
+  for (const exercise of exercises) {
+    for (const muscle of exercise.target_muscles ?? []) {
+      const key = exerciseDetailKey(muscle);
+      if (key) keys.add(key);
+    }
+  }
+  return Array.from(keys).sort();
+}
+
+/** Filter katalog berdasarkan nama (EN/ID/slug) dan grup otot target. */
+export function filterExerciseCatalog(
+  exercises: ExerciseRow[],
+  filter: ExerciseCatalogFilter = {},
+): ExerciseRow[] {
+  const query = filter.search?.trim().toLowerCase() ?? '';
+  const muscleKey = filter.muscleKey?.trim() ?? '';
+
+  return exercises.filter((exercise) => {
+    if (
+      muscleKey &&
+      !(exercise.target_muscles ?? []).some((muscle) => exerciseDetailKey(muscle) === muscleKey)
+    ) {
+      return false;
+    }
+    if (!query) return true;
+
+    const haystack = `${exercise.name_en} ${exercise.name_id} ${exercise.slug}`.toLowerCase();
+    return haystack.includes(query);
+  });
+}
+
 export function exerciseRowToInfo(row: ExerciseRow): WorkoutExerciseInfo {
   const liftKey: LiftKey | null =
     row.lift_key === 'squat' || row.lift_key === 'bench' || row.lift_key === 'deadlift'
