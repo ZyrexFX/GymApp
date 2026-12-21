@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { focusRing } from './styles';
 
 export function SectionHeader({

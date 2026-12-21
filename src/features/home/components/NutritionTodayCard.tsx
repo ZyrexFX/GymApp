@@ -4,6 +4,7 @@ import { macroRatio } from '@/features/nutrition/lib/diary';
 import type { DayTotals, SavedNutritionTarget } from '@/features/nutrition/types';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
+import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
 import { colors, fonts, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
@@ -25,6 +26,18 @@ export function NutritionTodayCard({
   onOpen: () => void;
 }) {
   const { t, locale } = useI18n();
+  const ratio = target ? macroRatio(totals.kcal, target.caloriesKcal) : 0;
+  const percent = Math.round(ratio * 100);
+  const remaining = target ? Math.max(0, target.caloriesKcal - totals.kcal) : 0;
+  const over = target ? Math.max(0, totals.kcal - target.caloriesKcal) : 0;
+  const isOver = target ? totals.kcal > target.caloriesKcal : false;
+  const shownKcal = useAnimatedNumber(totals.kcal, { decimals: 2 });
+  const shownTarget = useAnimatedNumber(target?.caloriesKcal ?? 0, { decimals: 2 });
+  const shownPercent = useAnimatedNumber(percent);
+  const shownRemaining = useAnimatedNumber(remaining, { decimals: 2 });
+  const shownOver = useAnimatedNumber(over, { decimals: 2 });
+  const shownProtein = useAnimatedNumber(totals.proteinG);
+  const shownProteinTarget = useAnimatedNumber(target?.proteinG ?? 0);
 
   if (!target) {
     return (
@@ -44,29 +57,23 @@ export function NutritionTodayCard({
     );
   }
 
-  const ratio = macroRatio(totals.kcal, target.caloriesKcal);
-  const percent = Math.round(ratio * 100);
-  const remaining = Math.max(0, target.caloriesKcal - totals.kcal);
-  const over = Math.max(0, totals.kcal - target.caloriesKcal);
-  const isOver = totals.kcal > target.caloriesKcal;
-
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
         <AppText variant="h3">{t('home.nutrition.title')}</AppText>
-        <AppText variant="tiny" tone={isOver ? 'danger' : 'dim'}>
+        <AppText testID="nutrition-percent" variant="tiny" tone={isOver ? 'danger' : 'dim'}>
           {isOver
-            ? t('home.nutrition.overLabel', { percent })
-            : t('home.nutrition.percentLabel', { percent })}
+            ? t('home.nutrition.overLabel', { percent: shownPercent })
+            : t('home.nutrition.percentLabel', { percent: shownPercent })}
         </AppText>
       </View>
 
-      <AppText style={styles.value}>
+      <AppText testID="nutrition-value" style={styles.value}>
         {hideCalories
           ? t('home.nutrition.hidden')
           : t('home.nutrition.value', {
-              current: formatNumber(totals.kcal, locale),
-              target: formatNumber(target.caloriesKcal, locale),
+              current: formatNumber(shownKcal, locale),
+              target: formatNumber(shownTarget, locale),
             })}
       </AppText>
 
@@ -75,22 +82,25 @@ export function NutritionTodayCard({
         height={9}
         color={isOver ? colors.danger : colors.primary}
         label={t('home.nutrition.title')}
+        testID="nutrition-bar"
       />
 
-      <AppText variant="small" tone={isOver ? 'danger' : 'muted'}>
+      <AppText testID="nutrition-hint" variant="small" tone={isOver ? 'danger' : 'muted'}>
         {hideCalories
           ? t('home.nutrition.hiddenHint', {
-              target: formatNumber(target.caloriesKcal, locale),
+              target: formatNumber(shownTarget, locale),
             })
           : isOver
-            ? t('home.nutrition.overHint', { over: formatNumber(over, locale) })
-            : t('home.nutrition.remainingHint', { remaining: formatNumber(remaining, locale) })}
+            ? t('home.nutrition.overHint', { over: formatNumber(shownOver, locale) })
+            : t('home.nutrition.remainingHint', {
+                remaining: formatNumber(shownRemaining, locale),
+              })}
       </AppText>
 
-      <AppText variant="tiny">
+      <AppText testID="nutrition-protein" variant="tiny">
         {t('home.nutrition.proteinLine', {
-          current: formatNumber(totals.proteinG, locale, { maximumFractionDigits: 0 }),
-          target: formatNumber(target.proteinG, locale, { maximumFractionDigits: 0 }),
+          current: formatNumber(shownProtein, locale, { maximumFractionDigits: 0 }),
+          target: formatNumber(shownProteinTarget, locale, { maximumFractionDigits: 0 }),
         })}
       </AppText>
 

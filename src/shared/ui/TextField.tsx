@@ -6,7 +6,6 @@ import {
 } from 'react';
 import { Icon } from '@/shared/ui/Icon';
 import {
-  Pressable,
   StyleSheet,
   TextInput,
   View,
@@ -16,8 +15,10 @@ import {
 } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, radii, type } from '@/shared/theme/tokens';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, motion, radii, type } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { webInputReset } from './styles';
 
 export type TextFieldProps = TextInputProps & {
@@ -72,6 +73,7 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
           rest.multiline && styles.multilineWrap,
           focused && styles.focused,
           error ? styles.errorBorder : null,
+          webTransition(['background-color', 'border-color', 'box-shadow'], motion.base),
         ]}
       >
         {icon ? <View style={styles.leftIcon}>{icon}</View> : null}

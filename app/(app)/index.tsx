@@ -5,10 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { estimateDailyExp } from '@/features/game/lib/dailyExp';
 import { useGameSummary } from '@/features/game/hooks/useGameSummary';
 import type { GameQuestKey } from '@/features/game/types';
-import {
-  ActivityHero,
-  BaseExpCard,
-} from '@/features/home/components/ActivityHero';
+import { ActivityHero, BaseExpCard } from '@/features/home/components/ActivityHero';
 import { DailyQuestsCard } from '@/features/home/components/DailyQuestsCard';
 import { NutritionTodayCard } from '@/features/home/components/NutritionTodayCard';
 import { StrengthRankCard } from '@/features/home/components/StrengthRankCard';
@@ -22,6 +19,7 @@ import { useWorkoutSessions } from '@/features/training/hooks/useWorkoutSessions
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatLongDate, toLocalDateString } from '@/shared/i18n/format';
+import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
 import { isSupabaseConfigured } from '@/shared/supabase/client';
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
@@ -67,20 +65,16 @@ export default function HomeScreen() {
       completedQuests: game.summary?.completedQuests ?? 0,
     });
   }, [workouts.sessions, cardio.logs, diary.entries, game.summary?.completedQuests, today]);
+  const shownDailyTotalExp = useAnimatedNumber(daily.totalExp);
 
   const todaySets = workouts.sessions
     .filter((session) => session.localDate === today)
-    .reduce(
-      (total, session) => total + session.sets.filter((set) => set.completed).length,
-      0,
-    );
+    .reduce((total, session) => total + session.sets.filter((set) => set.completed).length, 0);
   const todayCardioMinutes = cardio.logs
     .filter((log) => log.localDate === today)
     .reduce((total, log) => total + log.minutes, 0);
   const todayMealSlots = new Set(diary.entries.map((entry) => entry.mealSlot)).size;
-  const weighedToday = Boolean(
-    weight.latest && weight.latest.local_date === today,
-  );
+  const weighedToday = Boolean(weight.latest && weight.latest.local_date === today);
 
   const questProgress: Partial<Record<GameQuestKey, string>> = {
     activity_sets: t('home.quests.progressSets', { count: todaySets }),
@@ -148,8 +142,8 @@ export default function HomeScreen() {
             />
             <View style={styles.actionsHint}>
               <Icon name="zap" size={14} color={colors.gold} strokeWidth={2} />
-              <AppText variant="tiny">
-                {t('home.actions.hint', { exp: daily.totalExp })}
+              <AppText testID="home-actions-hint" variant="tiny">
+                {t('home.actions.hint', { exp: shownDailyTotalExp })}
               </AppText>
             </View>
           </Card>

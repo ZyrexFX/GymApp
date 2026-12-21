@@ -1,8 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useState } from 'react';
 
-import { colors, radii } from '@/shared/theme/tokens';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, motion, radii } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { focusRing } from './styles';
 
 export function SegmentedControl<T extends string>({
@@ -76,7 +78,7 @@ function Segment({
     >
       <AppText
         variant={size === 'sm' ? 'tiny' : 'smallStrong'}
-        style={selected ? styles.selectedText : undefined}
+        style={[selected ? styles.selectedText : null, webTransition(['color'], motion.base)]}
         numberOfLines={1}
       >
         {label}

@@ -1,11 +1,13 @@
 import { usePathname, useRouter } from 'expo-router';
-import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Animated, Easing, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatLongDate } from '@/shared/i18n/format';
+import { useReduceMotion } from '@/shared/motion/ReduceMotionProvider';
+import { webTransition } from '@/shared/motion/transitions';
 import { usePwa } from '@/shared/pwa/PwaProvider';
 import {
   bottomNavItems,
@@ -14,13 +16,18 @@ import {
   navItems,
   type NavItem,
 } from '@/shared/nav/nav-items';
-import { colors, fonts, layout, radii, spacing } from '@/shared/theme/tokens';
+import { colors, fonts, layout, motion, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Icon } from '@/shared/ui/Icon';
 import { Logo } from '@/shared/ui/Logo';
+import { Pressable } from '@/shared/ui/Pressable';
 import { useResponsive } from '@/shared/ui/Screen';
 import { focusRing } from '@/shared/ui/styles';
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const BOTTOM_NAV_PADDING = 8;
+const BOTTOM_INDICATOR_GAP = 4;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { width } = useWindowDimensions();
@@ -32,19 +39,59 @@ export function AppShell({ children }: { children: ReactNode }) {
       {isDesktop ? (
         <>
           <Sidebar />
-          <View style={styles.content}>
+          <View style={styles.desktopMain}>
             <DesktopTopBar />
-            {children}
+            <ContentTransition>{children}</ContentTransition>
           </View>
         </>
       ) : (
         <>
           <TopBar topInset={insets.top} />
-          <View style={styles.content}>{children}</View>
+          <ContentTransition>{children}</ContentTransition>
           <BottomNav bottomInset={insets.bottom} />
         </>
       )}
     </View>
+  );
+}
+
+function ContentTransition({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const { reduceMotion } = useReduceMotion();
+  const [opacity] = useState(() => new Animated.Value(1));
+  const previousPathRef = useRef(pathname);
+
+  useIsomorphicLayoutEffect(() => {
+    if (previousPathRef.current === pathname) {
+      if (reduceMotion) {
+        opacity.stopAnimation();
+        opacity.setValue(1);
+      }
+      return;
+    }
+
+    previousPathRef.current = pathname;
+    if (reduceMotion) {
+      opacity.stopAnimation();
+      opacity.setValue(1);
+      return;
+    }
+
+    opacity.setValue(0);
+    const animation = Animated.timing(opacity, {
+      toValue: 1,
+      duration: motion.base,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [opacity, pathname, reduceMotion]);
+
+  return (
+    <Animated.View testID="content-transition" style={[styles.content, { opacity }]}>
+      {children}
+    </Animated.View>
   );
 }
 
@@ -261,42 +308,170 @@ function BottomNav({ bottomInset }: { bottomInset: number }) {
   const { t } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
+  const { reduceMotion } = useReduceMotion();
+  const activeIndex = Math.max(
+    0,
+    bottomNavItems.findIndex((item) => isNavActive(pathname, item.href)),
+  );
+  const [trackWidth, setTrackWidth] = useState(0);
+  const [indicator] = useState(() => new Animated.Value(activeIndex));
+  const previousIndexRef = useRef(activeIndex);
+  const tabCount = bottomNavItems.length;
+  const tabWidth = trackWidth > 0 ? (trackWidth - BOTTOM_NAV_PADDING * 2) / tabCount : 0;
+  const indicatorWidth = Math.max(0, tabWidth - BOTTOM_INDICATOR_GAP * 2);
+
+  useEffect(() => {
+    if (previousIndexRef.current === activeIndex) {
+      if (reduceMotion) {
+        indicator.stopAnimation();
+        indicator.setValue(activeIndex);
+      }
+      return;
+    }
+
+    previousIndexRef.current = activeIndex;
+    if (reduceMotion) {
+      indicator.stopAnimation();
+      indicator.setValue(activeIndex);
+      return;
+    }
+
+    const animation = Animated.timing(indicator, {
+      toValue: activeIndex,
+      duration: motion.slow,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [activeIndex, indicator, reduceMotion]);
+
+  const indicatorTranslateX = indicator.interpolate({
+    inputRange: [0, Math.max(1, tabCount - 1)],
+    outputRange: [0, Math.max(0, tabCount - 1) * tabWidth],
+  });
+  const indicatorLeft = BOTTOM_NAV_PADDING + BOTTOM_INDICATOR_GAP + activeIndex * tabWidth;
 
   return (
     <View
       style={[styles.bottomBar, { paddingBottom: bottomInset }]}
       accessibilityRole="tablist"
       accessibilityLabel={t('nav.bottomMenu')}
+      testID="bottom-nav"
     >
-      <View style={styles.bottomItems}>
-        {bottomNavItems.map((item) => {
-          const active = isNavActive(pathname, item.href);
-          return (
-            <Pressable
-              key={item.key}
-              onPress={() => router.navigate(item.href)}
-              accessibilityRole="tab"
-              accessibilityLabel={t(`nav.${item.key}`)}
-              accessibilityState={{ selected: active }}
-              style={({ pressed }) => [styles.bottomItem, pressed && styles.pressedBg]}
-            >
-              <Icon
-                name={item.icon}
-                size={22}
-                color={active ? colors.primary : colors.textDim}
-                strokeWidth={active ? 2.2 : 1.8}
-              />
-              <AppText
-                style={[styles.bottomLabel, { color: active ? colors.primary : colors.textDim }]}
-                numberOfLines={1}
-              >
-                {t(`nav.${item.key}`)}
-              </AppText>
-            </Pressable>
-          );
-        })}
+      <View
+        style={styles.bottomItems}
+        onLayout={(event) => {
+          const next = event.nativeEvent.layout.width;
+          setTrackWidth((current) => (Math.abs(current - next) < 0.5 ? current : next));
+        }}
+      >
+        {trackWidth > 0 ? (
+          reduceMotion ? (
+            <View
+              pointerEvents="none"
+              testID="bottom-nav-indicator"
+              style={[styles.bottomIndicator, { width: indicatorWidth, left: indicatorLeft }]}
+            />
+          ) : (
+            <Animated.View
+              pointerEvents="none"
+              testID="bottom-nav-indicator"
+              style={[
+                styles.bottomIndicator,
+                {
+                  width: indicatorWidth,
+                  left: BOTTOM_NAV_PADDING + BOTTOM_INDICATOR_GAP,
+                  transform: [{ translateX: indicatorTranslateX }],
+                },
+              ]}
+            />
+          )
+        ) : null}
+
+        {bottomNavItems.map((item) => (
+          <BottomNavItem
+            key={item.key}
+            item={item}
+            active={isNavActive(pathname, item.href)}
+            label={t(`nav.${item.key}`)}
+            onPress={() => router.navigate(item.href)}
+          />
+        ))}
       </View>
     </View>
+  );
+}
+
+function BottomNavItem({
+  item,
+  active,
+  label,
+  onPress,
+}: {
+  item: NavItem;
+  active: boolean;
+  label: string;
+  onPress: () => void;
+}) {
+  const { reduceMotion } = useReduceMotion();
+  const [activeAnim] = useState(() => new Animated.Value(active ? 1 : 0));
+
+  useEffect(() => {
+    if (reduceMotion) {
+      activeAnim.stopAnimation();
+      activeAnim.setValue(active ? 1 : 0);
+      return;
+    }
+    const animation = Animated.timing(activeAnim, {
+      toValue: active ? 1 : 0,
+      duration: motion.base,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [active, activeAnim, reduceMotion]);
+
+  const iconScale = activeAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 1.1],
+  });
+  const iconTranslateY = activeAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -2],
+  });
+
+  return (
+    <Pressable
+      testID={`bottom-nav-${item.key}`}
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: active }}
+      aria-selected={active}
+      motionScale={0.95}
+      style={({ pressed }) => [styles.bottomItem, pressed && styles.pressedBg]}
+    >
+      <Animated.View style={{ transform: [{ scale: iconScale }, { translateY: iconTranslateY }] }}>
+        <Icon
+          name={item.icon}
+          size={22}
+          color={active ? colors.primary : colors.textDim}
+          strokeWidth={active ? 2.2 : 1.8}
+        />
+      </Animated.View>
+      <AppText
+        style={[
+          styles.bottomLabel,
+          { color: active ? colors.primary : colors.textDim },
+          webTransition(['color'], motion.base),
+        ]}
+        numberOfLines={1}
+      >
+        {label}
+      </AppText>
+    </Pressable>
   );
 }
 
@@ -309,6 +484,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   content: {
+    flex: 1,
+    minWidth: 0,
+  },
+  desktopMain: {
     flex: 1,
     minWidth: 0,
   },
@@ -465,11 +644,21 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   bottomItems: {
+    position: 'relative',
     height: layout.mobileNavHeight,
     flexDirection: 'row',
     alignItems: 'stretch',
-    paddingHorizontal: 8,
+    paddingHorizontal: BOTTOM_NAV_PADDING,
     paddingTop: 6,
+  },
+  bottomIndicator: {
+    position: 'absolute',
+    top: 10,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: colors.limeSurface,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.22)',
   },
   bottomItem: {
     flex: 1,
@@ -478,6 +667,7 @@ const styles = StyleSheet.create({
     gap: 4,
     minHeight: 48,
     borderRadius: radii.sm,
+    zIndex: 1,
   },
   bottomLabel: {
     fontFamily: fonts.bodySemiBold,

@@ -167,4 +167,5 @@ export const motion = {
   quick: 120,
   base: 200,
   slow: 320,
+  value: 720,
 } as const;

@@ -3,7 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import type { GameQuest, GameQuestKey } from '@/features/game/types';
 import { GAME_QUEST_EXP, GAME_QUEST_PROTEIN } from '@/features/game/types';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
+import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, fonts, motion, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
 import { Icon, type IconName } from '@/shared/ui/Icon';
@@ -38,14 +40,15 @@ export function DailyQuestsCard({
     (left, right) => CATEGORY_ORDER[left.category] - CATEGORY_ORDER[right.category],
   );
   const total = ordered.length || 3;
+  const shownDone = useAnimatedNumber(completedQuests, { animateOnMount: false });
 
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
         <AppText variant="h3">{t('home.quests.title')}</AppText>
         <View style={styles.countChip}>
-          <AppText style={styles.countText}>
-            {t('home.quests.progress', { done: completedQuests, total })}
+          <AppText testID="quests-progress" style={styles.countText}>
+            {t('home.quests.progress', { done: shownDone, total })}
           </AppText>
         </View>
       </View>
@@ -62,7 +65,13 @@ export function DailyQuestsCard({
         <View style={styles.list}>
           {ordered.map((quest) => (
             <View key={`${quest.category}-${quest.key}`} style={styles.row}>
-              <View style={[styles.iconBox, quest.completed && styles.iconBoxDone]}>
+              <View
+                style={[
+                  styles.iconBox,
+                  quest.completed && styles.iconBoxDone,
+                  webTransition(['background-color', 'border-color'], motion.base),
+                ]}
+              >
                 <Icon
                   name={QUEST_ICONS[quest.key]}
                   size={18}
@@ -80,11 +89,16 @@ export function DailyQuestsCard({
                         exp: GAME_QUEST_EXP,
                         protein: GAME_QUEST_PROTEIN,
                       })
-                    : progress[quest.key] ?? t('home.quests.incomplete')}
+                    : (progress[quest.key] ?? t('home.quests.incomplete'))}
                 </AppText>
               </View>
               {quest.completed ? (
-                <View style={styles.checkBox}>
+                <View
+                  style={[
+                    styles.checkBox,
+                    webTransition(['background-color', 'border-color', 'transform'], motion.base),
+                  ]}
+                >
                   <Icon name="check" size={16} color={colors.primary} strokeWidth={2.6} />
                 </View>
               ) : (

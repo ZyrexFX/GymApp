@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import type { ReactNode } from 'react';
 
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 
 type Tone = 'info' | 'warning' | 'danger' | 'success';
 
@@ -52,10 +53,7 @@ export function InlineNotice({
   return (
     <View
       accessibilityLiveRegion="polite"
-      style={[
-        styles.container,
-        { backgroundColor: palette.bg, borderColor: palette.border },
-      ]}
+      style={[styles.container, { backgroundColor: palette.bg, borderColor: palette.border }]}
     >
       <View style={styles.icon}>{palette.icon}</View>
       <View style={styles.content}>
@@ -68,11 +66,7 @@ export function InlineNotice({
           {body}
         </AppText>
         {actionLabel && onAction ? (
-          <Pressable
-            onPress={onAction}
-            accessibilityRole="link"
-            style={styles.action}
-          >
+          <Pressable onPress={onAction} accessibilityRole="link" style={styles.action}>
             <AppText variant="smallStrong" style={{ color: palette.fg }}>
               {actionLabel}
             </AppText>

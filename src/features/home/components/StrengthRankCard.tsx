@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import type { RankTier } from '@/contracts';
 import { rankLiftOrder, type RankSnapshot } from '@/features/rank/types';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, fonts, motion, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
@@ -52,20 +53,26 @@ export function StrengthRankCard({
           const record = snapshot?.lifts.find((item) => item.lift === lift)?.active ?? null;
           const tier = record?.tier ?? 'Unranked';
           return (
-            <View key={lift} style={styles.tile}>
+            <View
+              key={lift}
+              style={[
+                styles.tile,
+                webTransition(['background-color', 'border-color'], motion.base),
+              ]}
+            >
               <View style={styles.iconBox}>
                 <Icon name="rank" size={18} color={tierColor(tier)} strokeWidth={2} />
               </View>
               <View style={styles.text}>
-                <AppText
-                  variant="tiny"
-                  numberOfLines={1}
-                  style={styles.label}
-                >
+                <AppText variant="tiny" numberOfLines={1} style={styles.label}>
                   {t(`home.rank.lifts.${lift}`)}
                 </AppText>
                 <AppText
-                  style={[styles.tier, { color: tierColor(tier) }]}
+                  style={[
+                    styles.tier,
+                    { color: tierColor(tier) },
+                    webTransition(['color'], motion.base),
+                  ]}
                   numberOfLines={1}
                 >
                   {tier}
@@ -76,9 +83,7 @@ export function StrengthRankCard({
         })}
       </View>
 
-      {!snapshot && loading ? (
-        <AppText variant="tiny">{t('common.loading')}</AppText>
-      ) : null}
+      {!snapshot && loading ? <AppText variant="tiny">{t('common.loading')}</AppText> : null}
       {snapshot && snapshot.lifts.every((lift) => lift.active === null) ? (
         <AppText variant="tiny">{t('home.rank.emptyHint')}</AppText>
       ) : null}

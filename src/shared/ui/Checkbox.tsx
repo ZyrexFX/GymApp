@@ -1,9 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import { useState, type ReactNode } from 'react';
 
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, motion, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { focusRing } from './styles';
 
 export function Checkbox({
@@ -36,7 +38,14 @@ export function Checkbox({
         onBlur={() => setFocused(false)}
         style={({ pressed }) => [styles.row, pressed && styles.pressed, focused ? focusRing : null]}
       >
-        <View style={[styles.box, checked && styles.boxChecked, error && styles.boxError]}>
+        <View
+          style={[
+            styles.box,
+            checked && styles.boxChecked,
+            error && styles.boxError,
+            webTransition(['background-color', 'border-color', 'transform'], motion.base),
+          ]}
+        >
           {checked ? (
             <Icon name="check" size={15} color={colors.onPrimary} strokeWidth={3} />
           ) : null}

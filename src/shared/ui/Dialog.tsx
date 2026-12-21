@@ -1,17 +1,11 @@
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import type { ReactNode } from 'react';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 
 export function Dialog({
   visible,
@@ -50,17 +44,15 @@ export function Dialog({
           }}
           accessibilityRole="button"
           accessibilityLabel={t('common.dismiss')}
+          motionScale={1}
+          motionHover={false}
         />
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.center}
           pointerEvents="box-none"
         >
-          <View
-            accessibilityViewIsModal
-            importantForAccessibility="yes"
-            style={styles.card}
-          >
+          <View accessibilityViewIsModal importantForAccessibility="yes" style={styles.card}>
             <View style={styles.header}>
               <View style={styles.titleWrap}>
                 <AppText variant="h3">{title}</AppText>

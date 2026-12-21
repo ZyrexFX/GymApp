@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSegments } from 'expo-router';
 
@@ -7,6 +7,7 @@ import { usePwa } from '@/shared/pwa/PwaProvider';
 import { colors, layout, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Icon } from '@/shared/ui/Icon';
+import { Pressable } from '@/shared/ui/Pressable';
 
 /**
  * Global PWA notices shown above the navigation: offline state and the

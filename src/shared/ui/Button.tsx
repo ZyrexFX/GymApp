@@ -1,15 +1,9 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useState, type ReactNode } from 'react';
 
 import { colors, radii, type } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { focusRing } from './styles';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -110,11 +104,7 @@ export function Button({
       ) : null}
       <AppText
         variant="button"
-        style={[
-          type.button,
-          { color: textColor },
-          size === 'sm' ? styles.smText : null,
-        ]}
+        style={[type.button, { color: textColor }, size === 'sm' ? styles.smText : null]}
         numberOfLines={1}
       >
         {label}

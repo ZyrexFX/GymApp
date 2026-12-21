@@ -1,9 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import { useState, type ReactNode } from 'react';
 
-import { colors, radii, spacing } from '@/shared/theme/tokens';
+import { webTransition } from '@/shared/motion/transitions';
+import { colors, motion, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from './AppText';
+import { Pressable } from './Pressable';
 import { focusRing } from './styles';
 
 export type ChoiceOption = {
@@ -93,7 +95,13 @@ function ChoiceRow({
           </AppText>
         ) : null}
       </View>
-      <View style={[styles.radio, selected && styles.radioSelected]}>
+      <View
+        style={[
+          styles.radio,
+          selected && styles.radioSelected,
+          webTransition(['background-color', 'border-color', 'transform'], motion.base),
+        ]}
+      >
         {selected ? <Icon name="check" size={13} color={colors.onPrimary} strokeWidth={3} /> : null}
       </View>
     </Pressable>

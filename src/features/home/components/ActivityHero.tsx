@@ -5,7 +5,6 @@ import {
   Easing,
   Image,
   PanResponder,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -29,10 +28,12 @@ import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
 import { imageSource } from '@/shared/lib/asset';
 import { useReduceMotion } from '@/shared/motion/ReduceMotionProvider';
+import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
+import { Pressable } from '@/shared/ui/Pressable';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 
 import barbell1 from '@/shared/brand/home/hero-barbell-1.svg';
@@ -70,6 +71,13 @@ export function ActivityHero({
   const level = summary?.currentLevel ?? 1;
   const progress = levelProgress(summary?.totalExp ?? 0, level);
   const streak = summary?.currentStreak ?? 0;
+  const shownLevel = useAnimatedNumber(level, { animateOnMount: false });
+  const shownCurrentExp = useAnimatedNumber(progress.currentExp);
+  const shownSpanExp = useAnimatedNumber(progress.spanExp);
+  const shownRemainingExp = useAnimatedNumber(progress.remainingExp);
+  const shownStreak = useAnimatedNumber(streak, { animateOnMount: false });
+  const shownBaseEarned = useAnimatedNumber(daily.baseExp);
+  const shownBaseCap = useAnimatedNumber(daily.baseCap);
   const tier = barbellTierForLevel(level);
   const stage = heroStageSize(viewportWidth);
   const compactLevel = stage.width < 175;
@@ -336,6 +344,8 @@ export function ActivityHero({
         accessibilityRole="button"
         accessibilityLabel={activeLabel}
         accessibilityHint={t('home.hero.stageHint')}
+        motionScale={1}
+        motionHover={false}
         style={styles.stageTap}
       />
     </View>
@@ -355,6 +365,8 @@ export function ActivityHero({
             accessibilityLabel={label}
             accessibilityState={{ selected: active }}
             aria-pressed={active}
+            motionScale={1}
+            motionHover={false}
             style={styles.dotButton}
           >
             <View style={styles.dotIdle} />
@@ -381,20 +393,25 @@ export function ActivityHero({
     <Card tone="accent" padding="none" style={[styles.hero, isDesktop && styles.heroDesktop]}>
       <View style={[styles.main, isDesktop && styles.mainDesktop]}>
         <AppText variant="eyebrow">{t('home.hero.label')}</AppText>
-        <AppText style={[styles.level, compactLevel && styles.levelCompact]}>
-          {t('home.hero.level', { level: formatNumber(level, locale) })}
+        <AppText testID="hero-level" style={[styles.level, compactLevel && styles.levelCompact]}>
+          {t('home.hero.level', { level: formatNumber(shownLevel, locale) })}
         </AppText>
-        <AppText variant="smallStrong" style={styles.expLine}>
+        <AppText testID="hero-exp" variant="smallStrong" style={styles.expLine}>
           {t('home.hero.expProgress', {
-            current: formatNumber(progress.currentExp, locale),
-            total: formatNumber(progress.spanExp, locale),
+            current: formatNumber(shownCurrentExp, locale),
+            total: formatNumber(shownSpanExp, locale),
           })}
         </AppText>
         <View style={styles.barWrap}>
-          <ProgressBar value={progress.ratio} height={10} label={t('home.hero.label')} />
+          <ProgressBar
+            value={progress.ratio}
+            height={10}
+            label={t('home.hero.label')}
+            testID="hero-exp-bar"
+          />
         </View>
-        <AppText variant="tiny" style={styles.remaining}>
-          {t('home.hero.remaining', { exp: formatNumber(progress.remainingExp, locale) })}
+        <AppText testID="hero-remaining" variant="tiny" style={styles.remaining}>
+          {t('home.hero.remaining', { exp: formatNumber(shownRemainingExp, locale) })}
         </AppText>
       </View>
 
@@ -404,7 +421,7 @@ export function ActivityHero({
             <View style={styles.streakChip}>
               <Icon name="flame" size={15} color={colors.gold} strokeWidth={2} />
               <AppText style={styles.streakChipText}>
-                {t('home.hero.streakDays', { days: streak })}
+                {t('home.hero.streakDays', { days: formatNumber(shownStreak, locale) })}
               </AppText>
             </View>
           </View>
@@ -417,23 +434,24 @@ export function ActivityHero({
             <View style={styles.streakRow}>
               <Icon name="flame" size={16} color={colors.gold} strokeWidth={2} />
               <AppText variant="eyebrow" tone="primary">
-                {t('home.hero.streakDays', { days: streak })}
+                {t('home.hero.streakDays', { days: formatNumber(shownStreak, locale) })}
               </AppText>
             </View>
             <View style={styles.baseExp}>
               <AppText variant="tiny" tone="muted">
                 {t('home.hero.baseExp')}
               </AppText>
-              <AppText variant="smallStrong" style={styles.baseExpValue}>
+              <AppText testID="hero-base-exp" variant="smallStrong" style={styles.baseExpValue}>
                 {t('home.hero.baseExpValue', {
-                  earned: formatNumber(daily.baseExp, locale),
-                  cap: formatNumber(daily.baseCap, locale),
+                  earned: formatNumber(shownBaseEarned, locale),
+                  cap: formatNumber(shownBaseCap, locale),
                 })}
               </AppText>
               <ProgressBar
                 value={daily.baseExp / daily.baseCap}
                 height={6}
                 trackColor={colors.surfaceSunken}
+                testID="hero-base-exp-bar"
               />
             </View>
           </View>
@@ -449,6 +467,8 @@ export function ActivityHero({
 
 export function BaseExpCard({ daily }: { daily: DailyExpBreakdown }) {
   const { t, locale } = useI18n();
+  const shownEarned = useAnimatedNumber(daily.baseExp);
+  const shownCap = useAnimatedNumber(daily.baseCap);
 
   return (
     <Card tone="default" padding="md" style={styles.baseCard}>
@@ -456,14 +476,14 @@ export function BaseExpCard({ daily }: { daily: DailyExpBreakdown }) {
         <AppText variant="small" tone="muted">
           {t('home.hero.baseExp')}
         </AppText>
-        <AppText variant="smallStrong" tone="primary">
+        <AppText testID="hero-base-exp" variant="smallStrong" tone="primary">
           {t('home.hero.baseExpValue', {
-            earned: formatNumber(daily.baseExp, locale),
-            cap: formatNumber(daily.baseCap, locale),
+            earned: formatNumber(shownEarned, locale),
+            cap: formatNumber(shownCap, locale),
           })}
         </AppText>
       </View>
-      <ProgressBar value={daily.baseExp / daily.baseCap} height={8} />
+      <ProgressBar value={daily.baseExp / daily.baseCap} height={8} testID="base-exp-bar" />
     </Card>
   );
 }
