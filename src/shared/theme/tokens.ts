@@ -3,7 +3,7 @@ import type { TextStyle } from 'react-native';
 /**
  * Token desain Physiq.
  * Palet "Strive": latar arang gelap, aksen limau, teks gading.
- * Judul dan angka memakai Barlow Condensed; teks biasa memakai Inter.
+ * Seluruh teks memakai Archivo.
  * Semua layar memakai token ini; jangan menulis hex langsung di komponen.
  */
 export const colors = {
@@ -63,42 +63,42 @@ export const radii = {
 } as const;
 
 export const fonts = {
-  display: 'BarlowCondensed_700Bold',
-  displaySemi: 'BarlowCondensed_600SemiBold',
-  displayBold: 'BarlowCondensed_700Bold',
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodySemiBold: 'Inter_600SemiBold',
-  bodyBold: 'Inter_700Bold',
+  display: 'Archivo_800ExtraBold',
+  displaySemi: 'Archivo_600SemiBold',
+  displayBold: 'Archivo_700Bold',
+  body: 'Archivo_400Regular',
+  bodyMedium: 'Archivo_500Medium',
+  bodySemiBold: 'Archivo_600SemiBold',
+  bodyBold: 'Archivo_700Bold',
 } as const;
 
 export const type = {
   display: {
     fontFamily: fonts.display,
-    fontSize: 48,
-    lineHeight: 48,
-    letterSpacing: 0.2,
+    fontSize: 44,
+    lineHeight: 46,
+    letterSpacing: -1.3,
     color: colors.text,
   },
   h1: {
     fontFamily: fonts.display,
-    fontSize: 36,
+    fontSize: 34,
     lineHeight: 38,
-    letterSpacing: 0.1,
+    letterSpacing: -1,
     color: colors.text,
   },
   h2: {
     fontFamily: fonts.display,
-    fontSize: 28,
+    fontSize: 26,
     lineHeight: 30,
-    letterSpacing: 0.1,
+    letterSpacing: -0.6,
     color: colors.text,
   },
   h3: {
     fontFamily: fonts.displaySemi,
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 24,
-    letterSpacing: 0.1,
+    letterSpacing: -0.2,
     color: colors.text,
   },
   body: {
@@ -146,10 +146,10 @@ export const type = {
     letterSpacing: 0.1,
   },
   numeric: {
-    fontFamily: fonts.displayBold,
-    fontSize: 34,
-    lineHeight: 36,
-    letterSpacing: 0.2,
+    fontFamily: fonts.bodyBold,
+    fontSize: 32,
+    lineHeight: 34,
+    letterSpacing: -0.8,
     color: colors.text,
     fontVariant: ['tabular-nums'],
   },

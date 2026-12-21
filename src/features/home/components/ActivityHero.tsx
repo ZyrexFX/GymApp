@@ -485,9 +485,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.display,
     fontSize: 40,
     lineHeight: 42,
-    letterSpacing: 0.2,
+    letterSpacing: -1.4,
     color: colors.text,
-    marginTop: -2,
   },
   levelCompact: {
     fontSize: 32,

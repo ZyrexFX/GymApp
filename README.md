@@ -19,7 +19,7 @@ The app supports Indonesian (`id`) and English (`en`) from day one.
 - **App:** Expo SDK 58, React Native 0.88, Expo Router, TypeScript (strict)
 - **Backend:** Supabase (Postgres, Auth, Storage, Row Level Security)
 - **UI:** custom design system on React Native primitives + `lucide-react-native`
-- **Fonts:** Barlow (body) and Barlow Condensed (headings)
+- **Fonts:** Archivo
 - **i18n:** in-house provider with locale persistence and key-parity tests
 - **Tests:** Vitest (app) and pgTAP (database)
 - **Hosting:** Cloudflare Pages (static web export), auto-deploy from `main`
