@@ -45,7 +45,12 @@
     "privacy": "Privacy policy",
     "terms": "Terms",
     "credits": "Food data: USDA FoodData Central (CC0), Indonesian recipe dataset (CC BY 4.0), Open Food Facts (ODbL).",
-    "notMedical": "GymApp is not medical advice. Calorie numbers can be hidden."
+    "notMedical": "Physiq is not medical advice. Calorie numbers can be hidden."
+  },
+  "motion": {
+    "label": "Reduce motion",
+    "body": "Stops the hero animation and uses fade transitions. Also follows the device setting.",
+    "systemOn": "Your device Reduce Motion setting is on."
   },
   "guest": {
     "title": "Not signed in",

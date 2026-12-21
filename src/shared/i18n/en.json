@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "GymApp",
+    "appName": "Physiq",
     "continue": "Continue",
     "back": "Back",
     "save": "Save",
@@ -87,5 +87,20 @@
     "title": "Page not found",
     "body": "The link you opened no longer exists.",
     "action": "Back to home"
+  },
+  "pwa": {
+    "install": "Install app",
+    "cardTitle": "App",
+    "cardBody": "Install Physiq on your home screen so it opens full screen.",
+    "installed": "Physiq is already installed on this device.",
+    "dismissed": "Installation was cancelled. You can try again from the browser menu.",
+    "unavailable": "Install is not available right now. Use your browser menu.",
+    "iosBody": "In Safari, tap Share, then Add to Home Screen.",
+    "manualBody": "In your browser menu, choose Install app or Add to Home Screen.",
+    "offlineTitle": "No connection",
+    "offlineBody": "Workout changes stay on this device and sync when the signal returns.",
+    "updateTitle": "A new version is available",
+    "updateBody": "Reload to use the latest version.",
+    "reload": "Reload"
   }
 }

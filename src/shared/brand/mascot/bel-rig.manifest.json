@@ -1,0 +1,2410 @@
+{
+ "name": "Physiq - Bel rig",
+ "version": "1.0.0",
+ "viewBox": [
+  0,
+  0,
+  200,
+  200
+ ],
+ "coordinate_note": "Semua koordinat/pivot memakai ruang 200x200. Rotasi: derajat, positif = searah jarum jam (konvensi SVG). Pivot = titik tetap saat rotasi/skala.",
+ "colors": {
+  "brand_dark": "#D8FB67",
+  "brand_light": "#547300",
+  "body_shade": "#000000 @ .16",
+  "coin": "#5FD068",
+  "coin_light": "#177A2F",
+  "usage": "SVG memakai currentColor; atur lewat atribut color atau CSS color."
+ },
+ "stroke": {
+  "width": 3.2,
+  "cap": "round",
+  "join": "round",
+  "body_handle_width": 3.3
+ },
+ "rules": {
+  "variants": "Variasi ekspresi dipilih lewat atribut display (none/inline) atau data-expr + bel-rig.css. Jangan menganimasikan display.",
+  "animation_properties": "Anim hanya memakai transform (translate/rotate/scale) dan opacity.",
+  "opacity_vs_display": "Efek yang digerakkan animasi (debu, Z, sweat, koin) disembunyikan dengan opacity/display di pose; kilau pakai display per pose lalu twinkle mengatur scale+opacity.",
+  "hierarchy_note": "Anak ikut gerak induk. Rotasi anak dihitung relatif terhadap induknya."
+ },
+ "arm": {
+  "segment_lengths": [
+   14,
+   15
+  ],
+  "shoulder": {
+   "l": [
+    57,
+    121
+   ],
+   "r": [
+    143,
+    121
+   ]
+  },
+  "rest_abs_deg": {
+   "l": [
+    148,
+    102
+   ],
+   "r": [
+    32,
+    78
+   ]
+  },
+  "formula": "a_upper = target_upper_abs - rest_upper_abs ; a_fore = (target_fore_abs - rest_fore_abs) - a_upper ; sudut abs SVG: 0=kanan, 90=bawah, 270=atas ; lengan kanan = 180 - sudut kiri",
+  "hand_forward_kinematics": "E = S + L1*(cos u, sin u) ; H = E + L2*(cos f, sin f)"
+ },
+ "parts": [
+  {
+   "id": "shadow",
+   "kind": "part",
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    100.0,
+    165.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "root",
+   "kind": "part",
+   "parent": null,
+   "z": 1,
+   "pivot": [
+    100.0,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "squash",
+   "kind": "part",
+   "parent": "root",
+   "z": 2,
+   "pivot": [
+    100.0,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "leg-l",
+   "kind": "part",
+   "parent": "squash",
+   "z": 3,
+   "pivot": [
+    88.0,
+    151.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -25,
+    25
+   ]
+  },
+  {
+   "id": "foot-l",
+   "kind": "part",
+   "parent": "leg-l",
+   "z": 4,
+   "pivot": [
+    88.0,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -30,
+    30
+   ]
+  },
+  {
+   "id": "leg-r",
+   "kind": "part",
+   "parent": "squash",
+   "z": 5,
+   "pivot": [
+    112.0,
+    151.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -25,
+    25
+   ]
+  },
+  {
+   "id": "foot-r",
+   "kind": "part",
+   "parent": "leg-r",
+   "z": 6,
+   "pivot": [
+    112.0,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -30,
+    30
+   ]
+  },
+  {
+   "id": "torso",
+   "kind": "part",
+   "parent": "squash",
+   "z": 7,
+   "pivot": [
+    100.0,
+    151.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -10,
+    10
+   ]
+  },
+  {
+   "id": "body",
+   "kind": "part",
+   "parent": "torso",
+   "z": 8,
+   "pivot": [
+    100.0,
+    118.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "body-shade",
+   "kind": "part",
+   "parent": "body",
+   "z": 9,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "body-shine",
+   "kind": "part",
+   "parent": "body",
+   "z": 10,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "body-rim",
+   "kind": "part",
+   "parent": "body",
+   "z": 11,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "handle",
+   "kind": "part",
+   "parent": "torso",
+   "z": 12,
+   "pivot": [
+    100.0,
+    80.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -8,
+    8
+   ]
+  },
+  {
+   "id": "handle-outer",
+   "kind": "part",
+   "parent": "handle",
+   "z": 13,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "handle-inner",
+   "kind": "part",
+   "parent": "handle",
+   "z": 14,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "face",
+   "kind": "part",
+   "parent": "torso",
+   "z": 15,
+   "pivot": [
+    100.0,
+    120.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -6,
+    6
+   ]
+  },
+  {
+   "id": "cheeks",
+   "kind": "part",
+   "parent": "face",
+   "z": 16,
+   "pivot": [
+    100.0,
+    128.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "eyes",
+   "kind": "part",
+   "parent": "face",
+   "z": 17,
+   "pivot": [
+    100.0,
+    116.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "eye-l",
+   "kind": "part",
+   "parent": "eyes",
+   "z": 18,
+   "pivot": [
+    87.0,
+    116.0
+   ],
+   "slot": "eye",
+   "visible_by_default": true
+  },
+  {
+   "id": "eye-l-open",
+   "kind": "variant",
+   "parent": "eye-l",
+   "z": 19,
+   "pivot": [
+    87.0,
+    116.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "eye-l-happy",
+   "kind": "variant",
+   "parent": "eye-l",
+   "z": 20,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-l-sleep",
+   "kind": "variant",
+   "parent": "eye-l",
+   "z": 21,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-l-closed",
+   "kind": "variant",
+   "parent": "eye-l",
+   "z": 22,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-l-wide",
+   "kind": "variant",
+   "parent": "eye-l",
+   "z": 23,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-r",
+   "kind": "part",
+   "parent": "eyes",
+   "z": 24,
+   "pivot": [
+    113.0,
+    116.0
+   ],
+   "slot": "eye",
+   "visible_by_default": true
+  },
+  {
+   "id": "eye-r-open",
+   "kind": "variant",
+   "parent": "eye-r",
+   "z": 25,
+   "pivot": [
+    113.0,
+    116.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "eye-r-happy",
+   "kind": "variant",
+   "parent": "eye-r",
+   "z": 26,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-r-sleep",
+   "kind": "variant",
+   "parent": "eye-r",
+   "z": 27,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-r-closed",
+   "kind": "variant",
+   "parent": "eye-r",
+   "z": 28,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "eye-r-wide",
+   "kind": "variant",
+   "parent": "eye-r",
+   "z": 29,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "brows",
+   "kind": "part",
+   "parent": "face",
+   "z": 30,
+   "pivot": [
+    100.0,
+    105.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "brow-l",
+   "kind": "part",
+   "parent": "brows",
+   "z": 31,
+   "pivot": [
+    87.0,
+    105.0
+   ],
+   "slot": "brow",
+   "visible_by_default": true
+  },
+  {
+   "id": "brow-l-determined",
+   "kind": "variant",
+   "parent": "brow-l",
+   "z": 32,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "brow-l-raised",
+   "kind": "variant",
+   "parent": "brow-l",
+   "z": 33,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "brow-r",
+   "kind": "part",
+   "parent": "brows",
+   "z": 34,
+   "pivot": [
+    113.0,
+    105.0
+   ],
+   "slot": "brow",
+   "visible_by_default": true
+  },
+  {
+   "id": "brow-r-determined",
+   "kind": "variant",
+   "parent": "brow-r",
+   "z": 35,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "brow-r-raised",
+   "kind": "variant",
+   "parent": "brow-r",
+   "z": 36,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "mouth",
+   "kind": "part",
+   "parent": "face",
+   "z": 37,
+   "pivot": [
+    100.0,
+    130.0
+   ],
+   "slot": "mouth",
+   "visible_by_default": true
+  },
+  {
+   "id": "mouth-smile",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 38,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "mouth-open",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 39,
+   "pivot": [
+    100.0,
+    126.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "mouth-flat",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 40,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "mouth-o",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 41,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "mouth-smirk",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 42,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "mouth-grit",
+   "kind": "variant",
+   "parent": "mouth",
+   "z": 43,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "sweat",
+   "kind": "part",
+   "parent": "face",
+   "z": 44,
+   "pivot": [
+    132.0,
+    106.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "arm-l",
+   "kind": "part",
+   "parent": "torso",
+   "z": 45,
+   "pivot": [
+    57.0,
+    121.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -95,
+    95
+   ]
+  },
+  {
+   "id": "arm-l-fore",
+   "kind": "part",
+   "parent": "arm-l",
+   "z": 46,
+   "pivot": [
+    45.13,
+    128.42
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -120,
+    120
+   ]
+  },
+  {
+   "id": "arm-r",
+   "kind": "part",
+   "parent": "torso",
+   "z": 47,
+   "pivot": [
+    143.0,
+    121.0
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -95,
+    95
+   ]
+  },
+  {
+   "id": "arm-r-fore",
+   "kind": "part",
+   "parent": "arm-r",
+   "z": 48,
+   "pivot": [
+    154.87,
+    128.42
+   ],
+   "slot": null,
+   "visible_by_default": true,
+   "rotate_limits_deg": [
+    -120,
+    120
+   ]
+  },
+  {
+   "id": "coin",
+   "kind": "part",
+   "parent": "root",
+   "z": 49,
+   "pivot": [
+    160.67,
+    83.58
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-puff-l",
+   "kind": "part",
+   "parent": null,
+   "z": 50,
+   "pivot": [
+    69.5,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-puff-r",
+   "kind": "part",
+   "parent": null,
+   "z": 51,
+   "pivot": [
+    130.5,
+    163.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s1",
+   "kind": "fx",
+   "parent": null,
+   "z": 52,
+   "pivot": [
+    154.0,
+    54.0
+   ],
+   "slot": null,
+   "visible_by_default": true
+  },
+  {
+   "id": "fx-s2",
+   "kind": "fx",
+   "parent": null,
+   "z": 53,
+   "pivot": [
+    50.0,
+    58.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s3",
+   "kind": "fx",
+   "parent": null,
+   "z": 54,
+   "pivot": [
+    168.0,
+    116.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s4",
+   "kind": "fx",
+   "parent": null,
+   "z": 55,
+   "pivot": [
+    32.0,
+    120.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s5",
+   "kind": "fx",
+   "parent": null,
+   "z": 56,
+   "pivot": [
+    170.0,
+    66.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s6",
+   "kind": "fx",
+   "parent": null,
+   "z": 57,
+   "pivot": [
+    151.0,
+    76.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-s7",
+   "kind": "fx",
+   "parent": null,
+   "z": 58,
+   "pivot": [
+    38.0,
+    60.0
+   ],
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-z1",
+   "kind": "fx",
+   "parent": null,
+   "z": 59,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  },
+  {
+   "id": "fx-z2",
+   "kind": "fx",
+   "parent": null,
+   "z": 60,
+   "pivot": null,
+   "slot": null,
+   "visible_by_default": false
+  }
+ ],
+ "slots": {
+  "eye": {
+   "parts": [
+    "eye-l",
+    "eye-r"
+   ],
+   "variants": [
+    "open",
+    "happy",
+    "sleep",
+    "closed",
+    "wide"
+   ],
+   "default": "open"
+  },
+  "brow": {
+   "parts": [
+    "brow-l",
+    "brow-r"
+   ],
+   "variants": [
+    "determined",
+    "raised"
+   ],
+   "default": null
+  },
+  "mouth": {
+   "parts": [
+    "mouth"
+   ],
+   "variants": [
+    "smile",
+    "open",
+    "flat",
+    "o",
+    "smirk",
+    "grit"
+   ],
+   "default": "smile"
+  }
+ },
+ "expressions": {
+  "idle": {
+   "eye": "open",
+   "mouth": "smile",
+   "brow": null,
+   "sweat": false
+  },
+  "happy": {
+   "eye": "happy",
+   "mouth": "open",
+   "brow": null,
+   "sweat": false
+  },
+  "determined": {
+   "eye": "open",
+   "mouth": "smile",
+   "brow": "determined",
+   "sweat": false
+  },
+  "effort": {
+   "eye": "open",
+   "mouth": "grit",
+   "brow": "determined",
+   "sweat": true
+  },
+  "sleepy": {
+   "eye": "sleep",
+   "mouth": "flat",
+   "brow": null,
+   "sweat": false
+  },
+  "surprised": {
+   "eye": "wide",
+   "mouth": "o",
+   "brow": "raised",
+   "sweat": false
+  },
+  "talk": {
+   "eye": "open",
+   "mouth": "open",
+   "brow": null,
+   "sweat": false
+  },
+  "cheeky": {
+   "eye": "happy",
+   "mouth": "smirk",
+   "brow": null,
+   "sweat": false
+  }
+ },
+ "poses": {
+  "idle": {
+   "expression": "idle",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "s1"
+   ],
+   "coin": false,
+   "arm_l": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 148,
+    "fore_abs_deg": 102,
+    "hand": [
+     42.01,
+     143.09
+    ]
+   },
+   "arm_r": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 32,
+    "fore_abs_deg": 78,
+    "hand": [
+     157.99,
+     143.09
+    ]
+   }
+  },
+  "cheer": {
+   "expression": "happy",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "coin": false,
+   "arm_l": {
+    "preset": "up",
+    "upper_rotate_deg": 67,
+    "fore_rotate_deg": 76,
+    "upper_abs_deg": 215,
+    "fore_abs_deg": 245,
+    "hand": [
+     39.19,
+     99.38
+    ]
+   },
+   "arm_r": {
+    "preset": "up",
+    "upper_rotate_deg": -67,
+    "fore_rotate_deg": -76,
+    "upper_abs_deg": -35,
+    "fore_abs_deg": -65,
+    "hand": [
+     160.81,
+     99.38
+    ]
+   }
+  },
+  "flex": {
+   "expression": "determined",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "coin": false,
+   "arm_l": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 148,
+    "fore_abs_deg": 102,
+    "hand": [
+     42.01,
+     143.09
+    ]
+   },
+   "arm_r": {
+    "preset": "flex",
+    "upper_rotate_deg": -27,
+    "fore_rotate_deg": -131,
+    "upper_abs_deg": 5,
+    "fore_abs_deg": -80,
+    "hand": [
+     159.55,
+     107.45
+    ]
+   }
+  },
+  "sleep": {
+   "expression": "sleepy",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "z1",
+    "z2"
+   ],
+   "coin": false,
+   "arm_l": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 148,
+    "fore_abs_deg": 102,
+    "hand": [
+     42.01,
+     143.09
+    ]
+   },
+   "arm_r": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 32,
+    "fore_abs_deg": 78,
+    "hand": [
+     157.99,
+     143.09
+    ]
+   }
+  },
+  "coin": {
+   "expression": "idle",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "s2",
+    "s3"
+   ],
+   "coin": true,
+   "arm_l": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 148,
+    "fore_abs_deg": 102,
+    "hand": [
+     42.01,
+     143.09
+    ]
+   },
+   "arm_r": {
+    "preset": "coin",
+    "upper_rotate_deg": -42,
+    "fore_rotate_deg": -111,
+    "upper_abs_deg": -10,
+    "fore_abs_deg": -75,
+    "hand": [
+     160.67,
+     104.08
+    ]
+   }
+  },
+  "wave": {
+   "expression": "happy",
+   "torso_rotate_deg": 0,
+   "fx": [
+    "s2"
+   ],
+   "coin": false,
+   "arm_l": {
+    "preset": "rest",
+    "upper_rotate_deg": 0,
+    "fore_rotate_deg": 0,
+    "upper_abs_deg": 148,
+    "fore_abs_deg": 102,
+    "hand": [
+     42.01,
+     143.09
+    ]
+   },
+   "arm_r": {
+    "preset": "wave",
+    "upper_rotate_deg": -62,
+    "fore_rotate_deg": -101,
+    "upper_abs_deg": -30,
+    "fore_abs_deg": -85,
+    "hand": [
+     156.43,
+     99.06
+    ]
+   }
+  }
+ },
+ "animations": {
+  "breathe": {
+   "description": "Napas pelan: badan mengembang tipis dari dasar.",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "torso": {
+     "duration_ms": 3200,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        0.988,
+        1.024
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "blink": {
+   "description": "Kedip tiap ~4 detik (sekitar 160 ms). Hanya mata varian open.",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "eye-l-open": {
+     "duration_ms": 4200,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "linear",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 0.95,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 0.97,
+       "s": [
+        1,
+        0.08
+       ]
+      },
+      {
+       "offset": 0.99,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "eye-r-open": {
+     "duration_ms": 4200,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "linear",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 0.95,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 0.97,
+       "s": [
+        1,
+        0.08
+       ]
+      },
+      {
+       "offset": 0.99,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "handle-wobble": {
+   "description": "Gagang bergoyang tipis, tertinggal dari badan.",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "handle": {
+     "duration_ms": 2600,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -2.5
+      },
+      {
+       "offset": 1.0,
+       "r": 2.5
+      }
+     ]
+    }
+   }
+  },
+  "arm-sway": {
+   "description": "Lengan ayun kecil saat diam (hanya untuk pose idle/lengan istirahat).",
+   "requires_pose": "idle",
+   "loop": true,
+   "tracks": {
+    "arm-l": {
+     "duration_ms": 3600,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 1.0,
+       "r": 3
+      }
+     ]
+    },
+    "arm-r": {
+     "duration_ms": 3600,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 1.0,
+       "r": -3
+      }
+     ]
+    },
+    "arm-l-fore": {
+     "duration_ms": 3600,
+     "delay_ms": 180,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 1.0,
+       "r": 5
+      }
+     ]
+    },
+    "arm-r-fore": {
+     "duration_ms": 3600,
+     "delay_ms": 180,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 1.0,
+       "r": -5
+      }
+     ]
+    }
+   }
+  },
+  "look-around": {
+   "description": "Mata melirik kiri-kanan.",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "eyes": {
+     "duration_ms": 6000,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ]
+      },
+      {
+       "offset": 0.1,
+       "t": [
+        -3,
+        0
+       ]
+      },
+      {
+       "offset": 0.3,
+       "t": [
+        -3,
+        0
+       ]
+      },
+      {
+       "offset": 0.4,
+       "t": [
+        3,
+        0
+       ]
+      },
+      {
+       "offset": 0.62,
+       "t": [
+        3,
+        0
+       ]
+      },
+      {
+       "offset": 0.74,
+       "t": [
+        0,
+        0
+       ]
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "twinkle": {
+   "description": "Kilau berkedip bergantian (s1-s7, delay bertahap).",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "fx-s1": {
+     "duration_ms": 1800,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s2": {
+     "duration_ms": 1800,
+     "delay_ms": 260,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s3": {
+     "duration_ms": 1800,
+     "delay_ms": 520,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s4": {
+     "duration_ms": 1800,
+     "delay_ms": 780,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s5": {
+     "duration_ms": 1800,
+     "delay_ms": 1040,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s6": {
+     "duration_ms": 1800,
+     "delay_ms": 1300,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-s7": {
+     "duration_ms": 1800,
+     "delay_ms": 1560,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.5,
+       "s": [
+        0.55,
+        0.55
+       ],
+       "o": 0.45
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    }
+   }
+  },
+  "talk": {
+   "description": "Mulut membuka-menutup. Pakai ekspresi talk (mulut varian open).",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "mouth-open": {
+     "duration_ms": 300,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        0.38
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "sweat-drip": {
+   "description": "Keringat menetes. Tampil bersama ekspresi effort.",
+   "requires_pose": null,
+   "loop": true,
+   "tracks": {
+    "sweat": {
+     "duration_ms": 1400,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-in",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.15,
+       "t": [
+        0,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        0,
+        11
+       ],
+       "o": 0
+      }
+     ]
+    }
+   }
+  },
+  "jump": {
+   "description": "Lompat girang: jongkok, melontar, mendarat (squash and stretch), debu kecil. Untuk pose cheer.",
+   "requires_pose": "cheer",
+   "loop": true,
+   "tracks": {
+    "root": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "e": "ease-out"
+      },
+      {
+       "offset": 0.14,
+       "t": [
+        0,
+        0
+       ],
+       "e": "cubic-bezier(.2,.7,.3,1)"
+      },
+      {
+       "offset": 0.4,
+       "t": [
+        0,
+        -26
+       ],
+       "e": "cubic-bezier(.6,0,.8,.4)"
+      },
+      {
+       "offset": 0.62,
+       "t": [
+        0,
+        0
+       ]
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "squash": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 0.14,
+       "s": [
+        1.1,
+        0.88
+       ]
+      },
+      {
+       "offset": 0.24,
+       "s": [
+        0.93,
+        1.1
+       ]
+      },
+      {
+       "offset": 0.4,
+       "s": [
+        0.97,
+        1.04
+       ]
+      },
+      {
+       "offset": 0.62,
+       "s": [
+        0.96,
+        1.06
+       ]
+      },
+      {
+       "offset": 0.68,
+       "s": [
+        1.12,
+        0.86
+       ]
+      },
+      {
+       "offset": 0.8,
+       "s": [
+        0.98,
+        1.02
+       ]
+      },
+      {
+       "offset": 0.9,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "arm-l": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 67
+      },
+      {
+       "offset": 0.14,
+       "r": 53
+      },
+      {
+       "offset": 0.4,
+       "r": 75
+      },
+      {
+       "offset": 0.62,
+       "r": 71
+      },
+      {
+       "offset": 0.7,
+       "r": 61
+      },
+      {
+       "offset": 1.0,
+       "r": 67
+      }
+     ]
+    },
+    "arm-r": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -67
+      },
+      {
+       "offset": 0.14,
+       "r": -53
+      },
+      {
+       "offset": 0.4,
+       "r": -75
+      },
+      {
+       "offset": 0.62,
+       "r": -71
+      },
+      {
+       "offset": 0.7,
+       "r": -61
+      },
+      {
+       "offset": 1.0,
+       "r": -67
+      }
+     ]
+    },
+    "arm-l-fore": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 76
+      },
+      {
+       "offset": 1.0,
+       "r": 76
+      }
+     ]
+    },
+    "arm-r-fore": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -76
+      },
+      {
+       "offset": 1.0,
+       "r": -76
+      }
+     ]
+    },
+    "leg-l": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 0.14,
+       "r": 0
+      },
+      {
+       "offset": 0.4,
+       "r": -10
+      },
+      {
+       "offset": 0.62,
+       "r": 6
+      },
+      {
+       "offset": 1.0,
+       "r": 0
+      }
+     ]
+    },
+    "leg-r": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": 0
+      },
+      {
+       "offset": 0.14,
+       "r": 0
+      },
+      {
+       "offset": 0.4,
+       "r": 10
+      },
+      {
+       "offset": 0.62,
+       "r": -6
+      },
+      {
+       "offset": 1.0,
+       "r": 0
+      }
+     ]
+    },
+    "shadow": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.14,
+       "s": [
+        1.06,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 0.4,
+       "s": [
+        0.78,
+        0.78
+       ],
+       "o": 0.55
+      },
+      {
+       "offset": 0.62,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1,
+        1
+       ],
+       "o": 1
+      }
+     ]
+    },
+    "fx-puff-l": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.62,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.68,
+       "t": [
+        -1,
+        0
+       ],
+       "o": 0.75
+      },
+      {
+       "offset": 0.92,
+       "t": [
+        -8,
+        -2
+       ],
+       "o": 0
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        -8,
+        -2
+       ],
+       "o": 0
+      }
+     ]
+    },
+    "fx-puff-r": {
+     "duration_ms": 1100,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.62,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.68,
+       "t": [
+        1,
+        0
+       ],
+       "o": 0.75
+      },
+      {
+       "offset": 0.92,
+       "t": [
+        8,
+        -2
+       ],
+       "o": 0
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        8,
+        -2
+       ],
+       "o": 0
+      }
+     ]
+    }
+   }
+  },
+  "wave": {
+   "description": "Melambai: lengan bawah kanan berayun, badan miring tipis. Untuk pose wave.",
+   "requires_pose": "wave",
+   "loop": true,
+   "tracks": {
+    "arm-r-fore": {
+     "duration_ms": 800,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -131
+      },
+      {
+       "offset": 1.0,
+       "r": -71
+      }
+     ]
+    },
+    "torso": {
+     "duration_ms": 800,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -1.5
+      },
+      {
+       "offset": 1.0,
+       "r": 1.5
+      }
+     ]
+    }
+   }
+  },
+  "flex-pump": {
+   "description": "Pamer otot: lengan kanan memompa, badan menggembung tipis. Pasangkan dengan ekspresi effort.",
+   "requires_pose": "flex",
+   "loop": true,
+   "tracks": {
+    "arm-r": {
+     "duration_ms": 1200,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -31
+      },
+      {
+       "offset": 1.0,
+       "r": -20
+      }
+     ]
+    },
+    "arm-r-fore": {
+     "duration_ms": 1200,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -139
+      },
+      {
+       "offset": 1.0,
+       "r": -119
+      }
+     ]
+    },
+    "torso": {
+     "duration_ms": 1200,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        1.014,
+        0.99
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "sleep": {
+   "description": "Tidur: napas dalam yang lambat, huruf Z melayang naik bergantian.",
+   "requires_pose": "sleep",
+   "loop": true,
+   "tracks": {
+    "torso": {
+     "duration_ms": 4200,
+     "delay_ms": 0,
+     "direction": "alternate",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "s": [
+        1,
+        1
+       ]
+      },
+      {
+       "offset": 1.0,
+       "s": [
+        0.985,
+        1.036
+       ]
+      }
+     ]
+    },
+    "fx-z1": {
+     "duration_ms": 2800,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.25,
+       "t": [
+        0,
+        -4
+       ],
+       "o": 1
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        5,
+        -18
+       ],
+       "o": 0
+      }
+     ]
+    },
+    "fx-z2": {
+     "duration_ms": 2800,
+     "delay_ms": 1000,
+     "direction": "normal",
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "o": 0
+      },
+      {
+       "offset": 0.25,
+       "t": [
+        0,
+        -4
+       ],
+       "o": 1
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        5,
+        -18
+       ],
+       "o": 0
+      }
+     ]
+    }
+   }
+  },
+  "coin-toss": {
+   "description": "Melempar koin Protein: sentakan tangan, koin naik sambil berputar (scaleX), jatuh, pantul kecil.",
+   "requires_pose": "coin",
+   "loop": true,
+   "tracks": {
+    "arm-r-fore": {
+     "duration_ms": 1800,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "r": -111
+      },
+      {
+       "offset": 0.1,
+       "r": -135
+      },
+      {
+       "offset": 0.28,
+       "r": -135
+      },
+      {
+       "offset": 0.46,
+       "r": -111
+      },
+      {
+       "offset": 1.0,
+       "r": -111
+      }
+     ]
+    },
+    "coin": {
+     "duration_ms": 1800,
+     "delay_ms": 0,
+     "direction": "normal",
+     "easing": "ease-in-out",
+     "keyframes": [
+      {
+       "offset": 0.0,
+       "t": [
+        0,
+        0
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 0,
+       "e": "ease-out"
+      },
+      {
+       "offset": 0.1,
+       "t": [
+        0,
+        0
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 0,
+       "e": "cubic-bezier(.2,.7,.3,1)"
+      },
+      {
+       "offset": 0.24,
+       "t": [
+        0,
+        -34
+       ],
+       "s": [
+        0.12,
+        1
+       ],
+       "r": -8,
+       "e": "ease-in-out"
+      },
+      {
+       "offset": 0.34,
+       "t": [
+        0,
+        -42
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 8
+      },
+      {
+       "offset": 0.44,
+       "t": [
+        0,
+        -34
+       ],
+       "s": [
+        0.12,
+        1
+       ],
+       "r": -6
+      },
+      {
+       "offset": 0.54,
+       "t": [
+        0,
+        -18
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 4,
+       "e": "cubic-bezier(.6,0,.8,.4)"
+      },
+      {
+       "offset": 0.68,
+       "t": [
+        0,
+        0
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 0
+      },
+      {
+       "offset": 0.74,
+       "t": [
+        0,
+        2
+       ],
+       "s": [
+        1.04,
+        0.94
+       ],
+       "r": 0
+      },
+      {
+       "offset": 0.82,
+       "t": [
+        0,
+        -2
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 0
+      },
+      {
+       "offset": 1.0,
+       "t": [
+        0,
+        0
+       ],
+       "s": [
+        1,
+        1
+       ],
+       "r": 0
+      }
+     ]
+    }
+   }
+  }
+ },
+ "coin_home": [
+  160.67,
+  83.58
+ ]
+}

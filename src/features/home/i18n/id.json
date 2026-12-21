@@ -10,7 +10,10 @@
     "remaining": "{exp} EXP menuju level berikutnya",
     "streakDays": "Streak · {days} hari",
     "baseExp": "EXP dasar hari ini",
-    "baseExpValue": "{earned} / {cap} EXP"
+    "baseExpValue": "{earned} / {cap} EXP",
+    "barbellLabel": "Barbell, tingkat {tier}",
+    "belLabel": "Maskot Bel",
+    "stageHint": "Ketuk atau geser untuk pindah slide"
   },
   "quests": {
     "title": "Quest harian",

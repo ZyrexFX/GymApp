@@ -25,7 +25,7 @@ export default function NotFoundScreen() {
           onAction={() => router.replace('/')}
         />
         <AppText variant="tiny" align="center">
-          GymApp
+          Physiq
         </AppText>
       </View>
     </SafeAreaView>

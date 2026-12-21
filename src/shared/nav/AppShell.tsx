@@ -1,17 +1,12 @@
 import { usePathname, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatLongDate } from '@/shared/i18n/format';
+import { usePwa } from '@/shared/pwa/PwaProvider';
 import {
   bottomNavItems,
   isNavActive,
@@ -99,7 +94,7 @@ function Sidebar() {
       <View style={[styles.sidebarFooter, { paddingBottom: insets.bottom + spacing.md }]}>
         <View style={styles.userCard}>
           <Avatar
-            name={profile?.display_name ?? profile?.username ?? 'GymApp'}
+            name={profile?.display_name ?? profile?.username ?? 'Physiq'}
             size={38}
             ringColor={colors.primary}
           />
@@ -154,10 +149,7 @@ function SidebarItem({ item }: { item: NavItem }) {
         strokeWidth={active ? 2.2 : 1.8}
       />
       <AppText
-        style={[
-          styles.sidebarLabel,
-          active ? styles.sidebarLabelActive : styles.sidebarLabelIdle,
-        ]}
+        style={[styles.sidebarLabel, active ? styles.sidebarLabelActive : styles.sidebarLabelIdle]}
       >
         {t(`nav.${item.key}`)}
       </AppText>
@@ -168,6 +160,7 @@ function SidebarItem({ item }: { item: NavItem }) {
 
 function DesktopTopBar() {
   const { t, locale } = useI18n();
+  const { canInstall, promptInstall } = usePwa();
   const pathname = usePathname();
 
   const section =
@@ -187,7 +180,22 @@ function DesktopTopBar() {
         </AppText>
         <AppText variant="small">{label}</AppText>
       </AppText>
-      <AppText variant="tiny">{formatLongDate(new Date(), locale)}</AppText>
+      <View style={styles.topBarRight}>
+        <AppText variant="tiny">{formatLongDate(new Date(), locale)}</AppText>
+        {canInstall ? (
+          <Pressable
+            onPress={() => void promptInstall()}
+            accessibilityRole="button"
+            accessibilityLabel={t('pwa.install')}
+            style={({ pressed }) => [styles.installPill, pressed && styles.installPillPressed]}
+          >
+            <Icon name="download" size={15} color={colors.onPrimary} strokeWidth={2.2} />
+            <AppText variant="smallStrong" style={styles.installPillLabel}>
+              {t('pwa.install')}
+            </AppText>
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -195,6 +203,7 @@ function DesktopTopBar() {
 function TopBar({ topInset }: { topInset: number }) {
   const { profile } = useAuth();
   const { t } = useI18n();
+  const { canInstall, promptInstall } = usePwa();
   const router = useRouter();
 
   return (
@@ -210,6 +219,16 @@ function TopBar({ topInset }: { topInset: number }) {
         </Pressable>
 
         <View style={styles.topActions}>
+          {canInstall ? (
+            <Pressable
+              onPress={() => void promptInstall()}
+              accessibilityRole="button"
+              accessibilityLabel={t('pwa.install')}
+              style={({ pressed }) => [styles.iconButton, pressed && styles.pressedBg]}
+            >
+              <Icon name="download" size={20} color={colors.primary} strokeWidth={2} />
+            </Pressable>
+          ) : null}
           <Pressable
             onPress={() => router.navigate('/settings')}
             accessibilityRole="link"
@@ -225,7 +244,7 @@ function TopBar({ topInset }: { topInset: number }) {
             style={({ pressed }) => [styles.avatarButton, pressed && styles.pressedBg]}
           >
             <Avatar
-              name={profile?.display_name ?? profile?.username ?? 'GymApp'}
+              name={profile?.display_name ?? profile?.username ?? 'Physiq'}
               size={32}
               ringColor={colors.borderStrong}
             />
@@ -266,10 +285,7 @@ function BottomNav({ bottomInset }: { bottomInset: number }) {
                 strokeWidth={active ? 2.2 : 1.8}
               />
               <AppText
-                style={[
-                  styles.bottomLabel,
-                  { color: active ? colors.primary : colors.textDim },
-                ]}
+                style={[styles.bottomLabel, { color: active ? colors.primary : colors.textDim }]}
                 numberOfLines={1}
               >
                 {t(`nav.${item.key}`)}
@@ -393,6 +409,26 @@ const styles = StyleSheet.create({
   breadcrumb: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  topBarRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  installPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 36,
+    paddingHorizontal: spacing.md,
+    borderRadius: radii.pill,
+    backgroundColor: colors.primary,
+  },
+  installPillPressed: {
+    backgroundColor: colors.primarySoft,
+  },
+  installPillLabel: {
+    color: colors.onPrimary,
   },
   topBar: {
     backgroundColor: colors.bg,

@@ -1,0 +1,165 @@
+/* Physiq - rig maskot Bel. Pakai pada SVG inline berkelas "bel". Atur lewat data-pose, data-expr, data-anim. */
+.bel{--bel-speed:1}
+.bel *{transform-box:view-box}
+.bel #bel-shadow{transform-origin:100px 165px}
+.bel #bel-root{transform-origin:100px 163px}
+.bel #bel-squash{transform-origin:100px 163px}
+.bel #bel-leg-l{transform-origin:88px 151px}
+.bel #bel-foot-l{transform-origin:88px 163px}
+.bel #bel-leg-r{transform-origin:112px 151px}
+.bel #bel-foot-r{transform-origin:112px 163px}
+.bel #bel-torso{transform-origin:100px 151px}
+.bel #bel-body{transform-origin:100px 118px}
+.bel #bel-handle{transform-origin:100px 80px}
+.bel #bel-face{transform-origin:100px 120px}
+.bel #bel-cheeks{transform-origin:100px 128px}
+.bel #bel-eyes{transform-origin:100px 116px}
+.bel #bel-eye-l{transform-origin:87px 116px}
+.bel #bel-eye-l-open{transform-origin:87px 116px}
+.bel #bel-eye-r{transform-origin:113px 116px}
+.bel #bel-eye-r-open{transform-origin:113px 116px}
+.bel #bel-brows{transform-origin:100px 105px}
+.bel #bel-brow-l{transform-origin:87px 105px}
+.bel #bel-brow-r{transform-origin:113px 105px}
+.bel #bel-mouth{transform-origin:100px 130px}
+.bel #bel-mouth-open{transform-origin:100px 126px}
+.bel #bel-sweat{transform-origin:132px 106px}
+.bel #bel-arm-l{transform-origin:57px 121px}
+.bel #bel-arm-l-fore{transform-origin:45.13px 128.42px}
+.bel #bel-arm-r{transform-origin:143px 121px}
+.bel #bel-arm-r-fore{transform-origin:154.87px 128.42px}
+.bel #bel-coin{transform-origin:160.67px 83.58px}
+.bel #bel-fx-puff-l{transform-origin:69.5px 163px}
+.bel #bel-fx-puff-r{transform-origin:130.5px 163px}
+.bel #bel-fx-s1{transform-origin:154px 54px}
+.bel #bel-fx-s2{transform-origin:50px 58px}
+.bel #bel-fx-s3{transform-origin:168px 116px}
+.bel #bel-fx-s4{transform-origin:32px 120px}
+.bel #bel-fx-s5{transform-origin:170px 66px}
+.bel #bel-fx-s6{transform-origin:151px 76px}
+.bel #bel-fx-s7{transform-origin:38px 60px}
+.bel [data-variant],.bel [data-fx],.bel #bel-coin,.bel #bel-sweat{display:none}
+.bel [data-part]{transition:transform .35s cubic-bezier(.34,1.45,.64,1)}
+/* ekspresi */
+.bel[data-expr="idle"] [data-slot="eye"]>[data-variant="open"],.bel[data-expr="idle"] [data-slot="mouth"]>[data-variant="smile"]{display:inline}
+.bel[data-expr="happy"] [data-slot="eye"]>[data-variant="happy"],.bel[data-expr="happy"] [data-slot="mouth"]>[data-variant="open"]{display:inline}
+.bel[data-expr="determined"] [data-slot="eye"]>[data-variant="open"],.bel[data-expr="determined"] [data-slot="mouth"]>[data-variant="smile"],.bel[data-expr="determined"] [data-slot="brow"]>[data-variant="determined"]{display:inline}
+.bel[data-expr="effort"] [data-slot="eye"]>[data-variant="open"],.bel[data-expr="effort"] [data-slot="mouth"]>[data-variant="grit"],.bel[data-expr="effort"] [data-slot="brow"]>[data-variant="determined"]{display:inline}
+.bel[data-expr="effort"] #bel-sweat{display:inline}
+.bel[data-expr="sleepy"] [data-slot="eye"]>[data-variant="sleep"],.bel[data-expr="sleepy"] [data-slot="mouth"]>[data-variant="flat"]{display:inline}
+.bel[data-expr="surprised"] [data-slot="eye"]>[data-variant="wide"],.bel[data-expr="surprised"] [data-slot="mouth"]>[data-variant="o"],.bel[data-expr="surprised"] [data-slot="brow"]>[data-variant="raised"]{display:inline}
+.bel[data-expr="talk"] [data-slot="eye"]>[data-variant="open"],.bel[data-expr="talk"] [data-slot="mouth"]>[data-variant="open"]{display:inline}
+.bel[data-expr="cheeky"] [data-slot="eye"]>[data-variant="happy"],.bel[data-expr="cheeky"] [data-slot="mouth"]>[data-variant="smirk"]{display:inline}
+.bel[data-pose="idle"]:not([data-expr]) [data-slot="eye"]>[data-variant="open"],.bel[data-pose="idle"]:not([data-expr]) [data-slot="mouth"]>[data-variant="smile"]{display:inline}
+.bel:not([data-pose]):not([data-expr]) [data-slot="eye"]>[data-variant="open"],.bel:not([data-pose]):not([data-expr]) [data-slot="mouth"]>[data-variant="smile"]{display:inline}
+.bel[data-pose="cheer"]:not([data-expr]) [data-slot="eye"]>[data-variant="happy"],.bel[data-pose="cheer"]:not([data-expr]) [data-slot="mouth"]>[data-variant="open"]{display:inline}
+.bel[data-pose="flex"]:not([data-expr]) [data-slot="eye"]>[data-variant="open"],.bel[data-pose="flex"]:not([data-expr]) [data-slot="mouth"]>[data-variant="smile"],.bel[data-pose="flex"]:not([data-expr]) [data-slot="brow"]>[data-variant="determined"]{display:inline}
+.bel[data-pose="sleep"]:not([data-expr]) [data-slot="eye"]>[data-variant="sleep"],.bel[data-pose="sleep"]:not([data-expr]) [data-slot="mouth"]>[data-variant="flat"]{display:inline}
+.bel[data-pose="coin"]:not([data-expr]) [data-slot="eye"]>[data-variant="open"],.bel[data-pose="coin"]:not([data-expr]) [data-slot="mouth"]>[data-variant="smile"]{display:inline}
+.bel[data-pose="wave"]:not([data-expr]) [data-slot="eye"]>[data-variant="happy"],.bel[data-pose="wave"]:not([data-expr]) [data-slot="mouth"]>[data-variant="open"]{display:inline}
+/* pose */
+.bel[data-pose="idle"] [data-fx="s1"]{display:inline}
+.bel:not([data-pose]) [data-fx="s1"]{display:inline}
+.bel[data-pose="cheer"] #bel-arm-l{transform:rotate(67deg)}
+.bel[data-pose="cheer"] #bel-arm-l-fore{transform:rotate(76deg)}
+.bel[data-pose="cheer"] #bel-arm-r{transform:rotate(-67deg)}
+.bel[data-pose="cheer"] #bel-arm-r-fore{transform:rotate(-76deg)}
+.bel[data-pose="cheer"] [data-fx="s1"]{display:inline}
+.bel[data-pose="cheer"] [data-fx="s2"]{display:inline}
+.bel[data-pose="cheer"] [data-fx="s3"]{display:inline}
+.bel[data-pose="cheer"] [data-fx="s4"]{display:inline}
+.bel[data-pose="flex"] #bel-arm-r{transform:rotate(-27deg)}
+.bel[data-pose="flex"] #bel-arm-r-fore{transform:rotate(-131deg)}
+.bel[data-pose="flex"] [data-fx="s5"]{display:inline}
+.bel[data-pose="flex"] [data-fx="s6"]{display:inline}
+.bel[data-pose="flex"] [data-fx="s7"]{display:inline}
+.bel[data-pose="sleep"] [data-fx="z1"]{display:inline}
+.bel[data-pose="sleep"] [data-fx="z2"]{display:inline}
+.bel[data-pose="coin"] #bel-arm-r{transform:rotate(-42deg)}
+.bel[data-pose="coin"] #bel-arm-r-fore{transform:rotate(-111deg)}
+.bel[data-pose="coin"] [data-fx="s2"]{display:inline}
+.bel[data-pose="coin"] [data-fx="s3"]{display:inline}
+.bel[data-pose="coin"] #bel-coin{display:inline}
+.bel[data-pose="wave"] #bel-arm-r{transform:rotate(-62deg)}
+.bel[data-pose="wave"] #bel-arm-r-fore{transform:rotate(-101deg)}
+.bel[data-pose="wave"] [data-fx="s2"]{display:inline}
+/* animasi: data-anim="breathe blink ..." (spasi = bisa digabung selama tidak menggerakkan bagian yang sama) */
+@keyframes bel-breathe-torso{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(0.99,1.02);}}
+.bel[data-anim~="breathe"] #bel-torso{animation:bel-breathe-torso calc(3200ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-blink-eye-l-open{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}95%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}97%{transform:translate(0px,0px) rotate(0deg) scale(1,0.08);}99%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="blink"] #bel-eye-l-open{animation:bel-blink-eye-l-open calc(4200ms / var(--bel-speed,1)) linear 0ms infinite normal both}
+@keyframes bel-blink-eye-r-open{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}95%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}97%{transform:translate(0px,0px) rotate(0deg) scale(1,0.08);}99%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="blink"] #bel-eye-r-open{animation:bel-blink-eye-r-open calc(4200ms / var(--bel-speed,1)) linear 0ms infinite normal both}
+@keyframes bel-handle-wobble-handle{0%{transform:translate(0px,0px) rotate(-2.5deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(2.5deg) scale(1,1);}}
+.bel[data-anim~="handle-wobble"] #bel-handle{animation:bel-handle-wobble-handle calc(2600ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-arm-sway-arm-l{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(3deg) scale(1,1);}}
+.bel[data-anim~="arm-sway"] #bel-arm-l{animation:bel-arm-sway-arm-l calc(3600ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-arm-sway-arm-r{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-3deg) scale(1,1);}}
+.bel[data-anim~="arm-sway"] #bel-arm-r{animation:bel-arm-sway-arm-r calc(3600ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-arm-sway-arm-l-fore{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(5deg) scale(1,1);}}
+.bel[data-anim~="arm-sway"] #bel-arm-l-fore{animation:bel-arm-sway-arm-l-fore calc(3600ms / var(--bel-speed,1)) ease-in-out 180ms infinite alternate both}
+@keyframes bel-arm-sway-arm-r-fore{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-5deg) scale(1,1);}}
+.bel[data-anim~="arm-sway"] #bel-arm-r-fore{animation:bel-arm-sway-arm-r-fore calc(3600ms / var(--bel-speed,1)) ease-in-out 180ms infinite alternate both}
+@keyframes bel-look-around-eyes{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}10%{transform:translate(-3px,0px) rotate(0deg) scale(1,1);}30%{transform:translate(-3px,0px) rotate(0deg) scale(1,1);}40%{transform:translate(3px,0px) rotate(0deg) scale(1,1);}62%{transform:translate(3px,0px) rotate(0deg) scale(1,1);}74%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="look-around"] #bel-eyes{animation:bel-look-around-eyes calc(6000ms / var(--bel-speed,1)) ease-in-out 0ms infinite normal both}
+@keyframes bel-twinkle-fx-s1{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s1{animation:bel-twinkle-fx-s1 calc(1800ms / var(--bel-speed,1)) ease-in-out 0ms infinite normal both}
+@keyframes bel-twinkle-fx-s2{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s2{animation:bel-twinkle-fx-s2 calc(1800ms / var(--bel-speed,1)) ease-in-out 260ms infinite normal both}
+@keyframes bel-twinkle-fx-s3{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s3{animation:bel-twinkle-fx-s3 calc(1800ms / var(--bel-speed,1)) ease-in-out 520ms infinite normal both}
+@keyframes bel-twinkle-fx-s4{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s4{animation:bel-twinkle-fx-s4 calc(1800ms / var(--bel-speed,1)) ease-in-out 780ms infinite normal both}
+@keyframes bel-twinkle-fx-s5{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s5{animation:bel-twinkle-fx-s5 calc(1800ms / var(--bel-speed,1)) ease-in-out 1040ms infinite normal both}
+@keyframes bel-twinkle-fx-s6{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s6{animation:bel-twinkle-fx-s6 calc(1800ms / var(--bel-speed,1)) ease-in-out 1300ms infinite normal both}
+@keyframes bel-twinkle-fx-s7{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}50%{transform:translate(0px,0px) rotate(0deg) scale(0.55,0.55);opacity:0.45;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="twinkle"] #bel-fx-s7{animation:bel-twinkle-fx-s7 calc(1800ms / var(--bel-speed,1)) ease-in-out 1560ms infinite normal both}
+@keyframes bel-talk-mouth-open{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,0.38);}}
+.bel[data-anim~="talk"] #bel-mouth-open{animation:bel-talk-mouth-open calc(300ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-sweat-drip-sweat{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}15%{transform:translate(0px,1px) rotate(0deg) scale(1,1);opacity:1;}100%{transform:translate(0px,11px) rotate(0deg) scale(1,1);opacity:0;}}
+.bel[data-anim~="sweat-drip"] #bel-sweat{animation:bel-sweat-drip-sweat calc(1400ms / var(--bel-speed,1)) ease-in 0ms infinite normal both}
+@keyframes bel-jump-root{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);animation-timing-function:ease-out;}14%{transform:translate(0px,0px) rotate(0deg) scale(1,1);animation-timing-function:cubic-bezier(.2,.7,.3,1);}40%{transform:translate(0px,-26px) rotate(0deg) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.4);}62%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-root{animation:bel-jump-root calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-squash{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}14%{transform:translate(0px,0px) rotate(0deg) scale(1.1,0.88);}24%{transform:translate(0px,0px) rotate(0deg) scale(0.93,1.1);}40%{transform:translate(0px,0px) rotate(0deg) scale(0.97,1.04);}62%{transform:translate(0px,0px) rotate(0deg) scale(0.96,1.06);}68%{transform:translate(0px,0px) rotate(0deg) scale(1.12,0.86);}80%{transform:translate(0px,0px) rotate(0deg) scale(0.98,1.02);}90%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-squash{animation:bel-jump-squash calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-arm-l{0%{transform:translate(0px,0px) rotate(67deg) scale(1,1);}14%{transform:translate(0px,0px) rotate(53deg) scale(1,1);}40%{transform:translate(0px,0px) rotate(75deg) scale(1,1);}62%{transform:translate(0px,0px) rotate(71deg) scale(1,1);}70%{transform:translate(0px,0px) rotate(61deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(67deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-arm-l{animation:bel-jump-arm-l calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-arm-r{0%{transform:translate(0px,0px) rotate(-67deg) scale(1,1);}14%{transform:translate(0px,0px) rotate(-53deg) scale(1,1);}40%{transform:translate(0px,0px) rotate(-75deg) scale(1,1);}62%{transform:translate(0px,0px) rotate(-71deg) scale(1,1);}70%{transform:translate(0px,0px) rotate(-61deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-67deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-arm-r{animation:bel-jump-arm-r calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-arm-l-fore{0%{transform:translate(0px,0px) rotate(76deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(76deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-arm-l-fore{animation:bel-jump-arm-l-fore calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-arm-r-fore{0%{transform:translate(0px,0px) rotate(-76deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-76deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-arm-r-fore{animation:bel-jump-arm-r-fore calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-leg-l{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}14%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}40%{transform:translate(0px,0px) rotate(-10deg) scale(1,1);}62%{transform:translate(0px,0px) rotate(6deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-leg-l{animation:bel-jump-leg-l calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-leg-r{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}14%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}40%{transform:translate(0px,0px) rotate(10deg) scale(1,1);}62%{transform:translate(0px,0px) rotate(-6deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="jump"] #bel-leg-r{animation:bel-jump-leg-r calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-shadow{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}14%{transform:translate(0px,0px) rotate(0deg) scale(1.06,1);opacity:1;}40%{transform:translate(0px,0px) rotate(0deg) scale(0.78,0.78);opacity:0.55;}62%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1;}}
+.bel[data-anim~="jump"] #bel-shadow{animation:bel-jump-shadow calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-fx-puff-l{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}62%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}68%{transform:translate(-1px,0px) rotate(0deg) scale(1,1);opacity:0.75;}92%{transform:translate(-8px,-2px) rotate(0deg) scale(1,1);opacity:0;}100%{transform:translate(-8px,-2px) rotate(0deg) scale(1,1);opacity:0;}}
+.bel[data-anim~="jump"] #bel-fx-puff-l{animation:bel-jump-fx-puff-l calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-jump-fx-puff-r{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}62%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}68%{transform:translate(1px,0px) rotate(0deg) scale(1,1);opacity:0.75;}92%{transform:translate(8px,-2px) rotate(0deg) scale(1,1);opacity:0;}100%{transform:translate(8px,-2px) rotate(0deg) scale(1,1);opacity:0;}}
+.bel[data-anim~="jump"] #bel-fx-puff-r{animation:bel-jump-fx-puff-r calc(1100ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-wave-arm-r-fore{0%{transform:translate(0px,0px) rotate(-131deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-71deg) scale(1,1);}}
+.bel[data-anim~="wave"] #bel-arm-r-fore{animation:bel-wave-arm-r-fore calc(800ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-wave-torso{0%{transform:translate(0px,0px) rotate(-1.5deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(1.5deg) scale(1,1);}}
+.bel[data-anim~="wave"] #bel-torso{animation:bel-wave-torso calc(800ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-flex-pump-arm-r{0%{transform:translate(0px,0px) rotate(-31deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-20deg) scale(1,1);}}
+.bel[data-anim~="flex-pump"] #bel-arm-r{animation:bel-flex-pump-arm-r calc(1200ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-flex-pump-arm-r-fore{0%{transform:translate(0px,0px) rotate(-139deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-119deg) scale(1,1);}}
+.bel[data-anim~="flex-pump"] #bel-arm-r-fore{animation:bel-flex-pump-arm-r-fore calc(1200ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-flex-pump-torso{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1.01,0.99);}}
+.bel[data-anim~="flex-pump"] #bel-torso{animation:bel-flex-pump-torso calc(1200ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-sleep-torso{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(0.98,1.04);}}
+.bel[data-anim~="sleep"] #bel-torso{animation:bel-sleep-torso calc(4200ms / var(--bel-speed,1)) ease-in-out 0ms infinite alternate both}
+@keyframes bel-sleep-fx-z1{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}25%{transform:translate(0px,-4px) rotate(0deg) scale(1,1);opacity:1;}100%{transform:translate(5px,-18px) rotate(0deg) scale(1,1);opacity:0;}}
+.bel[data-anim~="sleep"] #bel-fx-z1{animation:bel-sleep-fx-z1 calc(2800ms / var(--bel-speed,1)) ease-out 0ms infinite normal both}
+@keyframes bel-sleep-fx-z2{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0;}25%{transform:translate(0px,-4px) rotate(0deg) scale(1,1);opacity:1;}100%{transform:translate(5px,-18px) rotate(0deg) scale(1,1);opacity:0;}}
+.bel[data-anim~="sleep"] #bel-fx-z2{animation:bel-sleep-fx-z2 calc(2800ms / var(--bel-speed,1)) ease-out 1000ms infinite normal both}
+@keyframes bel-coin-toss-arm-r-fore{0%{transform:translate(0px,0px) rotate(-111deg) scale(1,1);}10%{transform:translate(0px,0px) rotate(-135deg) scale(1,1);}28%{transform:translate(0px,0px) rotate(-135deg) scale(1,1);}46%{transform:translate(0px,0px) rotate(-111deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(-111deg) scale(1,1);}}
+.bel[data-anim~="coin-toss"] #bel-arm-r-fore{animation:bel-coin-toss-arm-r-fore calc(1800ms / var(--bel-speed,1)) ease-in-out 0ms infinite normal both}
+@keyframes bel-coin-toss-coin{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);animation-timing-function:ease-out;}10%{transform:translate(0px,0px) rotate(0deg) scale(1,1);animation-timing-function:cubic-bezier(.2,.7,.3,1);}24%{transform:translate(0px,-34px) rotate(-8deg) scale(0.12,1);animation-timing-function:ease-in-out;}34%{transform:translate(0px,-42px) rotate(8deg) scale(1,1);}44%{transform:translate(0px,-34px) rotate(-6deg) scale(0.12,1);}54%{transform:translate(0px,-18px) rotate(4deg) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.4);}68%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}74%{transform:translate(0px,2px) rotate(0deg) scale(1.04,0.94);}82%{transform:translate(0px,-2px) rotate(0deg) scale(1,1);}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);}}
+.bel[data-anim~="coin-toss"] #bel-coin{animation:bel-coin-toss-coin calc(1800ms / var(--bel-speed,1)) ease-in-out 0ms infinite normal both}
+@media (prefers-reduced-motion:reduce){.bel[data-anim] *{animation:none!important}}

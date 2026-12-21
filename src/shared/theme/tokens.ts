@@ -1,8 +1,9 @@
 import type { TextStyle } from 'react-native';
 
 /**
- * Token desain GymApp.
+ * Token desain Physiq.
  * Palet "Strive": latar arang gelap, aksen limau, teks gading.
+ * Judul dan angka memakai Barlow Condensed; teks biasa memakai Inter.
  * Semua layar memakai token ini; jangan menulis hex langsung di komponen.
  */
 export const colors = {
@@ -30,6 +31,7 @@ export const colors = {
   macroFat: '#FFD187',
   border: '#2A2D31',
   borderStrong: '#3A3F43',
+  heroDotIdle: '#4A5348',
   focus: '#D8FB67',
   overlay: 'rgba(9, 11, 12, 0.78)',
   transparent: 'transparent',
@@ -61,42 +63,42 @@ export const radii = {
 } as const;
 
 export const fonts = {
-  display: 'Archivo_800ExtraBold',
-  displaySemi: 'Archivo_600SemiBold',
-  displayBold: 'Archivo_700Bold',
-  body: 'Archivo_400Regular',
-  bodyMedium: 'Archivo_500Medium',
-  bodySemiBold: 'Archivo_600SemiBold',
-  bodyBold: 'Archivo_700Bold',
+  display: 'BarlowCondensed_700Bold',
+  displaySemi: 'BarlowCondensed_600SemiBold',
+  displayBold: 'BarlowCondensed_700Bold',
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medium',
+  bodySemiBold: 'Inter_600SemiBold',
+  bodyBold: 'Inter_700Bold',
 } as const;
 
 export const type = {
   display: {
     fontFamily: fonts.display,
-    fontSize: 44,
-    lineHeight: 46,
-    letterSpacing: -1.3,
+    fontSize: 48,
+    lineHeight: 48,
+    letterSpacing: 0.2,
     color: colors.text,
   },
   h1: {
     fontFamily: fonts.display,
-    fontSize: 34,
+    fontSize: 36,
     lineHeight: 38,
-    letterSpacing: -1,
+    letterSpacing: 0.1,
     color: colors.text,
   },
   h2: {
     fontFamily: fonts.display,
-    fontSize: 26,
+    fontSize: 28,
     lineHeight: 30,
-    letterSpacing: -0.6,
+    letterSpacing: 0.1,
     color: colors.text,
   },
   h3: {
     fontFamily: fonts.displaySemi,
-    fontSize: 18,
+    fontSize: 20,
     lineHeight: 24,
-    letterSpacing: -0.2,
+    letterSpacing: 0.1,
     color: colors.text,
   },
   body: {
@@ -144,10 +146,10 @@ export const type = {
     letterSpacing: 0.1,
   },
   numeric: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 32,
-    lineHeight: 34,
-    letterSpacing: -0.8,
+    fontFamily: fonts.displayBold,
+    fontSize: 34,
+    lineHeight: 36,
+    letterSpacing: 0.2,
     color: colors.text,
     fontVariant: ['tabular-nums'],
   },

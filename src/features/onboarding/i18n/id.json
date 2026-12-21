@@ -87,7 +87,7 @@
   },
   "errors": {
     "birthDate": "Isi tanggal lahir dengan benar.",
-    "age": "GymApp hanya untuk usia 18 tahun ke atas.",
+    "age": "Physiq hanya untuk usia 18 tahun ke atas.",
     "gender": "Pilih gender.",
     "height": "Tinggi harus antara 50 dan 250 cm.",
     "weight": "Berat harus antara 20 dan 500 kg.",

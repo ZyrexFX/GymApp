@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { AppSettingsCard } from '@/features/settings/components/AppSettingsCard';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatDate } from '@/shared/i18n/format';
@@ -109,6 +110,8 @@ export default function SettingsScreen() {
               fullWidth
             />
           </Card>
+
+          <AppSettingsCard />
 
           <Card style={styles.card}>
             <View style={styles.cardHead}>
@@ -229,7 +232,9 @@ export default function SettingsScreen() {
               <InfoRow
                 label={t('settings.account.joined')}
                 value={
-                  profile?.created_at ? formatDate(profile.created_at, locale) : t('settings.body.notSet')
+                  profile?.created_at
+                    ? formatDate(profile.created_at, locale)
+                    : t('settings.body.notSet')
                 }
                 last
               />
@@ -266,7 +271,9 @@ export default function SettingsScreen() {
               disabled={deleting}
             />
             <Button
-              label={deleting ? t('settings.privacy.deleting') : t('settings.privacy.deleteConfirm')}
+              label={
+                deleting ? t('settings.privacy.deleting') : t('settings.privacy.deleteConfirm')
+              }
               variant="danger"
               onPress={handleDelete}
               loading={deleting}

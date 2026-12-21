@@ -10,7 +10,10 @@
     "remaining": "{exp} EXP to the next level",
     "streakDays": "Streak · {days} days",
     "baseExp": "Base EXP today",
-    "baseExpValue": "{earned} / {cap} EXP"
+    "baseExpValue": "{earned} / {cap} EXP",
+    "barbellLabel": "Barbell, tier {tier}",
+    "belLabel": "Bel mascot",
+    "stageHint": "Tap or swipe to switch slides"
   },
   "quests": {
     "title": "Daily quests",

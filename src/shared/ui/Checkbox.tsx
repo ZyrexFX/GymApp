@@ -29,18 +29,17 @@ export function Checkbox({
         onPress={() => onChange(!checked)}
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
+        aria-checked={checked}
         accessibilityLabel={label}
         accessibilityHint={description}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        style={({ pressed }) => [
-          styles.row,
-          pressed && styles.pressed,
-          focused ? focusRing : null,
-        ]}
+        style={({ pressed }) => [styles.row, pressed && styles.pressed, focused ? focusRing : null]}
       >
         <View style={[styles.box, checked && styles.boxChecked, error && styles.boxError]}>
-          {checked ? <Icon name="check" size={15} color={colors.onPrimary} strokeWidth={3} /> : null}
+          {checked ? (
+            <Icon name="check" size={15} color={colors.onPrimary} strokeWidth={3} />
+          ) : null}
         </View>
         <View style={styles.text}>
           <AppText variant="small" style={styles.label}>

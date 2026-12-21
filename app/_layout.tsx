@@ -1,12 +1,11 @@
 import '@/global.css';
 
-import {
-  Archivo_400Regular,
-  Archivo_500Medium,
-  Archivo_600SemiBold,
-  Archivo_700Bold,
-  Archivo_800ExtraBold,
-} from '@expo-google-fonts/archivo';
+import { BarlowCondensed_600SemiBold } from '@expo-google-fonts/barlow-condensed/600SemiBold';
+import { BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed/700Bold';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -17,6 +16,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/shared/auth/AuthProvider';
 import { I18nProvider, useI18n } from '@/shared/i18n/I18nProvider';
+import { ReduceMotionProvider } from '@/shared/motion/ReduceMotionProvider';
+import { PwaNotices } from '@/shared/pwa/PwaNotices';
+import { PwaProvider } from '@/shared/pwa/PwaProvider';
 import { colors, spacing } from '@/shared/theme/tokens';
 import { Button } from '@/shared/ui/Button';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
@@ -28,20 +30,25 @@ void SplashScreen.preventAutoHideAsync().catch(() => {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Archivo_400Regular,
-    Archivo_500Medium,
-    Archivo_600SemiBold,
-    Archivo_700Bold,
-    Archivo_800ExtraBold,
+    BarlowCondensed_600SemiBold,
+    BarlowCondensed_700Bold,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
   });
 
   return (
     <SafeAreaProvider>
       <I18nProvider>
-        <AuthProvider>
-          <StatusBar style="light" />
-          <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
-        </AuthProvider>
+        <ReduceMotionProvider>
+          <PwaProvider>
+            <AuthProvider>
+              <StatusBar style="light" />
+              <RootNavigator fontsReady={fontsLoaded || Boolean(fontError)} />
+            </AuthProvider>
+          </PwaProvider>
+        </ReduceMotionProvider>
       </I18nProvider>
     </SafeAreaProvider>
   );
@@ -107,18 +114,7 @@ function AuthGate({ children }: { children: ReactNode }) {
     } else {
       setChecked(true);
     }
-  }, [
-    loading,
-    userId,
-    onboarded,
-    inAuth,
-    inOnboarding,
-    inLegal,
-    isReset,
-    group,
-    sub,
-    router,
-  ]);
+  }, [loading, userId, onboarded, inAuth, inOnboarding, inLegal, isReset, group, sub, router]);
 
   if (loading) return <LoadingScreen />;
 
@@ -135,6 +131,7 @@ function AuthGate({ children }: { children: ReactNode }) {
   return (
     <View style={styles.fill}>
       {children}
+      <PwaNotices />
       {!checked ? (
         <View style={StyleSheet.absoluteFill}>
           <LoadingScreen />

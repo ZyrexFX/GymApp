@@ -4,7 +4,7 @@
     "eyebrow": "Privasi",
     "title": "Kebijakan privasi",
     "updated": "Diperbarui 6 Desember 2026",
-    "intro": "GymApp adalah proyek open source non-komersial. Data tubuh dan makananmu privat secara default. Halaman ini menjelaskan data apa yang disimpan dan untuk apa.",
+    "intro": "Physiq adalah proyek open source non-komersial. Data tubuh dan makananmu privat secara default. Halaman ini menjelaskan data apa yang disimpan dan untuk apa.",
     "dataTitle": "Data yang disimpan",
     "dataBody": "Email, username, tanggal lahir, gender, tinggi, riwayat berat badan, aktivitas, tujuan, dan zona waktu. Saat modul fitur aktif, data latihan, makanan, dan sosial juga disimpan.",
     "purposeTitle": "Cara data dipakai",
@@ -23,7 +23,7 @@
     "order": ["use", "medical", "data", "content", "license"],
     "use": {
       "title": "Penggunaan",
-      "body": "GymApp untuk dewasa 18 tahun ke atas. Jangan mengisi data orang lain tanpa izin."
+      "body": "Physiq untuk dewasa 18 tahun ke atas. Jangan mengisi data orang lain tanpa izin."
     },
     "medical": {
       "title": "Bukan nasihat medis",

@@ -3,7 +3,8 @@ import { getLocales } from 'expo-localization';
 
 import { isLocale, type Locale } from './types';
 
-export const LOCALE_STORAGE_KEY = 'gymapp.locale';
+export const LOCALE_STORAGE_KEY = 'physiq.locale';
+const LEGACY_LOCALE_STORAGE_KEY = 'gymapp.locale';
 
 export function detectDeviceLocale(): Locale {
   try {
@@ -18,7 +19,9 @@ export function detectDeviceLocale(): Locale {
 export async function readStoredLocale(): Promise<Locale | null> {
   try {
     const stored = await AsyncStorage.getItem(LOCALE_STORAGE_KEY);
-    return isLocale(stored) ? stored : null;
+    if (isLocale(stored)) return stored;
+    const legacy = await AsyncStorage.getItem(LEGACY_LOCALE_STORAGE_KEY);
+    return isLocale(legacy) ? legacy : null;
   } catch {
     return null;
   }

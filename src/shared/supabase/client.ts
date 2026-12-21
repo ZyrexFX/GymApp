@@ -25,7 +25,7 @@ export const supabase = isSupabaseConfigured
         flowType: 'pkce',
       },
       global: {
-        headers: { 'x-application-name': 'gymapp' },
+        headers: { 'x-application-name': 'physiq' },
       },
     })
   : null;

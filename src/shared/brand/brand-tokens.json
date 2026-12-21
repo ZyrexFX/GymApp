@@ -1,0 +1,35 @@
+{
+  "catatan": "Warna brand diambil dari mockup homepage. Pasangan [gelap, terang]. Koin Protein tetap hijau #5FD068 / #177A2F dari paket ikon.",
+  "nama": "Physiq",
+  "brand": {
+    "lime": {
+      "gelap": "#D8FB67",
+      "terang": "#547300",
+      "kontras_min_gelap": 12.45,
+      "kontras_min_terang": 4.76
+    },
+    "teks_di_atas_lime": {
+      "nilai": "#131618",
+      "kontras": 15.5
+    }
+  },
+  "permukaan_mockup": {
+    "latar": "#131618",
+    "kartu_level": "#232B21",
+    "kartu": "#1F2326",
+    "teks": "#F4F4ED",
+    "amber_streak": "#ECC27D"
+  },
+  "permukaan_token": {
+    "gelap": [
+      "#0F1115",
+      "#171A21",
+      "#1F2430"
+    ],
+    "terang": [
+      "#F6F7F9",
+      "#FFFFFF",
+      "#ECEFF4"
+    ]
+  }
+}

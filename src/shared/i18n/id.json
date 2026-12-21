@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "GymApp",
+    "appName": "Physiq",
     "continue": "Lanjutkan",
     "back": "Kembali",
     "save": "Simpan",
@@ -87,5 +87,20 @@
     "title": "Halaman tidak ditemukan",
     "body": "Tautan yang kamu buka sudah tidak ada.",
     "action": "Kembali ke beranda"
+  },
+  "pwa": {
+    "install": "Pasang aplikasi",
+    "cardTitle": "Aplikasi",
+    "cardBody": "Pasang Physiq ke layar utama agar terbuka layar penuh.",
+    "installed": "Physiq sudah terpasang di perangkat ini.",
+    "dismissed": "Pemasangan dibatalkan. Kamu bisa mencoba lagi dari menu browser.",
+    "unavailable": "Pemasangan belum tersedia sekarang. Gunakan menu browser.",
+    "iosBody": "Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+    "manualBody": "Di menu browser, pilih Pasang aplikasi atau Tambah ke Layar Utama.",
+    "offlineTitle": "Tidak ada koneksi",
+    "offlineBody": "Perubahan latihan tersimpan di perangkat dan disinkronkan saat sinyal kembali.",
+    "updateTitle": "Versi baru tersedia",
+    "updateBody": "Muat ulang untuk memakai versi terbaru.",
+    "reload": "Muat ulang"
   }
 }

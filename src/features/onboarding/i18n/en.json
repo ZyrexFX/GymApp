@@ -87,7 +87,7 @@
   },
   "errors": {
     "birthDate": "Enter a valid date of birth.",
-    "age": "GymApp is only for people 18 and older.",
+    "age": "Physiq is only for people 18 and older.",
     "gender": "Select a gender.",
     "height": "Height must be between 50 and 250 cm.",
     "weight": "Weight must be between 20 and 500 kg.",

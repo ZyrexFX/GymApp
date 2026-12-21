@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "GymApp",
-    "slug": "gymapp",
+    "name": "Physiq",
+    "slug": "physiq",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "gymapp",
+    "scheme": "physiq",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#141B24",
+    "backgroundColor": "#131618",
     "ios": {
       "supportsTablet": true,
       "icon": "./assets/expo.icon"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#141B24",
+        "backgroundColor": "#131618",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -24,14 +24,15 @@
     "web": {
       "output": "single",
       "bundler": "metro",
-      "favicon": "./assets/images/favicon.png"
+      "lang": "id",
+      "favicon": "./public/icons/favicon-32.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#141B24",
+          "backgroundColor": "#131618",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
@@ -40,8 +41,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "GymApp uses your photo library only when you choose a profile picture.",
-          "cameraPermission": "GymApp uses the camera only when you take a profile picture."
+          "photosPermission": "Physiq uses your photo library only when you choose a profile picture.",
+          "cameraPermission": "Physiq uses the camera only when you take a profile picture."
         }
       ]
     ],

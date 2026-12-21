@@ -6,7 +6,7 @@ html,
 body,
 #root {
   min-height: 100%;
-  background-color: #1f2937;
+  background-color: #131618;
 }
 
 body {
@@ -26,11 +26,11 @@ a {
 }
 
 ::selection {
-  background: #f97316;
-  color: #0f172a;
+  background: #d8fb67;
+  color: #131618;
 }
 
 :focus-visible {
-  outline: 2px solid #f97316;
+  outline: 2px solid #d8fb67;
   outline-offset: 2px;
 }

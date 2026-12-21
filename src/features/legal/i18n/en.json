@@ -4,7 +4,7 @@
     "eyebrow": "Privacy",
     "title": "Privacy policy",
     "updated": "Updated 6 December 2026",
-    "intro": "GymApp is a non-commercial open-source project. Your body and food data are private by default. This page explains what is stored and why.",
+    "intro": "Physiq is a non-commercial open-source project. Your body and food data are private by default. This page explains what is stored and why.",
     "dataTitle": "What we store",
     "dataBody": "Email, username, date of birth, gender, height, weight history, activity level, goal, and timezone. As feature modules go live, training, food, and social data are stored too.",
     "purposeTitle": "How it is used",
@@ -23,7 +23,7 @@
     "order": ["use", "medical", "data", "content", "license"],
     "use": {
       "title": "Use",
-      "body": "GymApp is for adults 18 and older. Do not enter someone else's data without permission."
+      "body": "Physiq is for adults 18 and older. Do not enter someone else's data without permission."
     },
     "medical": {
       "title": "Not medical advice",
