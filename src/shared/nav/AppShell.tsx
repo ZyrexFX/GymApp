@@ -19,6 +19,7 @@ import { AppText } from '@/shared/ui/AppText';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Icon } from '@/shared/ui/Icon';
 import { Logo } from '@/shared/ui/Logo';
+import { useResponsive } from '@/shared/ui/Screen';
 import { focusRing } from '@/shared/ui/styles';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -204,16 +205,17 @@ function TopBar({ topInset }: { topInset: number }) {
   const { profile } = useAuth();
   const { t } = useI18n();
   const { canInstall, promptInstall } = usePwa();
+  const { gutter } = useResponsive();
   const router = useRouter();
 
   return (
     <View style={[styles.topBar, { paddingTop: topInset }]}>
-      <View style={styles.topBarInner}>
+      <View style={[styles.topBarInner, { paddingHorizontal: gutter }]}>
         <Pressable
           onPress={() => router.navigate('/')}
           accessibilityRole="link"
           accessibilityLabel={t('nav.home')}
-          style={styles.brand}
+          style={[styles.brand, styles.topBarBrand]}
         >
           <Logo size={24} wordmarkSize={21} />
         </Pressable>
@@ -321,6 +323,12 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingVertical: 6,
     borderRadius: radii.sm,
+  },
+  topBarBrand: {
+    alignSelf: 'center',
+    height: 44,
+    justifyContent: 'center',
+    paddingVertical: 0,
   },
   navScroll: {
     flex: 1,
@@ -435,7 +443,6 @@ const styles = StyleSheet.create({
   },
   topBarInner: {
     height: layout.topBarHeight,
-    paddingHorizontal: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

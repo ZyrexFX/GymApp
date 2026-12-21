@@ -34,7 +34,6 @@ import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
-import { focusRing } from '@/shared/ui/styles';
 
 import barbell1 from '@/shared/brand/home/hero-barbell-1.svg';
 import barbell2 from '@/shared/brand/home/hero-barbell-2.svg';
@@ -53,6 +52,8 @@ const BARBELL_SOURCES = {
 
 const SLIDE_BARBELL: HeroSlideIndex = 0;
 const SLIDE_BEL: HeroSlideIndex = 1;
+const DOT_STEP = 44;
+const DOT_PILL_WIDTH = 20;
 
 export function ActivityHero({
   summary,
@@ -76,8 +77,6 @@ export function ActivityHero({
   const [slide, setSlide] = useState<HeroSlideIndex>(SLIDE_BARBELL);
   const [belReady, setBelReady] = useState(false);
   const [belWaving, setBelWaving] = useState(false);
-  const [stageFocused, setStageFocused] = useState(false);
-  const [focusedDot, setFocusedDot] = useState<HeroSlideIndex | null>(null);
 
   const slideRef = useRef<HeroSlideIndex>(SLIDE_BARBELL);
   const [progressAnim] = useState(() => new Animated.Value(SLIDE_BARBELL));
@@ -267,6 +266,11 @@ export function ActivityHero({
     inputRange: [0, 1],
     outputRange: [1, 0],
   });
+  const dotPillTranslateX = progressAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, DOT_STEP],
+  });
+  const staticPillLeft = (DOT_STEP - DOT_PILL_WIDTH) / 2 + (slide === SLIDE_BEL ? DOT_STEP : 0);
 
   const barbellImage = (
     <Image
@@ -329,12 +333,10 @@ export function ActivityHero({
       <Pressable
         testID="hero-stage"
         onPress={handleStagePress}
-        onFocus={() => setStageFocused(true)}
-        onBlur={() => setStageFocused(false)}
         accessibilityRole="button"
         accessibilityLabel={activeLabel}
         accessibilityHint={t('home.hero.stageHint')}
-        style={[styles.stageTap, stageFocused ? focusRing : null]}
+        style={styles.stageTap}
       />
     </View>
   );
@@ -349,18 +351,29 @@ export function ActivityHero({
             key={index}
             testID={`hero-dot-${index}`}
             onPress={() => navigateTo(index, 'manual')}
-            onFocus={() => setFocusedDot(index)}
-            onBlur={() => setFocusedDot((current) => (current === index ? null : current))}
             accessibilityRole="button"
             accessibilityLabel={label}
             accessibilityState={{ selected: active }}
             aria-pressed={active}
-            style={[styles.dotButton, focusedDot === index ? focusRing : null]}
+            style={styles.dotButton}
           >
-            <View style={active ? styles.dotActive : styles.dotIdle} />
+            <View style={styles.dotIdle} />
           </Pressable>
         );
       })}
+      {reduceMotion ? (
+        <View
+          pointerEvents="none"
+          testID="hero-dot-pill"
+          style={[styles.dotPill, { left: staticPillLeft }]}
+        />
+      ) : (
+        <Animated.View
+          pointerEvents="none"
+          testID="hero-dot-pill"
+          style={[styles.dotPill, { transform: [{ translateX: dotPillTranslateX }] }]}
+        />
+      )}
     </View>
   );
 
@@ -557,22 +570,27 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
   },
   dots: {
+    position: 'relative',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
   dotButton: {
-    width: 44,
-    height: 44,
+    width: DOT_STEP,
+    height: DOT_STEP,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.pill,
   },
-  dotActive: {
-    width: 20,
+  dotPill: {
+    position: 'absolute',
+    top: (DOT_STEP - 7) / 2,
+    left: (DOT_STEP - DOT_PILL_WIDTH) / 2,
+    width: DOT_PILL_WIDTH,
     height: 7,
     borderRadius: radii.pill,
     backgroundColor: colors.primary,
+    zIndex: 1,
   },
   dotIdle: {
     width: 7,
