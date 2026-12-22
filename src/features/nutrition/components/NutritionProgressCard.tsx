@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
+import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
@@ -48,12 +49,18 @@ export function NutritionProgressCard({
   const percent = Math.round(ratio * 100);
   const remaining = Math.round(target.caloriesKcal - totals.kcal);
   const hidden = hideCalories ? '•••' : null;
+  const shownKcal = useAnimatedNumber(Math.round(totals.kcal));
+  const shownTarget = useAnimatedNumber(target.caloriesKcal);
+  const shownPercent = useAnimatedNumber(percent);
+  const shownRemaining = useAnimatedNumber(remaining);
 
   return (
     <Card style={styles.card}>
       <View style={styles.head}>
         <AppText variant="h3">
-          {isDesktop ? t('nutrition.diary.progress.titleDesktop') : t('nutrition.diary.progress.title')}
+          {isDesktop
+            ? t('nutrition.diary.progress.titleDesktop')
+            : t('nutrition.diary.progress.title')}
         </AppText>
         <View style={styles.headRight}>
           {dateControl}
@@ -89,6 +96,7 @@ export function NutritionProgressCard({
           value={ratio}
           label={t('nutrition.diary.target.caloriesLabel')}
           size={isDesktop ? 112 : 96}
+          testID="calorie-ring"
         />
         <View style={styles.bodyText}>
           {isDesktop ? (
@@ -97,29 +105,37 @@ export function NutritionProgressCard({
             </AppText>
           ) : null}
           <View style={styles.valueRow}>
-            <AppText variant="numeric" numberOfLines={1}>
-              {hidden ?? formatNumber(Math.round(totals.kcal), locale, { maximumFractionDigits: 0 })}
+            <AppText testID="nutrition-progress-value" variant="numeric" numberOfLines={1}>
+              {hidden ?? formatNumber(shownKcal, locale, { maximumFractionDigits: 0 })}
             </AppText>
-            <AppText variant="numeric" tone="muted" style={styles.valueTarget} numberOfLines={1}>
+            <AppText
+              testID="nutrition-progress-target"
+              variant="numeric"
+              tone="muted"
+              style={styles.valueTarget}
+              numberOfLines={1}
+            >
               {hideCalories
                 ? `/ ${hidden} kcal`
                 : t('nutrition.diary.target.ofCalories', {
-                    target: formatNumber(target.caloriesKcal, locale),
+                    target: formatNumber(shownTarget, locale),
                   })}
             </AppText>
           </View>
           {hideCalories ? (
             <AppText variant="tiny">{t('nutrition.diary.target.hiddenHint')}</AppText>
           ) : (
-            <AppText variant="smallStrong" tone="primary">
+            <AppText testID="nutrition-progress-remaining" variant="smallStrong" tone="primary">
               {remaining >= 0
                 ? t('nutrition.diary.progress.remaining', {
-                    percent,
-                    value: formatNumber(remaining, locale, { maximumFractionDigits: 0 }),
+                    percent: shownPercent,
+                    value: formatNumber(Math.max(0, shownRemaining), locale, {
+                      maximumFractionDigits: 0,
+                    }),
                   })
                 : t('nutrition.diary.progress.over', {
-                    percent,
-                    value: formatNumber(Math.abs(remaining), locale, {
+                    percent: shownPercent,
+                    value: formatNumber(Math.max(0, -shownRemaining), locale, {
                       maximumFractionDigits: 0,
                     }),
                   })}
@@ -135,6 +151,7 @@ export function NutritionProgressCard({
           target={target.proteinG}
           color={MACRO_COLORS.protein}
           locale={locale}
+          testID="macro-protein"
         />
         <MacroBar
           label={t('nutrition.diary.target.carbs')}
@@ -142,6 +159,7 @@ export function NutritionProgressCard({
           target={target.carbsG}
           color={MACRO_COLORS.carbs}
           locale={locale}
+          testID="macro-carbs"
         />
         <MacroBar
           label={t('nutrition.diary.target.fat')}
@@ -149,6 +167,7 @@ export function NutritionProgressCard({
           target={target.fatG}
           color={MACRO_COLORS.fat}
           locale={locale}
+          testID="macro-fat"
         />
       </View>
 
@@ -203,24 +222,28 @@ function MacroBar({
   target,
   color,
   locale,
+  testID,
 }: {
   label: string;
   value: number;
   target: number;
   color: string;
   locale: 'en' | 'id';
+  testID?: string;
 }) {
   const { t } = useI18n();
+  const shownValue = useAnimatedNumber(Math.round(value));
+  const shownTarget = useAnimatedNumber(target);
 
   return (
     <View style={styles.macro}>
       <AppText variant="tiny" style={[styles.macroLabel, { color }]} numberOfLines={1}>
         {label}
       </AppText>
-      <AppText variant="smallStrong" numberOfLines={1}>
+      <AppText testID={testID} variant="smallStrong" numberOfLines={1}>
         {t('nutrition.diary.target.macroValue', {
-          value: formatNumber(Math.round(value), locale),
-          target: formatNumber(target, locale),
+          value: formatNumber(shownValue, locale),
+          target: formatNumber(shownTarget, locale),
         })}
       </AppText>
       <ProgressBar

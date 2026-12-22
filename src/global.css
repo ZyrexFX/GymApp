@@ -37,6 +37,13 @@ a {
   outline-offset: 2px;
 }
 
+/* Pointer/touch activation should not leave a lingering focus outline on
+   buttons (e.g. date arrows, hide-calories toggle). Keyboard navigation keeps
+   the :focus-visible ring above. */
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
 /* Baseline motion for every interactive surface, including inputs and raw links. */
 [role='button'],
 [role='link'],

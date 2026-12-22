@@ -73,16 +73,13 @@ export function MealLogForm({
   const { isDesktop } = useResponsive();
 
   const parsedQuantity = parseDecimalInput(quantity);
-  const quantityError =
-    error === 'quantity' ? t('nutrition.diary.log.invalidQuantity') : undefined;
+  const quantityError = error === 'quantity' ? t('nutrition.diary.log.invalidQuantity') : undefined;
   const preview =
     food && parsedQuantity != null && parsedQuantity > 0
       ? previewEntry(food, parsedQuantity)
       : null;
   const servingLabel =
-    locale === 'id'
-      ? (servingLabelId ?? servingLabelEn)
-      : (servingLabelEn ?? servingLabelId);
+    locale === 'id' ? (servingLabelId ?? servingLabelEn) : (servingLabelEn ?? servingLabelId);
   const foodName = food ? bilingualName(food, locale) : null;
   const foodAlternate = food ? bilingualAlternateName(food, locale) : null;
   const validation = validateEntryQuantity(quantity);
@@ -193,9 +190,10 @@ export function MealLogForm({
           containerStyle={styles.portionField}
         />
         {food?.servingGrams != null ? (
-          <View style={styles.servingField}>
+          <View style={styles.servingField} testID="serving-quick-pick">
             <AppText variant="smallStrong">{t('nutrition.diary.log.quickPick')}</AppText>
             <Button
+              testID="serving-quick-pick-button"
               label={t('nutrition.diary.log.servingPick', {
                 label: servingLabel ?? t('nutrition.diary.log.servingFallback'),
                 grams: formatNumber(food.servingGrams, locale, {
@@ -203,9 +201,9 @@ export function MealLogForm({
                 }),
               })}
               variant="secondary"
-              size="sm"
               onPress={onChooseServing}
               fullWidth
+              style={styles.servingButton}
             />
           </View>
         ) : null}
@@ -387,7 +385,7 @@ const styles = StyleSheet.create({
   portionRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
     gap: spacing.sm,
   },
   portionField: {
@@ -400,6 +398,11 @@ const styles = StyleSheet.create({
     flexBasis: 180,
     gap: 7,
     minWidth: 0,
+  },
+  servingButton: {
+    minHeight: 52,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
   },
   estimate: {
     gap: 4,
