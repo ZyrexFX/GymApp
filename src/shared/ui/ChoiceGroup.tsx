@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   },
   optionSelected: {
     borderColor: colors.primary,
-    backgroundColor: '#342B24',
+    backgroundColor: colors.limeSurfaceSoft,
   },
   optionPressed: {
     backgroundColor: colors.surfaceRaised,

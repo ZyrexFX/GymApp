@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#D8FB67" class="barbell" data-tier="4">
+<path id="bb-floor" d="M12 87H148" stroke-width="2" opacity=".3"/>
+<g id="bb-lift">
+<path id="bb-bar" d="M3 50H157"/>
+<path d="M66 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path d="M70 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path d="M74 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path d="M86 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path d="M90 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path d="M94 46.5V53.5" stroke-width="1.6" opacity=".5"/>
+<path id="bb-glint" d="M3 50H17" stroke="#F4F4ED" stroke-width="1.9" opacity="0"/>
+<rect id="bb-p1-r" x="96" y="15" width="12" height="70" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p1-l" x="52" y="15" width="12" height="70" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p2-r" x="112" y="21.5" width="11" height="57" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p2-l" x="37" y="21.5" width="11" height="57" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p3-r" x="127" y="27" width="10" height="46" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p3-l" x="23" y="27" width="10" height="46" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p4-r" x="141" y="32" width="9" height="36" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-p4-l" x="10" y="32" width="9" height="36" rx="3.5" fill="currentColor" fill-opacity=".14"/>
+<rect id="bb-collar-r" x="110.2" y="43" width="4" height="14" rx="1.6" fill="currentColor" fill-opacity=".3" transform="translate(42 0)"/>
+<rect id="bb-collar-l" x="45.8" y="43" width="4" height="14" rx="1.6" fill="currentColor" fill-opacity=".3" transform="translate(-42 0)"/>
+</g>
+<path id="bb-sp-a" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" transform="translate(140 14) scale(7)"/>
+<path id="bb-sp-b" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" transform="translate(18 22) scale(4.6)"/>
+<path id="bb-sp-c" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" transform="translate(126 28) scale(3.2)"/>
+<path id="bb-sp-d" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" transform="translate(30 10) scale(3)"/>
+<path id="bb-bt1" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+<path id="bb-bt2" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+<path id="bb-bt3" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+<path id="bb-bt4" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+<path id="bb-bt5" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+<path id="bb-bt6" d="M0 -1L.28 -.28L1 0L.28 .28L0 1L-.28 .28L-1 0L-.28 -.28Z" fill="currentColor" stroke="none" opacity="0" transform="translate(80 50) scale(2)"/>
+</svg>

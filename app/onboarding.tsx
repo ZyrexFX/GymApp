@@ -45,7 +45,9 @@ export default function OnboardingScreen() {
   const [day, setDay] = useState(initialBirth.day);
   const [month, setMonth] = useState(initialBirth.month);
   const [year, setYear] = useState(initialBirth.year);
-  const [gender, setGender] = useState<string | null>(profile?.gender ?? null);
+  const [gender, setGender] = useState<string | null>(() =>
+    profile?.gender === 'male' || profile?.gender === 'female' ? profile.gender : null,
+  );
   const [height, setHeight] = useState(profile?.height_cm ? String(profile.height_cm) : '');
   const [weight, setWeight] = useState(latest ? String(latest.weight_kg) : '');
   const [activity, setActivity] = useState<string | null>(profile?.activity_level ?? null);
@@ -234,11 +236,6 @@ export default function OnboardingScreen() {
                   options={[
                     { value: 'male', label: t('onboarding.fields.genderMale') },
                     { value: 'female', label: t('onboarding.fields.genderFemale') },
-                    {
-                      value: 'other',
-                      label: t('onboarding.fields.genderOther'),
-                      description: t('onboarding.fields.genderOtherNote'),
-                    },
                   ]}
                   hint={t('onboarding.fields.genderHelper')}
                 />

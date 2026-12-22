@@ -4,7 +4,16 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'supabase/.temp/*', '.wrangler/*'],
+    ignores: [
+      'dist/*',
+      '.expo/*',
+      'node_modules/*',
+      'supabase/.temp/*',
+      '.wrangler/*',
+      'src/shared/brand/home/*.js',
+      'src/shared/brand/mascot/*.js',
+      'src/shared/brand/motion/*.js',
+    ],
   },
   {
     rules: {

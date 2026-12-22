@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#D8FB67">
+<style>
+.sp{transform-box:fill-box;transform-origin:center;animation:bb-tw var(--p,2.6s) ease-in-out var(--s,0s) infinite}
+@keyframes bb-tw{0%{transform:scale(.5) rotate(-10deg);opacity:.3}32%{transform:scale(1.12) rotate(0deg);opacity:1}58%{transform:scale(.95) rotate(6deg);opacity:.9}100%{transform:scale(.5) rotate(-10deg);opacity:.3}}
+.pl{animation:bb-pl 6.4s ease-out var(--d,0s) infinite}
+.cl{animation:bb-cl 6.4s ease-out var(--d,0s) infinite}
+@keyframes bb-pl{0%{fill-opacity:.14}5%{fill-opacity:var(--pk)}22%{fill-opacity:.14}100%{fill-opacity:.14}}
+@keyframes bb-cl{0%{fill-opacity:.3}5%{fill-opacity:var(--pc)}22%{fill-opacity:.3}100%{fill-opacity:.3}}
+.gl{animation:bb-gl 6.4s linear .6s infinite}
+@keyframes bb-gl{0%{transform:translateX(0);opacity:0}3%{opacity:.95}17%{opacity:.95}19%{transform:translateX(140px);opacity:0}100%{transform:translateX(140px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sp,.pl,.cl,.gl{animation:none!important}.gl{opacity:0}}
+</style>
+<path d="M12 87H148" stroke-width="2" opacity=".3"/><path d="M3 50H157"/><path d="M86 46.5V53.5" stroke-width="1.6" opacity=".5"/><path d="M74 46.5V53.5" stroke-width="1.6" opacity=".5"/><path d="M90 46.5V53.5" stroke-width="1.6" opacity=".5"/><path d="M70 46.5V53.5" stroke-width="1.6" opacity=".5"/><path d="M94 46.5V53.5" stroke-width="1.6" opacity=".5"/><path d="M66 46.5V53.5" stroke-width="1.6" opacity=".5"/><path class="gl" d="M3 50H17" stroke="#F4F4ED" stroke-width="1.9" opacity="0"/><rect class="pl" style="--d:1.39s;--pk:0.36" x="96" y="15.0" width="12" height="70" rx="3.5" fill="currentColor" fill-opacity=".14"/><rect class="pl" style="--d:1.01s;--pk:0.36" x="52" y="15.0" width="12" height="70" rx="3.5" fill="currentColor" fill-opacity=".14"/><rect class="pl" style="--d:1.52s;--pk:0.36" x="112" y="21.5" width="11" height="57" rx="3.5" fill="currentColor" fill-opacity=".14"/><rect class="pl" style="--d:0.88s;--pk:0.36" x="37" y="21.5" width="11" height="57" rx="3.5" fill="currentColor" fill-opacity=".14"/><rect class="cl" style="--d:1.60s;--pc:0.55" x="125.2" y="43" width="4" height="14" rx="1.6" fill="currentColor" fill-opacity=".3"/><rect class="cl" style="--d:0.80s;--pc:0.55" x="30.799999999999997" y="43" width="4" height="14" rx="1.6" fill="currentColor" fill-opacity=".3"/><path class="sp" style="--p:2.6s;--s:-0.3s" d="M136 12.5 L137.54 16.46 L141.5 18 L137.54 19.54 L136 23.5 L134.46 19.54 L130.5 18 L134.46 16.46 Z" fill="currentColor" stroke="none"/><path class="sp" style="--p:3.1s;--s:-1.5s" d="M22 22.5 L22.98 25.02 L25.5 26 L22.98 26.98 L22 29.5 L21.02 26.98 L18.5 26 L21.02 25.02 Z" fill="currentColor" stroke="none"/>
+</svg>

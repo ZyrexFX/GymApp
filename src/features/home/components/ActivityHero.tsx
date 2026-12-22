@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
-  Image,
   PanResponder,
   StyleSheet,
   useWindowDimensions,
@@ -14,7 +13,6 @@ import type { DailyExpBreakdown } from '@/features/game/lib/dailyExp';
 import { levelProgress } from '@/features/game/lib/gameSummary';
 import type { GameSummary } from '@/features/game/types';
 import {
-  BEL_WAVE_MS,
   HERO_FADE_MS,
   HERO_IDLE_MS,
   HERO_SLIDE_MS,
@@ -26,7 +24,6 @@ import {
 } from '@/features/home/lib/hero';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatNumber } from '@/shared/i18n/format';
-import { imageSource } from '@/shared/lib/asset';
 import { useReduceMotion } from '@/shared/motion/ReduceMotionProvider';
 import { useAnimatedNumber } from '@/shared/motion/useAnimatedNumber';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
@@ -36,20 +33,8 @@ import { Icon } from '@/shared/ui/Icon';
 import { Pressable } from '@/shared/ui/Pressable';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 
-import barbell1 from '@/shared/brand/home/hero-barbell-1.svg';
-import barbell2 from '@/shared/brand/home/hero-barbell-2.svg';
-import barbell3 from '@/shared/brand/home/hero-barbell-3.svg';
-import barbell4 from '@/shared/brand/home/hero-barbell-4.svg';
-import belIdleStatic from '@/shared/brand/mascot/poses/bel-idle.svg';
-import belIdleAnimated from '@/shared/brand/mascot/animated/bel-idle.svg';
-import belWaveAnimated from '@/shared/brand/mascot/animated/bel-wave.svg';
-
-const BARBELL_SOURCES = {
-  1: barbell1,
-  2: barbell2,
-  3: barbell3,
-  4: barbell4,
-} as const;
+import { HeroBarbell } from './HeroBarbell';
+import { HeroBel } from './HeroBel';
 
 const SLIDE_BARBELL: HeroSlideIndex = 0;
 const SLIDE_BEL: HeroSlideIndex = 1;
@@ -84,7 +69,6 @@ export function ActivityHero({
 
   const [slide, setSlide] = useState<HeroSlideIndex>(SLIDE_BARBELL);
   const [belReady, setBelReady] = useState(false);
-  const [belWaving, setBelWaving] = useState(false);
 
   const slideRef = useRef<HeroSlideIndex>(SLIDE_BARBELL);
   const [progressAnim] = useState(() => new Animated.Value(SLIDE_BARBELL));
@@ -93,7 +77,6 @@ export function ActivityHero({
   >(null);
   const autoUsedRef = useRef(false);
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const waveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStartRef = useRef(0);
 
   const clearIdleTimer = useCallback(() => {
@@ -145,20 +128,6 @@ export function ActivityHero({
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    if (!belReady) return;
-    for (const asset of [belIdleStatic, belIdleAnimated, belWaveAnimated]) {
-      try {
-        const resolved = Image.resolveAssetSource(imageSource(asset));
-        if (resolved?.uri && typeof Image.prefetch === 'function') {
-          void Image.prefetch(resolved.uri).catch(() => undefined);
-        }
-      } catch {
-        // Prefetch is an optimisation; the slide still loads on demand.
-      }
-    }
-  }, [belReady]);
-
   // Each visit to home starts at the barbell, and only one automatic switch
   // to Bel is allowed per visit.
   useFocusEffect(
@@ -196,35 +165,7 @@ export function ActivityHero({
     if (reduceMotion) clearIdleTimer();
   }, [clearIdleTimer, reduceMotion]);
 
-  useEffect(() => {
-    if (waveTimerRef.current !== null) {
-      clearTimeout(waveTimerRef.current);
-      waveTimerRef.current = null;
-    }
-    if (reduceMotion || slide !== SLIDE_BEL) {
-      setBelWaving(false);
-      return;
-    }
-    setBelWaving(true);
-    waveTimerRef.current = setTimeout(() => {
-      waveTimerRef.current = null;
-      setBelWaving(false);
-    }, BEL_WAVE_MS);
-    return () => {
-      if (waveTimerRef.current !== null) {
-        clearTimeout(waveTimerRef.current);
-        waveTimerRef.current = null;
-      }
-    };
-  }, [reduceMotion, slide]);
-
-  useEffect(
-    () => () => {
-      clearIdleTimer();
-      if (waveTimerRef.current !== null) clearTimeout(waveTimerRef.current);
-    },
-    [clearIdleTimer],
-  );
+  useEffect(() => () => clearIdleTimer(), [clearIdleTimer]);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -264,7 +205,6 @@ export function ActivityHero({
   const barbellLabel = t('home.hero.barbellLabel', { tier });
   const belLabel = t('home.hero.belLabel');
   const activeLabel = slide === SLIDE_BARBELL ? barbellLabel : belLabel;
-  const belSource = reduceMotion ? belIdleStatic : belWaving ? belWaveAnimated : belIdleAnimated;
 
   const translateX = progressAnim.interpolate({
     inputRange: [0, 1],
@@ -280,20 +220,20 @@ export function ActivityHero({
   });
   const staticPillLeft = (DOT_STEP - DOT_PILL_WIDTH) / 2 + (slide === SLIDE_BEL ? DOT_STEP : 0);
 
-  const barbellImage = (
-    <Image
-      source={imageSource(BARBELL_SOURCES[tier])}
-      style={{ width: stage.barbellWidth, height: stage.height }}
-      resizeMode="contain"
-      accessible={false}
+  const barbellArt = (
+    <HeroBarbell
+      tier={tier}
+      width={stage.barbellWidth}
+      height={stage.height}
+      reduceMotion={reduceMotion}
     />
   );
-  const belImage = belReady ? (
-    <Image
-      source={imageSource(belSource)}
-      style={{ width: stage.belWidth, height: stage.height }}
-      resizeMode="contain"
-      accessible={false}
+  const belArt = belReady ? (
+    <HeroBel
+      greeting={slide === SLIDE_BEL}
+      width={stage.belWidth}
+      height={stage.height}
+      reduceMotion={reduceMotion}
     />
   ) : null;
 
@@ -308,13 +248,13 @@ export function ActivityHero({
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, styles.slideFill, { opacity: barbellOpacity }]}
           >
-            {barbellImage}
+            {barbellArt}
           </Animated.View>
           <Animated.View
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, styles.slideFill, { opacity: progressAnim }]}
           >
-            {belImage}
+            {belArt}
           </Animated.View>
         </>
       ) : (
@@ -330,10 +270,10 @@ export function ActivityHero({
           ]}
         >
           <View style={[styles.slide, { width: stage.width, height: stage.height }]}>
-            {barbellImage}
+            {barbellArt}
           </View>
           <View style={[styles.slide, { width: stage.width, height: stage.height }]}>
-            {belImage}
+            {belArt}
           </View>
         </Animated.View>
       )}

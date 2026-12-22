@@ -22,7 +22,7 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.root}>
       <LinearGradient
-        colors={[colors.bgDeep, colors.bg, '#2B2119']}
+        colors={[colors.bgDeep, colors.bg, colors.bgGlow]}
         locations={[0, 0.6, 1]}
         style={StyleSheet.absoluteFill}
       />

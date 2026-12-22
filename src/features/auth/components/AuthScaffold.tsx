@@ -34,7 +34,7 @@ export function AuthScaffold({
   return (
     <View style={styles.root}>
       <LinearGradient
-        colors={[colors.bgDeep, colors.bg, '#2A211C']}
+        colors={[colors.bgDeep, colors.bg, colors.bgGlow]}
         locations={[0, 0.55, 1]}
         style={StyleSheet.absoluteFill}
       />

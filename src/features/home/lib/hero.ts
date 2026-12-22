@@ -9,7 +9,6 @@ export const BEL_MAX_WIDTH = 128;
 export const HERO_IDLE_MS = 15_000;
 export const HERO_SLIDE_MS = 320;
 export const HERO_FADE_MS = 150;
-export const BEL_WAVE_MS = 1_600;
 
 export type HeroSlideIndex = 0 | 1;
 export type BarbellTier = 1 | 2 | 3 | 4;
