@@ -53,6 +53,8 @@ describe('parser nilai database', () => {
     expect(parseActivityLevel('very_active')).toBe('very_active');
     expect(parseActivityLevel('sometimes')).toBeNull();
     expect(isKnownSource('recipe')).toBe(true);
+    expect(isKnownSource('openfoodfacts')).toBe(true);
+    expect(isKnownSource('fatsecret')).toBe(true);
     expect(isKnownSource('open_food_facts')).toBe(false);
   });
 });

@@ -44,7 +44,7 @@
     "license": "PolyForm Noncommercial 1.0.0 license",
     "privacy": "Privacy policy",
     "terms": "Terms",
-    "credits": "Food data: USDA FoodData Central (CC0), Indonesian recipe dataset (CC BY 4.0), Open Food Facts (ODbL).",
+    "credits": "Food data: USDA FoodData Central (CC0), Indonesian recipe dataset (CC BY 4.0), Open Food Facts (ODbL), FatSecret Platform API. Exercise data and media: ExerciseDB by AscendAPI (non-commercial use).",
     "notMedical": "Physiq is not medical advice. Calorie numbers can be hidden."
   },
   "motion": {

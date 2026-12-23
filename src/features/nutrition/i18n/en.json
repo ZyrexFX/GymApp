@@ -1,7 +1,7 @@
 {
   "eyebrow": "Dev A · Nutrition",
   "title": "Food database",
-  "description": "Search USDA staples and Indonesian recipes, or add your own food. Every value is per 100 g.",
+  "description": "Search USDA staples, Indonesian recipes, Open Food Facts products, and FatSecret foods, or add your own food. Every value is per 100 g.",
   "backToDiary": "Diary",
   "addFood": "Add food",
   "searchLabel": "Search food",
@@ -11,6 +11,8 @@
     "all": "All",
     "usda": "USDA",
     "recipe": "Recipes",
+    "openfoodfacts": "Open Food Facts",
+    "fatsecret": "FatSecret",
     "custom": "Mine"
   },
   "resultCount": "{count} foods",
@@ -34,6 +36,8 @@
   "source": {
     "usda": "USDA",
     "recipe": "Indonesian recipe",
+    "openfoodfacts": "Open Food Facts",
+    "fatsecret": "FatSecret",
     "custom": "My food"
   },
   "deleteFood": "Delete",
@@ -192,8 +196,12 @@
   "attributionTitle": "Data sources",
   "attributionUsda": "USDA FoodData Central (CC0) for common ingredients.",
   "attributionRecipe": "Purwanto, Wibawa, & Devi (2026), Indonesian culinary recipes (CC BY 4.0).",
-  "attributionNote": "Values are per 100 g. Our starter recipe samples are rounded, translated, and curated from the dataset; the full import will be checked before release.",
-  "attributionChanges": "Changes from the original dataset: translated names, rounded values, and a smaller curated sample.",
+  "attributionOpenFoodFacts": "Open Food Facts contributors (ODbL) for packaged products.",
+  "attributionFatSecret": "FatSecret Platform API for branded and restaurant foods. Powered by FatSecret.",
+  "attributionNote": "Values are per 100 g. Our table samples are rounded, translated, and curated from each source; the full imports are checked before release.",
+  "attributionChanges": "Changes from the original datasets: translated names, rounded values, and a smaller curated sample.",
   "openUsda": "Open USDA",
-  "openRecipe": "Open dataset"
+  "openRecipe": "Open dataset",
+  "openOpenFoodFacts": "Open Food Facts",
+  "openFatSecret": "Open FatSecret"
 }

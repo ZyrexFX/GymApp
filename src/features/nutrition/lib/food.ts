@@ -1,5 +1,6 @@
 import { parseDecimalInput } from '@/shared/lib/number';
 import type { Locale } from '@/shared/i18n/types';
+import { FOOD_SOURCES } from '../types';
 import type { CustomFoodInput, FoodFilter, FoodSource, SavedFood } from '../types';
 
 export const FOOD_MAX_KCAL = 1000;
@@ -7,7 +8,7 @@ export const FOOD_MAX_MACRO_G = 200;
 export const FOOD_MIN_SERVING_G = 1;
 export const FOOD_MAX_SERVING_G = 5000;
 
-const FOOD_SOURCE_SET: ReadonlySet<string> = new Set<FoodSource>(['usda', 'recipe', 'custom']);
+const FOOD_SOURCE_SET: ReadonlySet<string> = new Set<FoodSource>(FOOD_SOURCES);
 
 export function parseFoodSource(value: unknown): FoodSource | null {
   return typeof value === 'string' && FOOD_SOURCE_SET.has(value) ? (value as FoodSource) : null;

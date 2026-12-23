@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Icon } from '@/shared/ui/Icon';
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, spacing } from '@/shared/theme/tokens';
@@ -21,16 +21,15 @@ import { useFoodSearch } from '../hooks/useFoodSearch';
 import { foodMatchesFilter, foodName } from '../lib/food';
 import type { FoodFilter, SavedFood } from '../types';
 
-const FILTERS: FoodFilter[] = ['all', 'usda', 'recipe', 'custom'];
+const FILTERS: FoodFilter[] = ['all', 'usda', 'recipe', 'openfoodfacts', 'fatsecret', 'custom'];
 
 export function FoodDatabaseScreen() {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { isDesktop } = useResponsive();
-  const { query, setQuery, foods, loading, saving, error, refresh, create, remove } =
-    useFoodSearch();
-
   const [filter, setFilter] = useState<FoodFilter>('all');
+  const { query, setQuery, foods, loading, saving, error, refresh, create, remove } =
+    useFoodSearch(filter);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<SavedFood | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -68,7 +67,9 @@ export function FoodDatabaseScreen() {
               <Button
                 label={t('nutrition.backToDiary')}
                 variant="ghost"
-                icon={<Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2.2} />}
+                icon={
+                  <Icon name="arrow-left" size={17} color={colors.textMuted} strokeWidth={2.2} />
+                }
                 onPress={() => router.navigate('/nutrition')}
               />
               <Button
@@ -91,17 +92,23 @@ export function FoodDatabaseScreen() {
             autoCorrect={false}
             returnKeyType="search"
           />
-          <SegmentedControl
-            options={FILTERS.map((value) => ({
-              value,
-              label: t(`nutrition.filters.${value}`),
-            }))}
-            value={filter}
-            onChange={setFilter}
-            label={t('nutrition.filtersLabel')}
-            size={isDesktop ? 'md' : 'sm'}
-            fullWidth={!isDesktop}
-          />
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.filterScroll}
+          >
+            <SegmentedControl
+              options={FILTERS.map((value) => ({
+                value,
+                label: t(`nutrition.filters.${value}`),
+              }))}
+              value={filter}
+              onChange={setFilter}
+              label={t('nutrition.filtersLabel')}
+              size={isDesktop ? 'md' : 'sm'}
+              fullWidth={isDesktop}
+            />
+          </ScrollView>
         </View>
 
         <View style={styles.resultsHead}>
@@ -119,7 +126,7 @@ export function FoodDatabaseScreen() {
             actionLabel={t('nutrition.retry')}
             onAction={() => void refresh(query)}
           />
-        ) : loading && foods.length === 0 ? (
+        ) : loading && visibleFoods.length === 0 ? (
           <AppText variant="small" tone="muted">
             {t('nutrition.loading')}
           </AppText>
@@ -202,6 +209,9 @@ const styles = StyleSheet.create({
   },
   controls: {
     gap: spacing.sm,
+  },
+  filterScroll: {
+    flexGrow: 0,
   },
   resultsHead: {
     marginTop: -spacing.xs,

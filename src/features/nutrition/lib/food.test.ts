@@ -48,9 +48,11 @@ function makeForm(overrides: Partial<CustomFoodFormValues> = {}): CustomFoodForm
 }
 
 describe('parseFoodSource', () => {
-  it('accepts the three known sources only', () => {
+  it('accepts the known sources only', () => {
     expect(parseFoodSource('usda')).toBe('usda');
     expect(parseFoodSource('recipe')).toBe('recipe');
+    expect(parseFoodSource('openfoodfacts')).toBe('openfoodfacts');
+    expect(parseFoodSource('fatsecret')).toBe('fatsecret');
     expect(parseFoodSource('custom')).toBe('custom');
     expect(parseFoodSource('open_food_facts')).toBeNull();
     expect(parseFoodSource(null)).toBeNull();
@@ -81,6 +83,9 @@ describe('foodMatchesFilter', () => {
     expect(foodMatchesFilter(makeFood(), 'all')).toBe(true);
     expect(foodMatchesFilter(makeFood(), 'usda')).toBe(true);
     expect(foodMatchesFilter(makeFood(), 'recipe')).toBe(false);
+    expect(foodMatchesFilter(makeFood({ source: 'openfoodfacts' }), 'openfoodfacts')).toBe(true);
+    expect(foodMatchesFilter(makeFood({ source: 'fatsecret' }), 'fatsecret')).toBe(true);
+    expect(foodMatchesFilter(makeFood({ source: 'fatsecret' }), 'openfoodfacts')).toBe(false);
     expect(foodMatchesFilter(makeFood({ source: 'custom' }), 'custom')).toBe(true);
   });
 });

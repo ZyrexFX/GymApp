@@ -1,33 +1,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { CustomFoodInput, SavedFood } from '../types';
+import type { CustomFoodInput, FoodFilter, FoodSource, SavedFood } from '../types';
 import { createCustomFood, deleteCustomFood, searchFoods } from '../lib/foodApi';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
-export function useFoodSearch() {
+export function useFoodSearch(filter: FoodFilter = 'all') {
   const [query, setQuery] = useState('');
   const [foods, setFoods] = useState<SavedFood[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const requestId = useRef(0);
+  const source: FoodSource | null = filter === 'all' ? null : filter;
 
-  const load = useCallback(async (term: string, silent = false) => {
-    const current = ++requestId.current;
-    if (!silent) setLoading(true);
+  const load = useCallback(
+    async (term: string, silent = false) => {
+      const current = ++requestId.current;
+      if (!silent) setLoading(true);
 
-    const result = await searchFoods(term);
-    if (current !== requestId.current) return;
+      const result = await searchFoods(term, 50, source);
+      if (current !== requestId.current) return;
 
-    if (result.error) {
-      setError(result.error.message);
-    } else {
-      setError(null);
-      setFoods(result.foods);
-    }
-    setLoading(false);
-  }, []);
+      if (result.error) {
+        setError(result.error.message);
+      } else {
+        setError(null);
+        setFoods(result.foods);
+      }
+      setLoading(false);
+    },
+    [source],
+  );
 
   useEffect(() => {
     const trimmed = query.trim();

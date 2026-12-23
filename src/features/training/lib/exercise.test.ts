@@ -70,6 +70,9 @@ describe('exerciseDetailKey', () => {
     expect(exerciseDetailKey('cardiovascular system')).toBe('cardiovascular');
     expect(exerciseDetailKey('leverage machine')).toBe('leverage_machine');
     expect(exerciseDetailKey('ab wheel')).toBe('ab_wheel');
+    expect(exerciseDetailKey('EZ bar')).toBe('ez_bar');
+    expect(exerciseDetailKey('erector spinae')).toBe('erector_spinae');
+    expect(exerciseDetailKey('trap bar')).toBe('trap_bar');
   });
 
   it('slugifies values without a known alias', () => {

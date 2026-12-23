@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(36);
+select plan(42);
 
 -- ---------------------------------------------------------------------------
 -- Struktur
@@ -26,6 +26,10 @@ select has_function(
   'pencarian makanan ada'
 );
 select has_function(
+  'public', 'search_foods_filtered', array['text', 'integer', 'text'],
+  'pencarian makanan dengan filter sumber ada'
+);
+select has_function(
   'public', 'create_custom_food',
   array['text', 'text', 'numeric', 'numeric', 'numeric', 'numeric', 'numeric', 'numeric', 'text', 'text'],
   'buat makanan sendiri ada'
@@ -44,6 +48,11 @@ select is(
   (select count(*)::integer from public.foods where source = 'recipe'),
   8,
   'delapan sampel resep Indonesia tersedia'
+);
+select is(
+  (select count(*)::integer from public.foods where source = 'openfoodfacts'),
+  23,
+  'dua puluh tiga sampel Open Food Facts tersedia'
 );
 select is(
   (select count(*)::integer from public.foods where source = 'custom'),
@@ -100,19 +109,19 @@ select throws_ok(
 );
 
 select is(
-  (select count(*)::integer from public.search_foods('')),
-  15,
+  (select count(*)::integer from public.search_foods('', 50)),
+  38,
   'kueri kosong mengembalikan semua katalog'
 );
 
 select is(
   (select count(*)::integer from public.search_foods('chicken')),
-  3,
+  5,
   'pencarian nama Inggris menemukan hidangan ayam'
 );
 
 select is(
-  (select name_id from public.search_foods('chicken breast')),
+  (select name_id from public.search_foods('chicken breast') where source = 'usda'),
   'Dada ayam tanpa kulit, mentah',
   'nama Indonesia ikut dikembalikan'
 );
@@ -137,8 +146,26 @@ select is(
 
 select is(
   (select count(*)::integer from public.search_foods('ALMOND')),
-  1,
+  2,
   'pencarian tidak membedakan huruf besar kecil'
+);
+
+select is(
+  (select count(*)::integer from public.search_foods_filtered('', 50, 'openfoodfacts')),
+  23,
+  'filter sumber Open Food Facts hanya mengembalikan barisnya'
+);
+
+select is(
+  (select count(*)::integer from public.search_foods_filtered('chicken', 50, 'usda')),
+  1,
+  'filter sumber USDA menyaring hasil pencarian'
+);
+
+select is(
+  (select name_en from public.search_foods('3168930003632')),
+  'Quaker Oats, rolled oats',
+  'barcode Open Food Facts bisa dipakai untuk mencari'
 );
 
 select is(
@@ -245,9 +272,15 @@ set local role authenticated;
 set local "request.jwt.claims" = '{"sub":"00000000-0000-4000-8000-00000000b003","role":"authenticated"}';
 
 select is(
-  (select count(*)::integer from public.search_foods('')),
-  15,
+  (select count(*)::integer from public.search_foods('', 50)),
+  38,
   'pengguna B melihat katalog yang sama'
+);
+
+select is(
+  (select count(*)::integer from public.search_foods_filtered('', 50, 'custom')),
+  0,
+  'pengguna B tidak melihat makanan sendiri lewat filter sumber'
 );
 
 select is(

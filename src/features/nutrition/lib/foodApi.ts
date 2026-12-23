@@ -1,5 +1,5 @@
 import { supabase } from '@/shared/supabase/client';
-import type { CustomFoodInput, SavedFood } from '../types';
+import type { CustomFoodInput, FoodSource, SavedFood } from '../types';
 import { parseFoodSource } from './food';
 
 type SearchFoodRow = {
@@ -58,13 +58,15 @@ export function mapFood(row: SearchFoodRow): SavedFood | null {
 export async function searchFoods(
   query: string,
   limit = 50,
+  source: FoodSource | null = null,
 ): Promise<{ foods: SavedFood[]; error: Error | null }> {
   if (!supabase) return { foods: [], error: new Error('not_configured') };
 
   try {
-    const { data, error } = await supabase.rpc('search_foods', {
+    const { data, error } = await supabase.rpc('search_foods_filtered', {
       p_query: query,
       p_limit: limit,
+      p_source: source ?? undefined,
     });
 
     if (error) return { foods: [], error: new Error(error.message) };

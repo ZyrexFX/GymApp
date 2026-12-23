@@ -1,7 +1,7 @@
 {
   "eyebrow": "Dev A · Nutrisi",
   "title": "Database makanan",
-  "description": "Cari bahan USDA dan resep Indonesia, atau tambah makanan sendiri. Semua nilai per 100 g.",
+  "description": "Cari bahan USDA, resep Indonesia, produk Open Food Facts, dan makanan FatSecret, atau tambah makanan sendiri. Semua nilai per 100 g.",
   "backToDiary": "Diary",
   "addFood": "Tambah makanan",
   "searchLabel": "Cari makanan",
@@ -11,6 +11,8 @@
     "all": "Semua",
     "usda": "USDA",
     "recipe": "Resep",
+    "openfoodfacts": "Open Food Facts",
+    "fatsecret": "FatSecret",
     "custom": "Saya"
   },
   "resultCount": "{count} makanan",
@@ -34,6 +36,8 @@
   "source": {
     "usda": "USDA",
     "recipe": "Resep Indonesia",
+    "openfoodfacts": "Open Food Facts",
+    "fatsecret": "FatSecret",
     "custom": "Makanan saya"
   },
   "deleteFood": "Hapus",
@@ -192,8 +196,12 @@
   "attributionTitle": "Sumber data",
   "attributionUsda": "USDA FoodData Central (CC0) untuk bahan umum.",
   "attributionRecipe": "Purwanto, Wibawa, & Devi (2026), resep kuliner Indonesia (CC BY 4.0).",
-  "attributionNote": "Nilai per 100 g. Sampel resep awal dibulatkan, diterjemahkan, dan dikurasi dari dataset; impor penuh akan diperiksa sebelum rilis.",
+  "attributionOpenFoodFacts": "Kontributor Open Food Facts (ODbL) untuk produk kemasan.",
+  "attributionFatSecret": "FatSecret Platform API untuk makanan bermerek dan restoran. Didukung FatSecret.",
+  "attributionNote": "Nilai per 100 g. Sampel katalog dibulatkan, diterjemahkan, dan dikurasi dari tiap sumber; impor penuh diperiksa sebelum rilis.",
   "attributionChanges": "Perubahan dari dataset asli: nama diterjemahkan, angka dibulatkan, dan sampel dikurangi.",
   "openUsda": "Buka USDA",
-  "openRecipe": "Buka dataset"
+  "openRecipe": "Buka dataset",
+  "openOpenFoodFacts": "Buka Open Food Facts",
+  "openFatSecret": "Buka FatSecret"
 }

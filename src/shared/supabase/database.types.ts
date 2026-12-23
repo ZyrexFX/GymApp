@@ -1896,6 +1896,25 @@ export type Database = {
           source_ref: string;
         }[];
       };
+      search_foods_filtered: {
+        Args: { p_limit?: number; p_query?: string; p_source?: string };
+        Returns: {
+          carbs_g: number;
+          created_by: string;
+          fat_g: number;
+          fiber_g: number;
+          id: string;
+          kcal: number;
+          name_en: string;
+          name_id: string;
+          protein_g: number;
+          serving_grams: number;
+          serving_label_en: string;
+          serving_label_id: string;
+          source: string;
+          source_ref: string;
+        }[];
+      };
       search_profiles: {
         Args: { p_query: string };
         Returns: {

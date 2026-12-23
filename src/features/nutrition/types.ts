@@ -7,9 +7,15 @@ import type {
 
 export type { FoodEntryRow, FoodRow, NutritionPreferenceRow, NutritionTargetRow };
 
-export type FoodSource = 'usda' | 'recipe' | 'custom';
+export type FoodSource = 'usda' | 'recipe' | 'openfoodfacts' | 'fatsecret' | 'custom';
 
-export const FOOD_SOURCES: FoodSource[] = ['usda', 'recipe', 'custom'];
+export const FOOD_SOURCES: FoodSource[] = [
+  'usda',
+  'recipe',
+  'openfoodfacts',
+  'fatsecret',
+  'custom',
+];
 
 export type FoodFilter = 'all' | FoodSource;
 

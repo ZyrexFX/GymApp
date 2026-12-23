@@ -22,7 +22,9 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:types": "node scripts/generate-db-types.mjs"
+    "db:types": "node scripts/generate-db-types.mjs",
+    "foods:openfoodfacts": "node scripts/import-openfoodfacts.mjs",
+    "foods:fatsecret": "node scripts/import-fatsecret.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",

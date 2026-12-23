@@ -9,6 +9,8 @@ import { Card } from '@/shared/ui/Card';
 
 const USDA_URL = 'https://fdc.nal.usda.gov/';
 const RECIPE_URL = 'https://data.mendeley.com/datasets/8b4ztns76h/3';
+const OPEN_FOOD_FACTS_URL = 'https://world.openfoodfacts.org/';
+const FATSECRET_URL = 'https://platform.fatsecret.com/';
 
 function open(url: string) {
   void Linking.openURL(url).catch(() => undefined);
@@ -27,6 +29,8 @@ export function FoodAttribution() {
       <View style={styles.lines}>
         <AppText variant="tiny">• {t('nutrition.attributionUsda')}</AppText>
         <AppText variant="tiny">• {t('nutrition.attributionRecipe')}</AppText>
+        <AppText variant="tiny">• {t('nutrition.attributionOpenFoodFacts')}</AppText>
+        <AppText variant="tiny">• {t('nutrition.attributionFatSecret')}</AppText>
         <AppText variant="tiny">{t('nutrition.attributionNote')}</AppText>
         <AppText variant="tiny">{t('nutrition.attributionChanges')}</AppText>
       </View>
@@ -45,6 +49,20 @@ export function FoodAttribution() {
           size="sm"
           icon={<Icon name="external-link" size={14} color={colors.text} strokeWidth={2} />}
           onPress={() => open(RECIPE_URL)}
+        />
+        <Button
+          label={t('nutrition.openOpenFoodFacts')}
+          variant="secondary"
+          size="sm"
+          icon={<Icon name="external-link" size={14} color={colors.text} strokeWidth={2} />}
+          onPress={() => open(OPEN_FOOD_FACTS_URL)}
+        />
+        <Button
+          label={t('nutrition.openFatSecret')}
+          variant="secondary"
+          size="sm"
+          icon={<Icon name="external-link" size={14} color={colors.text} strokeWidth={2} />}
+          onPress={() => open(FATSECRET_URL)}
         />
       </View>
     </Card>

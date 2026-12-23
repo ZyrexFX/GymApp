@@ -139,7 +139,13 @@ export function entryAsFood(entry: SavedFoodEntry): SavedFood {
 }
 
 export function isKnownSource(value: unknown): value is FoodSource {
-  return value === 'usda' || value === 'recipe' || value === 'custom';
+  return (
+    value === 'usda' ||
+    value === 'recipe' ||
+    value === 'openfoodfacts' ||
+    value === 'fatsecret' ||
+    value === 'custom'
+  );
 }
 
 /**

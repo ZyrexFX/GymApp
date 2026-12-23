@@ -14,12 +14,16 @@ import type { FoodSource, SavedFood } from '../types';
 const SOURCE_ICONS: Record<FoodSource, IconName> = {
   usda: 'database',
   recipe: 'food',
+  openfoodfacts: 'book-open',
+  fatsecret: 'search',
   custom: 'profile',
 };
 
 const SOURCE_TONES: Record<FoodSource, 'neutral' | 'primary' | 'accent'> = {
   usda: 'neutral',
   recipe: 'primary',
+  openfoodfacts: 'primary',
+  fatsecret: 'neutral',
   custom: 'accent',
 };
 
