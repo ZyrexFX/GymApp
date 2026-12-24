@@ -192,7 +192,7 @@
   },
   "summary": {
     "eyebrow": "Session summary",
-    "title": "Session saved!",
+    "title": "Session complete",
     "subtitle": "{name} · {sets} sets · {volume}",
     "loading": "Loading session summary…",
     "notFoundTitle": "Summary not found",
@@ -221,7 +221,29 @@
     "pbLift": "New {lift} record",
     "pbDetail": "e1RM {e1rm} · tier {tier}",
     "notice": "Coins go to the HUD. Quests are ticked automatically.",
-    "viewRank": "View rank"
+    "viewRank": "View rank",
+    "synced": "Synced · rank and rewards calculated",
+    "metaLine": "{name} · {duration}",
+    "fallbackMeta": "{name} · {sets} sets · {volume}",
+    "durationMinutes": "{minutes} min",
+    "statSets": "Sets",
+    "statVolume": "kg volume",
+    "statRecords": "New records",
+    "rankUpEyebrow": "Rank up",
+    "rankUpTitle": "New tier: {tier}",
+    "rankUpBody": "{lift} is now {tier}. Keep it going!",
+    "achievementEyebrow": "Achievement",
+    "achievementTitle": "Workout complete",
+    "achievementBody": "{completed} of {total} sets completed.",
+    "expCardLabel": "EXP earned",
+    "proteinCardLabel": "Protein earned",
+    "questDone": "Completed",
+    "questIncomplete": "Not done",
+    "saveRoutine": "Save as new routine",
+    "routineSaved": "New routine saved.",
+    "shareCta": "Post to friends' feed",
+    "done": "Done",
+    "shareSuccess": "Session posted to friends' feed."
   },
   "player": {
     "loading": "Loading the exercise player…",
@@ -390,5 +412,13 @@
     "error": "Could not load workout history.",
     "showAll": "See full history ({count})",
     "showLess": "Show fewer sessions"
-  }
+  },
+  "setTypeLabel": "Set type",
+  "setTypes": {
+    "warmup": "Warmup",
+    "working": "Working",
+    "failure": "Failure"
+  },
+  "moveExerciseUp": "Move {name} up",
+  "moveExerciseDown": "Move {name} down"
 }

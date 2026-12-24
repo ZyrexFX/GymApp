@@ -29,6 +29,7 @@ import {
   createSetDraft,
   createWorkoutDraft,
   draftFromSavedWorkout,
+  moveExerciseDraft,
   summaryOfDraft,
   touchWorkoutDraft,
   validateWorkoutDraft,
@@ -175,11 +176,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     else router.replace('/profile');
   }
 
-  function changeSet(
-    exerciseDraftId: string,
-    setId: string,
-    patch: Partial<WorkoutSetDraft>,
-  ) {
+  function changeSet(exerciseDraftId: string, setId: string, patch: Partial<WorkoutSetDraft>) {
     updateDraft((current) => ({
       ...current,
       exercises: current.exercises.map((block) =>
@@ -218,6 +215,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
               weightKg: last?.weightKg ?? '',
               reps: last?.reps ?? '',
               completed: false,
+              setType: last?.setType,
             }),
           ],
         };
@@ -229,6 +227,13 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     updateDraft((current) => ({
       ...current,
       exercises: current.exercises.filter((block) => block.id !== exerciseDraftId),
+    }));
+  }
+
+  function moveExercise(exerciseDraftId: string, direction: 'up' | 'down') {
+    updateDraft((current) => ({
+      ...current,
+      exercises: moveExerciseDraft(current.exercises, exerciseDraftId, direction),
     }));
   }
 
@@ -284,7 +289,9 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
       setStorageError(true);
     }
 
-    const result = await saveWorkoutWithSummary(finalDraft);
+    const result = await saveWorkoutWithSummary(finalDraft, {
+      origin: sessionId === 'new' ? 'fresh' : 'routine',
+    });
     setSaving(false);
 
     if (result.error) {
@@ -397,9 +404,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
         {restored ? <InlineNotice tone="info" body={t('training.draftRestored')} /> : null}
         {storageError ? <InlineNotice tone="warning" body={t('training.storageError')} /> : null}
         {saveNotice ? <InlineNotice tone={saveNotice.tone} body={saveNotice.body} /> : null}
-        {validation ? (
-          <InlineNotice tone="danger" body={validationText(validation)} />
-        ) : null}
+        {validation ? <InlineNotice tone="danger" body={validationText(validation)} /> : null}
 
         <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
           <View style={styles.main}>
@@ -448,7 +453,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
                   </View>
                 </Card>
               ) : (
-                draft.exercises.map((block) => (
+                draft.exercises.map((block, blockIndex) => (
                   <ExerciseBlockEditor
                     key={block.id}
                     block={block}
@@ -457,6 +462,9 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
                     onRemoveSet={(setId) => removeSet(block.id, setId)}
                     onAddSet={() => addSet(block.id)}
                     onRemoveExercise={() => removeExercise(block.id)}
+                    canMoveUp={blockIndex > 0}
+                    canMoveDown={blockIndex < draft.exercises.length - 1}
+                    onMoveExercise={(direction) => moveExercise(block.id, direction)}
                   />
                 ))
               )}

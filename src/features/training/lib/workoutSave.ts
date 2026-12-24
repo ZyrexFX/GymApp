@@ -8,6 +8,7 @@ import { pushWorkoutDraft } from './workoutApi';
 import {
   buildWorkoutSummary,
   writeWorkoutSummary,
+  type WorkoutOrigin,
   type WorkoutSessionSummary,
 } from './workoutSummary';
 
@@ -51,6 +52,7 @@ export async function readGameSnapshot(): Promise<GameSnapshot> {
  */
 export async function saveWorkoutWithSummary(
   draft: WorkoutDraft,
+  options: { origin?: WorkoutOrigin } = {},
 ): Promise<{ summary: WorkoutSessionSummary | null; error: Error | null }> {
   const before = await readGameSnapshot();
   const push = await pushWorkoutDraft(draft);
@@ -65,6 +67,7 @@ export async function saveWorkoutWithSummary(
     beforeRank: before.rank,
     afterRank: after.rank,
     savedAt,
+    origin: options.origin,
   });
 
   try {

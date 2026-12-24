@@ -192,7 +192,7 @@
   },
   "summary": {
     "eyebrow": "Ringkasan sesi",
-    "title": "Sesi tersimpan!",
+    "title": "Sesi selesai",
     "subtitle": "{name} · {sets} set · {volume}",
     "loading": "Memuat ringkasan sesi…",
     "notFoundTitle": "Ringkasan tidak ditemukan",
@@ -221,7 +221,29 @@
     "pbLift": "Rekor {lift} baru",
     "pbDetail": "e1RM {e1rm} · tier {tier}",
     "notice": "Koin masuk ke HUD. Quest dicentang otomatis.",
-    "viewRank": "Lihat Rank"
+    "viewRank": "Lihat Rank",
+    "synced": "Tersinkron · rank dan hadiah sudah dihitung",
+    "metaLine": "{name} · {duration}",
+    "fallbackMeta": "{name} · {sets} set · {volume}",
+    "durationMinutes": "{minutes} menit",
+    "statSets": "Set",
+    "statVolume": "kg volume",
+    "statRecords": "Rekor baru",
+    "rankUpEyebrow": "Rank naik",
+    "rankUpTitle": "Tier baru: {tier}",
+    "rankUpBody": "{lift} sekarang {tier}. Pertahankan!",
+    "achievementEyebrow": "Pencapaian",
+    "achievementTitle": "Latihan selesai",
+    "achievementBody": "{completed} dari {total} set selesai.",
+    "expCardLabel": "EXP didapat",
+    "proteinCardLabel": "Protein didapat",
+    "questDone": "Selesai",
+    "questIncomplete": "Belum",
+    "saveRoutine": "Simpan sebagai rutinitas baru",
+    "routineSaved": "Rutinitas baru tersimpan.",
+    "shareCta": "Posting ke feed teman",
+    "done": "Selesai",
+    "shareSuccess": "Sesi dibagikan ke feed teman."
   },
   "player": {
     "loading": "Memuat player latihan…",
@@ -390,5 +412,13 @@
     "error": "Gagal memuat riwayat latihan.",
     "showAll": "Lihat riwayat lengkap ({count})",
     "showLess": "Tampilkan lebih sedikit"
-  }
+  },
+  "setTypeLabel": "Jenis set",
+  "setTypes": {
+    "warmup": "Pemanasan",
+    "working": "Kerja",
+    "failure": "Gagal"
+  },
+  "moveExerciseUp": "Pindahkan {name} ke atas",
+  "moveExerciseDown": "Pindahkan {name} ke bawah"
 }

@@ -19,16 +19,19 @@ import {
   createExerciseDraft,
   createSetDraft,
   createWorkoutDraft,
+  moveExerciseDraft,
+  setTypeLabelKey,
   validateWorkoutDraft,
   type WorkoutValidationError,
 } from '../lib/workoutDraft';
-import type {
-  ExerciseRow,
-  WorkoutExerciseDraft,
-  WorkoutExerciseInfo,
-  WorkoutPreset,
-  WorkoutPresetSet,
-  WorkoutSetDraft,
+import {
+  normalizeSetType,
+  type ExerciseRow,
+  type WorkoutExerciseDraft,
+  type WorkoutExerciseInfo,
+  type WorkoutPreset,
+  type WorkoutPresetSet,
+  type WorkoutSetDraft,
 } from '../types';
 import { ExerciseBlockEditor, type SetFieldError } from './ExerciseBlockEditor';
 import { ExerciseMediaRow } from './ExerciseMediaRow';
@@ -50,14 +53,23 @@ function blocksFromPreset(
       resolveExercise(item.exercise),
       item.sets.length > 0
         ? item.sets.map((set) =>
-            createSetDraft({ weightKg: set.weightKg, reps: set.reps, completed: true }),
+            createSetDraft({
+              weightKg: set.weightKg,
+              reps: set.reps,
+              completed: true,
+              setType: normalizeSetType(set.setType),
+            }),
           )
         : [createSetDraft()],
     ),
   );
 }
 
-function formatPresetSet(set: WorkoutPresetSet, locale: 'id' | 'en'): string {
+function formatPresetSet(
+  set: WorkoutPresetSet,
+  locale: 'id' | 'en',
+  typeLabel?: string | null,
+): string {
   const weightText = set.weightKg.trim();
   const weightNumber = Number(weightText.replace(',', '.'));
   const weight =
@@ -65,7 +77,7 @@ function formatPresetSet(set: WorkoutPresetSet, locale: 'id' | 'en'): string {
       ? formatNumber(weightNumber, locale, { maximumFractionDigits: 1 })
       : weightText || '—';
   const reps = set.reps.trim() || '—';
-  return `${weight} kg × ${reps}`;
+  return `${weight} kg × ${reps}${typeLabel ? ` · ${typeLabel}` : ''}`;
 }
 
 export function RoutineView({
@@ -249,6 +261,7 @@ export function RoutineView({
               weightKg: last?.weightKg ?? '',
               reps: last?.reps ?? '',
               completed: true,
+              setType: last?.setType,
             }),
           ],
         };
@@ -260,6 +273,13 @@ export function RoutineView({
     updateBuilder((current) => ({
       ...current,
       blocks: current.blocks.filter((block) => block.id !== blockId),
+    }));
+  }
+
+  function moveExercise(blockId: string, direction: 'up' | 'down') {
+    updateBuilder((current) => ({
+      ...current,
+      blocks: moveExerciseDraft(current.blocks, blockId, direction),
     }));
   }
 
@@ -307,7 +327,11 @@ export function RoutineView({
             updatedAt: new Date().toISOString(),
             exercises: builder.blocks.map((block) => ({
               exercise: block.exercise,
-              sets: block.sets.map((set) => ({ weightKg: set.weightKg, reps: set.reps })),
+              sets: block.sets.map((set) => ({
+                weightKg: set.weightKg,
+                reps: set.reps,
+                setType: normalizeSetType(set.setType),
+              })),
             })),
           }
         : presetFromDraft(dummy, trimmedName);
@@ -460,7 +484,7 @@ export function RoutineView({
               </View>
             ) : (
               <View style={styles.blocks}>
-                {builder.blocks.map((block) => (
+                {builder.blocks.map((block, blockIndex) => (
                   <ExerciseBlockEditor
                     key={block.id}
                     block={block}
@@ -474,6 +498,9 @@ export function RoutineView({
                     onRemoveSet={(setId) => removeSet(block.id, setId)}
                     onAddSet={() => addSet(block.id)}
                     onRemoveExercise={() => removeExercise(block.id)}
+                    canMoveUp={blockIndex > 0}
+                    canMoveDown={blockIndex < builder.blocks.length - 1}
+                    onMoveExercise={(direction) => moveExercise(block.id, direction)}
                   />
                 ))}
                 <Button
@@ -655,14 +682,23 @@ export function RoutineView({
                   </AppText>
                 ) : (
                   <View style={styles.setChips}>
-                    {item.sets.map((set, setIndex) => (
-                      <View key={setIndex} style={styles.setChip}>
-                        <AppText style={styles.setChipIndex}>
-                          {String(setIndex + 1).padStart(2, '0')}
-                        </AppText>
-                        <AppText style={styles.setChipText}>{formatPresetSet(set, locale)}</AppText>
-                      </View>
-                    ))}
+                    {item.sets.map((set, setIndex) => {
+                      const setType = normalizeSetType(set.setType);
+                      return (
+                        <View key={setIndex} style={styles.setChip}>
+                          <AppText style={styles.setChipIndex}>
+                            {String(setIndex + 1).padStart(2, '0')}
+                          </AppText>
+                          <AppText style={styles.setChipText}>
+                            {formatPresetSet(
+                              set,
+                              locale,
+                              setType === 'working' ? null : t(setTypeLabelKey(setType)),
+                            )}
+                          </AppText>
+                        </View>
+                      );
+                    })}
                   </View>
                 )}
               </View>

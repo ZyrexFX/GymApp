@@ -26,6 +26,9 @@ export function ExerciseBlockEditor({
   onRemoveSet,
   onAddSet,
   onRemoveExercise,
+  canMoveUp = false,
+  canMoveDown = false,
+  onMoveExercise,
 }: {
   block: WorkoutExerciseDraft;
   errors: SetFieldError[];
@@ -39,6 +42,10 @@ export function ExerciseBlockEditor({
   onRemoveSet: (setId: string) => void;
   onAddSet: () => void;
   onRemoveExercise: () => void;
+  /** Atur urutan blok exercise di sesi atau rutinitas. */
+  canMoveUp?: boolean;
+  canMoveDown?: boolean;
+  onMoveExercise?: (direction: 'up' | 'down') => void;
 }) {
   const { t, locale } = useI18n();
   const name = exerciseDisplayName(block.exercise, locale);
@@ -52,22 +59,62 @@ export function ExerciseBlockEditor({
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <AppText style={styles.title} numberOfLines={2}>
-          {name}
-        </AppText>
-        <View style={styles.chip}>
-          <AppText style={styles.chipText}>
-            {t('training.setCount', { count: block.sets.length })}
+        <View style={styles.headText}>
+          <AppText style={styles.title} numberOfLines={2}>
+            {name}
           </AppText>
+          <View style={styles.chip}>
+            <AppText style={styles.chipText}>
+              {t('training.setCount', { count: block.sets.length })}
+            </AppText>
+          </View>
         </View>
-        <Pressable
-          onPress={onRemoveExercise}
-          accessibilityRole="button"
-          accessibilityLabel={t('training.removeExercise', { name })}
-          style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
-        >
-          <Icon name="trash" size={15} color={colors.textDim} strokeWidth={2} />
-        </Pressable>
+        <View style={styles.headerActions}>
+          {onMoveExercise ? (
+            <>
+              <Pressable
+                onPress={() => onMoveExercise('up')}
+                disabled={!canMoveUp}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !canMoveUp }}
+                accessibilityLabel={t('training.moveExerciseUp', { name })}
+                testID={`move-exercise-up-${block.id}`}
+                style={({ pressed }) => [
+                  styles.actionButton,
+                  !canMoveUp && styles.actionDisabled,
+                  pressed && canMoveUp && styles.actionPressed,
+                ]}
+              >
+                <View style={styles.rotateUp}>
+                  <Icon name="chevron-down" size={16} color={colors.textMuted} strokeWidth={2.1} />
+                </View>
+              </Pressable>
+              <Pressable
+                onPress={() => onMoveExercise('down')}
+                disabled={!canMoveDown}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !canMoveDown }}
+                accessibilityLabel={t('training.moveExerciseDown', { name })}
+                testID={`move-exercise-down-${block.id}`}
+                style={({ pressed }) => [
+                  styles.actionButton,
+                  !canMoveDown && styles.actionDisabled,
+                  pressed && canMoveDown && styles.actionPressed,
+                ]}
+              >
+                <Icon name="chevron-down" size={16} color={colors.textMuted} strokeWidth={2.1} />
+              </Pressable>
+            </>
+          ) : null}
+          <Pressable
+            onPress={onRemoveExercise}
+            accessibilityRole="button"
+            accessibilityLabel={t('training.removeExercise', { name })}
+            style={({ pressed }) => [styles.actionButton, pressed && styles.actionPressed]}
+          >
+            <Icon name="trash" size={15} color={colors.textDim} strokeWidth={2} />
+          </Pressable>
+        </View>
       </View>
 
       {hasMedia ? <ExerciseMediaRow exercise={block.exercise} /> : null}
@@ -124,12 +171,16 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    alignItems: 'flex-start',
+    gap: 8,
   },
-  title: {
+  headText: {
     flex: 1,
     minWidth: 0,
+    alignItems: 'flex-start',
+    gap: 5,
+  },
+  title: {
     fontFamily: fonts.bodySemiBold,
     fontSize: 16,
     lineHeight: 21,
@@ -137,7 +188,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingVertical: 4,
     borderRadius: radii.pill,
     backgroundColor: colors.limeSurface,
   },
@@ -147,15 +198,27 @@ const styles = StyleSheet.create({
     lineHeight: 15,
     color: colors.primary,
   },
-  remove: {
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    flexShrink: 0,
+  },
+  actionButton: {
     width: 30,
     height: 30,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.sm,
   },
-  removePressed: {
+  actionDisabled: {
+    opacity: 0.32,
+  },
+  actionPressed: {
     backgroundColor: colors.surfaceRaised,
+  },
+  rotateUp: {
+    transform: [{ rotate: '180deg' }],
   },
   sets: {
     gap: spacing.xs,

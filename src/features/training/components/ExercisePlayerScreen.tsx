@@ -53,6 +53,9 @@ import { readWorkoutDraft, removeWorkoutDraft, writeWorkoutDraft } from '../lib/
 import type { WorkoutDraft, WorkoutExerciseDraft, WorkoutSetDraft } from '../types';
 import { LogField } from './LogField';
 import { RestTimer } from './RestTimer';
+import { SetCheckButton } from './SetCheckButton';
+import { SetTypeSelector } from './SetTypeSelector';
+import { SwipeableRow } from './SwipeableRow';
 
 function currentMs(): number {
   return Date.now();
@@ -235,15 +238,19 @@ export function ExercisePlayerScreen({
   }
 
   function addSet(block: WorkoutExerciseDraft): void {
-    updateExercise(block.id, (current) => ({
-      ...current,
-      sets: [
-        ...current.sets,
-        createSetDraft({
-          weightKg: draft ? lastWeightOfExercise(draft, current.id) : '',
-        }),
-      ],
-    }));
+    updateExercise(block.id, (current) => {
+      const last = current.sets[current.sets.length - 1];
+      return {
+        ...current,
+        sets: [
+          ...current.sets,
+          createSetDraft({
+            weightKg: draft ? lastWeightOfExercise(draft, current.id) : '',
+            setType: last?.setType,
+          }),
+        ],
+      };
+    });
   }
 
   function removeSet(exerciseDraftId: string, setDraftId: string): void {
@@ -319,7 +326,9 @@ export function ExercisePlayerScreen({
       // The save below still works; the local copy is just a backup.
     }
 
-    const result = await saveWorkoutWithSummary(finalDraft);
+    const result = await saveWorkoutWithSummary(finalDraft, {
+      origin: presetId ? 'routine' : 'fresh',
+    });
     setSaving(false);
 
     if (result.error) {
@@ -469,170 +478,157 @@ export function ExercisePlayerScreen({
                 {block.sets.map((set, setIndex) => {
                   const previous = previousWeightForSet(draft, block.id, set.id);
                   return (
-                    <Card
+                    <SwipeableRow
                       key={set.id}
-                      padding="md"
-                      tone={set.completed ? 'accent' : 'default'}
-                      style={styles.setCard}
+                      enabled={block.sets.length > 1}
+                      actionLabel={t('training.removeSet')}
+                      onRemove={() => removeSet(block.id, set.id)}
+                      borderRadius={radii.lg}
+                      backgroundColor={colors.surface}
                     >
-                      <View style={styles.setHead}>
-                        <AppText style={styles.setNumber}>
-                          {String(setIndex + 1).padStart(2, '0')}
-                        </AppText>
-                        <AppText variant="smallStrong" style={styles.setTitle}>
-                          {t('training.setNumber', { number: setIndex + 1 })}
-                        </AppText>
-                        <Pressable
-                          onPress={() => toggleSet(block.id, set.id)}
-                          accessibilityRole="checkbox"
-                          accessibilityState={{ checked: set.completed }}
-                          accessibilityLabel={t(
-                            set.completed
-                              ? 'training.player.undoSet'
-                              : 'training.player.completeSet',
-                            { number: setIndex + 1 },
-                          )}
-                          style={({ pressed }) => [
-                            styles.checkButton,
-                            set.completed && styles.checkButtonDone,
-                            pressed && styles.pressed,
-                          ]}
-                        >
-                          <Icon
-                            name="check"
-                            size={18}
-                            color={set.completed ? colors.onPrimary : colors.textDim}
-                            strokeWidth={2.6}
+                      <Card
+                        padding="md"
+                        tone={set.completed ? 'accent' : 'default'}
+                        style={styles.setCard}
+                      >
+                        <View style={styles.setHead}>
+                          <AppText style={styles.setNumber}>
+                            {String(setIndex + 1).padStart(2, '0')}
+                          </AppText>
+                          <AppText variant="smallStrong" style={styles.setTitle}>
+                            {t('training.setNumber', { number: setIndex + 1 })}
+                          </AppText>
+                          <SetCheckButton
+                            completed={set.completed}
+                            onPress={() => toggleSet(block.id, set.id)}
+                            accessibilityLabel={t(
+                              set.completed
+                                ? 'training.player.undoSet'
+                                : 'training.player.completeSet',
+                              { number: setIndex + 1 },
+                            )}
+                            size={40}
+                            pill
                           />
-                        </Pressable>
-                      </View>
+                        </View>
 
-                      <View style={styles.fields}>
-                        <View style={styles.weightBlock}>
+                        <SetTypeSelector
+                          value={set.setType}
+                          onChange={(setType) => changeSet(block.id, set.id, { setType })}
+                          testIDPrefix={`player-set-${setIndex + 1}-type`}
+                        />
+
+                        <View style={styles.fields}>
+                          <View style={styles.weightBlock}>
+                            <LogField
+                              containerStyle={styles.weightField}
+                              label={t('training.loadLabel')}
+                              unit="kg"
+                              value={set.weightKg}
+                              onChangeText={(weightKg) => changeSet(block.id, set.id, { weightKg })}
+                              inputMode="decimal"
+                              maxLength={6}
+                              accessibilityLabel={t('training.setWeightA11y', {
+                                number: setIndex + 1,
+                              })}
+                            />
+                            <View style={styles.quickRow}>
+                              <Pressable
+                                onPress={() =>
+                                  changeSet(block.id, set.id, {
+                                    weightKg: adjustWeight(set.weightKg),
+                                  })
+                                }
+                                accessibilityRole="button"
+                                accessibilityLabel={t('training.player.quickAdd')}
+                                style={({ pressed }) => [
+                                  styles.quickChip,
+                                  pressed && styles.pressed,
+                                ]}
+                              >
+                                <Icon
+                                  name="plus"
+                                  size={13}
+                                  color={colors.primary}
+                                  strokeWidth={2.4}
+                                />
+                                <AppText style={styles.quickChipText}>2.5</AppText>
+                              </Pressable>
+
+                              {previous !== null ? (
+                                <Pressable
+                                  onPress={() => copyPrevious(block.id, set.id)}
+                                  accessibilityRole="button"
+                                  accessibilityLabel={t('training.player.copyPrevious')}
+                                  style={({ pressed }) => [
+                                    styles.quickChip,
+                                    pressed && styles.pressed,
+                                  ]}
+                                >
+                                  <Icon
+                                    name="copy"
+                                    size={13}
+                                    color={colors.textMuted}
+                                    strokeWidth={2}
+                                  />
+                                  <AppText style={styles.quickChipText}>
+                                    {t('training.player.copyShort')}
+                                  </AppText>
+                                </Pressable>
+                              ) : null}
+                            </View>
+                          </View>
+
                           <LogField
-                            containerStyle={styles.weightField}
-                            label={t('training.loadLabel')}
-                            unit="kg"
-                            value={set.weightKg}
-                            onChangeText={(weightKg) => changeSet(block.id, set.id, { weightKg })}
-                            inputMode="decimal"
-                            maxLength={6}
-                            accessibilityLabel={t('training.setWeightA11y', {
+                            containerStyle={styles.repsField}
+                            label={t('training.reps')}
+                            value={set.reps}
+                            onChangeText={(reps) => changeSet(block.id, set.id, { reps })}
+                            keyboardType="number-pad"
+                            inputMode="numeric"
+                            maxLength={3}
+                            accessibilityLabel={t('training.setRepsA11y', {
                               number: setIndex + 1,
                             })}
                           />
-                          <View style={styles.quickRow}>
-                            <Pressable
-                              onPress={() =>
-                                changeSet(block.id, set.id, {
-                                  weightKg: adjustWeight(set.weightKg),
-                                })
-                              }
-                              accessibilityRole="button"
-                              accessibilityLabel={t('training.player.quickAdd')}
-                              style={({ pressed }) => [styles.quickChip, pressed && styles.pressed]}
-                            >
-                              <Icon
-                                name="plus"
-                                size={13}
-                                color={colors.primary}
-                                strokeWidth={2.4}
-                              />
-                              <AppText style={styles.quickChipText}>2.5</AppText>
-                            </Pressable>
+                        </View>
 
-                            {previous !== null ? (
-                              <Pressable
-                                onPress={() => copyPrevious(block.id, set.id)}
-                                accessibilityRole="button"
-                                accessibilityLabel={t('training.player.copyPrevious')}
-                                style={({ pressed }) => [
-                                  styles.quickChip,
-                                  pressed && styles.pressed,
-                                ]}
-                              >
-                                <Icon
-                                  name="copy"
-                                  size={13}
-                                  color={colors.textMuted}
-                                  strokeWidth={2}
-                                />
-                                <AppText style={styles.quickChipText}>
-                                  {t('training.player.copyShort')}
-                                </AppText>
-                              </Pressable>
-                            ) : null}
-
-                            {block.sets.length > 1 ? (
-                              <Pressable
-                                onPress={() => removeSet(block.id, set.id)}
-                                accessibilityRole="button"
-                                accessibilityLabel={t('training.removeSet')}
-                                style={({ pressed }) => [
-                                  styles.quickChip,
-                                  pressed && styles.pressed,
-                                ]}
-                              >
-                                <Icon
-                                  name="trash"
-                                  size={13}
-                                  color={colors.textDim}
-                                  strokeWidth={2}
-                                />
-                              </Pressable>
-                            ) : null}
+                        <View style={styles.repPresets}>
+                          <AppText variant="tiny" tone="dim">
+                            {t('training.player.quickReps')}
+                          </AppText>
+                          <View style={styles.repChipRow}>
+                            {REP_PRESETS.map((preset) => {
+                              const active = set.reps === String(preset);
+                              return (
+                                <Pressable
+                                  key={preset}
+                                  onPress={() =>
+                                    changeSet(block.id, set.id, { reps: String(preset) })
+                                  }
+                                  accessibilityRole="button"
+                                  accessibilityState={{ selected: active }}
+                                  accessibilityLabel={t('training.player.setReps', {
+                                    reps: preset,
+                                  })}
+                                  style={({ pressed }) => [
+                                    styles.repChip,
+                                    active && styles.repChipActive,
+                                    pressed && styles.pressed,
+                                  ]}
+                                >
+                                  <AppText
+                                    style={[styles.repChipText, active && styles.repChipTextActive]}
+                                  >
+                                    {preset}
+                                  </AppText>
+                                </Pressable>
+                              );
+                            })}
                           </View>
                         </View>
-
-                        <LogField
-                          containerStyle={styles.repsField}
-                          label={t('training.reps')}
-                          value={set.reps}
-                          onChangeText={(reps) => changeSet(block.id, set.id, { reps })}
-                          keyboardType="number-pad"
-                          inputMode="numeric"
-                          maxLength={3}
-                          accessibilityLabel={t('training.setRepsA11y', {
-                            number: setIndex + 1,
-                          })}
-                        />
-                      </View>
-
-                      <View style={styles.repPresets}>
-                        <AppText variant="tiny" tone="dim">
-                          {t('training.player.quickReps')}
-                        </AppText>
-                        <View style={styles.repChipRow}>
-                          {REP_PRESETS.map((preset) => {
-                            const active = set.reps === String(preset);
-                            return (
-                              <Pressable
-                                key={preset}
-                                onPress={() =>
-                                  changeSet(block.id, set.id, { reps: String(preset) })
-                                }
-                                accessibilityRole="button"
-                                accessibilityState={{ selected: active }}
-                                accessibilityLabel={t('training.player.setReps', {
-                                  reps: preset,
-                                })}
-                                style={({ pressed }) => [
-                                  styles.repChip,
-                                  active && styles.repChipActive,
-                                  pressed && styles.pressed,
-                                ]}
-                              >
-                                <AppText
-                                  style={[styles.repChipText, active && styles.repChipTextActive]}
-                                >
-                                  {preset}
-                                </AppText>
-                              </Pressable>
-                            );
-                          })}
-                        </View>
-                      </View>
-                    </Card>
+                      </Card>
+                    </SwipeableRow>
                   );
                 })}
               </View>
@@ -887,20 +883,6 @@ const styles = StyleSheet.create({
   },
   setTitle: {
     flex: 1,
-  },
-  checkButton: {
-    width: 40,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.pill,
-    backgroundColor: colors.surfaceSunken,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  checkButtonDone: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   fields: {
     flexDirection: 'row',

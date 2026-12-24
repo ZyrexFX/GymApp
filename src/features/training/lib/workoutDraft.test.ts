@@ -7,16 +7,14 @@ import {
   createWorkoutDraft,
   draftFromSavedWorkout,
   isWorkoutDraft,
+  moveExerciseDraft,
   parseSetReps,
   parseSetWeight,
   summaryOfDraft,
   validateWorkoutDraft,
 } from '@/features/training/lib/workoutDraft';
-import type {
-  SavedWorkout,
-  WorkoutDraft,
-  WorkoutExerciseInfo,
-} from '@/features/training/types';
+import { isSetType, normalizeSetType } from '@/features/training/types';
+import type { SavedWorkout, WorkoutDraft, WorkoutExerciseInfo } from '@/features/training/types';
 
 const bench: WorkoutExerciseInfo = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -34,9 +32,7 @@ const squat: WorkoutExerciseInfo = {
   liftKey: 'squat',
 };
 
-function draftWith(
-  exercises: WorkoutDraft['exercises'],
-): WorkoutDraft {
+function draftWith(exercises: WorkoutDraft['exercises']): WorkoutDraft {
   return {
     ...createWorkoutDraft({ localDate: '2026-12-06', now: new Date('2026-12-06T08:00:00Z') }),
     exercises,
@@ -99,30 +95,86 @@ describe('validateWorkoutDraft', () => {
       validateWorkoutDraft(draftWith([createExerciseDraft(bench, [weightSet])])).error,
     ).toEqual({ code: 'invalid_weight', setDraftId: weightSet.id });
 
-    expect(
-      validateWorkoutDraft(draftWith([createExerciseDraft(bench, [repsSet])])).error,
-    ).toEqual({ code: 'invalid_reps', setDraftId: repsSet.id });
+    expect(validateWorkoutDraft(draftWith([createExerciseDraft(bench, [repsSet])])).error).toEqual({
+      code: 'invalid_reps',
+      setDraftId: repsSet.id,
+    });
   });
 
   it('flattens exercises and sets for the RPC payload', () => {
     const draft = draftWith([
       createExerciseDraft(bench, [
-        createSetDraft({ weightKg: '60', reps: '5', completed: true }),
+        createSetDraft({
+          weightKg: '60',
+          reps: '5',
+          completed: true,
+          setType: 'warmup',
+        }),
         createSetDraft({ weightKg: '62,5', reps: '5', completed: false }),
       ]),
       createExerciseDraft(squat, [
-        createSetDraft({ weightKg: '100', reps: '3', completed: true }),
+        createSetDraft({
+          weightKg: '100',
+          reps: '3',
+          completed: true,
+          setType: 'failure',
+        }),
       ]),
     ]);
 
     expect(validateWorkoutDraft(draft)).toEqual({
       error: null,
       sets: [
-        { exercise_id: bench.id, weight_kg: 60, reps: 5, completed: true },
-        { exercise_id: bench.id, weight_kg: 62.5, reps: 5, completed: false },
-        { exercise_id: squat.id, weight_kg: 100, reps: 3, completed: true },
+        {
+          exercise_id: bench.id,
+          weight_kg: 60,
+          reps: 5,
+          completed: true,
+          set_type: 'warmup',
+        },
+        {
+          exercise_id: bench.id,
+          weight_kg: 62.5,
+          reps: 5,
+          completed: false,
+          set_type: 'working',
+        },
+        {
+          exercise_id: squat.id,
+          weight_kg: 100,
+          reps: 3,
+          completed: true,
+          set_type: 'failure',
+        },
       ],
     });
+  });
+
+  it('normalizes legacy set types and rejects unknown values', () => {
+    expect(createSetDraft().setType).toBe('working');
+    expect(normalizeSetType(undefined)).toBe('working');
+    expect(normalizeSetType('warmup')).toBe('warmup');
+    expect(normalizeSetType('drop')).toBe('working');
+    expect(isSetType('failure')).toBe(true);
+    expect(isSetType('drop')).toBe(false);
+  });
+});
+
+describe('moveExerciseDraft', () => {
+  it('swaps adjacent exercise blocks and ignores edge moves', () => {
+    const benchBlock = createExerciseDraft(bench);
+    const squatBlock = createExerciseDraft(squat);
+    const blocks = [benchBlock, squatBlock];
+
+    expect(moveExerciseDraft(blocks, benchBlock.id, 'up')).toBe(blocks);
+    expect(moveExerciseDraft(blocks, squatBlock.id, 'down')).toBe(blocks);
+    expect(moveExerciseDraft(blocks, 'missing', 'down')).toBe(blocks);
+
+    const movedDown = moveExerciseDraft(blocks, benchBlock.id, 'down');
+    expect(movedDown.map((block) => block.id)).toEqual([squatBlock.id, benchBlock.id]);
+
+    const movedUp = moveExerciseDraft(movedDown, benchBlock.id, 'up');
+    expect(movedUp.map((block) => block.id)).toEqual([benchBlock.id, squatBlock.id]);
   });
 });
 
@@ -144,6 +196,7 @@ describe('draftFromSavedWorkout', () => {
           weightKg: 60,
           reps: 5,
           completed: true,
+          setType: 'warmup',
           exercise: bench,
         },
         {
@@ -171,6 +224,8 @@ describe('draftFromSavedWorkout', () => {
 
     expect(draft.exercises.map((block) => block.exercise.id)).toEqual([bench.id, squat.id]);
     expect(draft.exercises[0].sets.map((set) => set.weightKg)).toEqual(['60', '65']);
+    expect(draft.exercises[0].sets[0].setType).toBe('warmup');
+    expect(draft.exercises[0].sets[1].setType).toBe('working');
     expect(draft.exercises[0].sets[1].completed).toBe(false);
     expect(draft.notes).toBe('Felt strong');
   });
@@ -210,6 +265,22 @@ describe('isWorkoutDraft', () => {
     };
     expect(isWorkoutDraft(draft)).toBe(true);
     expect(isWorkoutDraft({ ...draft, startedAt: 123 })).toBe(false);
+  });
+
+  it('accepts legacy drafts whose sets do not have a type yet', () => {
+    const draft = draftWith([createExerciseDraft(bench)]);
+    const legacy = JSON.parse(JSON.stringify(draft));
+    delete legacy.exercises[0].sets[0].setType;
+
+    expect(isWorkoutDraft(legacy)).toBe(true);
+    expect(
+      isWorkoutDraft({
+        ...legacy,
+        exercises: [
+          { ...legacy.exercises[0], sets: [{ ...legacy.exercises[0].sets[0], setType: 'drop' }] },
+        ],
+      }),
+    ).toBe(false);
   });
 
   it('rejects corrupted or older payloads', () => {

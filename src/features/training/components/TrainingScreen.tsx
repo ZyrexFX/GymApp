@@ -2,12 +2,9 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
-import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { toLocalDateString } from '@/shared/i18n/format';
-import { removePostPhoto, uploadPreparedPostPhoto } from '@/shared/lib/image';
-import { supabase } from '@/shared/supabase/client';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
@@ -34,11 +31,12 @@ import {
   createExerciseDraft,
   createSetDraft,
   createWorkoutDraft,
+  moveExerciseDraft,
   touchWorkoutDraft,
   validateWorkoutDraft,
   type WorkoutValidationError,
 } from '../lib/workoutDraft';
-import { applyPresetToDraft, presetFromDraft } from '../lib/workoutPresets';
+import { applyPresetToDraft } from '../lib/workoutPresets';
 import { saveWorkoutWithSummary } from '../lib/workoutSave';
 import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import type { ExerciseRow, WorkoutDraft, WorkoutPreset, WorkoutSetDraft } from '../types';
@@ -46,8 +44,6 @@ import { ActiveWorkoutView } from './ActiveWorkoutView';
 import { CardioSection } from './CardioSection';
 import { ExercisePickerDialog } from './ExercisePickerDialog';
 import { RoutineView } from './RoutineView';
-import { SavePresetPromptDialog } from './SavePresetPromptDialog';
-import { ShareWorkoutPromptDialog, type WorkoutShareInput } from './ShareWorkoutPromptDialog';
 import { WeightPanel } from './WeightPanel';
 import { WorkoutDraftCard } from './WorkoutDraftCard';
 import { WorkoutStickyDock } from './WorkoutStickyDock';
@@ -65,11 +61,10 @@ function sameStringList(
 
 export function TrainingScreen() {
   const { t } = useI18n();
-  const { session, profile } = useAuth();
+  const { profile } = useAuth();
   const router = useRouter();
   const { isDesktop } = useResponsive();
   const timezone = profile?.timezone ?? 'UTC';
-  const userId = session?.user.id ?? null;
   const today = toLocalDateString(new Date(), timezone);
 
   const weight = useBodyWeight();
@@ -104,14 +99,6 @@ export function TrainingScreen() {
   const [cancelling, setCancelling] = useState(false);
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [syncError, setSyncError] = useState(false);
-
-  const [finishDraft, setFinishDraft] = useState<WorkoutDraft | null>(null);
-  const [finishStage, setFinishStage] = useState<'routine' | 'share' | null>(null);
-  const [finishInitialName, setFinishInitialName] = useState('');
-  const [finishSaving, setFinishSaving] = useState(false);
-  const [finishError, setFinishError] = useState<string | null>(null);
-  const [finishShareSaving, setFinishShareSaving] = useState(false);
-  const [finishShareError, setFinishShareError] = useState<string | null>(null);
 
   const initialized = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -343,6 +330,7 @@ export function TrainingScreen() {
             createSetDraft({
               weightKg: last?.weightKg ?? '',
               reps: last?.reps ?? '',
+              setType: last?.setType,
             }),
           ],
         };
@@ -354,6 +342,13 @@ export function TrainingScreen() {
     updateDraft((current) => ({
       ...current,
       exercises: current.exercises.filter((block) => block.id !== exerciseDraftId),
+    }));
+  }
+
+  function moveExercise(exerciseDraftId: string, direction: 'up' | 'down') {
+    updateDraft((current) => ({
+      ...current,
+      exercises: moveExerciseDraft(current.exercises, exerciseDraftId, direction),
     }));
   }
 
@@ -540,7 +535,9 @@ export function TrainingScreen() {
       setStorageError(true);
     }
 
-    const result = await saveWorkoutWithSummary(finalDraft);
+    const result = await saveWorkoutWithSummary(finalDraft, {
+      origin: fromPreset ? 'routine' : 'fresh',
+    });
     setSaving(false);
 
     if (result.error) {
@@ -560,94 +557,8 @@ export function TrainingScreen() {
     setSessionPresetId(null);
     setPickerOpen(false);
     setCancelOpen(false);
-    setFinishInitialName(originalName);
-    setFinishError(null);
-    setFinishShareError(null);
-    setFinishShareSaving(false);
-    setFinishDraft(finalDraft);
-    setFinishStage(fromPreset ? 'share' : 'routine');
     void refreshDrafts();
-  }
-
-  function finishNextToShare() {
-    if (finishSaving) return;
-    setFinishError(null);
-    setFinishShareError(null);
-    setFinishStage('share');
-  }
-
-  function closeFinishFlow() {
-    const id = finishDraft?.id;
-    setFinishDraft(null);
-    setFinishStage(null);
-    setFinishError(null);
-    setFinishShareError(null);
-    setFinishShareSaving(false);
-    if (id) router.replace(`/workout-summary/${id}`);
-  }
-
-  async function shareFinishedWorkout(input: WorkoutShareInput) {
-    if (!finishDraft || finishShareSaving) return;
-    if (!supabase || !userId) {
-      setFinishShareError(t('training.finishShare.error'));
-      return;
-    }
-
-    setFinishShareSaving(true);
-    setFinishShareError(null);
-
-    let photoPath: string | null = null;
-    if (input.photo) {
-      try {
-        photoPath = await uploadPreparedPostPhoto(supabase, userId, input.photo);
-      } catch {
-        setFinishShareSaving(false);
-        setFinishShareError(t('social.feed.composer.photoUploadError'));
-        return;
-      }
-    }
-
-    const result = await createPost({
-      caption: input.caption,
-      visibility: input.visibility,
-      photoPath,
-      workoutSessionId: finishDraft.id,
-    });
-
-    if (result.error) {
-      if (photoPath) {
-        await removePostPhoto(supabase, photoPath).catch(() => undefined);
-      }
-      setFinishShareSaving(false);
-      setFinishShareError(
-        isContentBlocked(result.error)
-          ? t('social.feed.contentBlocked')
-          : t('training.finishShare.error'),
-      );
-      return;
-    }
-
-    setFinishShareSaving(false);
-    closeFinishFlow();
-  }
-
-  async function saveFinishedAsPreset(name: string) {
-    if (!finishDraft || finishSaving) return;
-    setFinishSaving(true);
-    setFinishError(null);
-    const preset = presetFromDraft(finishDraft, name);
-    const result = await presets.save(preset);
-    setFinishSaving(false);
-
-    if (result.error) {
-      setFinishError(t('training.routine.error'));
-      return;
-    }
-
-    setFinishError(null);
-    setFinishShareError(null);
-    setSelectedPresetId(preset.id);
-    setFinishStage('share');
+    router.replace(`/workout-summary/${finalDraft.id}`);
   }
 
   async function confirmCancel() {
@@ -737,6 +648,7 @@ export function TrainingScreen() {
           onRemoveSet={removeSet}
           onAddSet={addSet}
           onRemoveExercise={removeExercise}
+          onMoveExercise={moveExercise}
           onAddExercise={() => setPickerOpen(true)}
           onFinish={() => void handleFinish()}
           onCancel={() => setCancelOpen(true)}
@@ -920,25 +832,6 @@ export function TrainingScreen() {
             />
           </>
         }
-      />
-
-      <SavePresetPromptDialog
-        visible={Boolean(finishDraft) && finishStage === 'routine'}
-        initialName={finishInitialName}
-        saving={finishSaving}
-        serverError={finishError}
-        onSkip={finishNextToShare}
-        onSubmit={(name) => void saveFinishedAsPreset(name)}
-      />
-
-      <ShareWorkoutPromptDialog
-        visible={Boolean(finishDraft) && finishStage === 'share'}
-        saving={finishShareSaving}
-        serverError={finishShareError}
-        onSkip={() => {
-          if (!finishShareSaving) closeFinishFlow();
-        }}
-        onShare={(input) => void shareFinishedWorkout(input)}
       />
     </>
   );

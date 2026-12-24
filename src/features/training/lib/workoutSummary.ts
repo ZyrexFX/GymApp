@@ -3,9 +3,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { GameQuest, GameSummary } from '@/features/game/types';
 import { rankLiftOrder, type RankLiftKey, type RankSnapshot } from '@/features/rank/types';
 import type { RankTier } from '@/contracts';
-import type { WorkoutDraft } from '../types';
+import {
+  isSetType,
+  normalizeSetType,
+  type WorkoutDraft,
+  type WorkoutPresetExercise,
+} from '../types';
 import { MAX_SESSION_SECONDS } from './player';
 import { summaryOfDraft } from './workoutDraft';
+
+export type WorkoutOrigin = 'fresh' | 'routine';
 
 export type WorkoutPersonalBest = {
   lift: RankLiftKey;
@@ -13,6 +20,12 @@ export type WorkoutPersonalBest = {
   e1rmKg: number;
   weightKg: number;
   reps: number;
+};
+
+export type WorkoutRankUp = {
+  lift: RankLiftKey;
+  fromTier: RankTier | null;
+  toTier: RankTier;
 };
 
 export type WorkoutSessionSummary = {
@@ -40,6 +53,12 @@ export type WorkoutSessionSummary = {
   personalBests: WorkoutPersonalBest[];
   /** Durasi sesi di player. Kosong untuk ringkasan lama. */
   durationSeconds?: number;
+  /** Asal sesi: mulai kosong atau dari rutinitas. Kosong untuk ringkasan lama. */
+  origin?: WorkoutOrigin;
+  /** Kenaikan tier rank pada sesi ini, bila ada. */
+  rankUp?: WorkoutRankUp | null;
+  /** Salinan exercise untuk tombol simpan rutinitas setelah sesi baru. */
+  routineExercises?: WorkoutPresetExercise[];
 };
 
 export type WorkoutSummaryInput = {
@@ -49,6 +68,7 @@ export type WorkoutSummaryInput = {
   beforeRank: RankSnapshot | null;
   afterRank: RankSnapshot | null;
   savedAt: string;
+  origin?: WorkoutOrigin;
 };
 
 const SUMMARY_PREFIX = 'gymapp.workout.summary.';
@@ -92,10 +112,58 @@ function collectPersonalBests(
   return bests;
 }
 
+const RANK_TIER_ORDER: RankTier[] = [
+  'Unranked',
+  'Iron',
+  'Bronze',
+  'Silver',
+  'Gold',
+  'Platinum',
+  'Diamond',
+  'Elite',
+];
+
+function tierRank(tier: RankTier): number {
+  const index = RANK_TIER_ORDER.indexOf(tier);
+  return index < 0 ? 0 : index;
+}
+
+function collectRankUp(
+  before: RankSnapshot | null,
+  after: RankSnapshot | null,
+): WorkoutRankUp | null {
+  if (!after) return null;
+
+  for (const lift of rankLiftOrder) {
+    const next = liftRecord(after, lift);
+    if (!next || next.tier === 'Unranked') continue;
+
+    const previous = liftRecord(before, lift);
+    if (!previous) return { lift, fromTier: null, toTier: next.tier };
+    if (tierRank(next.tier) > tierRank(previous.tier)) {
+      return { lift, fromTier: previous.tier, toTier: next.tier };
+    }
+  }
+
+  return null;
+}
+
+function routineExercisesFromDraft(draft: WorkoutDraft): WorkoutPresetExercise[] {
+  return draft.exercises.map((block) => ({
+    exercise: block.exercise,
+    sets: block.sets.map((set) => ({
+      weightKg: set.weightKg,
+      reps: set.reps,
+      setType: normalizeSetType(set.setType),
+    })),
+  }));
+}
+
 export function buildWorkoutSummary(input: WorkoutSummaryInput): WorkoutSessionSummary {
   const stats = summaryOfDraft(input.draft);
   const beforeExp = input.beforeExp;
   const afterExp = input.afterExp;
+  const origin: WorkoutOrigin = input.origin ?? 'fresh';
 
   const levelBefore = beforeExp?.currentLevel ?? null;
   const level = afterExp?.currentLevel ?? levelBefore ?? 1;
@@ -124,6 +192,9 @@ export function buildWorkoutSummary(input: WorkoutSummaryInput): WorkoutSessionS
     streak: afterExp?.currentStreak ?? beforeExp?.currentStreak ?? 0,
     personalBests: collectPersonalBests(input.beforeRank, input.afterRank),
     durationSeconds: sessionSeconds(input.draft, input.savedAt),
+    origin,
+    rankUp: collectRankUp(input.beforeRank, input.afterRank),
+    routineExercises: origin === 'fresh' ? routineExercisesFromDraft(input.draft) : undefined,
   };
 }
 
@@ -161,6 +232,49 @@ function isQuest(value: unknown): value is GameQuest {
   );
 }
 
+function isRankTierValue(value: unknown): value is RankTier {
+  return typeof value === 'string' && (RANK_TIER_ORDER as readonly string[]).includes(value);
+}
+
+function isRankUp(value: unknown): value is WorkoutRankUp {
+  if (typeof value !== 'object' || value === null) return false;
+  const rankUp = value as Partial<WorkoutRankUp>;
+  return (
+    typeof rankUp.lift === 'string' &&
+    (rankLiftOrder as readonly string[]).includes(rankUp.lift) &&
+    (rankUp.fromTier === null || isRankTierValue(rankUp.fromTier)) &&
+    isRankTierValue(rankUp.toTier)
+  );
+}
+
+function isRoutineExercise(value: unknown): value is WorkoutPresetExercise {
+  if (typeof value !== 'object' || value === null) return false;
+  const block = value as Partial<WorkoutPresetExercise>;
+  if (typeof block.exercise !== 'object' || block.exercise === null) return false;
+  const exercise = block.exercise as Record<string, unknown>;
+  if (
+    typeof exercise.id !== 'string' ||
+    typeof exercise.slug !== 'string' ||
+    typeof exercise.nameEn !== 'string' ||
+    typeof exercise.nameId !== 'string'
+  ) {
+    return false;
+  }
+
+  return (
+    Array.isArray(block.sets) &&
+    block.sets.every((set) => {
+      if (typeof set !== 'object' || set === null) return false;
+      const item = set as { weightKg?: unknown; reps?: unknown; setType?: unknown };
+      return (
+        typeof item.weightKg === 'string' &&
+        typeof item.reps === 'string' &&
+        (item.setType === undefined || isSetType(item.setType))
+      );
+    })
+  );
+}
+
 export function isWorkoutSummary(value: unknown): value is WorkoutSessionSummary {
   if (typeof value !== 'object' || value === null) return false;
   const summary = value as Partial<WorkoutSessionSummary>;
@@ -188,8 +302,12 @@ export function isWorkoutSummary(value: unknown): value is WorkoutSessionSummary
     Array.isArray(summary.quests) &&
     summary.quests.every(isQuest) &&
     typeof summary.streak === 'number' &&
-    (summary.durationSeconds === undefined ||
-      typeof summary.durationSeconds === 'number') &&
+    (summary.durationSeconds === undefined || typeof summary.durationSeconds === 'number') &&
+    (summary.origin === undefined || summary.origin === 'fresh' || summary.origin === 'routine') &&
+    (summary.rankUp === undefined || summary.rankUp === null || isRankUp(summary.rankUp)) &&
+    (summary.routineExercises === undefined ||
+      (Array.isArray(summary.routineExercises) &&
+        summary.routineExercises.every(isRoutineExercise))) &&
     Array.isArray(summary.personalBests) &&
     summary.personalBests.every(isPersonalBest)
   );

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { RankTier } from '@/contracts';
 import type { GameSummary } from '@/features/game/types';
 import type { RankLift, RankSnapshot } from '@/features/rank/types';
 import {
@@ -8,11 +9,7 @@ import {
   createWorkoutDraft,
 } from '@/features/training/lib/workoutDraft';
 import type { WorkoutDraft, WorkoutExerciseInfo } from '@/features/training/types';
-import {
-  buildWorkoutSummary,
-  isWorkoutSummary,
-  type WorkoutSummaryInput,
-} from './workoutSummary';
+import { buildWorkoutSummary, isWorkoutSummary, type WorkoutSummaryInput } from './workoutSummary';
 
 const bench: WorkoutExerciseInfo = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -59,10 +56,10 @@ function gameSummary(overrides: Partial<GameSummary> = {}): GameSummary {
   };
 }
 
-function record(id: string, e1rm = 100) {
+function record(id: string, e1rm = 100, tier: RankTier = 'Gold') {
   return {
     record_id: id,
-    tier: 'Gold' as const,
+    tier,
     ratio: 1.5,
     e1rm_kg: e1rm,
     weight_kg: 80,
@@ -144,9 +141,7 @@ describe('buildWorkoutSummary', () => {
   });
 
   it('does not report a personal best when the record is unchanged', () => {
-    const summary = buildWorkoutSummary(
-      input({ beforeRank: rankWith(record('record-1', 96)) }),
-    );
+    const summary = buildWorkoutSummary(input({ beforeRank: rankWith(record('record-1', 96)) }));
 
     expect(summary.personalBests).toEqual([]);
   });
@@ -170,6 +165,42 @@ describe('buildWorkoutSummary', () => {
     expect(summary.personalBests).toEqual([]);
     expect(summary.volumeKg).toBe(80 * 5 + 82.5 * 5);
   });
+
+  it('records origin and keeps routine exercises only for fresh sessions', () => {
+    const fresh = buildWorkoutSummary(input());
+    expect(fresh.origin).toBe('fresh');
+    expect(fresh.routineExercises).toHaveLength(1);
+    expect(fresh.routineExercises?.[0].sets[0]).toMatchObject({
+      weightKg: '80',
+      reps: '5',
+      setType: 'working',
+    });
+
+    const routine = buildWorkoutSummary(input({ origin: 'routine' }));
+    expect(routine.origin).toBe('routine');
+    expect(routine.routineExercises).toBeUndefined();
+  });
+
+  it('detects a rank tier increase on the session', () => {
+    const firstRank = buildWorkoutSummary(input());
+    expect(firstRank.rankUp).toEqual({ lift: 'bench', fromTier: null, toTier: 'Gold' });
+
+    const upgraded = buildWorkoutSummary(
+      input({
+        beforeRank: rankWith(record('record-0', 88, 'Silver')),
+        afterRank: rankWith(record('record-1', 96, 'Gold')),
+      }),
+    );
+    expect(upgraded.rankUp).toEqual({ lift: 'bench', fromTier: 'Silver', toTier: 'Gold' });
+
+    const unchanged = buildWorkoutSummary(
+      input({
+        beforeRank: rankWith(record('record-0', 90, 'Gold')),
+        afterRank: rankWith(record('record-1', 96, 'Gold')),
+      }),
+    );
+    expect(unchanged.rankUp).toBeNull();
+  });
 });
 
 describe('isWorkoutSummary', () => {
@@ -178,7 +209,18 @@ describe('isWorkoutSummary', () => {
 
     expect(isWorkoutSummary(summary)).toBe(true);
     expect(isWorkoutSummary({ ...summary, version: 2 })).toBe(false);
+    expect(isWorkoutSummary({ ...summary, origin: 'imported' })).toBe(false);
+    expect(isWorkoutSummary({ ...summary, routineExercises: [{ exercise: bench }] })).toBe(false);
     expect(isWorkoutSummary({ ...summary, personalBests: [{ lift: 'row' }] })).toBe(false);
     expect(isWorkoutSummary(null)).toBe(false);
+  });
+
+  it('accepts legacy summaries without origin and routine fields', () => {
+    const legacy = JSON.parse(JSON.stringify(buildWorkoutSummary(input())));
+    delete legacy.origin;
+    delete legacy.rankUp;
+    delete legacy.routineExercises;
+
+    expect(isWorkoutSummary(legacy)).toBe(true);
   });
 });

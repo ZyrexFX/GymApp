@@ -2,10 +2,18 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { GameQuestKey } from '@/features/game/types';
+import type { RankTier } from '@/contracts';
+import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { levelProgress } from '@/features/game/lib/gameSummary';
+import type { GameQuestKey } from '@/features/game/types';
+import { HeroBel } from '@/features/home/components/HeroBel';
+import { tierPalette } from '@/features/rank/lib/rankPresentation';
+import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
-import { formatClock, formatDate, formatNumber, formatWeight } from '@/shared/i18n/format';
+import { formatDate, formatNumber, formatWeight } from '@/shared/i18n/format';
+import { removePostPhoto, uploadPreparedPostPhoto } from '@/shared/lib/image';
+import { useReduceMotion } from '@/shared/motion/ReduceMotionProvider';
+import { supabase } from '@/shared/supabase/client';
 import { colors, fonts, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Badge } from '@/shared/ui/Badge';
@@ -15,12 +23,14 @@ import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon, type IconName } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { LoadingScreen } from '@/shared/ui/LoadingScreen';
-import { PageHeader } from '@/shared/ui/PageHeader';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
-import { SectionHeader } from '@/shared/ui/SectionHeader';
 import { getWorkout } from '../lib/workoutApi';
+import { presetFromExercises } from '../lib/workoutPresets';
 import { readWorkoutSummary, type WorkoutSessionSummary } from '../lib/workoutSummary';
+import { useWorkoutPresets } from '../hooks/useWorkoutPresets';
+import { SavePresetPromptDialog } from './SavePresetPromptDialog';
+import { ShareWorkoutPromptDialog, type WorkoutShareInput } from './ShareWorkoutPromptDialog';
 
 const QUEST_ICONS: Record<GameQuestKey, IconName> = {
   activity_sets: 'train',
@@ -28,6 +38,17 @@ const QUEST_ICONS: Record<GameQuestKey, IconName> = {
   nutrition_meals: 'food',
   light_weigh_in: 'weight',
   light_cardio: 'run',
+};
+
+const RANK_ICONS: Record<RankTier, IconName> = {
+  Unranked: 'rank-unranked',
+  Iron: 'rank-iron',
+  Bronze: 'rank-bronze',
+  Silver: 'rank-silver',
+  Gold: 'rank-gold',
+  Platinum: 'rank-platinum',
+  Diamond: 'rank-diamond',
+  Elite: 'rank-elite',
 };
 
 type BasicStats = {
@@ -56,11 +77,25 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { isDesktop } = useResponsive();
+  const { reduceMotion } = useReduceMotion();
+  const { session } = useAuth();
+  const presets = useWorkoutPresets();
+  const userId = session?.user.id ?? null;
 
   const [summary, setSummary] = useState<WorkoutSessionSummary | null>(null);
   const [fallback, setFallback] = useState<BasicStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+
+  const [routinePromptOpen, setRoutinePromptOpen] = useState(false);
+  const [routineSaving, setRoutineSaving] = useState(false);
+  const [routineError, setRoutineError] = useState<string | null>(null);
+  const [routineSaved, setRoutineSaved] = useState(false);
+
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareSaving, setShareSaving] = useState(false);
+  const [shareError, setShareError] = useState<string | null>(null);
+  const [shareSuccess, setShareSuccess] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -96,9 +131,8 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
         setCount: workout.sets.length,
         completedCount: workout.sets.filter((set) => set.completed).length,
         volumeKg:
-          Math.round(
-            workout.sets.reduce((total, set) => total + set.weightKg * set.reps, 0) * 10,
-          ) / 10,
+          Math.round(workout.sets.reduce((total, set) => total + set.weightKg * set.reps, 0) * 10) /
+          10,
         name: workout.name,
         localDate: workout.localDate,
       });
@@ -128,57 +162,246 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
 
   const stats = summary ? statsFromSummary(summary) : fallback!;
   const progress = summary ? levelProgress(summary.totalExp, summary.level) : null;
-
-  return (
-    <Screen>
-      <PageHeader
-        eyebrow={t('training.summary.eyebrow')}
-        title={t('training.summary.title')}
-        subtitle={t('training.summary.subtitle', {
+  const durationMinutes =
+    stats.durationSeconds && stats.durationSeconds > 0
+      ? Math.max(1, Math.round(stats.durationSeconds / 60))
+      : null;
+  const meta =
+    durationMinutes !== null
+      ? t('training.summary.metaLine', {
+          name: stats.name,
+          duration: t('training.summary.durationMinutes', {
+            minutes: formatNumber(durationMinutes, locale),
+          }),
+        })
+      : t('training.summary.fallbackMeta', {
           name: stats.name,
           sets: formatNumber(stats.setCount, locale),
           volume: formatWeight(stats.volumeKg, locale),
-        })}
-      />
+        });
+  const canSaveRoutine = summary?.origin === 'fresh' && Boolean(summary.routineExercises?.length);
+  const recordCount = summary?.personalBests.length ?? 0;
+  const belSize = isDesktop ? 176 : 148;
 
-      <View style={[styles.columns, isDesktop && styles.columnsDesktop]}>
-        <View style={styles.mainColumn}>
+  function openShare() {
+    if (shareSaving) return;
+    setShareError(null);
+    setShareOpen(true);
+  }
+
+  async function shareFinishedWorkout(input: WorkoutShareInput) {
+    if (shareSaving) return;
+    if (!supabase || !userId) {
+      setShareError(t('training.finishShare.error'));
+      return;
+    }
+
+    setShareSaving(true);
+    setShareError(null);
+
+    let photoPath: string | null = null;
+    if (input.photo) {
+      try {
+        photoPath = await uploadPreparedPostPhoto(supabase, userId, input.photo);
+      } catch {
+        setShareSaving(false);
+        setShareError(t('social.feed.composer.photoUploadError'));
+        return;
+      }
+    }
+
+    const result = await createPost({
+      caption: input.caption,
+      visibility: input.visibility,
+      photoPath,
+      workoutSessionId: summary?.workoutId ?? workoutId,
+    });
+
+    if (result.error) {
+      if (photoPath) {
+        await removePostPhoto(supabase, photoPath).catch(() => undefined);
+      }
+      setShareSaving(false);
+      setShareError(
+        isContentBlocked(result.error)
+          ? t('social.feed.contentBlocked')
+          : t('training.finishShare.error'),
+      );
+      return;
+    }
+
+    setShareSaving(false);
+    setShareOpen(false);
+    setShareSuccess(true);
+  }
+
+  async function saveFinishedRoutine(name: string) {
+    const exercises = summary?.routineExercises;
+    if (!exercises || exercises.length === 0 || routineSaving) return;
+    setRoutineSaving(true);
+    setRoutineError(null);
+    const preset = presetFromExercises(exercises, name);
+    const result = await presets.save(preset);
+    setRoutineSaving(false);
+
+    if (result.error) {
+      setRoutineError(t('training.routine.error'));
+      return;
+    }
+
+    setRoutinePromptOpen(false);
+    setRoutineSaved(true);
+  }
+
+  return (
+    <>
+      <Screen>
+        <View style={styles.container}>
+          <View style={styles.hero}>
+            <View style={styles.syncPill}>
+              <Icon name="check-circle" size={14} color={colors.primary} strokeWidth={2.2} />
+              <AppText variant="tiny" tone="primary">
+                {t('training.summary.synced')}
+              </AppText>
+            </View>
+
+            <View style={[styles.belStage, { width: belSize, height: belSize }]}>
+              <View style={styles.belGlow} />
+              <HeroBel
+                greeting={false}
+                pose="cheer"
+                width={belSize}
+                height={belSize}
+                reduceMotion={reduceMotion}
+              />
+              <View style={styles.sparkleLeft}>
+                <Icon name="star" size={16} color={colors.primary} strokeWidth={2} />
+              </View>
+              <View style={styles.sparkleRight}>
+                <Icon name="zap" size={14} color={colors.gold} strokeWidth={2} />
+              </View>
+            </View>
+
+            <AppText variant="display" align="center">
+              {t('training.summary.title')}
+            </AppText>
+            <AppText variant="small" tone="muted" align="center">
+              {meta}
+            </AppText>
+          </View>
+
+          <View style={styles.statGrid}>
+            <StatTile
+              icon="train"
+              value={formatNumber(stats.setCount, locale)}
+              label={t('training.summary.statSets')}
+            />
+            <StatTile
+              icon="weight"
+              value={formatNumber(stats.volumeKg, locale, { maximumFractionDigits: 1 })}
+              label={t('training.summary.statVolume')}
+            />
+            <StatTile
+              icon="trophy"
+              value={formatNumber(recordCount, locale)}
+              label={t('training.summary.statRecords')}
+            />
+          </View>
+
           {summary ? (
             <>
-              <Card tone="accent" padding="lg" style={styles.rewardCard}>
-                <View style={styles.rewardHead}>
-                  <View style={styles.proteinIcon}>
-                    <Icon name="coins" size={26} color={colors.gold} strokeWidth={1.9} />
+              {summary.rankUp ? (
+                <View style={styles.rankUpCard}>
+                  <View style={styles.rankUpIcon}>
+                    <Icon
+                      name={RANK_ICONS[summary.rankUp.toTier]}
+                      size={54}
+                      color={tierPalette(summary.rankUp.toTier).accent}
+                    />
                   </View>
-                  <View style={styles.rewardText}>
-                    <AppText style={styles.rewardValue}>
-                      {t('training.summary.proteinGain', {
-                        amount: formatNumber(summary.proteinEarned, locale),
-                      })}
+                  <View style={styles.rankUpText}>
+                    <AppText variant="eyebrow" style={styles.goldText}>
+                      {t('training.summary.rankUpEyebrow')}
                     </AppText>
-                    <AppText variant="small" tone="muted">
-                      {t('training.summary.proteinBody')}
+                    <AppText variant="h3">
+                      {t('training.summary.rankUpTitle', { tier: summary.rankUp.toTier })}
+                    </AppText>
+                    <AppText variant="tiny" tone="muted">
+                      {t('training.summary.rankUpBody', {
+                        lift: t(`home.rank.lifts.${summary.rankUp.lift}`),
+                        tier: summary.rankUp.toTier,
+                      })}
                     </AppText>
                   </View>
                 </View>
-                <View style={styles.balanceRow}>
-                  <AppText variant="eyebrow">{t('training.summary.proteinBalance')}</AppText>
-                  <AppText style={styles.balanceValue}>
-                    {t('training.summary.balanceArrow', {
-                      before: formatNumber(summary.proteinBefore, locale),
-                      after: formatNumber(summary.proteinAfter, locale),
+              ) : null}
+
+              <Card tone="accent" style={styles.achievementCard}>
+                <View style={styles.achievementIcon}>
+                  <Icon name="trophy" size={22} color={colors.primary} strokeWidth={2} />
+                </View>
+                <View style={styles.achievementText}>
+                  <AppText variant="eyebrow" tone="primary">
+                    {t('training.summary.achievementEyebrow')}
+                  </AppText>
+                  <AppText variant="bodyStrong">{t('training.summary.achievementTitle')}</AppText>
+                  <AppText variant="tiny" tone="muted">
+                    {t('training.summary.achievementBody', {
+                      completed: formatNumber(stats.completedCount, locale),
+                      total: formatNumber(stats.setCount, locale),
                     })}
                   </AppText>
                 </View>
               </Card>
 
-              <Card style={styles.levelCard}>
-                <View style={styles.levelHead}>
-                  <AppText variant="h2">
-                    {t('training.summary.level', {
-                      level: formatNumber(summary.level, locale),
+              <View style={styles.rewardRow}>
+                <Card style={styles.rewardCard}>
+                  <View style={[styles.rewardIcon, styles.expIcon]}>
+                    <Icon name="zap" size={20} color={colors.primary} strokeWidth={2} />
+                  </View>
+                  <AppText style={styles.rewardValue}>
+                    {t('training.summary.expGain', {
+                      exp: formatNumber(summary.expEarned, locale),
                     })}
                   </AppText>
+                  <AppText variant="tiny" tone="muted">
+                    {t('training.summary.expCardLabel')}
+                  </AppText>
+                </Card>
+
+                <Card style={styles.rewardCard}>
+                  <View style={[styles.rewardIcon, styles.proteinIcon]}>
+                    <Icon name="currency-protein" size={24} color={colors.accent} />
+                  </View>
+                  <AppText style={styles.rewardValue}>
+                    {t('training.summary.proteinGain', {
+                      amount: formatNumber(summary.proteinEarned, locale),
+                    })}
+                  </AppText>
+                  <AppText variant="tiny" tone="muted">
+                    {t('training.summary.proteinCardLabel')}
+                  </AppText>
+                  <AppText variant="tiny" tone="dim">
+                    {t('training.summary.balanceArrow', {
+                      before: formatNumber(summary.proteinBefore, locale),
+                      after: formatNumber(summary.proteinAfter, locale),
+                    })}
+                  </AppText>
+                </Card>
+              </View>
+
+              <Card style={styles.levelCard}>
+                <View style={styles.levelHead}>
+                  <View style={styles.levelTitleRow}>
+                    <AppText variant="h2">
+                      {t('training.summary.level', {
+                        level: formatNumber(summary.level, locale),
+                      })}
+                    </AppText>
+                    {summary.leveledUp ? (
+                      <Badge label={t('training.summary.levelUp')} tone="primary" />
+                    ) : null}
+                  </View>
                   <View style={styles.expChip}>
                     <AppText style={styles.expChipText}>
                       {t('training.summary.expGain', {
@@ -218,11 +441,119 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                       days: formatNumber(summary.streak, locale),
                     })}
                   </AppText>
-                  {summary.leveledUp ? (
-                    <Badge label={t('training.summary.levelUp')} tone="primary" />
-                  ) : null}
                 </View>
               </Card>
+
+              {summary.questTotal > 0 ? (
+                <Card style={styles.questsCard}>
+                  <View style={styles.questsHead}>
+                    <View style={styles.questsIcon}>
+                      <Icon name="check-circle" size={20} color={colors.primary} strokeWidth={2} />
+                    </View>
+                    <View style={styles.questsText}>
+                      <AppText variant="smallStrong">{t('training.summary.questsTitle')}</AppText>
+                      <AppText variant="tiny">
+                        {t('training.summary.questsProgress', {
+                          done: summary.questsCompleted,
+                          total: summary.questTotal,
+                        })}
+                      </AppText>
+                    </View>
+                  </View>
+
+                  <View style={styles.questList}>
+                    {summary.quests.map((quest) => (
+                      <View
+                        key={`${quest.category}-${quest.key}`}
+                        style={[styles.questRow, !quest.completed && styles.questRowPending]}
+                      >
+                        <View style={[styles.questIcon, quest.completed && styles.questIconDone]}>
+                          <Icon
+                            name={QUEST_ICONS[quest.key]}
+                            size={15}
+                            color={quest.completed ? colors.primary : colors.textDim}
+                            strokeWidth={2}
+                          />
+                        </View>
+                        <View style={styles.questText}>
+                          <AppText
+                            variant="small"
+                            tone={quest.completed ? 'default' : 'muted'}
+                            numberOfLines={1}
+                          >
+                            {t(`home.quests.names.${quest.key}`)}
+                          </AppText>
+                          <AppText variant="tiny" tone={quest.completed ? 'primary' : 'dim'}>
+                            {t(
+                              quest.completed
+                                ? 'training.summary.questDone'
+                                : 'training.summary.questIncomplete',
+                            )}
+                          </AppText>
+                        </View>
+                        <Icon
+                          name={quest.completed ? 'check-circle' : 'circle'}
+                          size={17}
+                          color={quest.completed ? colors.primary : colors.textDim}
+                          strokeWidth={2.2}
+                        />
+                      </View>
+                    ))}
+                  </View>
+                </Card>
+              ) : null}
+
+              {summary.personalBests.length > 0 ? (
+                <Card style={styles.pbCard}>
+                  <View style={styles.pbHead}>
+                    <Icon name="trophy" size={18} color={colors.primary} strokeWidth={2} />
+                    <AppText variant="smallStrong">{t('training.summary.pbTitle')}</AppText>
+                  </View>
+                  <View style={styles.pbList}>
+                    {summary.personalBests.map((best) => (
+                      <View key={best.lift} style={styles.pbRow}>
+                        <View style={styles.pbIcon}>
+                          <Icon
+                            name={RANK_ICONS[best.tier]}
+                            size={24}
+                            color={tierPalette(best.tier).accent}
+                          />
+                        </View>
+                        <View style={styles.pbText}>
+                          <AppText variant="smallStrong">
+                            {t('training.summary.pbLift', {
+                              lift: t(`home.rank.lifts.${best.lift}`),
+                            })}
+                          </AppText>
+                          <AppText variant="tiny">
+                            {t('training.summary.pbDetail', {
+                              e1rm: formatWeight(best.e1rmKg, locale),
+                              tier: best.tier,
+                            })}
+                          </AppText>
+                        </View>
+                        <Badge label={best.tier} tone="primary" />
+                      </View>
+                    ))}
+                  </View>
+                </Card>
+              ) : null}
+
+              <View style={styles.metaFooter}>
+                <View style={styles.noticeRow}>
+                  <Icon name="info" size={14} color={colors.textDim} strokeWidth={2} />
+                  <AppText variant="tiny" style={styles.noticeText}>
+                    {t('training.summary.notice')}
+                  </AppText>
+                </View>
+                <AppText variant="tiny" tone="dim">
+                  {formatDate(stats.localDate, locale, {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                  })}
+                </AppText>
+              </View>
             </>
           ) : (
             <InlineNotice
@@ -232,152 +563,78 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
             />
           )}
 
-          <Card style={styles.statsCard}>
-            <SectionHeader title={t('training.summary.statsTitle')} />
-            <View style={styles.statsRow}>
-              <Stat
-                value={formatNumber(stats.exerciseCount, locale)}
-                label={t('training.summary.exercises')}
+          <View style={styles.actions}>
+            {shareSuccess ? (
+              <InlineNotice tone="success" body={t('training.summary.shareSuccess')} />
+            ) : null}
+            {routineSaved ? (
+              <InlineNotice tone="success" body={t('training.summary.routineSaved')} />
+            ) : null}
+
+            {canSaveRoutine && !routineSaved ? (
+              <Button
+                label={t('training.summary.saveRoutine')}
+                variant="secondary"
+                onPress={() => {
+                  setRoutineError(null);
+                  setRoutinePromptOpen(true);
+                }}
+                fullWidth
+                icon={<Icon name="save" size={17} color={colors.text} strokeWidth={2} />}
+                testID="summary-save-routine"
               />
-              <Stat
-                value={formatNumber(stats.completedCount, locale)}
-                label={t('training.summary.setsDone')}
-              />
-              <Stat
-                value={formatNumber(stats.volumeKg, locale, { maximumFractionDigits: 1 })}
-                label={t('training.summary.volume')}
-              />
-              {stats.durationSeconds && stats.durationSeconds > 0 ? (
-                <Stat
-                  value={formatClock(stats.durationSeconds)}
-                  label={t('training.summary.duration')}
-                />
-              ) : null}
-            </View>
-            <AppText variant="tiny" tone="dim">
-              {formatDate(stats.localDate, locale, {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-              })}
-            </AppText>
-          </Card>
+            ) : null}
+
+            <Button
+              label={t('training.summary.done')}
+              onPress={() => router.replace('/training')}
+              fullWidth
+              testID="summary-done"
+            />
+            <Button
+              label={t('training.summary.shareCta')}
+              variant="secondary"
+              onPress={openShare}
+              fullWidth
+              icon={<Icon name="share" size={17} color={colors.text} strokeWidth={2} />}
+              testID="summary-share"
+            />
+          </View>
         </View>
+      </Screen>
 
-        <View style={[styles.sideColumn, isDesktop && styles.sideColumnDesktop]}>
-          {summary && summary.questTotal > 0 ? (
-            <Card style={styles.questsCard}>
-              <View style={styles.questsHead}>
-                <View style={styles.questsIcon}>
-                  <Icon name="check-circle" size={20} color={colors.primary} strokeWidth={2} />
-                </View>
-                <View style={styles.questsText}>
-                  <AppText variant="smallStrong">
-                    {t('training.summary.questsTitle')}
-                  </AppText>
-                  <AppText variant="tiny">
-                    {t('training.summary.questsProgress', {
-                      done: summary.questsCompleted,
-                      total: summary.questTotal,
-                    })}
-                  </AppText>
-                </View>
-              </View>
+      <SavePresetPromptDialog
+        visible={routinePromptOpen}
+        initialName={stats.name || t('training.defaultName')}
+        saving={routineSaving}
+        serverError={routineError}
+        onSkip={() => {
+          if (!routineSaving) setRoutinePromptOpen(false);
+        }}
+        onSubmit={(name) => void saveFinishedRoutine(name)}
+      />
 
-              <View style={styles.questList}>
-                {summary.quests.map((quest) => (
-                  <View key={`${quest.category}-${quest.key}`} style={styles.questRow}>
-                    <View
-                      style={[styles.questIcon, quest.completed && styles.questIconDone]}
-                    >
-                      <Icon
-                        name={QUEST_ICONS[quest.key]}
-                        size={15}
-                        color={quest.completed ? colors.primary : colors.textDim}
-                        strokeWidth={2}
-                      />
-                    </View>
-                    <AppText
-                      variant="small"
-                      tone={quest.completed ? 'default' : 'muted'}
-                      style={styles.questName}
-                      numberOfLines={1}
-                    >
-                      {t(`home.quests.names.${quest.key}`)}
-                    </AppText>
-                    <Icon
-                      name={quest.completed ? 'check' : 'circle'}
-                      size={16}
-                      color={quest.completed ? colors.primary : colors.textDim}
-                      strokeWidth={2.2}
-                    />
-                  </View>
-                ))}
-              </View>
-            </Card>
-          ) : null}
-
-          {summary && summary.personalBests.length > 0 ? (
-            <Card style={styles.pbCard}>
-              <SectionHeader title={t('training.summary.pbTitle')} />
-              <View style={styles.pbList}>
-                {summary.personalBests.map((best) => (
-                  <View key={best.lift} style={styles.pbRow}>
-                    <View style={styles.pbIcon}>
-                      <Icon name="star" size={18} color={colors.primary} strokeWidth={2} />
-                    </View>
-                    <View style={styles.pbText}>
-                      <AppText variant="smallStrong">
-                        {t('training.summary.pbLift', {
-                          lift: t(`home.rank.lifts.${best.lift}`),
-                        })}
-                      </AppText>
-                      <AppText variant="tiny">
-                        {t('training.summary.pbDetail', {
-                          e1rm: formatWeight(best.e1rmKg, locale),
-                          tier: best.tier,
-                        })}
-                      </AppText>
-                    </View>
-                    <Badge label={best.tier} tone="primary" />
-                  </View>
-                ))}
-              </View>
-            </Card>
-          ) : null}
-
-          <Card tone="sunken" padding="md" style={styles.noticeCard}>
-            <Icon name="info" size={16} color={colors.textDim} strokeWidth={2} />
-            <AppText variant="tiny" style={styles.noticeText}>
-              {t('training.summary.notice')}
-            </AppText>
-          </Card>
-
-          <Button
-            label={t('training.summary.viewRank')}
-            onPress={() => router.push('/rank')}
-            fullWidth
-            icon={<Icon name="rank" size={18} color={colors.onPrimary} strokeWidth={2.2} />}
-          />
-          <Button
-            label={t('training.backToTraining')}
-            variant="secondary"
-            onPress={() => router.replace('/training')}
-            fullWidth
-          />
-        </View>
-      </View>
-    </Screen>
+      <ShareWorkoutPromptDialog
+        visible={shareOpen}
+        saving={shareSaving}
+        serverError={shareError}
+        onSkip={() => {
+          if (!shareSaving) setShareOpen(false);
+        }}
+        onShare={(input) => void shareFinishedWorkout(input)}
+      />
+    </>
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function StatTile({ icon, value, label }: { icon: IconName; value: string; label: string }) {
   return (
-    <View style={styles.stat}>
+    <View style={styles.statTile}>
+      <Icon name={icon} size={16} color={colors.primary} strokeWidth={2} />
       <AppText style={styles.statValue} numberOfLines={1}>
         {value}
       </AppText>
-      <AppText variant="tiny" tone="muted">
+      <AppText variant="tiny" tone="muted" align="center" numberOfLines={1}>
         {label}
       </AppText>
     </View>
@@ -385,70 +642,157 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 const styles = StyleSheet.create({
-  columns: {
-    gap: spacing.lg,
-  },
-  columnsDesktop: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  mainColumn: {
-    flex: 1,
-    minWidth: 0,
-    gap: spacing.lg,
-  },
-  sideColumn: {
+  container: {
     width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
     gap: spacing.md,
   },
-  sideColumnDesktop: {
-    width: 380,
-    flexShrink: 0,
+  hero: {
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingTop: spacing.xs,
   },
-  rewardCard: {
-    gap: spacing.md,
-  },
-  rewardHead: {
+  syncPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: 6,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.28)',
+    backgroundColor: colors.limeSurface,
   },
-  proteinIcon: {
-    width: 56,
-    height: 56,
+  belStage: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: spacing.xs,
+  },
+  belGlow: {
+    position: 'absolute',
+    width: '82%',
+    height: '82%',
+    borderRadius: radii.pill,
+    backgroundColor: colors.limeSurfaceSoft,
+    opacity: 0.85,
+  },
+  sparkleLeft: {
+    position: 'absolute',
+    top: '12%',
+    left: '4%',
+  },
+  sparkleRight: {
+    position: 'absolute',
+    top: '26%',
+    right: '2%',
+  },
+  statGrid: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+  },
+  statTile: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  statValue: {
+    fontFamily: fonts.display,
+    fontSize: 24,
+    lineHeight: 28,
+    letterSpacing: -0.6,
+    color: colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  rankUpCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 209, 135, 0.32)',
+    backgroundColor: colors.goldSurface,
+  },
+  rankUpIcon: {
+    width: 62,
+    height: 62,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.md,
-    backgroundColor: colors.goldSurface,
+    backgroundColor: colors.bgDeep,
     borderWidth: 1,
     borderColor: 'rgba(255, 209, 135, 0.28)',
   },
-  rewardText: {
+  rankUpText: {
     flex: 1,
     minWidth: 0,
     gap: 2,
   },
-  rewardValue: {
-    fontFamily: fonts.display,
-    fontSize: 34,
-    lineHeight: 38,
-    letterSpacing: -1,
+  goldText: {
     color: colors.gold,
-    fontVariant: ['tabular-nums'],
   },
-  balanceRow: {
+  achievementCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: spacing.sm,
-    paddingTop: spacing.sm,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 209, 135, 0.2)',
   },
-  balanceValue: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: 14,
-    lineHeight: 18,
+  achievementIcon: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    backgroundColor: colors.bgDeep,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.24)',
+  },
+  achievementText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
+  },
+  rewardRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: spacing.xs,
+  },
+  rewardCard: {
+    flex: 1,
+    minWidth: 0,
+    gap: 4,
+    padding: spacing.md,
+  },
+  rewardIcon: {
+    width: 38,
+    height: 38,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    marginBottom: 2,
+  },
+  expIcon: {
+    backgroundColor: colors.limeSurface,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.24)',
+  },
+  proteinIcon: {
+    backgroundColor: colors.goldSurface,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 209, 135, 0.24)',
+  },
+  rewardValue: {
+    fontFamily: fonts.display,
+    fontSize: 20,
+    lineHeight: 24,
+    letterSpacing: -0.4,
     color: colors.text,
     fontVariant: ['tabular-nums'],
   },
@@ -460,6 +804,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm,
+  },
+  levelTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    flexShrink: 1,
   },
   expChip: {
     paddingHorizontal: 10,
@@ -495,34 +845,6 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingTop: spacing.xs,
   },
-  statsCard: {
-    gap: spacing.sm,
-  },
-  statsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  stat: {
-    flexGrow: 1,
-    flexBasis: 110,
-    minWidth: 0,
-    gap: 2,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.sm,
-    borderRadius: radii.md,
-    backgroundColor: colors.surfaceSunken,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  statValue: {
-    fontFamily: fonts.display,
-    fontSize: 24,
-    lineHeight: 28,
-    letterSpacing: -0.6,
-    color: colors.text,
-    fontVariant: ['tabular-nums'],
-  },
   questsCard: {
     gap: spacing.sm,
   },
@@ -556,6 +878,9 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     backgroundColor: colors.surfaceSunken,
   },
+  questRowPending: {
+    opacity: 0.78,
+  },
   questIcon: {
     width: 28,
     height: 28,
@@ -567,12 +892,18 @@ const styles = StyleSheet.create({
   questIconDone: {
     backgroundColor: colors.limeSurface,
   },
-  questName: {
+  questText: {
     flex: 1,
     minWidth: 0,
+    gap: 1,
   },
   pbCard: {
     gap: spacing.sm,
+  },
+  pbHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
   },
   pbList: {
     gap: spacing.xs,
@@ -588,20 +919,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
-    backgroundColor: colors.limeSurface,
+    backgroundColor: colors.surfaceSunken,
   },
   pbText: {
     flex: 1,
     minWidth: 0,
     gap: 1,
   },
-  noticeCard: {
+  metaFooter: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+    paddingHorizontal: 2,
+  },
+  noticeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
   noticeText: {
-    flex: 1,
-    minWidth: 0,
+    flexShrink: 1,
+  },
+  actions: {
+    gap: spacing.xs,
+    paddingTop: spacing.xs,
   },
 });

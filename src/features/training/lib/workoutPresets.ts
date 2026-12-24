@@ -1,10 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type {
-  WorkoutDraft,
-  WorkoutPreset,
-  WorkoutPresetExercise,
-  WorkoutPresetSet,
+import {
+  isSetType,
+  normalizeSetType,
+  type WorkoutDraft,
+  type WorkoutPreset,
+  type WorkoutPresetExercise,
+  type WorkoutPresetSet,
 } from '../types';
 import { createExerciseDraft, createId, createSetDraft } from './workoutDraft';
 
@@ -17,7 +19,11 @@ function presetKey(userId: string | null): string {
 function isPresetSet(value: unknown): value is WorkoutPresetSet {
   if (typeof value !== 'object' || value === null) return false;
   const set = value as Partial<WorkoutPresetSet>;
-  return typeof set.weightKg === 'string' && typeof set.reps === 'string';
+  return (
+    typeof set.weightKg === 'string' &&
+    typeof set.reps === 'string' &&
+    (set.setType === undefined || isSetType(set.setType))
+  );
 }
 
 function isPresetExercise(value: unknown): value is WorkoutPresetExercise {
@@ -70,8 +76,8 @@ export async function writeWorkoutPresets(
   await AsyncStorage.setItem(presetKey(userId), JSON.stringify(presets));
 }
 
-export function presetFromDraft(
-  draft: WorkoutDraft,
+export function presetFromExercises(
+  exercises: WorkoutPresetExercise[],
   name: string,
   now = new Date(),
 ): WorkoutPreset {
@@ -79,11 +85,34 @@ export function presetFromDraft(
     id: createId(),
     name: name.trim() || 'Preset',
     updatedAt: now.toISOString(),
-    exercises: draft.exercises.map((block) => ({
+    exercises: exercises.map((block) => ({
       exercise: block.exercise,
-      sets: block.sets.map((set) => ({ weightKg: set.weightKg, reps: set.reps })),
+      sets: block.sets.map((set) => ({
+        weightKg: set.weightKg,
+        reps: set.reps,
+        setType: normalizeSetType(set.setType),
+      })),
     })),
   };
+}
+
+export function presetFromDraft(
+  draft: WorkoutDraft,
+  name: string,
+  now = new Date(),
+): WorkoutPreset {
+  return presetFromExercises(
+    draft.exercises.map((block) => ({
+      exercise: block.exercise,
+      sets: block.sets.map((set) => ({
+        weightKg: set.weightKg,
+        reps: set.reps,
+        setType: normalizeSetType(set.setType),
+      })),
+    })),
+    name,
+    now,
+  );
 }
 
 /** Terapkan preset ke draft: latihan diganti, set baru mulai belum selesai. */
@@ -99,7 +128,13 @@ export function applyPresetToDraft(
       createExerciseDraft(
         block.exercise,
         block.sets.length > 0
-          ? block.sets.map((set) => createSetDraft({ weightKg: set.weightKg, reps: set.reps }))
+          ? block.sets.map((set) =>
+              createSetDraft({
+                weightKg: set.weightKg,
+                reps: set.reps,
+                setType: normalizeSetType(set.setType),
+              }),
+            )
           : [createSetDraft()],
       ),
     ),

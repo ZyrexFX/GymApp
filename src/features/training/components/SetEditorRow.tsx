@@ -8,6 +8,9 @@ import { Icon } from '@/shared/ui/Icon';
 import { adjustWeight, REP_PRESETS, QUICK_WEIGHT_ADDS } from '../lib/player';
 import type { WorkoutSetDraft } from '../types';
 import { LogField } from './LogField';
+import { SetCheckButton } from './SetCheckButton';
+import { SetTypeSelector } from './SetTypeSelector';
+import { SwipeableRow } from './SwipeableRow';
 
 export function SetEditorRow({
   set,
@@ -36,131 +39,129 @@ export function SetEditorRow({
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.row}>
-        <AppText style={styles.number}>{number}</AppText>
-        <View style={styles.field}>
-          <LogField
-            containerStyle={styles.fieldInner}
-            label={t('training.loadLabel')}
-            value={set.weightKg}
-            onChangeText={(weightKg) => onChange({ weightKg })}
-            placeholder="0"
-            keyboardType="decimal-pad"
-            inputMode="decimal"
-            maxLength={6}
-            unit={t('units.kg')}
-            error={error?.field === 'weight' ? error.message : undefined}
-            accessibilityLabel={t('training.setWeightA11y', {
-              number: index + 1,
-            })}
-          />
-          {quickAdd ? (
-            <View style={styles.quickRow}>
-              {QUICK_WEIGHT_ADDS.map((step) => (
-                <Pressable
-                  key={step}
-                  onPress={() => onChange({ weightKg: adjustWeight(set.weightKg, step) })}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('training.active.quickAddWeight', {
-                    amount: formatNumber(step, locale, { maximumFractionDigits: 2 }),
-                  })}
-                  testID={`set-${number}-weight-plus-${step}`}
-                  style={({ pressed }) => [styles.weightChip, pressed && styles.chipPressed]}
-                >
-                  <Icon name="plus" size={11} color={colors.primary} strokeWidth={2.4} />
-                  <AppText style={styles.weightChipText}>
-                    {formatNumber(step, locale, { maximumFractionDigits: 2 })}
-                  </AppText>
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
-        </View>
-        <View style={styles.field}>
-          <LogField
-            containerStyle={styles.fieldInner}
-            label={t('training.reps')}
-            value={set.reps}
-            onChangeText={(reps) => onChange({ reps })}
-            placeholder="0"
-            keyboardType="number-pad"
-            inputMode="numeric"
-            maxLength={3}
-            error={error?.field === 'reps' ? error.message : undefined}
-            accessibilityLabel={t('training.setRepsA11y', {
-              number: index + 1,
-            })}
-          />
-          {quickAdd ? (
-            <View style={styles.quickRow}>
-              {REP_PRESETS.map((preset) => {
-                const active = set.reps === String(preset);
-                return (
+      <SwipeableRow
+        actionLabel={t('training.removeSet')}
+        onRemove={onRemove}
+        backgroundColor={colors.surface}
+        testID={`set-${number}-swipe`}
+        actionTestID={`set-${number}-remove`}
+      >
+        <View style={styles.row}>
+          <AppText style={styles.number}>{number}</AppText>
+          <View style={styles.field}>
+            <LogField
+              containerStyle={styles.fieldInner}
+              label={t('training.loadLabel')}
+              value={set.weightKg}
+              onChangeText={(weightKg) => onChange({ weightKg })}
+              placeholder="0"
+              keyboardType="decimal-pad"
+              inputMode="decimal"
+              maxLength={6}
+              unit={t('units.kg')}
+              error={error?.field === 'weight' ? error.message : undefined}
+              accessibilityLabel={t('training.setWeightA11y', {
+                number: index + 1,
+              })}
+            />
+            {quickAdd ? (
+              <View style={styles.quickRow}>
+                {QUICK_WEIGHT_ADDS.map((step) => (
                   <Pressable
-                    key={preset}
-                    onPress={() => onChange({ reps: String(preset) })}
+                    key={step}
+                    onPress={() => onChange({ weightKg: adjustWeight(set.weightKg, step) })}
                     accessibilityRole="button"
-                    accessibilityState={{ selected: active }}
-                    accessibilityLabel={t('training.active.setReps', { reps: preset })}
-                    testID={`set-${number}-reps-${preset}`}
-                    style={({ pressed }) => [
-                      styles.repChip,
-                      active && styles.chipActive,
-                      pressed && styles.chipPressed,
-                    ]}
+                    accessibilityLabel={t('training.active.quickAddWeight', {
+                      amount: formatNumber(step, locale, { maximumFractionDigits: 2 }),
+                    })}
+                    testID={`set-${number}-weight-plus-${step}`}
+                    style={({ pressed }) => [styles.weightChip, pressed && styles.chipPressed]}
                   >
-                    <AppText style={[styles.repChipText, active && styles.chipActiveText]}>
-                      {preset}
+                    <Icon name="plus" size={11} color={colors.primary} strokeWidth={2.4} />
+                    <AppText style={styles.weightChipText}>
+                      {formatNumber(step, locale, { maximumFractionDigits: 2 })}
                     </AppText>
                   </Pressable>
-                );
+                ))}
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.field}>
+            <LogField
+              containerStyle={styles.fieldInner}
+              label={t('training.reps')}
+              value={set.reps}
+              onChangeText={(reps) => onChange({ reps })}
+              placeholder="0"
+              keyboardType="number-pad"
+              inputMode="numeric"
+              maxLength={3}
+              error={error?.field === 'reps' ? error.message : undefined}
+              accessibilityLabel={t('training.setRepsA11y', {
+                number: index + 1,
               })}
-            </View>
+            />
+            {quickAdd ? (
+              <View style={styles.quickRow}>
+                {REP_PRESETS.map((preset) => {
+                  const active = set.reps === String(preset);
+                  return (
+                    <Pressable
+                      key={preset}
+                      onPress={() => onChange({ reps: String(preset) })}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
+                      accessibilityLabel={t('training.active.setReps', { reps: preset })}
+                      testID={`set-${number}-reps-${preset}`}
+                      style={({ pressed }) => [
+                        styles.repChip,
+                        active && styles.chipActive,
+                        pressed && styles.chipPressed,
+                      ]}
+                    >
+                      <AppText style={[styles.repChipText, active && styles.chipActiveText]}>
+                        {preset}
+                      </AppText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ) : null}
+          </View>
+          {onToggleComplete ? (
+            <SetCheckButton
+              completed={set.completed}
+              onPress={onToggleComplete}
+              accessibilityLabel={t(
+                set.completed ? 'training.active.undoSet' : 'training.active.completeSet',
+                { number: index + 1 },
+              )}
+              size={62}
+              testID={`set-${number}-complete`}
+            />
           ) : null}
         </View>
-        {onToggleComplete ? (
+      </SwipeableRow>
+
+      <View style={styles.metaRow}>
+        <SetTypeSelector
+          value={set.setType}
+          onChange={(setType) => onChange({ setType })}
+          testIDPrefix={`set-${number}-type`}
+        />
+        {quickAdd && canCopyPrevious && onCopyPrevious ? (
           <Pressable
-            onPress={onToggleComplete}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: set.completed }}
-            accessibilityLabel={t(
-              set.completed ? 'training.active.undoSet' : 'training.active.completeSet',
-              { number: index + 1 },
-            )}
-            testID={`set-${number}-complete`}
-            style={({ pressed }) => [styles.check, pressed && styles.checkPressed]}
+            onPress={onCopyPrevious}
+            accessibilityRole="button"
+            accessibilityLabel={t('training.active.copyPreviousA11y', { number: index + 1 })}
+            testID={`set-${number}-copy-previous`}
+            style={({ pressed }) => [styles.copyChip, pressed && styles.chipPressed]}
           >
-            <View style={[styles.checkCircle, set.completed && styles.checkCircleDone]}>
-              <Icon
-                name="check"
-                size={15}
-                color={set.completed ? colors.onPrimary : colors.textDim}
-                strokeWidth={2.6}
-              />
-            </View>
+            <Icon name="copy" size={13} color={colors.textMuted} strokeWidth={2} />
+            <AppText style={styles.copyChipText}>{t('training.active.copyPrevious')}</AppText>
           </Pressable>
         ) : null}
-        <Pressable
-          onPress={onRemove}
-          accessibilityRole="button"
-          accessibilityLabel={t('training.removeSet')}
-          style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
-        >
-          <Icon name="close" size={14} color={colors.textDim} strokeWidth={2} />
-        </Pressable>
       </View>
-      {quickAdd && canCopyPrevious && onCopyPrevious ? (
-        <Pressable
-          onPress={onCopyPrevious}
-          accessibilityRole="button"
-          accessibilityLabel={t('training.active.copyPreviousA11y', { number: index + 1 })}
-          testID={`set-${number}-copy-previous`}
-          style={({ pressed }) => [styles.copyChip, pressed && styles.chipPressed]}
-        >
-          <Icon name="copy" size={13} color={colors.textMuted} strokeWidth={2} />
-          <AppText style={styles.copyChipText}>{t('training.active.copyPrevious')}</AppText>
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -174,9 +175,17 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: spacing.xs,
   },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 6,
+    paddingLeft: 30,
+  },
   number: {
     width: 22,
-    minHeight: 44,
+    minHeight: 62,
     textAlign: 'center',
     textAlignVertical: 'center',
     fontFamily: fonts.bodyBold,
@@ -245,7 +254,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceRaised,
   },
   copyChip: {
-    alignSelf: 'flex-end',
     minHeight: 28,
     flexDirection: 'row',
     alignItems: 'center',
@@ -261,41 +269,5 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 13,
     color: colors.textMuted,
-  },
-  check: {
-    width: 30,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.sm,
-  },
-  checkCircle: {
-    width: 28,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-    backgroundColor: colors.surfaceSunken,
-  },
-  checkCircleDone: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
-  },
-  checkPressed: {
-    backgroundColor: colors.surfaceRaised,
-  },
-  remove: {
-    width: 22,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.sm,
-    opacity: 0.7,
-  },
-  removePressed: {
-    backgroundColor: colors.surfaceRaised,
-    opacity: 1,
   },
 });

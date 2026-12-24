@@ -32,6 +32,7 @@ export function ActiveWorkoutView({
   onRemoveSet,
   onAddSet,
   onRemoveExercise,
+  onMoveExercise,
   onAddExercise,
   onFinish,
   onCancel,
@@ -52,6 +53,7 @@ export function ActiveWorkoutView({
   onRemoveSet: (exerciseDraftId: string, setId: string) => void;
   onAddSet: (exerciseDraftId: string) => void;
   onRemoveExercise: (exerciseDraftId: string) => void;
+  onMoveExercise: (exerciseDraftId: string, direction: 'up' | 'down') => void;
   onAddExercise: () => void;
   onFinish: () => void;
   onCancel: () => void;
@@ -129,7 +131,7 @@ export function ActiveWorkoutView({
         </View>
       ) : (
         <View style={styles.blocks}>
-          {draft.exercises.map((block) => (
+          {draft.exercises.map((block, blockIndex) => (
             <ExerciseBlockEditor
               key={block.id}
               block={block}
@@ -142,6 +144,9 @@ export function ActiveWorkoutView({
               onRemoveSet={(setId) => onRemoveSet(block.id, setId)}
               onAddSet={() => onAddSet(block.id)}
               onRemoveExercise={() => onRemoveExercise(block.id)}
+              canMoveUp={blockIndex > 0}
+              canMoveDown={blockIndex < draft.exercises.length - 1}
+              onMoveExercise={(direction) => onMoveExercise(block.id, direction)}
             />
           ))}
         </View>

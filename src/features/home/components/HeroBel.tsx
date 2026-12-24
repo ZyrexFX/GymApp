@@ -4,11 +4,13 @@ import { Image, Platform, View } from 'react-native';
 import { PHYSIQ_BEL_RIG_SVG } from '@/shared/brand/rigs';
 import { imageSource } from '@/shared/lib/asset';
 
+import belCheerStatic from '@/shared/brand/mascot/poses/bel-cheer.svg';
 import belIdleStatic from '@/shared/brand/mascot/poses/bel-idle.svg';
+import belCheerAnimated from '@/shared/brand/mascot/animated/bel-cheer.svg';
 import belIdleAnimated from '@/shared/brand/mascot/animated/bel-idle.svg';
 import belWaveAnimated from '@/shared/brand/mascot/animated/bel-wave.svg';
 import { createBel } from '@/shared/brand/mascot/bel-live';
-import type { BelApi } from '@/shared/brand/mascot/bel-live';
+import type { BelApi, BelPoseName } from '@/shared/brand/mascot/bel-live';
 
 const NATIVE_WAVE_MS = 1_600;
 
@@ -22,15 +24,18 @@ export function HeroBel({
   width,
   height,
   reduceMotion,
+  pose = 'idle',
 }: {
   greeting: boolean;
   width: number;
   height: number;
   reduceMotion: boolean;
+  /** Pose khusus, mis. `cheer` untuk layar sesi selesai. */
+  pose?: BelPoseName;
 }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const apiRef = useRef<BelApi | null>(null);
-  const [initial] = useState(() => ({ reduceMotion }));
+  const [initial] = useState(() => ({ reduceMotion, pose }));
   const [waving, setWaving] = useState(false);
 
   useEffect(() => {
@@ -46,7 +51,7 @@ export function HeroBel({
     svg.style.display = 'block';
 
     const api = createBel(svg, {
-      pose: 'idle',
+      pose: initial.pose,
       reduceMotion: initial.reduceMotion,
     });
     apiRef.current = api;
@@ -80,17 +85,24 @@ export function HeroBel({
     if (greeting && !reduceMotion) {
       void api.greet({ cycles: 3, then: 'idle' });
     } else {
-      api.set('idle');
+      api.set(pose);
     }
-  }, [greeting, reduceMotion]);
+  }, [greeting, pose, reduceMotion]);
 
   if (Platform.OS !== 'web') {
+    const nativeSource = reduceMotion
+      ? pose === 'cheer'
+        ? belCheerStatic
+        : belIdleStatic
+      : waving
+        ? belWaveAnimated
+        : pose === 'cheer'
+          ? belCheerAnimated
+          : belIdleAnimated;
     return (
       <View style={{ width, height }} accessible={false}>
         <Image
-          source={imageSource(
-            reduceMotion ? belIdleStatic : waving ? belWaveAnimated : belIdleAnimated,
-          )}
+          source={imageSource(nativeSource)}
           style={{ width, height }}
           resizeMode="contain"
           accessible={false}

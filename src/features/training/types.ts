@@ -23,11 +23,26 @@ export type WorkoutExerciseInfo = {
   equipments?: string[] | null;
 };
 
+/** Jenis set: pemanasan, kerja biasa, atau sampai gagal. */
+export type SetType = 'warmup' | 'working' | 'failure';
+
+export const SET_TYPES: SetType[] = ['warmup', 'working', 'failure'];
+
+export function isSetType(value: unknown): value is SetType {
+  return value === 'warmup' || value === 'working' || value === 'failure';
+}
+
+/** Data lama belum punya tipe set; anggap sebagai set kerja. */
+export function normalizeSetType(value: unknown): SetType {
+  return isSetType(value) ? value : 'working';
+}
+
 export type WorkoutSetInput = {
   exercise_id: string;
   weight_kg: number;
   reps: number;
   completed: boolean;
+  set_type?: SetType;
 };
 
 export type WorkoutSetDraft = {
@@ -35,6 +50,7 @@ export type WorkoutSetDraft = {
   weightKg: string;
   reps: string;
   completed: boolean;
+  setType?: SetType;
 };
 
 export type WorkoutExerciseDraft = {
@@ -64,6 +80,7 @@ export type SavedWorkoutSet = {
   weightKg: number;
   reps: number;
   completed: boolean;
+  setType?: SetType;
   exercise: WorkoutExerciseInfo;
 };
 
@@ -82,6 +99,7 @@ export type SavedWorkout = {
 export type WorkoutPresetSet = {
   weightKg: string;
   reps: string;
+  setType?: SetType;
 };
 
 export type WorkoutPresetExercise = {

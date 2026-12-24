@@ -1,11 +1,14 @@
 import { parseDecimalInput } from '@/shared/lib/number';
-import type {
-  SavedWorkout,
-  WorkoutDraft,
-  WorkoutExerciseDraft,
-  WorkoutExerciseInfo,
-  WorkoutSetDraft,
-  WorkoutSetInput,
+import {
+  isSetType,
+  normalizeSetType,
+  type SavedWorkout,
+  type SetType,
+  type WorkoutDraft,
+  type WorkoutExerciseDraft,
+  type WorkoutExerciseInfo,
+  type WorkoutSetDraft,
+  type WorkoutSetInput,
 } from '../types';
 
 export const WORKOUT_DRAFT_VERSION = 1;
@@ -17,8 +20,7 @@ export type WorkoutValidationError =
   | { code: 'invalid_reps'; setDraftId: string };
 
 export type WorkoutValidationResult =
-  | { sets: WorkoutSetInput[]; error: null }
-  | { sets: null; error: WorkoutValidationError };
+  { sets: WorkoutSetInput[]; error: null } | { sets: null; error: WorkoutValidationError };
 
 const HEX = '0123456789abcdef';
 
@@ -56,6 +58,7 @@ export function createSetDraft(patch: Partial<WorkoutSetDraft> = {}): WorkoutSet
     weightKg: patch.weightKg ?? '',
     reps: patch.reps ?? '',
     completed: patch.completed ?? false,
+    setType: normalizeSetType(patch.setType),
   };
 }
 
@@ -141,6 +144,7 @@ export function validateWorkoutDraft(draft: WorkoutDraft): WorkoutValidationResu
         weight_kg: weight,
         reps,
         completed: set.completed,
+        set_type: normalizeSetType(set.setType),
       });
     }
   }
@@ -176,10 +180,7 @@ export function summaryOfDraft(draft: WorkoutDraft): {
   };
 }
 
-export function draftFromSavedWorkout(
-  workout: SavedWorkout,
-  now = new Date(),
-): WorkoutDraft {
+export function draftFromSavedWorkout(workout: SavedWorkout, now = new Date()): WorkoutDraft {
   const timestamp = now.toISOString();
   const blocks: WorkoutExerciseDraft[] = [];
 
@@ -200,6 +201,7 @@ export function draftFromSavedWorkout(
       weightKg: String(set.weightKg),
       reps: String(set.reps),
       completed: set.completed,
+      setType: normalizeSetType(set.setType),
     });
   }
 
@@ -293,6 +295,28 @@ function isSetDraft(value: unknown): value is WorkoutSetDraft {
     typeof set.id === 'string' &&
     typeof set.weightKg === 'string' &&
     typeof set.reps === 'string' &&
-    typeof set.completed === 'boolean'
+    typeof set.completed === 'boolean' &&
+    (set.setType === undefined || isSetType(set.setType))
   );
+}
+
+/** Pindahkan satu blok exercise ke atas atau ke bawah; batas tepi tidak berubah. */
+export function moveExerciseDraft(
+  blocks: WorkoutExerciseDraft[],
+  exerciseDraftId: string,
+  direction: 'up' | 'down',
+): WorkoutExerciseDraft[] {
+  const index = blocks.findIndex((block) => block.id === exerciseDraftId);
+  if (index < 0) return blocks;
+
+  const target = direction === 'up' ? index - 1 : index + 1;
+  if (target < 0 || target >= blocks.length) return blocks;
+
+  const next = [...blocks];
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}
+
+export function setTypeLabelKey(setType: SetType): `training.setTypes.${SetType}` {
+  return `training.setTypes.${normalizeSetType(setType)}`;
 }
