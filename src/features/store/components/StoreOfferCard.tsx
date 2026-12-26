@@ -66,7 +66,7 @@ export function StoreOfferCard({
       </View>
 
       <View style={styles.priceRow}>
-        <Icon name="coins" size={13} color={storeColors.gold} strokeWidth={2} />
+        <Icon name="currency-protein-sm" size={16} />
         <AppText style={storeType.price}>
           {formatNumber(offer.price, locale)}{' '}
           <AppText style={storeType.priceUnit}>{t('store.protein')}</AppText>

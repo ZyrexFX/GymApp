@@ -10,6 +10,7 @@ export type IconShape = {
 
 export type IconDefinition = {
   viewBox: string;
+  color?: string;
   fill: string;
   stroke: string;
   strokeWidth: string;
@@ -17,2941 +18,7964 @@ export type IconDefinition = {
 };
 
 export const iconDefinitions = {
-  "alert-circle": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 8v4.6M12 15.9h.01"
-        }
-      }
-    ]
-  },
-  "arrow-left-right": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3"
-        }
-      }
-    ]
-  },
-  "arrow-left": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19 12H5M11 6l-6 6 6 6"
-        }
-      }
-    ]
-  },
-  "arrow-right": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5 12h14M13 6l6 6-6 6"
-        }
-      }
-    ]
-  },
-  "ban": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.1 6.1l11.8 11.8"
-        }
-      }
-    ]
-  },
-  "book-open": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 6.5C10.5 5.2 8.4 4.8 4.5 5v13c3.9-.2 6 .2 7.5 1.5 1.5-1.3 3.6-1.7 7.5-1.5V5c-3.9-.2-6 .2-7.5 1.5Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 6.5v13"
-        }
-      }
-    ]
-  },
-  "breakfast": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.5 9.5h12v5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5v-5Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M16.5 10.8h1.3a2.6 2.6 0 0 1 0 5.2h-1.3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 3.5v2.6M11.5 3.5v2.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 21h13"
-        }
-      }
-    ]
-  },
-  "calendar": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3.5",
-          "y": "5",
-          "width": "17",
-          "height": "15",
-          "rx": "2.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 10h17M8 3.5v3M16 3.5v3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 14h3M13.5 14h3M7.5 17.2h3M13.5 17.2h3"
-        }
-      }
-    ]
-  },
-  "check-circle": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.2 12.4l2.6 2.6 5-5.4"
-        }
-      }
-    ]
-  },
-  "check": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5 12.5l4.5 4.5L19 7"
-        }
-      }
-    ]
-  },
-  "chevron-down": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 9.5l6 6 6-6"
-        }
-      }
-    ]
-  },
-  "circle": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      }
-    ]
-  },
-  "clock": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 7.5V12l3 2"
-        }
-      }
-    ]
-  },
-  "close": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 6l12 12M18 6L6 18"
-        }
-      }
-    ]
-  },
-  "coins": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "ellipse",
-        "props": {
-          "cx": "12",
-          "cy": "6.5",
-          "rx": "6.5",
-          "ry": "2.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.5 6.5v4c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.5 10.5v4c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-4"
-        }
-      }
-    ]
-  },
-  "comment": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 11.5A7.5 7.5 0 0 1 11.5 4h1a7.5 7.5 0 0 1 0 15H9l-4.4 3v-4.4A7.5 7.5 0 0 1 4 11.5Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.6 11.6h.01M12 11.6h.01M15.4 11.6h.01"
-        }
-      }
-    ]
-  },
-  "compass": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M15.5 8.5l-2 5-5 2 2-5 5-2Z"
-        }
-      }
-    ]
-  },
-  "copy": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "8",
-          "y": "8",
-          "width": "12",
-          "height": "12",
-          "rx": "2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"
-        }
-      }
-    ]
-  },
-  "currency-protein-mark": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-13.20 14.50 C-11.00 5.07 -12.20 -5.07 -10.00 -14.50 M-1.60 14.50 C0.60 5.07 -0.60 -5.07 1.60 -14.50 M10.00 14.50 C12.20 5.07 11.00 -5.07 13.20 -14.50",
-          "strokeWidth": "2.8",
-          "opacity": "0.45"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-21.60 -14.50 C-20.34 -5.07 -14.46 5.07 -13.20 14.50 M-10.00 -14.50 C-8.74 -5.07 -2.86 5.07 -1.60 14.50 M1.60 -14.50 C2.86 -5.07 8.74 5.07 10.00 14.50 M13.20 -14.50 C14.46 -5.07 20.34 5.07 21.60 14.50",
-          "strokeWidth": "4.2"
-        }
-      }
-    ]
-  },
-  "currency-protein-sm": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "3.6",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32",
-          "cy": "32",
-          "r": "27.5",
-          "strokeWidth": "3.6",
-          "fill": "currentColor",
-          "fillOpacity": ".12"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-6.70 11.50 C-4.50 4.02 -5.90 -4.02 -3.70 -11.50 M3.70 11.50 C5.90 4.02 4.50 -4.02 6.70 -11.50",
-          "strokeWidth": "3.0",
-          "opacity": "0.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-14.10 -11.50 C-12.99 -4.02 -7.81 4.02 -6.70 11.50 M-3.70 -11.50 C-2.59 -4.02 2.59 4.02 3.70 11.50 M6.70 -11.50 C7.81 -4.02 12.99 4.02 14.10 11.50",
-          "strokeWidth": "4.6"
-        }
-      }
-    ]
-  },
-  "currency-protein": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32",
-          "cy": "32",
-          "r": "27",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32",
-          "cy": "32",
-          "r": "22.6",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-10.20 11.00 C-8.00 3.85 -10.00 -3.85 -7.80 -11.00 M-1.20 11.00 C1.00 3.85 -1.00 -3.85 1.20 -11.00 M7.80 11.00 C10.00 3.85 8.00 -3.85 10.20 -11.00",
-          "strokeWidth": "2.2",
-          "opacity": "0.42"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(32 32) rotate(-30)",
-          "d": "M-16.80 -11.00 C-15.81 -3.85 -11.19 3.85 -10.20 11.00 M-7.80 -11.00 C-6.81 -3.85 -2.19 3.85 -1.20 11.00 M1.20 -11.00 C2.19 -3.85 6.81 3.85 7.80 11.00 M10.20 -11.00 C11.19 -3.85 15.81 3.85 16.80 11.00",
-          "strokeWidth": "3.4"
-        }
-      }
-    ]
-  },
-  "cycle": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "6",
-          "cy": "16.5",
-          "r": "3.4"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "18",
-          "cy": "16.5",
-          "r": "3.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 16.5l3.6-6.3h4.2l4.2 6.3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M9.6 10.2h3.1M14.5 6.5h2.3"
-        }
-      }
-    ]
-  },
-  "database": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "ellipse",
-        "props": {
-          "cx": "12",
-          "cy": "6",
-          "rx": "6.5",
-          "ry": "2.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.5 6v12c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.5 12c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8"
-        }
-      }
-    ]
-  },
-  "dinner": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.5 3.5c-1 1.2-1 2.4 0 3.6M12 3.5c-1 1.2-1 2.4 0 3.6M15.5 3.5c-1 1.2-1 2.4 0 3.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.8 20.5h18.4"
-        }
-      }
-    ]
-  },
-  "download": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"
-        }
-      }
-    ]
-  },
-  "edit": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M14 6.5l3.5 3.5"
-        }
-      }
-    ]
-  },
-  "external-link": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M13.5 5H19v5.5M19 5l-7.5 7.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M18 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4.5"
-        }
-      }
-    ]
-  },
-  "eye-off": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.5 4.5l15 15"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M9.8 5.1A9.6 9.6 0 0 1 12 4.9c5.8 0 9.2 7.1 9.2 7.1a16 16 0 0 1-3.2 4.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.2 6.6A16.7 16.7 0 0 0 2.8 12S6.2 19.1 12 19.1a9.4 9.4 0 0 0 3.6-.7"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M10.1 10.1a2.8 2.8 0 0 0 3.9 3.9"
-        }
-      }
-    ]
-  },
-  "eye": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.8 12S6.2 6.5 12 6.5 21.2 12 21.2 12 17.8 17.5 12 17.5 2.8 12 2.8 12Z"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "2.8"
-        }
-      }
-    ]
-  },
-  "feeds": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3",
-          "y": "3.5",
-          "width": "18",
-          "height": "7",
-          "rx": "2"
-        }
-      },
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3",
-          "y": "13.5",
-          "width": "18",
-          "height": "7",
-          "rx": "2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.8 7h4.4M6.8 17h8.4"
-        }
-      }
-    ]
-  },
-  "filter": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 6.5h17M6.5 12h11M10 17.5h4"
-        }
-      }
-    ]
-  },
-  "flag": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 21V4.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 5c4-2.2 7.5 2.2 12 0v8c-4.5 2.2-8-2.2-12 0"
-        }
-      }
-    ]
-  },
-  "flame": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 21a5.5 5.5 0 0 0 5.5-5.5c0-4.6-5.5-9-5.5-9s-5.5 4.4-5.5 9A5.5 5.5 0 0 0 12 21Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 21a2.4 2.4 0 0 0 2.4-2.4c0-1.9-2.4-4-2.4-4s-2.4 2.1-2.4 4A2.4 2.4 0 0 0 12 21Z"
-        }
-      }
-    ]
-  },
-  "food": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 11h17a8.5 8.5 0 0 1-17 0Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6 20h12M12 7.5c0-1.6 1.4-2 1.4-3.5"
-        }
-      }
-    ]
-  },
-  "gamepad": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 7.5h9a4.5 4.5 0 0 1 4.4 5.4l-.8 4a2.6 2.6 0 0 1-4.5 1.2L14 16h-4l-1.6 2.1a2.6 2.6 0 0 1-4.5-1.2l-.8-4A4.5 4.5 0 0 1 7.5 7.5Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.5 10.5v3M7 12h3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "15.5",
-          "cy": "11",
-          "r": ".6",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "17.5",
-          "cy": "13",
-          "r": ".6",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "git-branch": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "6.5",
-          "cy": "5.5",
-          "r": "2"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "6.5",
-          "cy": "18.5",
-          "r": "2"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "17.5",
-          "cy": "8.5",
-          "r": "2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.5 7.5v9M17.5 10.5c0 3.5-3 4.5-6 4.8"
-        }
-      }
-    ]
-  },
-  "home": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.8 10.3 12 3.6l8.2 6.7V20a1.4 1.4 0 0 1-1.4 1.4H5.2A1.4 1.4 0 0 1 3.8 20v-9.7Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M9.4 21.4v-6.2a1.2 1.2 0 0 1 1.2-1.2h2.8a1.2 1.2 0 0 1 1.2 1.2v6.2"
-        }
-      }
-    ]
-  },
-  "image-plus": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3.5",
-          "y": "6",
-          "width": "14",
-          "height": "14",
-          "rx": "3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "8",
-          "cy": "11",
-          "r": "1.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.5 17.5l4.2-4.2 3.2 3.2 2.6-2.6 3 3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19.5 3.5v5M17 6h5"
-        }
-      }
-    ]
-  },
-  "info": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 11.2v5M12 7.9h.01"
-        }
-      }
-    ]
-  },
-  "item-exp-boost": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M13.4 2.8L5 13.6H11L10 21.2L19 9.8H12.8L13.4 2.8Z"
-        }
-      }
-    ]
-  },
-  "item-quest-reroll": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19.2 8.4A7.8 7.8 0 0 0 5.2 9.6M4.8 15.6A7.8 7.8 0 0 0 18.8 14.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19.6 4.2V8.6H15.2M4.4 19.8V15.4H8.8"
-        }
-      }
-    ]
-  },
-  "item-streak-shield": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 2.4L19.4 5.2V11.2C19.4 15.9 16.3 19.4 12 21.6C7.7 19.4 4.6 15.9 4.6 11.2V5.2Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.6 7.6V10.2",
-          "strokeWidth": "1.5",
-          "opacity": ".55"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "transform": "translate(1.25 0.8) scale(.9)",
-          "d": "M12 6.4C12.6 8.6 15.8 9.8 15.8 13.4C15.8 15.8 14.1 17.4 12 17.4C9.9 17.4 8.2 15.8 8.2 13.6C8.2 12.2 8.9 11.3 9.7 10.5C9.9 11.7 10.5 12.2 11.1 12.4C10.9 10.5 11.3 8.4 12 6.4Z"
-        }
-      }
-    ]
-  },
-  "life-buoy": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "3.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.1 6.1l3.4 3.4M17.9 6.1l-3.4 3.4M17.9 17.9l-3.4-3.4M6.1 17.9l3.4-3.4"
-        }
-      }
-    ]
-  },
-  "lift-bench": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 4.8H20.5M5.5 2V7.6M18.5 2V7.6M8.8 4.8V12.6M15.2 4.8V12.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 15.4H20.5",
-          "strokeWidth": "3.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 18.4V21.5M16.5 18.4V21.5"
-        }
-      }
-    ]
-  },
-  "lift-deadlift": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 3.4V9.2M9.2 6L12 3.4L14.8 6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 15.4H21M5 11V20M19 11V20"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 20.5H16.5",
-          "opacity": ".55"
-        }
-      }
-    ]
-  },
-  "lift-squat": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 5H20.5M5.5 2.2V7.8M18.5 2.2V7.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 11.4L12 15.8L16 11.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.5 20.5H16.5",
-          "opacity": ".55"
-        }
-      }
-    ]
-  },
-  "like": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 20.3S4.2 15.6 4.2 10.7A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.8 3.1c0 4.9-7.8 9.6-7.8 9.6Z"
-        }
-      }
-    ]
-  },
-  "link": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.5 7"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7L12.5 17"
-        }
-      }
-    ]
-  },
-  "lock": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "5",
-          "y": "10.5",
-          "width": "14",
-          "height": "9.5",
-          "rx": "2.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 10.5V8a4 4 0 0 1 8 0v2.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 14.5v2"
-        }
-      }
-    ]
-  },
-  "logout": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M15 4.5h2.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H15"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M9.5 8l-4 4 4 4M5.5 12H15"
-        }
-      }
-    ]
-  },
-  "love": {
-    "viewBox": "0 0 24 24",
-    "fill": "currentColor",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 20.3S4.2 15.6 4.2 10.7A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.8 3.1c0 4.9-7.8 9.6-7.8 9.6Z"
-        }
-      }
-    ]
-  },
-  "lunch": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.6 11.2a4 4 0 0 1 4-4h8.8a4 4 0 0 1 4 4Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.6 13.2h16.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.9 15h16.2v1.2a2.4 2.4 0 0 1-2.4 2.4H6.3a2.4 2.4 0 0 1-2.4-2.4V15Z"
-        }
-      }
-    ]
-  },
-  "menu": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 7h16M4 12h16M4 17h16"
-        }
-      }
-    ]
-  },
-  "moon": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M20 13.3A7.7 7.7 0 0 1 10.7 4a8.3 8.3 0 1 0 9.3 9.3Z"
-        }
-      }
-    ]
-  },
-  "play": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 5.5l10 6.5-10 6.5v-13Z"
-        }
-      }
-    ]
-  },
-  "plus": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 5v14M5 12h14"
-        }
-      }
-    ]
-  },
-  "profile": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "8.5",
-          "r": "3.7"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.8 20c.9-3.6 3.8-5.4 7.2-5.4s6.3 1.8 7.2 5.4"
-        }
-      }
-    ]
-  },
-  "progress": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 20V4.5M3.5 20H21"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7 15.5l4-4.5 3.5 3 5-7"
-        }
-      }
-    ]
-  },
-  "rank-bronze": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "30.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "33.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-diamond": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "24.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "27.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "30.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "33.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "36.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "39.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-elite": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 37 C13.2 36.6 10.8 35.2 9 32.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 31 C12 30.5 8.5 28.5 6 24.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 37 C13.2 36.6 10.8 35.2 9 32.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "23.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "26.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "29.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "35.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "38.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "41.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-gold": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "27.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "30.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "33.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "36.50",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-icon-bronze": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "transform": "rotate(45 15.4 9.4)",
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "x": "8.6",
-          "y": "5.6",
-          "width": "13.6",
-          "height": "7.6",
-          "rx": "2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.8 20L13 12.8"
-        }
-      }
-    ]
-  },
-  "rank-icon-diamond": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "d": "M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4",
-          "strokeWidth": "1.6"
-        }
-      }
-    ]
-  },
-  "rank-icon-elite": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "d": "M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.4 21.2H19.6",
-          "strokeWidth": "1.8"
-        }
-      }
-    ]
-  },
-  "rank-icon-gold": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "cx": "12",
-          "cy": "12",
-          "r": "4.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93"
-        }
-      }
-    ]
-  },
-  "rank-icon-iron": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "d": "M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z"
-        }
-      }
-    ]
-  },
-  "rank-icon-platinum": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "d": "M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z"
-        }
-      }
-    ]
-  },
-  "rank-icon-silver": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.9",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "fill": "currentColor",
-          "fillOpacity": ".12",
-          "d": "M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M17.8 5.2V8.4M16.2 6.8H19.4",
-          "strokeWidth": "1.6"
-        }
-      }
-    ]
-  },
-  "rank-iron": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-platinum": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "strokeWidth": "2",
-          "transform": "translate(64 0) scale(-1 1)",
-          "d": "M16 25 C11.5 24.5 7.5 21.5 4.5 15.5"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "26.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "29.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "35.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "38.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-silver": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "fill": "currentColor",
-          "fillOpacity": ".08"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z",
-          "strokeWidth": "1",
-          "opacity": ".3"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "29.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "32.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "35.00",
-          "cy": "42.2",
-          "r": "1.1",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "rank-unranked": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "2.25",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z",
-          "strokeDasharray": "3.2 3.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M27.5 30H36.5",
-          "strokeWidth": "2",
-          "opacity": ".6"
-        }
-      }
-    ]
-  },
-  "rank": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 3.2 19.2 6v5.1c0 4.2-2.9 7.7-7.2 9.7-4.3-2-7.2-5.5-7.2-9.7V6L12 3.2Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "m8.8 11.2 3.2-3 3.2 3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "m8.8 15.2 3.2-3 3.2 3"
-        }
-      }
-    ]
-  },
-  "refresh": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M20 12a8 8 0 1 1-2.6-5.9M20 4.2V9h-4.8"
-        }
-      }
-    ]
-  },
-  "routines": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "4",
-          "y": "4",
-          "width": "16",
-          "height": "6",
-          "rx": "1.6"
-        }
-      },
-      {
-        "tag": "rect",
-        "props": {
-          "x": "4",
-          "y": "14",
-          "width": "16",
-          "height": "6",
-          "rx": "1.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 7h.01M8 17h.01"
-        }
-      }
-    ]
-  },
-  "row": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 14.5h17l-2 4.2a2 2 0 0 1-1.8 1.1H7.3a2 2 0 0 1-1.8-1.1l-2-4.2Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M6.5 14.5L12 9l5.5 5.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 9V4.5M9.2 6.2 12 4.5l2.8 1.7"
-        }
-      }
-    ]
-  },
-  "run": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "14.5",
-          "cy": "4.2",
-          "r": "1.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M13.8 8.1l-3 3.4 3.2 2.2.6 4.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M10.8 11.5L7.6 12 5.2 15"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M14 13.7l-3 3.1-1.5 2"
-        }
-      }
-    ]
-  },
-  "save": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5 4.5h11.5L20 8v11.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 4.5V9h7V4.5"
-        }
-      },
-      {
-        "tag": "rect",
-        "props": {
-          "x": "7.5",
-          "y": "13",
-          "width": "9",
-          "height": "7.5",
-          "rx": "1"
-        }
-      }
-    ]
-  },
-  "search-x": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "10.5",
-          "cy": "10.5",
-          "r": "6.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M15.3 15.3L21 21"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.5 8.5l4 4M12.5 8.5l-4 4"
-        }
-      }
-    ]
-  },
-  "search": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "11",
-          "cy": "11",
-          "r": "6.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M15.5 15.5L20 20"
-        }
-      }
-    ]
-  },
-  "send": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M21.5 2.5L11 13"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M21.5 2.5l-6.7 19-3.8-8.5-8.5-3.8 19-6.7Z"
-        }
-      }
-    ]
-  },
-  "settings": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 7.5h6M14.5 7.5H20M4 16.5h5M13.5 16.5H20"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "7.5",
-          "r": "2.5"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "11",
-          "cy": "16.5",
-          "r": "2.5"
-        }
-      }
-    ]
-  },
-  "share": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 15.5V4M8 8l4-4 4 4M5 13.5v5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-5"
-        }
-      }
-    ]
-  },
-  "shield-check": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 3.5l7 2.8v5.2c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6.3l7-2.8Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.7 11.8l2.2 2.2 4.4-4.6"
-        }
-      }
-    ]
-  },
-  "snacks-bitten": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M19.1 8.3A8 8 0 1 0 19.1 15.7A4 4 0 0 1 19.1 8.3Z"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "8.4",
-          "cy": "10.8",
-          "r": "1.1"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "12.8",
-          "cy": "13",
-          "r": "1"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "8.8",
-          "cy": "15.2",
-          "r": "0.9"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "12.6",
-          "cy": "8.8",
-          "r": "0.9"
-        }
-      }
-    ]
-  },
-  "snacks": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "9.2",
-          "cy": "9.6",
-          "r": "1.1"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "14.8",
-          "cy": "10.4",
-          "r": "1"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "10.4",
-          "cy": "15",
-          "r": "1"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "fill": "currentColor",
-          "stroke": "none",
-          "cx": "15",
-          "cy": "15.2",
-          "r": "0.9"
-        }
-      }
-    ]
-  },
-  "star": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 3.8l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 10l5.9-.8z"
-        }
-      }
-    ]
-  },
-  "store": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M5.4 8.2h13.2l1 10.9a1.6 1.6 0 0 1-1.6 1.7H6a1.6 1.6 0 0 1-1.6-1.7l1-10.9Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8.7 8.2V6.4a3.3 3.3 0 0 1 6.6 0v1.8"
-        }
-      }
-    ]
-  },
-  "sun": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "4.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"
-        }
-      }
-    ]
-  },
-  "swim": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "15.5",
-          "cy": "6.5",
-          "r": "1.9"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.8 12.5l4.2-3 3.8 1.7 4.2-2.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.8 17c1.3 0 2 .8 3.3.8s2-.8 3.3-.8 2 .8 3.3.8 2-.8 3.3-.8 2 .8 3.3.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M2.8 20.2c1.3 0 2 .8 3.3.8s2-.8 3.3-.8 2 .8 3.3.8 2-.8 3.3-.8 2 .8 3.3.8"
-        }
-      }
-    ]
-  },
-  "target": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "3.4"
-        }
-      }
-    ]
-  },
-  "timer": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "13.5",
-          "r": "7.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 13.5V9.5M9.5 2.5h5M12 2.5v2.2M19 6.5l1.4 1.4"
-        }
-      }
-    ]
-  },
-  "today": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3.5",
-          "y": "5",
-          "width": "17",
-          "height": "15",
-          "rx": "2.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3.5 10h17M8 3.5v3M16 3.5v3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 14.5h3v3H8z",
-          "fill": "currentColor",
-          "stroke": "none"
-        }
-      }
-    ]
-  },
-  "train": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"
-        }
-      }
-    ]
-  },
-  "trash": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"
-        }
-      }
-    ]
-  },
-  "trophy": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 4h8v4.5a4 4 0 0 1-8 0V4Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M8 5.5H5.5V7a3 3 0 0 0 3 3M16 5.5h2.5V7a3 3 0 0 1-3 3"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 12.5v3.5M9.5 20h5l-.8-4h-3.4L9.5 20Z"
-        }
-      }
-    ]
-  },
-  "upload": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 20V10M7.5 13.5 12 9l4.5 4.5M5 4.5h14"
-        }
-      }
-    ]
-  },
-  "user-minus": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "9.5",
-          "cy": "8",
-          "r": "3.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M16 11h5"
-        }
-      }
-    ]
-  },
-  "user-plus": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "9.5",
-          "cy": "8",
-          "r": "3.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M18.5 8.5v5M16 11h5"
-        }
-      }
-    ]
-  },
-  "user-x": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "9.5",
-          "cy": "8",
-          "r": "3.5"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M16.5 10.5l4 4M20.5 10.5l-4 4"
-        }
-      }
-    ]
-  },
-  "users": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "9",
-          "cy": "8",
-          "r": "3.2"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M3 19.5c.4-3.4 2.7-5.4 6-5.4s5.6 2 6 5.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M15.5 5.2a3.2 3.2 0 0 1 0 5.9"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M17.5 14.4c2 .6 3.2 2.3 3.5 5.1"
-        }
-      }
-    ]
-  },
-  "walk": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "13",
-          "cy": "4.2",
-          "r": "1.8"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12.4 8.2l-2.2 4.1 2.3 2.3.7 5.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M10.2 12.3l-3 2.2-1.6 3.6"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12.5 14.6l2.6 1.9 1.2 3.4"
-        }
-      }
-    ]
-  },
-  "warning": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 4l8.5 15H3.5L12 4Z"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 10v4.2M12 16.9h.01"
-        }
-      }
-    ]
-  },
-  "weight": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "rect",
-        "props": {
-          "x": "3.5",
-          "y": "3.5",
-          "width": "17",
-          "height": "17",
-          "rx": "4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M7.8 14.6a4.2 4.2 0 0 1 8.4 0"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M12 14.6v-3.2"
-        }
-      }
-    ]
-  },
-  "x-circle": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "circle",
-        "props": {
-          "cx": "12",
-          "cy": "12",
-          "r": "8.4"
-        }
-      },
-      {
-        "tag": "path",
-        "props": {
-          "d": "M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"
-        }
-      }
-    ]
-  },
-  "zap": {
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "strokeWidth": "1.7",
-    "shapes": [
-      {
-        "tag": "path",
-        "props": {
-          "d": "M13.5 3L5 13.5h5.5L10.5 21 19 10.5h-5.5L13.5 3Z"
-        }
-      }
-    ]
-  }
+  'alert-circle': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 8v4.6M12 15.9h.01',
+        },
+      },
+    ],
+  },
+  'arrow-left-right': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3',
+        },
+      },
+    ],
+  },
+  'arrow-left': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M19 12H5M11 6l-6 6 6 6',
+        },
+      },
+    ],
+  },
+  'arrow-right': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 12h14M13 6l6 6-6 6',
+        },
+      },
+    ],
+  },
+  ban: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.1 6.1l11.8 11.8',
+        },
+      },
+    ],
+  },
+  'book-open': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 6.5C10.5 5.2 8.4 4.8 4.5 5v13c3.9-.2 6 .2 7.5 1.5 1.5-1.3 3.6-1.7 7.5-1.5V5c-3.9-.2-6 .2-7.5 1.5Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 6.5v13',
+        },
+      },
+    ],
+  },
+  breakfast: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.5 9.5h12v5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5v-5Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M16.5 10.8h1.3a2.6 2.6 0 0 1 0 5.2h-1.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 3.5v2.6M11.5 3.5v2.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 21h13',
+        },
+      },
+    ],
+  },
+  calendar: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '3.5',
+          y: '5',
+          width: '17',
+          height: '15',
+          rx: '2.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 10h17M8 3.5v3M16 3.5v3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.5 14h3M13.5 14h3M7.5 17.2h3M13.5 17.2h3',
+        },
+      },
+    ],
+  },
+  'check-circle': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.2 12.4l2.6 2.6 5-5.4',
+        },
+      },
+    ],
+  },
+  check: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 12.5l4.5 4.5L19 7',
+        },
+      },
+    ],
+  },
+  'chevron-down': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 9.5l6 6 6-6',
+        },
+      },
+    ],
+  },
+  circle: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+    ],
+  },
+  clock: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 7.5V12l3 2',
+        },
+      },
+    ],
+  },
+  close: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 6l12 12M18 6L6 18',
+        },
+      },
+    ],
+  },
+  coins: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'ellipse',
+        props: {
+          cx: '12',
+          cy: '6.5',
+          rx: '6.5',
+          ry: '2.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.5 6.5v4c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.5 10.5v4c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-4',
+        },
+      },
+    ],
+  },
+  comment: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 11.5A7.5 7.5 0 0 1 11.5 4h1a7.5 7.5 0 0 1 0 15H9l-4.4 3v-4.4A7.5 7.5 0 0 1 4 11.5Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.6 11.6h.01M12 11.6h.01M15.4 11.6h.01',
+        },
+      },
+    ],
+  },
+  compass: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M15.5 8.5l-2 5-5 2 2-5 5-2Z',
+        },
+      },
+    ],
+  },
+  copy: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '8',
+          y: '8',
+          width: '12',
+          height: '12',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2',
+        },
+      },
+    ],
+  },
+  'currency-protein-mark': {
+    viewBox: '0 0 64 64',
+    color: '#5FD068',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-13.20 14.50 C-11.00 5.07 -12.20 -5.07 -10.00 -14.50 M-1.60 14.50 C0.60 5.07 -0.60 -5.07 1.60 -14.50 M10.00 14.50 C12.20 5.07 11.00 -5.07 13.20 -14.50',
+          strokeWidth: '2.8',
+          opacity: '0.45',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-21.60 -14.50 C-20.34 -5.07 -14.46 5.07 -13.20 14.50 M-10.00 -14.50 C-8.74 -5.07 -2.86 5.07 -1.60 14.50 M1.60 -14.50 C2.86 -5.07 8.74 5.07 10.00 14.50 M13.20 -14.50 C14.46 -5.07 20.34 5.07 21.60 14.50',
+          strokeWidth: '4.2',
+        },
+      },
+    ],
+  },
+  'currency-protein-sm': {
+    viewBox: '0 0 64 64',
+    color: '#5FD068',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '3.6',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '32',
+          r: '27.5',
+          strokeWidth: '3.6',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-6.70 11.50 C-4.50 4.02 -5.90 -4.02 -3.70 -11.50 M3.70 11.50 C5.90 4.02 4.50 -4.02 6.70 -11.50',
+          strokeWidth: '3.0',
+          opacity: '0.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-14.10 -11.50 C-12.99 -4.02 -7.81 4.02 -6.70 11.50 M-3.70 -11.50 C-2.59 -4.02 2.59 4.02 3.70 11.50 M6.70 -11.50 C7.81 -4.02 12.99 4.02 14.10 11.50',
+          strokeWidth: '4.6',
+        },
+      },
+    ],
+  },
+  'currency-protein': {
+    viewBox: '0 0 64 64',
+    color: '#5FD068',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '32',
+          r: '27',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '32',
+          r: '22.6',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-10.20 11.00 C-8.00 3.85 -10.00 -3.85 -7.80 -11.00 M-1.20 11.00 C1.00 3.85 -1.00 -3.85 1.20 -11.00 M7.80 11.00 C10.00 3.85 8.00 -3.85 10.20 -11.00',
+          strokeWidth: '2.2',
+          opacity: '0.42',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(32 32) rotate(-30)',
+          d: 'M-16.80 -11.00 C-15.81 -3.85 -11.19 3.85 -10.20 11.00 M-7.80 -11.00 C-6.81 -3.85 -2.19 3.85 -1.20 11.00 M1.20 -11.00 C2.19 -3.85 6.81 3.85 7.80 11.00 M10.20 -11.00 C11.19 -3.85 15.81 3.85 16.80 11.00',
+          strokeWidth: '3.4',
+        },
+      },
+    ],
+  },
+  cycle: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '6',
+          cy: '16.5',
+          r: '3.4',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '18',
+          cy: '16.5',
+          r: '3.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 16.5l3.6-6.3h4.2l4.2 6.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M9.6 10.2h3.1M14.5 6.5h2.3',
+        },
+      },
+    ],
+  },
+  database: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'ellipse',
+        props: {
+          cx: '12',
+          cy: '6',
+          rx: '6.5',
+          ry: '2.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.5 6v12c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.5 12c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8',
+        },
+      },
+    ],
+  },
+  'deco-besi-banner': {
+    viewBox: '0 0 1000 250',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.5',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          width: '1000',
+          height: '250',
+          rx: '14',
+          fill: '#171A21',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-250 250 L0 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-214 250 L36 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-178 250 L72 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-142 250 L108 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-106 250 L144 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-70 250 L180 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M-34 250 L216 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M2 250 L252 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M38 250 L288 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M74 250 L324 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M110 250 L360 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M146 250 L396 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M182 250 L432 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M218 250 L468 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M254 250 L504 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M290 250 L540 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M326 250 L576 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M362 250 L612 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M398 250 L648 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M434 250 L684 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M470 250 L720 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M506 250 L756 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M542 250 L792 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M578 250 L828 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M614 250 L864 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M650 250 L900 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M686 250 L936 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M722 250 L972 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M758 250 L1008 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M794 250 L1044 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M830 250 L1080 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M866 250 L1116 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M902 250 L1152 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M938 250 L1188 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          opacity: '.14',
+          d: 'M974 250 L1224 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          stroke: '#A9B2C1',
+          opacity: '.85',
+          d: 'M560 125H990',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          stroke: '#A9B2C1',
+          opacity: '.85',
+          cx: '700',
+          cy: '125',
+          r: '62',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          stroke: '#A9B2C1',
+          opacity: '.6',
+          cx: '700',
+          cy: '125',
+          r: '44',
+          strokeWidth: '1.4',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          stroke: '#A9B2C1',
+          opacity: '.85',
+          cx: '830',
+          cy: '125',
+          r: '48',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          stroke: '#A9B2C1',
+          opacity: '.6',
+          cx: '830',
+          cy: '125',
+          r: '32',
+          strokeWidth: '1.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M40 214H150',
+          stroke: '#FF7A45',
+          strokeWidth: '3.2',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '170',
+          cy: '214',
+          r: '3',
+          fill: '#FF7A45',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'deco-besi-effect': {
+    viewBox: '0 0 360 200',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M121.51 43.95 l5.28 -9.18',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.29',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M191.91 80.9 l3.2 -5.57',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.55',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M26.45 92.59 l3.24 -5.65',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.30',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M154.94 160.22 l3.43 -5.97',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.38',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M222.31 181.01 l5.02 -8.73',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.49',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M338.12 26.01 l6 -10.45',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.42',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M61.89 38.26 l4.08 -7.1',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.74',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M74 118.04 l5.24 -9.11',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.47',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M195.85 28.8 l3.21 -5.58',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.37',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M239.89 91.55 l4.1 -7.13',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.60',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M164.46 69.56 l5.78 -10.06',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.67',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M95.04 116.8 l4.84 -8.42',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.78',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M256.18 67.53 l6.43 -11.19',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M152.82 148.23 l3.53 -6.15',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.54',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.02 132.93 l5.68 -9.88',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          opacity: '0.59',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M304.66 71.96 l5.43 -9.45',
+          stroke: '#A9B2C1',
+          strokeWidth: '2',
+          opacity: '0.61',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '150',
+          r: '2.2',
+          fill: '#FF7A45',
+          stroke: 'none',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '300',
+          cy: '60',
+          r: '2.2',
+          fill: '#FF7A45',
+          stroke: 'none',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '210',
+          cy: '172',
+          r: '2.2',
+          fill: '#FF7A45',
+          stroke: 'none',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '120',
+          cy: '40',
+          r: '2.2',
+          fill: '#FF7A45',
+          stroke: 'none',
+          opacity: '.7',
+        },
+      },
+    ],
+  },
+  'deco-besi-frame': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '55.5',
+          stroke: '#A9B2C1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '50',
+          stroke: '#A9B2C1',
+          strokeWidth: '1.4',
+          strokeDasharray: '1.6 3.4',
+          opacity: '.75',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M108.5 60 L118.5 60',
+          stroke: '#FF7A45',
+          strokeWidth: '3.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M60 108.5 L60 118.5',
+          stroke: '#FF7A45',
+          strokeWidth: '3.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M11.5 60 L1.5 60',
+          stroke: '#FF7A45',
+          strokeWidth: '3.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M60 11.5 L60 1.5',
+          stroke: '#FF7A45',
+          strokeWidth: '3.4',
+        },
+      },
+    ],
+  },
+  'deco-besi-sticker-1': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M22 29V18A4 4 0 0 1 26 14H38A4 4 0 0 1 42 18V29',
+          stroke: '#A9B2C1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '41',
+          r: '15',
+          stroke: '#A9B2C1',
+          fill: '#A9B2C1',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M23.4 38A9.6 9.6 0 0 1 29 32.4',
+          stroke: '#FF7A45',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'deco-besi-sticker-2': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '8',
+          y: '19',
+          width: '8',
+          height: '26',
+          rx: '3',
+          stroke: '#A9B2C1',
+          fill: '#A9B2C1',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '16',
+          y: '24',
+          width: '6',
+          height: '16',
+          rx: '2',
+          stroke: '#A9B2C1',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M22 32H42',
+          stroke: '#FF7A45',
+          strokeWidth: '2.6',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '42',
+          y: '24',
+          width: '6',
+          height: '16',
+          rx: '2',
+          stroke: '#A9B2C1',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '48',
+          y: '19',
+          width: '8',
+          height: '26',
+          rx: '3',
+          stroke: '#A9B2C1',
+          fill: '#A9B2C1',
+          fillOpacity: '.08',
+        },
+      },
+    ],
+  },
+  'deco-besi-sticker-3': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 9C34 19 44 22 44 35C44 44 38.5 50.5 32 50.5C25.5 50.5 20 44 20 36C20 31 22.5 27.5 25.5 24.5C26 29 28 31 30.5 32C29.6 24 30.2 16 32 9Z',
+          stroke: '#FF7A45',
+          fill: '#FF7A45',
+          fillOpacity: '.1',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M47 10.4 L48.288 13.712 L51.6 15 L48.288 16.288 L47 19.6 L45.712 16.288 L42.4 15 L45.712 13.712 Z',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'deco-dapur-banner': {
+    viewBox: '0 0 1000 250',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.5',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          width: '1000',
+          height: '250',
+          rx: '14',
+          fill: '#141A16',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M-10 190 C120 150 220 215 360 170 S590 120 720 160 S900 190 1010 130',
+          stroke: '#A7D36A',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(90 154) rotate(-125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(90 154) rotate(-125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(160 204) rotate(130) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(160 204) rotate(130) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(250 182) rotate(-120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(250 182) rotate(-120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(330 190) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(330 190) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(430 136) rotate(-130) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(430 136) rotate(-130) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(520 157) rotate(120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(520 157) rotate(120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(610 120) rotate(-125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(610 120) rotate(-125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(700 166) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(700 166) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(800 162) rotate(-120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(800 162) rotate(-120) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.9',
+          transform: 'translate(900 182) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(900 182) rotate(125) scale(1.5)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '110',
+          cy: '60',
+          r: '6',
+          stroke: '#EDE3CF',
+          opacity: '.55',
+          strokeWidth: '1.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '210',
+          cy: '40',
+          r: '3.5',
+          stroke: '#EDE3CF',
+          opacity: '.55',
+          strokeWidth: '1.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '300',
+          cy: '78',
+          r: '4.5',
+          stroke: '#EDE3CF',
+          opacity: '.55',
+          strokeWidth: '1.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '860',
+          cy: '56',
+          r: '5',
+          stroke: '#EDE3CF',
+          opacity: '.55',
+          strokeWidth: '1.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '940',
+          cy: '92',
+          r: '3.5',
+          stroke: '#EDE3CF',
+          opacity: '.55',
+          strokeWidth: '1.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '760',
+          cy: '62',
+          r: '9',
+          fill: '#F2B84B',
+          stroke: 'none',
+          opacity: '.9',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '760',
+          cy: '62',
+          r: '19',
+          stroke: '#F2B84B',
+          strokeWidth: '1.6',
+          opacity: '.5',
+        },
+      },
+    ],
+  },
+  'deco-dapur-effect': {
+    viewBox: '0 0 360 200',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.58',
+          transform: 'translate(165.14 109.56) rotate(59.39) scale(0.9862600280399093)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(165.14 109.56) rotate(59.39) scale(0.9862600280399093)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.71',
+          transform: 'translate(207.26 49.55) rotate(1.67) scale(1.0519530880867207)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(207.26 49.55) rotate(1.67) scale(1.0519530880867207)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.66',
+          transform: 'translate(53.37 68.54) rotate(-57.31) scale(1.1238578137468709)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(53.37 68.54) rotate(-57.31) scale(1.1238578137468709)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.63',
+          transform: 'translate(37.07 177.15) rotate(65.07) scale(1.061569013413536)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(37.07 177.15) rotate(65.07) scale(1.061569013413536)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.44',
+          transform: 'translate(73.14 22.4) rotate(3.97) scale(0.823820442067542)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(73.14 22.4) rotate(3.97) scale(0.823820442067542)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.73',
+          transform: 'translate(99.49 24.81) rotate(-5.05) scale(0.9762124466626627)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(99.49 24.81) rotate(-5.05) scale(0.9762124466626627)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '0.56',
+          transform: 'translate(185.97 122.45) rotate(-0.03) scale(1.0649798127561472)',
+          stroke: '#A7D36A',
+          strokeWidth: '1.6',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          opacity: '.6',
+          transform: 'translate(185.97 122.45) rotate(-0.03) scale(1.0649798127561472)',
+          stroke: '#A7D36A',
+          strokeWidth: '1',
+          d: 'M-6 0 H5',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '104.58',
+          cy: '189.58',
+          r: '3.0',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.73',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '250.66',
+          cy: '66.75',
+          r: '1.8',
+          fill: '#F2B84B',
+          stroke: 'none',
+          opacity: '0.48',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '33.88',
+          cy: '147.93',
+          r: '2.0',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.73',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '141.41',
+          cy: '182.45',
+          r: '2.8',
+          fill: '#F2B84B',
+          stroke: 'none',
+          opacity: '0.35',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '81.3',
+          cy: '173.85',
+          r: '2.2',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.79',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '145.12',
+          cy: '23.15',
+          r: '2.4',
+          fill: '#F2B84B',
+          stroke: 'none',
+          opacity: '0.70',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '101.72',
+          cy: '25.69',
+          r: '1.9',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.78',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '267.73',
+          cy: '31.24',
+          r: '1.8',
+          fill: '#F2B84B',
+          stroke: 'none',
+          opacity: '0.40',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '30.36',
+          cy: '153.46',
+          r: '1.7',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.60',
+        },
+      },
+    ],
+  },
+  'deco-dapur-frame': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '54',
+          stroke: '#A7D36A',
+          strokeWidth: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(85.35 12.32) rotate(62) scale(1.0)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(85.35 12.32) rotate(62) scale(1.0)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(100.13 23.87) rotate(14) scale(1.15)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(100.13 23.87) rotate(14) scale(1.15)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(110.07 39.77) rotate(102) scale(0.9)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(110.07 39.77) rotate(102) scale(0.9)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(34.65 107.68) rotate(242) scale(1.0)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(34.65 107.68) rotate(242) scale(1.0)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(19.87 96.13) rotate(194) scale(1.15)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(19.87 96.13) rotate(194) scale(1.15)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(9.93 80.23) rotate(282) scale(0.9)',
+          stroke: '#A7D36A',
+          d: 'M-7 0 C-3.5 -5 3.5 -5 7 0 C3.5 5 -3.5 5 -7 0 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '0',
+          transform: 'translate(9.93 80.23) rotate(282) scale(0.9)',
+          stroke: '#A7D36A',
+          d: 'M-6 0 H5',
+          strokeWidth: '1',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '67.52',
+          cy: '6.53',
+          r: '1.8',
+          fill: '#F2B84B',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '52.48',
+          cy: '113.47',
+          r: '1.8',
+          fill: '#F2B84B',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'deco-dapur-sticker-1': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 50C12 30 26 14 50 13C51 35 38 50 14 50Z',
+          stroke: '#A7D36A',
+          fill: '#A7D36A',
+          fillOpacity: '.09',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 50C24 38 33 29 44 20',
+          stroke: '#A7D36A',
+          strokeWidth: '1.8',
+        },
+      },
+    ],
+  },
+  'deco-dapur-sticker-2': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 9C42 9 49 26 49 37C49 47 41.5 55 32 55C22.5 55 15 47 15 37C15 26 22 9 32 9Z',
+          stroke: '#EDE3CF',
+          fill: '#EDE3CF',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '38',
+          r: '7.4',
+          stroke: '#F2B84B',
+          fill: '#F2B84B',
+          fillOpacity: '.22',
+        },
+      },
+    ],
+  },
+  'deco-dapur-sticker-3': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M10 33H54C54 46 44 54 32 54C20 54 10 46 10 33Z',
+          stroke: '#EDE3CF',
+          fill: '#EDE3CF',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24 54H40',
+          stroke: '#EDE3CF',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24 25C21 21 27 19 24 14M33 25C30 21 36 19 33 14M42 25C39 21 45 19 42 14',
+          stroke: '#A7D36A',
+          strokeWidth: '1.9',
+        },
+      },
+    ],
+  },
+  'deco-subuh-banner': {
+    viewBox: '0 0 1000 250',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.5',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          width: '1000',
+          height: '250',
+          rx: '14',
+          fill: '#181B26',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M0 176H1000',
+          stroke: '#9DB3D6',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M690 176A70 70 0 0 1 830 176',
+          stroke: '#FFB38A',
+          strokeWidth: '2.6',
+          fill: '#FFB38A',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M705 176A55 55 0 0 1 815 176',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M679.19 146.59 L654.75 137.69',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M694.12 120.72 L674.2 104.01',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M717 101.52 L704 79.01',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M745.07 91.31 L740.55 65.7',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M774.93 91.31 L779.45 65.7',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M803 101.52 L816 79.01',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M825.88 120.72 L845.8 104.01',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M840.81 146.59 L865.25 137.69',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+          opacity: '.85',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M640 196 H850',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.4',
+          opacity: '0.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M690 214 H800',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.4',
+          opacity: '0.35',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M730 230 H770',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.4',
+          opacity: '0.25',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '90',
+          cy: '50',
+          r: '2.4',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '180',
+          cy: '86',
+          r: '1.8',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '260',
+          cy: '34',
+          r: '2',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '120',
+          cy: '122',
+          r: '1.6',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '340',
+          cy: '70',
+          r: '1.6',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '100',
+          r: '1.4',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M230 94 L231.68 98.32 L236 100 L231.68 101.68 L230 106 L228.32 101.68 L224 100 L228.32 98.32 Z',
+          fill: '#F4C26B',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'deco-subuh-effect': {
+    viewBox: '0 0 360 200',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M262.71 194.71 L108.91 150.6',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.28',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M266.56 184.42 L121.55 116.8',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.33',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M271.97 174.86 L139.32 85.39',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.38',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M278.81 166.26 L161.79 57.14',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.43',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M286.9 158.84 L188.4 32.76',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.48',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M296.06 152.78 L218.49 12.84',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.47',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M306.06 148.22 L251.34 -2.13',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.42',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M316.64 145.29 L286.11 -11.77',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.37',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M327.56 144.04 L321.97 -15.86',
+          stroke: '#F4C26B',
+          strokeWidth: '1.4',
+          opacity: '0.32',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '221.79',
+          cy: '113.33',
+          r: '2.0',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.68',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '261.57',
+          cy: '138.97',
+          r: '1.1',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.49',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '330.74',
+          cy: '100.15',
+          r: '2.1',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.35',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '169.48',
+          cy: '43.01',
+          r: '1.7',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.53',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '14.46',
+          cy: '38.78',
+          r: '1.4',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.67',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '270.35',
+          cy: '30.66',
+          r: '2.0',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.36',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '219.93',
+          cy: '25.99',
+          r: '1.1',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.65',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '81.22',
+          cy: '38.6',
+          r: '2.2',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.65',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '108.36',
+          cy: '144.53',
+          r: '1.7',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.57',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '79.63',
+          cy: '141.62',
+          r: '1.9',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.69',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '313.87',
+          cy: '50.43',
+          r: '1.5',
+          fill: '#EDE3CF',
+          stroke: 'none',
+          opacity: '0.37',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M60 41 L61.4 44.6 L65 46 L61.4 47.4 L60 51 L58.6 47.4 L55 46 L58.6 44.6 Z',
+          fill: '#FFB38A',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M298 108.6 L298.952 111.048 L301.4 112 L298.952 112.952 L298 115.4 L297.048 112.952 L294.6 112 L297.048 111.048 Z',
+          fill: '#F4C26B',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'deco-subuh-frame': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '54',
+          stroke: '#FFB38A',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '49',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.2',
+          strokeDasharray: '1 4.4',
+          opacity: '.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(94.71 18.63) rotate(-50)',
+          stroke: '#F4C26B',
+          d: 'M-6 0 A6 6 0 0 1 6 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(94.71 18.63) rotate(-50)',
+          stroke: '#F4C26B',
+          d: 'M0 -9.6V-12.6M-6.8 -6.8L-9 -9M6.8 -6.8L9 -9',
+          strokeWidth: '2',
+        },
+      },
+    ],
+  },
+  'deco-subuh-sticker-1': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 42A18 18 0 0 1 50 42',
+          stroke: '#FFB38A',
+          fill: '#FFB38A',
+          fillOpacity: '.1',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 42H56',
+          stroke: '#9DB3D6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 16V11M16.5 22L13 18.5M47.5 22L51 18.5M10 33L5.5 31.5M54 33L58.5 31.5',
+          stroke: '#F4C26B',
+          strokeWidth: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M18 50H46',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.6',
+          opacity: '.6',
+        },
+      },
+    ],
+  },
+  'deco-subuh-sticker-2': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M27 8H37M29 8V14M35 8V14',
+          stroke: '#9DB3D6',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '21',
+          y: '14',
+          width: '22',
+          height: '42',
+          rx: '8',
+          stroke: '#9DB3D6',
+          fill: '#9DB3D6',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M21 31C26 28 30 34 34 31C38 28 40 31 43 30',
+          stroke: '#FFB38A',
+          strokeWidth: '1.9',
+        },
+      },
+    ],
+  },
+  'deco-subuh-sticker-3': {
+    viewBox: '0 0 64 64',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '32',
+          cy: '36',
+          r: '17',
+          stroke: '#F4C26B',
+          fill: '#F4C26B',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 27V36L38 40',
+          stroke: '#F4C26B',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M13 20C15 14 20 11 24 11M51 20C49 14 44 11 40 11',
+          stroke: '#FFB38A',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M22 53L18 58M42 53L46 58',
+          stroke: '#9DB3D6',
+          strokeWidth: '1.9',
+        },
+      },
+    ],
+  },
+  dinner: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.5 3.5c-1 1.2-1 2.4 0 3.6M12 3.5c-1 1.2-1 2.4 0 3.6M15.5 3.5c-1 1.2-1 2.4 0 3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.8 20.5h18.4',
+        },
+      },
+    ],
+  },
+  download: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
+        },
+      },
+    ],
+  },
+  edit: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 6.5l3.5 3.5',
+        },
+      },
+    ],
+  },
+  'external-link': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M13.5 5H19v5.5M19 5l-7.5 7.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M18 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4.5',
+        },
+      },
+    ],
+  },
+  'eye-off': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.5 4.5l15 15',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M9.8 5.1A9.6 9.6 0 0 1 12 4.9c5.8 0 9.2 7.1 9.2 7.1a16 16 0 0 1-3.2 4.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.2 6.6A16.7 16.7 0 0 0 2.8 12S6.2 19.1 12 19.1a9.4 9.4 0 0 0 3.6-.7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M10.1 10.1a2.8 2.8 0 0 0 3.9 3.9',
+        },
+      },
+    ],
+  },
+  eye: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.8 12S6.2 6.5 12 6.5 21.2 12 21.2 12 17.8 17.5 12 17.5 2.8 12 2.8 12Z',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '2.8',
+        },
+      },
+    ],
+  },
+  feeds: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '3',
+          y: '3.5',
+          width: '18',
+          height: '7',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '3',
+          y: '13.5',
+          width: '18',
+          height: '7',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.8 7h4.4M6.8 17h8.4',
+        },
+      },
+    ],
+  },
+  filter: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 6.5h17M6.5 12h11M10 17.5h4',
+        },
+      },
+    ],
+  },
+  flag: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 21V4.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 5c4-2.2 7.5 2.2 12 0v8c-4.5 2.2-8-2.2-12 0',
+        },
+      },
+    ],
+  },
+  flame: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 21a5.5 5.5 0 0 0 5.5-5.5c0-4.6-5.5-9-5.5-9s-5.5 4.4-5.5 9A5.5 5.5 0 0 0 12 21Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 21a2.4 2.4 0 0 0 2.4-2.4c0-1.9-2.4-4-2.4-4s-2.4 2.1-2.4 4A2.4 2.4 0 0 0 12 21Z',
+        },
+      },
+    ],
+  },
+  food: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 11h17a8.5 8.5 0 0 1-17 0Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6 20h12M12 7.5c0-1.6 1.4-2 1.4-3.5',
+        },
+      },
+    ],
+  },
+  'frame-ironclad': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '55',
+          stroke: '#A9B2C1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '50.5',
+          stroke: '#A9B2C1',
+          strokeWidth: '1',
+          opacity: '.45',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '108.78',
+          cy: '80.21',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '80.21',
+          cy: '108.78',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '39.79',
+          cy: '108.78',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '11.22',
+          cy: '80.21',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '11.22',
+          cy: '39.79',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '39.79',
+          cy: '11.22',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '80.21',
+          cy: '11.22',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '108.78',
+          cy: '39.79',
+          r: '1.9',
+          fill: '#A9B2C1',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M112.6 43.92 A55 55 0 0 1 112.6 76.08',
+          stroke: '#A9B2C1',
+          strokeWidth: '5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M76.08 112.6 A55 55 0 0 1 43.92 112.6',
+          stroke: '#A9B2C1',
+          strokeWidth: '5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.4 76.08 A55 55 0 0 1 7.4 43.92',
+          stroke: '#A9B2C1',
+          strokeWidth: '5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M43.92 7.4 A55 55 0 0 1 76.08 7.4',
+          stroke: '#A9B2C1',
+          strokeWidth: '5',
+        },
+      },
+    ],
+  },
+  'frame-macro-master': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M60 6 A54 54 0 0 1 110.07 80.23',
+          stroke: '#5FD068',
+          strokeWidth: '3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M106.77 87 A54 54 0 0 1 17.45 93.25',
+          stroke: '#F2B84B',
+          strokeWidth: '3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M13.23 87 A54 54 0 0 1 52.48 6.53',
+          stroke: '#FF8A7A',
+          strokeWidth: '3.6',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '48',
+          stroke: '#EDE3CF',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+    ],
+  },
+  'frame-marathoner': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '56',
+          stroke: '#FF7A45',
+          strokeWidth: '1.6',
+          opacity: '.9',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '60',
+          cy: '60',
+          r: '50',
+          stroke: '#FF7A45',
+          strokeWidth: '2',
+          strokeDasharray: '7 5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M57 1.6V13.4M63 1.6V13.4',
+          stroke: '#A9B2C1',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M51 8.4H69',
+          stroke: '#A9B2C1',
+          strokeWidth: '1.2',
+          opacity: '.6',
+        },
+      },
+    ],
+  },
+  'frame-unbroken': {
+    viewBox: '0 0 120 120',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(60 114) rotate(180)',
+          stroke: '#F4C26B',
+          strokeWidth: '2.6',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(39.34 109.89) rotate(202.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(21.82 98.18) rotate(225)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(10.11 80.66) rotate(247.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(6 60) rotate(270)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(10.11 39.34) rotate(292.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(21.82 21.82) rotate(315)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(39.34 10.11) rotate(337.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(60 6) rotate(360)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(80.66 10.11) rotate(382.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(98.18 21.82) rotate(405)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(109.89 39.34) rotate(427.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(114 60) rotate(450)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(109.89 80.66) rotate(472.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(98.18 98.18) rotate(495)',
+          stroke: '#A9B2C1',
+          x: '-6.8',
+          y: '-3.8',
+          width: '13.6',
+          height: '7.6',
+          rx: '3.80',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(80.66 109.89) rotate(517.5)',
+          stroke: '#A9B2C1',
+          x: '-2.6',
+          y: '-4.8',
+          width: '5.2',
+          height: '9.6',
+          rx: '2.60',
+        },
+      },
+    ],
+  },
+  gamepad: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.5 7.5h9a4.5 4.5 0 0 1 4.4 5.4l-.8 4a2.6 2.6 0 0 1-4.5 1.2L14 16h-4l-1.6 2.1a2.6 2.6 0 0 1-4.5-1.2l-.8-4A4.5 4.5 0 0 1 7.5 7.5Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.5 10.5v3M7 12h3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '15.5',
+          cy: '11',
+          r: '.6',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '17.5',
+          cy: '13',
+          r: '.6',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'git-branch': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '6.5',
+          cy: '5.5',
+          r: '2',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '6.5',
+          cy: '18.5',
+          r: '2',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '17.5',
+          cy: '8.5',
+          r: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.5 7.5v9M17.5 10.5c0 3.5-3 4.5-6 4.8',
+        },
+      },
+    ],
+  },
+  home: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.8 10.3 12 3.6l8.2 6.7V20a1.4 1.4 0 0 1-1.4 1.4H5.2A1.4 1.4 0 0 1 3.8 20v-9.7Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M9.4 21.4v-6.2a1.2 1.2 0 0 1 1.2-1.2h2.8a1.2 1.2 0 0 1 1.2 1.2v6.2',
+        },
+      },
+    ],
+  },
+  'image-plus': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '3.5',
+          y: '6',
+          width: '14',
+          height: '14',
+          rx: '3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '8',
+          cy: '11',
+          r: '1.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.5 17.5l4.2-4.2 3.2 3.2 2.6-2.6 3 3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M19.5 3.5v5M17 6h5',
+        },
+      },
+    ],
+  },
+  info: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 11.2v5M12 7.9h.01',
+        },
+      },
+    ],
+  },
+  'item-exp-boost-common': {
+    viewBox: '0 0 64 64',
+    color: '#9AA4B5',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M8 7H16L16.9 19.6C16.9 20.6 16.1 21.4 15.1 21.4H8.9C7.9 21.4 7.1 20.6 7.1 19.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          d: 'M7.6 7H16.4V5.4A1 1 0 0 0 15.4 4.4H8.6A1 1 0 0 0 7.6 5.4ZM10.6 4.4V2.6H13.4V4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.4',
+          stroke: '#F2B04A',
+          d: 'M7.4 11.2C9 10 10.4 12.4 12 11.2C13.6 10 15 12.4 16.6 11.2',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.4',
+          stroke: '#F2B04A',
+          d: 'M12.8 13.2L10.6 16.2H12.3L11.8 18.8L14 15.8H12.3Z',
+        },
+      },
+    ],
+  },
+  'item-exp-boost-epic': {
+    viewBox: '0 0 64 64',
+    color: '#BE85FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M50 10.3 L51.176 13.324 L54.2 14.5 L51.176 15.676 L50 18.7 L48.824 15.676 L45.8 14.5 L48.824 13.324 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 47.6 L14.672 49.328 L16.4 50 L14.672 50.672 L14 52.4 L13.328 50.672 L11.6 50 L13.328 49.328 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 20 V16 M59 44 V48',
+          strokeWidth: '1.5',
+          opacity: '.0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24.8 47.900000000000006 L27.1 50.2 L24.8 52.5 L22.5 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M39.2 47.900000000000006 L41.5 50.2 L39.2 52.5 L36.900000000000006 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '4.6',
+          y: '10.2',
+          width: '14.8',
+          height: '11.2',
+          rx: '4.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          d: 'M6.4 10.2V7.4H17.6V10.2M9.4 7.4V10.2M12 7.4V10.2M14.6 7.4V10.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.6',
+          stroke: '#F2B04A',
+          d: 'M12 12.8L14.6 14.3V17.3L12 18.8L9.4 17.3V14.3Z',
+        },
+      },
+    ],
+  },
+  'item-exp-boost-rare': {
+    viewBox: '0 0 64 64',
+    color: '#6FA8FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M28.4 47.900000000000006 L30.7 50.2 L28.4 52.5 L26.099999999999998 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M35.6 47.900000000000006 L37.9 50.2 L35.6 52.5 L33.300000000000004 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '4.4',
+          y: '9.2',
+          width: '15.2',
+          height: '12.2',
+          rx: '2.6',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.629',
+          stroke: '#F2B04A',
+          x: '3.4',
+          y: '5.6',
+          width: '17.2',
+          height: '3.6',
+          rx: '1.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 12.500) scale(1.1667)',
+          strokeWidth: '1.7',
+          stroke: '#F2B04A',
+          d: 'M7.8 17.8L9.9 12.8L12 17.8L14.1 12.8L16.2 17.8',
+        },
+      },
+    ],
+  },
+  'item-exp-boost': {
+    viewBox: '0 0 24 24',
+    color: '#F2B04A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M13.4 2.8L5 13.6H11L10 21.2L19 9.8H12.8L13.4 2.8Z',
+        },
+      },
+    ],
+  },
+  'item-quest-reroll-common': {
+    viewBox: '0 0 64 64',
+    color: '#9AA4B5',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.2 8.4A7.8 7.8 0 0 0 5.2 9.6M4.8 15.6A7.8 7.8 0 0 0 18.8 14.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.6 4.2V8.6H15.2M4.4 19.8V15.4H8.8',
+        },
+      },
+    ],
+  },
+  'item-quest-reroll-epic': {
+    viewBox: '0 0 64 64',
+    color: '#BE85FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M50 10.3 L51.176 13.324 L54.2 14.5 L51.176 15.676 L50 18.7 L48.824 15.676 L45.8 14.5 L48.824 13.324 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 47.6 L14.672 49.328 L16.4 50 L14.672 50.672 L14 52.4 L13.328 50.672 L11.6 50 L13.328 49.328 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 20 V16 M59 44 V48',
+          strokeWidth: '1.5',
+          opacity: '.0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24.8 47.900000000000006 L27.1 50.2 L24.8 52.5 L22.5 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M39.2 47.900000000000006 L41.5 50.2 L39.2 52.5 L36.900000000000006 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.2 8.4A7.8 7.8 0 0 0 5.2 9.6M4.8 15.6A7.8 7.8 0 0 0 18.8 14.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.6 4.2V8.6H15.2M4.4 19.8V15.4H8.8',
+        },
+      },
+    ],
+  },
+  'item-quest-reroll-rare': {
+    viewBox: '0 0 64 64',
+    color: '#6FA8FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M28.4 47.900000000000006 L30.7 50.2 L28.4 52.5 L26.099999999999998 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M35.6 47.900000000000006 L37.9 50.2 L35.6 52.5 L33.300000000000004 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.2 8.4A7.8 7.8 0 0 0 5.2 9.6M4.8 15.6A7.8 7.8 0 0 0 18.8 14.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#45CDBE',
+          d: 'M19.6 4.2V8.6H15.2M4.4 19.8V15.4H8.8',
+        },
+      },
+    ],
+  },
+  'item-quest-reroll': {
+    viewBox: '0 0 24 24',
+    color: '#45CDBE',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M19.2 8.4A7.8 7.8 0 0 0 5.2 9.6M4.8 15.6A7.8 7.8 0 0 0 18.8 14.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M19.6 4.2V8.6H15.2M4.4 19.8V15.4H8.8',
+        },
+      },
+    ],
+  },
+  'item-streak-shield-common': {
+    viewBox: '0 0 64 64',
+    color: '#9AA4B5',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 2.4L19.4 5.2V11.2C19.4 15.9 16.3 19.4 12 21.6C7.7 19.4 4.6 15.9 4.6 11.2V5.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.5',
+          stroke: '#FF8F66',
+          d: 'M7.6 7.6V10.2',
+          opacity: '.55',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667) translate(1.25 0.8) scale(.9)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 6.4C12.6 8.6 15.8 9.8 15.8 13.4C15.8 15.8 14.1 17.4 12 17.4C9.9 17.4 8.2 15.8 8.2 13.6C8.2 12.2 8.9 11.3 9.7 10.5C9.9 11.7 10.5 12.2 11.1 12.4C10.9 10.5 11.3 8.4 12 6.4Z',
+        },
+      },
+    ],
+  },
+  'item-streak-shield-epic': {
+    viewBox: '0 0 64 64',
+    color: '#BE85FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M50 10.3 L51.176 13.324 L54.2 14.5 L51.176 15.676 L50 18.7 L48.824 15.676 L45.8 14.5 L48.824 13.324 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 47.6 L14.672 49.328 L16.4 50 L14.672 50.672 L14 52.4 L13.328 50.672 L11.6 50 L13.328 49.328 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 20 V16 M59 44 V48',
+          strokeWidth: '1.5',
+          opacity: '.0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24.8 47.900000000000006 L27.1 50.2 L24.8 52.5 L22.5 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M39.2 47.900000000000006 L41.5 50.2 L39.2 52.5 L36.900000000000006 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 2.4L19.4 5.2V11.2C19.4 15.9 16.3 19.4 12 21.6C7.7 19.4 4.6 15.9 4.6 11.2V5.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.5',
+          stroke: '#FF8F66',
+          d: 'M7.6 7.6V10.2',
+          opacity: '.55',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667) translate(1.25 0.8) scale(.9)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 6.4C12.6 8.6 15.8 9.8 15.8 13.4C15.8 15.8 14.1 17.4 12 17.4C9.9 17.4 8.2 15.8 8.2 13.6C8.2 12.2 8.9 11.3 9.7 10.5C9.9 11.7 10.5 12.2 11.1 12.4C10.9 10.5 11.3 8.4 12 6.4Z',
+        },
+      },
+    ],
+  },
+  'item-streak-shield-rare': {
+    viewBox: '0 0 64 64',
+    color: '#6FA8FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M28.4 47.900000000000006 L30.7 50.2 L28.4 52.5 L26.099999999999998 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M35.6 47.900000000000006 L37.9 50.2 L35.6 52.5 L33.300000000000004 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 2.4L19.4 5.2V11.2C19.4 15.9 16.3 19.4 12 21.6C7.7 19.4 4.6 15.9 4.6 11.2V5.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667)',
+          strokeWidth: '1.5',
+          stroke: '#FF8F66',
+          d: 'M7.6 7.6V10.2',
+          opacity: '.55',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(18.000 13.000) scale(1.1667) translate(1.25 0.8) scale(.9)',
+          strokeWidth: '1.90',
+          stroke: '#FF8F66',
+          d: 'M12 6.4C12.6 8.6 15.8 9.8 15.8 13.4C15.8 15.8 14.1 17.4 12 17.4C9.9 17.4 8.2 15.8 8.2 13.6C8.2 12.2 8.9 11.3 9.7 10.5C9.9 11.7 10.5 12.2 11.1 12.4C10.9 10.5 11.3 8.4 12 6.4Z',
+        },
+      },
+    ],
+  },
+  'item-streak-shield': {
+    viewBox: '0 0 24 24',
+    color: '#FF8F66',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 2.4L19.4 5.2V11.2C19.4 15.9 16.3 19.4 12 21.6C7.7 19.4 4.6 15.9 4.6 11.2V5.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.6 7.6V10.2',
+          strokeWidth: '1.5',
+          opacity: '.55',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(1.25 0.8) scale(.9)',
+          d: 'M12 6.4C12.6 8.6 15.8 9.8 15.8 13.4C15.8 15.8 14.1 17.4 12 17.4C9.9 17.4 8.2 15.8 8.2 13.6C8.2 12.2 8.9 11.3 9.7 10.5C9.9 11.7 10.5 12.2 11.1 12.4C10.9 10.5 11.3 8.4 12 6.4Z',
+        },
+      },
+    ],
+  },
+  'life-buoy': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.1 6.1l3.4 3.4M17.9 6.1l-3.4 3.4M17.9 17.9l-3.4-3.4M6.1 17.9l3.4-3.4',
+        },
+      },
+    ],
+  },
+  'lift-bench': {
+    viewBox: '0 0 24 24',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 4.8H20.5M5.5 2V7.6M18.5 2V7.6M8.8 4.8V12.6M15.2 4.8V12.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 15.4H20.5',
+          strokeWidth: '3.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.5 18.4V21.5M16.5 18.4V21.5',
+        },
+      },
+    ],
+  },
+  'lift-deadlift': {
+    viewBox: '0 0 24 24',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 3.4V9.2M9.2 6L12 3.4L14.8 6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3 15.4H21M5 11V20M19 11V20',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.5 20.5H16.5',
+          opacity: '.55',
+        },
+      },
+    ],
+  },
+  'lift-squat': {
+    viewBox: '0 0 24 24',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 5H20.5M5.5 2.2V7.8M18.5 2.2V7.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 11.4L12 15.8L16 11.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.5 20.5H16.5',
+          opacity: '.55',
+        },
+      },
+    ],
+  },
+  like: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 20.3S4.2 15.6 4.2 10.7A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.8 3.1c0 4.9-7.8 9.6-7.8 9.6Z',
+        },
+      },
+    ],
+  },
+  link: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.5 7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7L12.5 17',
+        },
+      },
+    ],
+  },
+  lock: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '5',
+          y: '10.5',
+          width: '14',
+          height: '9.5',
+          rx: '2.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 10.5V8a4 4 0 0 1 8 0v2.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 14.5v2',
+        },
+      },
+    ],
+  },
+  logout: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M15 4.5h2.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H15',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M9.5 8l-4 4 4 4M5.5 12H15',
+        },
+      },
+    ],
+  },
+  love: {
+    viewBox: '0 0 24 24',
+    fill: 'currentColor',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 20.3S4.2 15.6 4.2 10.7A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.8 3.1c0 4.9-7.8 9.6-7.8 9.6Z',
+        },
+      },
+    ],
+  },
+  lunch: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.6 11.2a4 4 0 0 1 4-4h8.8a4 4 0 0 1 4 4Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.6 13.2h16.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.9 15h16.2v1.2a2.4 2.4 0 0 1-2.4 2.4H6.3a2.4 2.4 0 0 1-2.4-2.4V15Z',
+        },
+      },
+    ],
+  },
+  menu: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 7h16M4 12h16M4 17h16',
+        },
+      },
+    ],
+  },
+  moon: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 13.3A7.7 7.7 0 0 1 10.7 4a8.3 8.3 0 1 0 9.3 9.3Z',
+        },
+      },
+    ],
+  },
+  play: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 5.5l10 6.5-10 6.5v-13Z',
+        },
+      },
+    ],
+  },
+  plus: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 5v14M5 12h14',
+        },
+      },
+    ],
+  },
+  profile: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '8.5',
+          r: '3.7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.8 20c.9-3.6 3.8-5.4 7.2-5.4s6.3 1.8 7.2 5.4',
+        },
+      },
+    ],
+  },
+  progress: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 20V4.5M3.5 20H21',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7 15.5l4-4.5 3.5 3 5-7',
+        },
+      },
+    ],
+  },
+  'rank-bronze-1': {
+    viewBox: '0 0 64 64',
+    color: '#E0976A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917) rotate(45 15.4 9.4)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '8.6',
+          y: '5.6',
+          width: '13.6',
+          height: '7.6',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M5.8 20L13 12.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-bronze-2': {
+    viewBox: '0 0 64 64',
+    color: '#E0976A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917) rotate(45 15.4 9.4)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '8.6',
+          y: '5.6',
+          width: '13.6',
+          height: '7.6',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M5.8 20L13 12.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-bronze-3': {
+    viewBox: '0 0 64 64',
+    color: '#E0976A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917) rotate(45 15.4 9.4)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '8.6',
+          y: '5.6',
+          width: '13.6',
+          height: '7.6',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M5.8 20L13 12.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-bronze': {
+    viewBox: '0 0 64 64',
+    color: '#E0976A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '30.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '33.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-diamond-1': {
+    viewBox: '0 0 64 64',
+    color: '#74B7FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-diamond-2': {
+    viewBox: '0 0 64 64',
+    color: '#74B7FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-diamond-3': {
+    viewBox: '0 0 64 64',
+    color: '#74B7FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-diamond': {
+    viewBox: '0 0 64 64',
+    color: '#74B7FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '24.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '27.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '30.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '33.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '36.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '39.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-elite-1': {
+    viewBox: '0 0 64 64',
+    color: '#FF7A5C',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.8',
+          d: 'M4.4 21.2H19.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-elite-2': {
+    viewBox: '0 0 64 64',
+    color: '#FF7A5C',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.8',
+          d: 'M4.4 21.2H19.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-elite-3': {
+    viewBox: '0 0 64 64',
+    color: '#FF7A5C',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.8',
+          d: 'M4.4 21.2H19.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-elite': {
+    viewBox: '0 0 64 64',
+    color: '#FF7A5C',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 31 C12 30.5 8.5 28.5 6 24.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 37 C13.2 36.6 10.8 35.2 9 32.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 1.0 L33.176 4.024 L36.2 5.2 L33.176 6.376 L32 9.4 L30.823999999999998 6.376 L27.8 5.2 L30.823999999999998 4.024 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '23.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '26.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '29.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '35.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '38.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '41.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-gold-1': {
+    viewBox: '0 0 64 64',
+    color: '#EDBF52',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          cx: '12',
+          cy: '12',
+          r: '4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-gold-2': {
+    viewBox: '0 0 64 64',
+    color: '#EDBF52',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          cx: '12',
+          cy: '12',
+          r: '4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-gold-3': {
+    viewBox: '0 0 64 64',
+    color: '#EDBF52',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          cx: '12',
+          cy: '12',
+          r: '4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          d: 'M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-gold': {
+    viewBox: '0 0 64 64',
+    color: '#EDBF52',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '27.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '30.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '33.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '36.50',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-icon-bronze': {
+    viewBox: '0 0 24 24',
+    color: '#E0976A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          transform: 'rotate(45 15.4 9.4)',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '8.6',
+          y: '5.6',
+          width: '13.6',
+          height: '7.6',
+          rx: '2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.8 20L13 12.8',
+        },
+      },
+    ],
+  },
+  'rank-icon-diamond': {
+    viewBox: '0 0 24 24',
+    color: '#74B7FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M7.2 4H16.8L21.6 9.6L12 20.6L2.4 9.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.4 9.6H21.6M9.6 4L8 9.6L12 20.6L16 9.6L14.4 4',
+          strokeWidth: '1.6',
+        },
+      },
+    ],
+  },
+  'rank-icon-elite': {
+    viewBox: '0 0 24 24',
+    color: '#FF7A5C',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3.6 18.6H20.4L21.4 8L16 12.4L12 5.2L8 12.4L2.6 8Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.4 21.2H19.6',
+          strokeWidth: '1.8',
+        },
+      },
+    ],
+  },
+  'rank-icon-gold': {
+    viewBox: '0 0 24 24',
+    color: '#EDBF52',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          cx: '12',
+          cy: '12',
+          r: '4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M19.40 12.00L22.00 12.00M17.23 17.23L19.07 19.07M12.00 19.40L12.00 22.00M6.77 17.23L4.93 19.07M4.60 12.00L2.00 12.00M6.77 6.77L4.93 4.93M12.00 4.60L12.00 2.00M17.23 6.77L19.07 4.93',
+        },
+      },
+    ],
+  },
+  'rank-icon-iron': {
+    viewBox: '0 0 24 24',
+    color: '#9AA3B2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z',
+        },
+      },
+    ],
+  },
+  'rank-icon-platinum': {
+    viewBox: '0 0 24 24',
+    color: '#55D1C2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z',
+        },
+      },
+    ],
+  },
+  'rank-icon-silver': {
+    viewBox: '0 0 24 24',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M17.8 5.2V8.4M16.2 6.8H19.4',
+          strokeWidth: '1.6',
+        },
+      },
+    ],
+  },
+  'rank-iron-1': {
+    viewBox: '0 0 64 64',
+    color: '#9AA3B2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-iron-2': {
+    viewBox: '0 0 64 64',
+    color: '#9AA3B2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-iron-3': {
+    viewBox: '0 0 64 64',
+    color: '#9AA3B2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M3 8.2H20.6A.9.9 0 0 1 21.5 9.1V11.4H14.8C14.8 13.7 15.8 14.9 17.4 15.9V19.4H6.6V15.9C8.2 14.9 9.2 13.7 9.2 11.4H8.4C5.8 11.4 3.9 10.3 3 8.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-iron': {
+    viewBox: '0 0 64 64',
+    color: '#9AA3B2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-platinum-1': {
+    viewBox: '0 0 64 64',
+    color: '#55D1C2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-platinum-2': {
+    viewBox: '0 0 64 64',
+    color: '#55D1C2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-platinum-3': {
+    viewBox: '0 0 64 64',
+    color: '#55D1C2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M12.00 3.20 L14.53 9.32 L21.13 9.83 L16.09 14.13 L17.64 20.57 L12.00 17.10 L6.36 20.57 L7.91 14.13 L2.87 9.83 L9.47 9.32 Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-platinum': {
+    viewBox: '0 0 64 64',
+    color: '#55D1C2',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          strokeWidth: '2',
+          transform: 'translate(64 0) scale(-1 1)',
+          d: 'M16 25 C11.5 24.5 7.5 21.5 4.5 15.5',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '26.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '29.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '35.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '38.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-silver-1': {
+    viewBox: '0 0 64 64',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M17.8 5.2V8.4M16.2 6.8H19.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-silver-2': {
+    viewBox: '0 0 64 64',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M17.8 5.2V8.4M16.2 6.8H19.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M29.70 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M34.30 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-silver-3': {
+    viewBox: '0 0 64 64',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '2.400',
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M19.6 14.6A8.6 8.6 0 1 1 9.6 4.4A6.8 6.8 0 0 0 19.6 14.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          transform: 'translate(22.500 18.700) scale(0.7917)',
+          strokeWidth: '1.6',
+          d: 'M17.8 5.2V8.4M16.2 6.8H19.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.40 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.00 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M36.60 40.8V46.4',
+          strokeWidth: '2.2',
+        },
+      },
+    ],
+  },
+  'rank-silver': {
+    viewBox: '0 0 64 64',
+    color: '#CBD3DF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          fill: 'currentColor',
+          fillOpacity: '.08',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 14.4 L44.9 19.2 V32 C44.9 40.7 39.6 46.8 32 51 C24.4 46.8 19.1 40.7 19.1 32 V19.2 Z',
+          strokeWidth: '1',
+          opacity: '.3',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '29.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '32.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '35.00',
+          cy: '42.2',
+          r: '1.1',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'rank-unranked': {
+    viewBox: '0 0 64 64',
+    color: '#8892A3',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M32 11 L48 17 V32 C48 42.5 41.5 50 32 55 C22.5 50 16 42.5 16 32 V17 Z',
+          strokeDasharray: '3.2 3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M27.5 30H36.5',
+          strokeWidth: '2',
+          opacity: '.6',
+        },
+      },
+    ],
+  },
+  rank: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 3.2 19.2 6v5.1c0 4.2-2.9 7.7-7.2 9.7-4.3-2-7.2-5.5-7.2-9.7V6L12 3.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'm8.8 11.2 3.2-3 3.2 3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'm8.8 15.2 3.2-3 3.2 3',
+        },
+      },
+    ],
+  },
+  refresh: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 12a8 8 0 1 1-2.6-5.9M20 4.2V9h-4.8',
+        },
+      },
+    ],
+  },
+  routines: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '4',
+          y: '4',
+          width: '16',
+          height: '6',
+          rx: '1.6',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '4',
+          y: '14',
+          width: '16',
+          height: '6',
+          rx: '1.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 7h.01M8 17h.01',
+        },
+      },
+    ],
+  },
+  row: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 14.5h17l-2 4.2a2 2 0 0 1-1.8 1.1H7.3a2 2 0 0 1-1.8-1.1l-2-4.2Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.5 14.5L12 9l5.5 5.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 9V4.5M9.2 6.2 12 4.5l2.8 1.7',
+        },
+      },
+    ],
+  },
+  run: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '14.5',
+          cy: '4.2',
+          r: '1.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M13.8 8.1l-3 3.4 3.2 2.2.6 4.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M10.8 11.5L7.6 12 5.2 15',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 13.7l-3 3.1-1.5 2',
+        },
+      },
+    ],
+  },
+  save: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 4.5h11.5L20 8v11.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 4.5V9h7V4.5',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '7.5',
+          y: '13',
+          width: '9',
+          height: '7.5',
+          rx: '1',
+        },
+      },
+    ],
+  },
+  'search-x': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '10.5',
+          cy: '10.5',
+          r: '6.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M15.3 15.3L21 21',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.5 8.5l4 4M12.5 8.5l-4 4',
+        },
+      },
+    ],
+  },
+  search: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '11',
+          cy: '11',
+          r: '6.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M15.5 15.5L20 20',
+        },
+      },
+    ],
+  },
+  send: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M21.5 2.5L11 13',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M21.5 2.5l-6.7 19-3.8-8.5-8.5-3.8 19-6.7Z',
+        },
+      },
+    ],
+  },
+  settings: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 7.5h6M14.5 7.5H20M4 16.5h5M13.5 16.5H20',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '7.5',
+          r: '2.5',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '11',
+          cy: '16.5',
+          r: '2.5',
+        },
+      },
+    ],
+  },
+  share: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 15.5V4M8 8l4-4 4 4M5 13.5v5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-5',
+        },
+      },
+    ],
+  },
+  'shield-check': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 3.5l7 2.8v5.2c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6.3l7-2.8Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.7 11.8l2.2 2.2 4.4-4.6',
+        },
+      },
+    ],
+  },
+  'snacks-bitten': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M19.1 8.3A8 8 0 1 0 19.1 15.7A4 4 0 0 1 19.1 8.3Z',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '8.4',
+          cy: '10.8',
+          r: '1.1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '12.8',
+          cy: '13',
+          r: '1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '8.8',
+          cy: '15.2',
+          r: '0.9',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '12.6',
+          cy: '8.8',
+          r: '0.9',
+        },
+      },
+    ],
+  },
+  snacks: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '9.2',
+          cy: '9.6',
+          r: '1.1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '14.8',
+          cy: '10.4',
+          r: '1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '10.4',
+          cy: '15',
+          r: '1',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          fill: 'currentColor',
+          stroke: 'none',
+          cx: '15',
+          cy: '15.2',
+          r: '0.9',
+        },
+      },
+    ],
+  },
+  star: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 3.8l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 10l5.9-.8z',
+        },
+      },
+    ],
+  },
+  store: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M5.4 8.2h13.2l1 10.9a1.6 1.6 0 0 1-1.6 1.7H6a1.6 1.6 0 0 1-1.6-1.7l1-10.9Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8.7 8.2V6.4a3.3 3.3 0 0 1 6.6 0v1.8',
+        },
+      },
+    ],
+  },
+  sun: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '4.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6',
+        },
+      },
+    ],
+  },
+  'supp-creatine': {
+    viewBox: '0 0 24 24',
+    color: '#F2B04A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '4.6',
+          y: '10.2',
+          width: '14.8',
+          height: '11.2',
+          rx: '4.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M6.4 10.2V7.4H17.6V10.2M9.4 7.4V10.2M12 7.4V10.2M14.6 7.4V10.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 12.8L14.6 14.3V17.3L12 18.8L9.4 17.3V14.3Z',
+          strokeWidth: '1.6',
+        },
+      },
+    ],
+  },
+  'supp-pre-workout': {
+    viewBox: '0 0 24 24',
+    color: '#F2B04A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          d: 'M8 7H16L16.9 19.6C16.9 20.6 16.1 21.4 15.1 21.4H8.9C7.9 21.4 7.1 20.6 7.1 19.6Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.6 7H16.4V5.4A1 1 0 0 0 15.4 4.4H8.6A1 1 0 0 0 7.6 5.4ZM10.6 4.4V2.6H13.4V4.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.4 11.2C9 10 10.4 12.4 12 11.2C13.6 10 15 12.4 16.6 11.2',
+          strokeWidth: '1.4',
+          opacity: '.7',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12.8 13.2L10.6 16.2H12.3L11.8 18.8L14 15.8H12.3Z',
+          strokeWidth: '1.4',
+        },
+      },
+    ],
+  },
+  'supp-whey-protein': {
+    viewBox: '0 0 24 24',
+    color: '#F2B04A',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.9',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          fill: 'currentColor',
+          fillOpacity: '.12',
+          x: '4.4',
+          y: '9.2',
+          width: '15.2',
+          height: '12.2',
+          rx: '2.6',
+        },
+      },
+      {
+        tag: 'rect',
+        props: {
+          x: '3.4',
+          y: '5.6',
+          width: '17.2',
+          height: '3.6',
+          rx: '1.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.8 17.8L9.9 12.8L12 17.8L14.1 12.8L16.2 17.8',
+          strokeWidth: '1.7',
+        },
+      },
+    ],
+  },
+  swim: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '15.5',
+          cy: '6.5',
+          r: '1.9',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.8 12.5l4.2-3 3.8 1.7 4.2-2.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.8 17c1.3 0 2 .8 3.3.8s2-.8 3.3-.8 2 .8 3.3.8 2-.8 3.3-.8 2 .8 3.3.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M2.8 20.2c1.3 0 2 .8 3.3.8s2-.8 3.3-.8 2 .8 3.3.8 2-.8 3.3-.8 2 .8 3.3.8',
+        },
+      },
+    ],
+  },
+  target: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '3.4',
+        },
+      },
+    ],
+  },
+  'tile-common': {
+    viewBox: '0 0 64 64',
+    color: '#9AA4B5',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'tile-epic': {
+    viewBox: '0 0 64 64',
+    color: '#BE85FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M50 10.3 L51.176 13.324 L54.2 14.5 L51.176 15.676 L50 18.7 L48.824 15.676 L45.8 14.5 L48.824 13.324 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M14 47.6 L14.672 49.328 L16.4 50 L14.672 50.672 L14 52.4 L13.328 50.672 L11.6 50 L13.328 49.328 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M5 20 V16 M59 44 V48',
+          strokeWidth: '1.5',
+          opacity: '.0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M24.8 47.900000000000006 L27.1 50.2 L24.8 52.5 L22.5 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M32.0 47.900000000000006 L34.3 50.2 L32.0 52.5 L29.7 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M39.2 47.900000000000006 L41.5 50.2 L39.2 52.5 L36.900000000000006 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  'tile-rare': {
+    viewBox: '0 0 64 64',
+    color: '#6FA8FF',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '2.25',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 5 H44 A15 15 0 0 1 59 20 V44 A15 15 0 0 1 44 59 H20 A15 15 0 0 1 5 44 V20 A15 15 0 0 1 20 5 Z',
+          fill: 'currentColor',
+          fillOpacity: '.07',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M20 8.4 H44 A11.6 11.6 0 0 1 55.6 20 V44 A11.6 11.6 0 0 1 44 55.6 H20 A11.6 11.6 0 0 1 8.4 44 V20 A11.6 11.6 0 0 1 20 8.4 Z',
+          strokeWidth: '1',
+          opacity: '.32',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M28.4 47.900000000000006 L30.7 50.2 L28.4 52.5 L26.099999999999998 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M35.6 47.900000000000006 L37.9 50.2 L35.6 52.5 L33.300000000000004 50.2 Z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  timer: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '13.5',
+          r: '7.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 13.5V9.5M9.5 2.5h5M12 2.5v2.2M19 6.5l1.4 1.4',
+        },
+      },
+    ],
+  },
+  today: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '3.5',
+          y: '5',
+          width: '17',
+          height: '15',
+          rx: '2.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3.5 10h17M8 3.5v3M16 3.5v3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 14.5h3v3H8z',
+          fill: 'currentColor',
+          stroke: 'none',
+        },
+      },
+    ],
+  },
+  train: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',
+        },
+      },
+    ],
+  },
+  trash: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7',
+        },
+      },
+    ],
+  },
+  trophy: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 4h8v4.5a4 4 0 0 1-8 0V4Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M8 5.5H5.5V7a3 3 0 0 0 3 3M16 5.5h2.5V7a3 3 0 0 1-3 3',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 12.5v3.5M9.5 20h5l-.8-4h-3.4L9.5 20Z',
+        },
+      },
+    ],
+  },
+  upload: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 20V10M7.5 13.5 12 9l4.5 4.5M5 4.5h14',
+        },
+      },
+    ],
+  },
+  'user-minus': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '9.5',
+          cy: '8',
+          r: '3.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M16 11h5',
+        },
+      },
+    ],
+  },
+  'user-plus': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '9.5',
+          cy: '8',
+          r: '3.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M18.5 8.5v5M16 11h5',
+        },
+      },
+    ],
+  },
+  'user-x': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '9.5',
+          cy: '8',
+          r: '3.5',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3 20c.5-3.8 3-6 6.5-6s6 2.2 6.5 6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M16.5 10.5l4 4M20.5 10.5l-4 4',
+        },
+      },
+    ],
+  },
+  users: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '9',
+          cy: '8',
+          r: '3.2',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M3 19.5c.4-3.4 2.7-5.4 6-5.4s5.6 2 6 5.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M15.5 5.2a3.2 3.2 0 0 1 0 5.9',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M17.5 14.4c2 .6 3.2 2.3 3.5 5.1',
+        },
+      },
+    ],
+  },
+  walk: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '13',
+          cy: '4.2',
+          r: '1.8',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12.4 8.2l-2.2 4.1 2.3 2.3.7 5.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M10.2 12.3l-3 2.2-1.6 3.6',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12.5 14.6l2.6 1.9 1.2 3.4',
+        },
+      },
+    ],
+  },
+  warning: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 4l8.5 15H3.5L12 4Z',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 10v4.2M12 16.9h.01',
+        },
+      },
+    ],
+  },
+  weight: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'rect',
+        props: {
+          x: '3.5',
+          y: '3.5',
+          width: '17',
+          height: '17',
+          rx: '4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M7.8 14.6a4.2 4.2 0 0 1 8.4 0',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M12 14.6v-3.2',
+        },
+      },
+    ],
+  },
+  'x-circle': {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'circle',
+        props: {
+          cx: '12',
+          cy: '12',
+          r: '8.4',
+        },
+      },
+      {
+        tag: 'path',
+        props: {
+          d: 'M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6',
+        },
+      },
+    ],
+  },
+  zap: {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    shapes: [
+      {
+        tag: 'path',
+        props: {
+          d: 'M13.5 3L5 13.5h5.5L10.5 21 19 10.5h-5.5L13.5 3Z',
+        },
+      },
+    ],
+  },
 } as const;
 
 export type IconName = keyof typeof iconDefinitions;

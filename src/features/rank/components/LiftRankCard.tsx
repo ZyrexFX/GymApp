@@ -5,10 +5,11 @@ import type { Locale } from '@/shared/i18n/types';
 import { fonts, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Button } from '@/shared/ui/Button';
-import { Icon, type IconName } from '@/shared/ui/Icon';
+import { Icon } from '@/shared/ui/Icon';
 import { InlineNotice } from '@/shared/ui/InlineNotice';
 import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { formatAchievedAt, formatGapKg } from '../lib/rankFormat';
+import { rankShieldIcon } from '../lib/rankIcons';
 import {
   formatRatioDisplay,
   formatSignedKg,
@@ -16,13 +17,7 @@ import {
   tierPalette,
 } from '../lib/rankPresentation';
 import { rankColors, rankType } from '../lib/rankTheme';
-import type { RankLift, RankLiftKey } from '../types';
-
-const liftIcons: Record<RankLiftKey, IconName> = {
-  squat: 'lift-squat',
-  bench: 'lift-bench',
-  deadlift: 'lift-deadlift',
-};
+import type { RankLift } from '../types';
 
 export function LiftRankCard({
   lift,
@@ -42,7 +37,8 @@ export function LiftRankCard({
   const allTime = lift.all_time;
   const pending = lift.pending;
   const confirming = pending ? confirmingId === pending.record_id : false;
-  const accent = tierPalette(active?.tier).accent;
+  const tier = active?.tier ?? 'Unranked';
+  const accent = tierPalette(tier).accent;
   const allTimeAccent = tierPalette(allTime?.tier).accent;
   const nextTier = active && active.tier !== 'Unranked' ? lift.next_tier : null;
   const gapLabel = nextTier
@@ -56,12 +52,7 @@ export function LiftRankCard({
     <View style={[styles.card, isDesktop && styles.cardDesktop]}>
       <View style={[styles.header, isDesktop && styles.headerDesktop]}>
         <View style={[styles.iconTile, isDesktop && styles.iconTileDesktop]}>
-          <Icon
-            name={liftIcons[lift.lift]}
-            size={isDesktop ? 18 : 22}
-            color={accent}
-            strokeWidth={2}
-          />
+          <Icon name={rankShieldIcon(tier)} size={isDesktop ? 28 : 36} />
         </View>
         <AppText style={[rankType.cardTitle, styles.title]} numberOfLines={1}>
           {t(`rank.lifts.${lift.lift}`)}

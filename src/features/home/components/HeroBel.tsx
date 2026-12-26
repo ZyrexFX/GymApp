@@ -5,14 +5,26 @@ import { PHYSIQ_BEL_RIG_SVG } from '@/shared/brand/rigs';
 import { imageSource } from '@/shared/lib/asset';
 
 import belCheerStatic from '@/shared/brand/mascot/poses/bel-cheer.svg';
+import belFlexStatic from '@/shared/brand/mascot/poses/bel-flex.svg';
 import belIdleStatic from '@/shared/brand/mascot/poses/bel-idle.svg';
 import belCheerAnimated from '@/shared/brand/mascot/animated/bel-cheer.svg';
+import belFlexAnimated from '@/shared/brand/mascot/animated/bel-flex.svg';
 import belIdleAnimated from '@/shared/brand/mascot/animated/bel-idle.svg';
 import belWaveAnimated from '@/shared/brand/mascot/animated/bel-wave.svg';
 import { createBel } from '@/shared/brand/mascot/bel-live';
 import type { BelApi, BelPoseName } from '@/shared/brand/mascot/bel-live';
 
 const NATIVE_WAVE_MS = 1_600;
+
+const NATIVE_STATIC_POSES: Partial<Record<BelPoseName, typeof belIdleStatic>> = {
+  cheer: belCheerStatic,
+  flex: belFlexStatic,
+};
+
+const NATIVE_ANIMATED_POSES: Partial<Record<BelPoseName, typeof belIdleAnimated>> = {
+  cheer: belCheerAnimated,
+  flex: belFlexAnimated,
+};
 
 /**
  * Home hero mascot Bel. On web the brand rig is inlined and driven by
@@ -91,14 +103,10 @@ export function HeroBel({
 
   if (Platform.OS !== 'web') {
     const nativeSource = reduceMotion
-      ? pose === 'cheer'
-        ? belCheerStatic
-        : belIdleStatic
+      ? (NATIVE_STATIC_POSES[pose] ?? belIdleStatic)
       : waving
         ? belWaveAnimated
-        : pose === 'cheer'
-          ? belCheerAnimated
-          : belIdleAnimated;
+        : (NATIVE_ANIMATED_POSES[pose] ?? belIdleAnimated);
     return (
       <View style={{ width, height }} accessible={false}>
         <Image

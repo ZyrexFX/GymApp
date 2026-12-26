@@ -176,7 +176,9 @@ export function SkillTree({
         </Card>
       )}
 
-      {notice && <InlineNotice tone={notice === 'failed' ? 'warning' : 'info'} body={copy[notice]} />}
+      {notice && (
+        <InlineNotice tone={notice === 'failed' ? 'warning' : 'info'} body={copy[notice]} />
+      )}
 
       {tree && (
         <>
@@ -185,11 +187,7 @@ export function SkillTree({
               const accent = accents[path];
               const unlocked = countUnlocked(tree.unlocks, path);
               return (
-                <Card
-                  key={path}
-                  padding="md"
-                  style={[styles.branch, { flexBasis: branchBasis }]}
-                >
+                <Card key={path} padding="md" style={[styles.branch, { flexBasis: branchBasis }]}>
                   <View style={styles.branchHeader}>
                     <View
                       style={[
@@ -258,9 +256,12 @@ export function SkillTree({
             <View style={[styles.manageRow, isDesktop && styles.manageRowDesktop]}>
               <View style={styles.manageCopy}>
                 <AppText variant="h3">{copy.management}</AppText>
-                <AppText variant="small" tone="muted">
-                  {tree.protein_balance} Protein
-                </AppText>
+                <View style={styles.proteinRow}>
+                  <Icon name="currency-protein-sm" size={14} />
+                  <AppText variant="small" tone="muted">
+                    {tree.protein_balance} Protein
+                  </AppText>
+                </View>
                 {confirm && <AppText variant="small">{copy.confirm}</AppText>}
               </View>
               <View style={styles.manageActions}>
@@ -292,7 +293,7 @@ export function SkillTree({
                 label={rankLabel}
                 variant="ghost"
                 size="sm"
-                icon={<Icon name="rank" size={16} color={colors.textMuted} strokeWidth={2} />}
+                icon={<Icon name="rank-unranked" size={16} />}
                 onPress={onRank}
               />
               <Button
@@ -391,12 +392,19 @@ function NodeTile({
         <AppText variant="smallStrong" style={styles.nodeTitle} numberOfLines={2}>
           {title}
         </AppText>
-        <AppText variant="tiny" style={[styles.cost, { color: actionable ? accent.fg : colors.textMuted }]}>
+        <AppText
+          variant="tiny"
+          style={[styles.cost, { color: actionable ? accent.fg : colors.textMuted }]}
+        >
           {cost}
         </AppText>
       </View>
       <View style={styles.nodeBottom}>
-        <AppText variant="tiny" style={[styles.nodeDetail, { color: stateColor }]} numberOfLines={2}>
+        <AppText
+          variant="tiny"
+          style={[styles.nodeDetail, { color: stateColor }]}
+          numberOfLines={2}
+        >
           {detail} · {state}
         </AppText>
         {active ? (
@@ -558,6 +566,11 @@ const styles = StyleSheet.create({
   manageCopy: {
     flex: 1,
     gap: 4,
+  },
+  proteinRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
   manageActions: {
     flexDirection: 'row',

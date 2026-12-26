@@ -38,6 +38,7 @@ import {
 } from '../lib/workoutDraft';
 import { applyPresetToDraft } from '../lib/workoutPresets';
 import { saveWorkoutWithSummary } from '../lib/workoutSave';
+import { postWorkoutRoute } from '../lib/workoutSummary';
 import { listWorkoutDrafts, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import type { ExerciseRow, WorkoutDraft, WorkoutPreset, WorkoutSetDraft } from '../types';
 import { ActiveWorkoutView } from './ActiveWorkoutView';
@@ -558,7 +559,7 @@ export function TrainingScreen() {
     setPickerOpen(false);
     setCancelOpen(false);
     void refreshDrafts();
-    router.replace(`/workout-summary/${finalDraft.id}`);
+    router.replace(postWorkoutRoute(result.summary, finalDraft.id));
   }
 
   async function confirmCancel() {

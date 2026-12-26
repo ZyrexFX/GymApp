@@ -8,8 +8,11 @@ export const DAILY_TOTAL_EXP_CAP = 420;
 
 /** Batas set yang dihitung server untuk EXP latihan. */
 export const DAILY_SET_CAP = 20;
+export const DAILY_SET_EXP = 5;
 export const WORKOUT_BONUS_SETS = 6;
 export const WORKOUT_BONUS_EXP = 50;
+export const WORKOUT_PROTEIN_REWARD = 15;
+export const LEVEL_UP_PROTEIN = 50;
 export const ACTIVE_CARDIO_MINUTES = 20;
 
 export type DailyExpInput = {

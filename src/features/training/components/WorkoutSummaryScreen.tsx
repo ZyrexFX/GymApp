@@ -2,15 +2,17 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { RankTier } from '@/contracts';
 import { createPost, isContentBlocked } from '@/features/feed/lib/feedApi';
 import { levelProgress } from '@/features/game/lib/gameSummary';
 import type { GameQuestKey } from '@/features/game/types';
 import { HeroBel } from '@/features/home/components/HeroBel';
-import { tierPalette } from '@/features/rank/lib/rankPresentation';
+import { rankDivisionLabel } from '@/features/rank/lib/rankDivisions';
+import { rankShieldIcon } from '@/features/rank/lib/rankIcons';
+import { formatRatioCompact, tierPalette } from '@/features/rank/lib/rankPresentation';
 import { useAuth } from '@/shared/auth/AuthProvider';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { formatDate, formatNumber, formatWeight } from '@/shared/i18n/format';
+import type { TranslationParams } from '@/shared/i18n/types';
 import { removePostPhoto, uploadPreparedPostPhoto } from '@/shared/lib/image';
 import { useReduceMotion } from '@/shared/motion/ReduceMotionProvider';
 import { supabase } from '@/shared/supabase/client';
@@ -27,7 +29,11 @@ import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { Screen, useResponsive } from '@/shared/ui/Screen';
 import { getWorkout } from '../lib/workoutApi';
 import { presetFromExercises } from '../lib/workoutPresets';
-import { readWorkoutSummary, type WorkoutSessionSummary } from '../lib/workoutSummary';
+import {
+  readWorkoutSummary,
+  summaryRankUps,
+  type WorkoutSessionSummary,
+} from '../lib/workoutSummary';
 import { useWorkoutPresets } from '../hooks/useWorkoutPresets';
 import { SavePresetPromptDialog } from './SavePresetPromptDialog';
 import { ShareWorkoutPromptDialog, type WorkoutShareInput } from './ShareWorkoutPromptDialog';
@@ -40,17 +46,6 @@ const QUEST_ICONS: Record<GameQuestKey, IconName> = {
   light_cardio: 'run',
 };
 
-const RANK_ICONS: Record<RankTier, IconName> = {
-  Unranked: 'rank-unranked',
-  Iron: 'rank-iron',
-  Bronze: 'rank-bronze',
-  Silver: 'rank-silver',
-  Gold: 'rank-gold',
-  Platinum: 'rank-platinum',
-  Diamond: 'rank-diamond',
-  Elite: 'rank-elite',
-};
-
 type BasicStats = {
   exerciseCount: number;
   setCount: number;
@@ -60,6 +55,8 @@ type BasicStats = {
   localDate: string;
   durationSeconds?: number;
 };
+
+type Translate = (key: string, params?: TranslationParams) => string;
 
 function statsFromSummary(summary: WorkoutSessionSummary): BasicStats {
   return {
@@ -71,6 +68,91 @@ function statsFromSummary(summary: WorkoutSessionSummary): BasicStats {
     localDate: summary.localDate,
     durationSeconds: summary.durationSeconds,
   };
+}
+
+function expBreakdownLine(
+  summary: WorkoutSessionSummary,
+  t: Translate,
+  locale: 'id' | 'en',
+): string | null {
+  const breakdown = summary.expBreakdown;
+  if (!breakdown) return null;
+
+  const parts: string[] = [];
+  if (breakdown.setExp > 0) {
+    parts.push(
+      t('training.summary.expSetsPart', {
+        count: formatNumber(breakdown.setCount, locale),
+        exp: formatNumber(breakdown.setExp, locale),
+      }),
+    );
+  }
+  if (breakdown.sessionBonus > 0) {
+    parts.push(
+      t('training.summary.expSessionPart', {
+        exp: formatNumber(breakdown.sessionBonus, locale),
+      }),
+    );
+  }
+  if (breakdown.questExp > 0) {
+    parts.push(
+      t('training.summary.expQuestPart', {
+        exp: formatNumber(breakdown.questExp, locale),
+      }),
+    );
+  }
+  if (breakdown.streakExp > 0) {
+    parts.push(
+      t('training.summary.expStreakPart', {
+        exp: formatNumber(breakdown.streakExp, locale),
+      }),
+    );
+  }
+
+  return parts.length > 0 ? parts.join(' · ') : null;
+}
+
+function proteinBreakdownLine(
+  summary: WorkoutSessionSummary,
+  t: Translate,
+  locale: 'id' | 'en',
+): string | null {
+  const breakdown = summary.proteinBreakdown;
+  if (!breakdown) return null;
+
+  const parts: string[] = [];
+  if (breakdown.session > 0) {
+    parts.push(
+      t('training.summary.proteinSessionPart', {
+        amount: formatNumber(breakdown.session, locale),
+      }),
+    );
+  }
+  if (breakdown.quests > 0) {
+    parts.push(
+      t('training.summary.proteinQuestPart', {
+        amount: formatNumber(breakdown.quests, locale),
+      }),
+    );
+  }
+  if (breakdown.level > 0) {
+    parts.push(
+      t('training.summary.proteinLevelPart', {
+        amount: formatNumber(breakdown.level, locale),
+      }),
+    );
+  }
+  if (breakdown.other > 0) {
+    parts.push(
+      t('training.summary.proteinOtherPart', {
+        amount: formatNumber(breakdown.other, locale),
+      }),
+    );
+  }
+
+  return parts.length > 0
+    ? t('training.summary.proteinBreakdown', { parts: parts.join(' · ') })
+    : null;
 }
 
 export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
@@ -181,7 +263,48 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
         });
   const canSaveRoutine = summary?.origin === 'fresh' && Boolean(summary.routineExercises?.length);
   const recordCount = summary?.personalBests.length ?? 0;
-  const belSize = isDesktop ? 176 : 148;
+  const belSize = isDesktop ? 200 : 176;
+
+  const rankUps = summary ? summaryRankUps(summary) : [];
+  const rankUpDetails = rankUps.map((entry) => {
+    const lift = t(`rank.lifts.${entry.lift}`);
+    const toLabel = rankDivisionLabel(entry.toTier, entry.toDivision ?? null);
+    const fromLabel =
+      entry.fromTier !== null
+        ? rankDivisionLabel(entry.fromTier, entry.fromDivision ?? null)
+        : null;
+    const sameTier = entry.fromTier !== null && entry.fromTier === entry.toTier;
+    const body = sameTier
+      ? t('training.summary.rankDivisionUpBody', { lift, rank: toLabel })
+      : t('training.summary.rankUpBody', { lift, tier: entry.toTier });
+    const accent = tierPalette(entry.toTier).accent;
+    const ratio = typeof entry.ratio === 'number' ? formatRatioCompact(entry.ratio, locale) : null;
+    const e1rm = typeof entry.e1rmKg === 'number' ? formatWeight(entry.e1rmKg, locale) : null;
+    const sourceLine =
+      e1rm && ratio
+        ? fromLabel
+          ? t('training.summary.rankFromLine', { from: fromLabel, e1rm, ratio })
+          : t('training.summary.rankFirstLine', { e1rm, ratio })
+        : body;
+    const next = entry.nextDivision;
+    const nextLine = next
+      ? t('training.summary.rankNextLine', {
+          rank: rankDivisionLabel(next.tier, next.division),
+          gap: formatWeight(next.gapKg, locale),
+        })
+      : typeof entry.e1rmKg === 'number'
+        ? t('training.summary.rankTopLine')
+        : null;
+
+    return { entry, lift, toLabel, accent, sourceLine, nextLine };
+  });
+
+  const tripleGold = summary?.tripleGold ?? null;
+  const showTripleGold = Boolean(tripleGold && (tripleGold.count > 0 || tripleGold.achieved));
+  const expDetail = summary ? expBreakdownLine(summary, t, locale) : null;
+  const proteinDetail = summary
+    ? (proteinBreakdownLine(summary, t, locale) ?? t('training.summary.proteinBody'))
+    : null;
 
   function openShare() {
     if (shareSaving) return;
@@ -258,18 +381,11 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
       <Screen>
         <View style={styles.container}>
           <View style={styles.hero}>
-            <View style={styles.syncPill}>
-              <Icon name="check-circle" size={14} color={colors.primary} strokeWidth={2.2} />
-              <AppText variant="tiny" tone="primary">
-                {t('training.summary.synced')}
-              </AppText>
-            </View>
-
             <View style={[styles.belStage, { width: belSize, height: belSize }]}>
               <View style={styles.belGlow} />
               <HeroBel
                 greeting={false}
-                pose="cheer"
+                pose="flex"
                 width={belSize}
                 height={belSize}
                 reduceMotion={reduceMotion}
@@ -290,75 +406,92 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
             </AppText>
           </View>
 
-          <View style={styles.statGrid}>
-            <StatTile
-              icon="train"
-              value={formatNumber(stats.setCount, locale)}
-              label={t('training.summary.statSets')}
-            />
-            <StatTile
-              icon="weight"
-              value={formatNumber(stats.volumeKg, locale, { maximumFractionDigits: 1 })}
-              label={t('training.summary.statVolume')}
-            />
-            <StatTile
-              icon="trophy"
-              value={formatNumber(recordCount, locale)}
-              label={t('training.summary.statRecords')}
-            />
-          </View>
+          <Card tone="accent" padding="md" style={styles.achievementCard}>
+            <View style={styles.achievementIcon}>
+              <Icon name="trophy" size={24} color={colors.primary} strokeWidth={2} />
+            </View>
+            <View style={styles.achievementText}>
+              <AppText variant="eyebrow" tone="primary">
+                {t('training.summary.achievementEyebrow')}
+              </AppText>
+              <AppText style={styles.achievementTitle}>
+                {t('training.summary.achievementTitle')}
+              </AppText>
+              <AppText variant="small" tone="muted">
+                {t('training.summary.achievementBody', {
+                  completed: formatNumber(stats.completedCount, locale),
+                  total: formatNumber(stats.setCount, locale),
+                })}
+              </AppText>
+            </View>
+          </Card>
+
+          {rankUpDetails.map((detail) => (
+            <View
+              key={`detail-${detail.entry.lift}`}
+              style={[styles.rankDetailCard, { borderColor: detail.accent }]}
+            >
+              <View style={styles.rankDetailIcon}>
+                <Icon
+                  name={rankShieldIcon(detail.entry.toTier, detail.entry.toDivision ?? 1)}
+                  size={52}
+                />
+              </View>
+              <View style={styles.rankDetailText}>
+                <AppText style={styles.rankDetailTitle}>
+                  {t('training.summary.rankDetailTitlePrefix', { lift: detail.lift })}{' '}
+                  <AppText style={[styles.rankDetailTitle, { color: detail.accent }]}>
+                    {detail.toLabel}
+                  </AppText>
+                </AppText>
+                {detail.sourceLine ? (
+                  <AppText variant="small" tone="muted">
+                    {detail.sourceLine}
+                  </AppText>
+                ) : null}
+                {detail.nextLine ? (
+                  <AppText variant="small" tone="muted">
+                    {detail.nextLine}
+                  </AppText>
+                ) : null}
+              </View>
+            </View>
+          ))}
+
+          {showTripleGold && tripleGold ? (
+            <View style={styles.tripleGoldCard}>
+              <AppText variant="bodyStrong">
+                {t('training.summary.tripleGoldTitle', {
+                  count: formatNumber(tripleGold.count, locale),
+                  total: formatNumber(tripleGold.total, locale),
+                })}
+              </AppText>
+              {tripleGold.remaining.length === 0 ? (
+                <AppText variant="small" tone="muted">
+                  {t('training.summary.tripleGoldDone')}
+                </AppText>
+              ) : (
+                tripleGold.remaining.map((entry) => (
+                  <AppText key={entry.lift} variant="small" tone="muted">
+                    {t('training.summary.tripleGoldNext', {
+                      lift: t(`rank.lifts.${entry.lift}`),
+                      e1rm:
+                        entry.targetE1rmKg !== null
+                          ? formatWeight(entry.targetE1rmKg, locale)
+                          : '-',
+                      gap: entry.gapKg !== null ? formatWeight(entry.gapKg, locale) : '-',
+                    })}
+                  </AppText>
+                ))
+              )}
+            </View>
+          ) : null}
 
           {summary ? (
             <>
-              {summary.rankUp ? (
-                <View style={styles.rankUpCard}>
-                  <View style={styles.rankUpIcon}>
-                    <Icon
-                      name={RANK_ICONS[summary.rankUp.toTier]}
-                      size={54}
-                      color={tierPalette(summary.rankUp.toTier).accent}
-                    />
-                  </View>
-                  <View style={styles.rankUpText}>
-                    <AppText variant="eyebrow" style={styles.goldText}>
-                      {t('training.summary.rankUpEyebrow')}
-                    </AppText>
-                    <AppText variant="h3">
-                      {t('training.summary.rankUpTitle', { tier: summary.rankUp.toTier })}
-                    </AppText>
-                    <AppText variant="tiny" tone="muted">
-                      {t('training.summary.rankUpBody', {
-                        lift: t(`home.rank.lifts.${summary.rankUp.lift}`),
-                        tier: summary.rankUp.toTier,
-                      })}
-                    </AppText>
-                  </View>
-                </View>
-              ) : null}
-
-              <Card tone="accent" style={styles.achievementCard}>
-                <View style={styles.achievementIcon}>
-                  <Icon name="trophy" size={22} color={colors.primary} strokeWidth={2} />
-                </View>
-                <View style={styles.achievementText}>
-                  <AppText variant="eyebrow" tone="primary">
-                    {t('training.summary.achievementEyebrow')}
-                  </AppText>
-                  <AppText variant="bodyStrong">{t('training.summary.achievementTitle')}</AppText>
-                  <AppText variant="tiny" tone="muted">
-                    {t('training.summary.achievementBody', {
-                      completed: formatNumber(stats.completedCount, locale),
-                      total: formatNumber(stats.setCount, locale),
-                    })}
-                  </AppText>
-                </View>
-              </Card>
-
               <View style={styles.rewardRow}>
-                <Card style={styles.rewardCard}>
-                  <View style={[styles.rewardIcon, styles.expIcon]}>
-                    <Icon name="zap" size={20} color={colors.primary} strokeWidth={2} />
-                  </View>
+                <Card padding="md" style={[styles.rewardCard, styles.expRewardCard]}>
+                  <Icon name="zap" size={20} color={colors.primary} strokeWidth={2} />
                   <AppText style={styles.rewardValue}>
                     {t('training.summary.expGain', {
                       exp: formatNumber(summary.expEarned, locale),
@@ -367,12 +500,11 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                   <AppText variant="tiny" tone="muted">
                     {t('training.summary.expCardLabel')}
                   </AppText>
+                  {expDetail ? <AppText style={styles.breakdownText}>{expDetail}</AppText> : null}
                 </Card>
 
-                <Card style={styles.rewardCard}>
-                  <View style={[styles.rewardIcon, styles.proteinIcon]}>
-                    <Icon name="currency-protein" size={24} color={colors.accent} />
-                  </View>
+                <Card padding="md" style={[styles.rewardCard, styles.proteinRewardCard]}>
+                  <Icon name="currency-protein-sm" size={26} />
                   <AppText style={styles.rewardValue}>
                     {t('training.summary.proteinGain', {
                       amount: formatNumber(summary.proteinEarned, locale),
@@ -387,7 +519,28 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                       after: formatNumber(summary.proteinAfter, locale),
                     })}
                   </AppText>
+                  {proteinDetail ? (
+                    <AppText style={styles.breakdownText}>{proteinDetail}</AppText>
+                  ) : null}
                 </Card>
+              </View>
+
+              <View style={styles.statGrid}>
+                <StatTile
+                  icon="train"
+                  value={formatNumber(stats.setCount, locale)}
+                  label={t('training.summary.statSets')}
+                />
+                <StatTile
+                  icon="weight"
+                  value={formatNumber(stats.volumeKg, locale, { maximumFractionDigits: 1 })}
+                  label={t('training.summary.statVolume')}
+                />
+                <StatTile
+                  icon="trophy"
+                  value={formatNumber(recordCount, locale)}
+                  label={t('training.summary.statRecords')}
+                />
               </View>
 
               <Card style={styles.levelCard}>
@@ -513,11 +666,7 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                     {summary.personalBests.map((best) => (
                       <View key={best.lift} style={styles.pbRow}>
                         <View style={styles.pbIcon}>
-                          <Icon
-                            name={RANK_ICONS[best.tier]}
-                            size={24}
-                            color={tierPalette(best.tier).accent}
-                          />
+                          <Icon name={rankShieldIcon(best.tier)} size={24} />
                         </View>
                         <View style={styles.pbText}>
                           <AppText variant="smallStrong">
@@ -532,7 +681,7 @@ export function WorkoutSummaryScreen({ workoutId }: { workoutId: string }) {
                             })}
                           </AppText>
                         </View>
-                        <Badge label={best.tier} tone="primary" />
+                        <Badge label={best.tier} color={tierPalette(best.tier).accent} />
                       </View>
                     ))}
                   </View>
@@ -653,17 +802,6 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     paddingTop: spacing.xs,
   },
-  syncPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 6,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: 'rgba(216, 251, 103, 0.28)',
-    backgroundColor: colors.limeSurface,
-  },
   belStage: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -687,6 +825,99 @@ const styles = StyleSheet.create({
     top: '26%',
     right: '2%',
   },
+  achievementCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  achievementIcon: {
+    width: 52,
+    height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    backgroundColor: colors.bgDeep,
+    borderWidth: 1,
+    borderColor: 'rgba(216, 251, 103, 0.24)',
+  },
+  achievementText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 1,
+  },
+  achievementTitle: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 18,
+    lineHeight: 24,
+    letterSpacing: -0.2,
+    color: colors.text,
+  },
+  rankDetailCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    backgroundColor: colors.surface,
+  },
+  rankDetailIcon: {
+    width: 58,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rankDetailText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 3,
+  },
+  rankDetailTitle: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 17,
+    lineHeight: 23,
+    letterSpacing: -0.2,
+    color: colors.text,
+  },
+  tripleGoldCard: {
+    gap: 5,
+    padding: spacing.md,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  rewardRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: spacing.xs,
+  },
+  rewardCard: {
+    flex: 1,
+    minWidth: 0,
+    gap: 4,
+  },
+  expRewardCard: {
+    borderColor: colors.expBorder,
+    backgroundColor: colors.expSurface,
+  },
+  proteinRewardCard: {
+    borderColor: colors.proteinBorder,
+    backgroundColor: colors.proteinSurface,
+  },
+  rewardValue: {
+    fontFamily: fonts.display,
+    fontSize: 24,
+    lineHeight: 28,
+    letterSpacing: -0.5,
+    color: colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  breakdownText: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.textMuted,
+  },
   statGrid: {
     flexDirection: 'row',
     gap: spacing.xs,
@@ -708,91 +939,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     lineHeight: 28,
     letterSpacing: -0.6,
-    color: colors.text,
-    fontVariant: ['tabular-nums'],
-  },
-  rankUpCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radii.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 209, 135, 0.32)',
-    backgroundColor: colors.goldSurface,
-  },
-  rankUpIcon: {
-    width: 62,
-    height: 62,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.md,
-    backgroundColor: colors.bgDeep,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 209, 135, 0.28)',
-  },
-  rankUpText: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  goldText: {
-    color: colors.gold,
-  },
-  achievementCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  achievementIcon: {
-    width: 46,
-    height: 46,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.md,
-    backgroundColor: colors.bgDeep,
-    borderWidth: 1,
-    borderColor: 'rgba(216, 251, 103, 0.24)',
-  },
-  achievementText: {
-    flex: 1,
-    minWidth: 0,
-    gap: 2,
-  },
-  rewardRow: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: spacing.xs,
-  },
-  rewardCard: {
-    flex: 1,
-    minWidth: 0,
-    gap: 4,
-    padding: spacing.md,
-  },
-  rewardIcon: {
-    width: 38,
-    height: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.md,
-    marginBottom: 2,
-  },
-  expIcon: {
-    backgroundColor: colors.limeSurface,
-    borderWidth: 1,
-    borderColor: 'rgba(216, 251, 103, 0.24)',
-  },
-  proteinIcon: {
-    backgroundColor: colors.goldSurface,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 209, 135, 0.24)',
-  },
-  rewardValue: {
-    fontFamily: fonts.display,
-    fontSize: 20,
-    lineHeight: 24,
-    letterSpacing: -0.4,
     color: colors.text,
     fontVariant: ['tabular-nums'],
   },

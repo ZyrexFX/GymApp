@@ -55,7 +55,7 @@ export function StoreItemIcon({
       ]}
     >
       {glyph ? (
-        <Icon name={glyph} size={iconSize} color={tint.foreground} strokeWidth={2} />
+        <Icon name={glyph} size={iconSize} />
       ) : (
         createElement(Decoration, {
           size: iconSize,

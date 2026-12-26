@@ -13,12 +13,7 @@ import type { ComponentType } from 'react';
 import { Platform } from 'react-native';
 
 import { colors } from '@/shared/theme/tokens';
-import {
-  iconDefinitions,
-  type IconName,
-  type IconShape,
-  type IconTag,
-} from './icon-data';
+import { iconDefinitions, type IconName, type IconShape, type IconTag } from './icon-data';
 
 const ELEMENTS: Record<IconTag, ComponentType<Record<string, unknown>>> = {
   path: Path,
@@ -43,8 +38,9 @@ export type IconProps = Omit<SvgProps, 'color' | 'fill' | 'stroke'> & {
 
 /**
  * Ikon garis dari folder `icons/` dan aset fitur yang terdaftar.
- * Setiap ikon memakai viewBox dari definisinya, `currentColor` diganti warna prop,
- * dan goresan membulat supaya konsisten dengan set desain.
+ * Setiap ikon memakai viewBox dari definisinya dan goresan membulat supaya
+ * konsisten dengan set desain. `currentColor` memakai `color` dari akar SVG
+ * bila ada (warna aset yang diunggah tidak ditimpa), lalu fallback ke prop.
  */
 export function Icon({
   name,
@@ -57,14 +53,16 @@ export function Icon({
   ...rest
 }: IconProps) {
   const definition = iconDefinitions[name];
+  const authoredColor = 'color' in definition ? definition.color : undefined;
+  const currentColor = authoredColor ?? color;
 
   function resolveColor(value: string | undefined, fallback: string): string {
     if (!value) return fallback;
-    return value === 'currentColor' ? color : value;
+    return value === 'currentColor' ? currentColor : value;
   }
 
   const baseFill = fill ?? resolveColor(definition.fill, 'none');
-  const baseStroke = resolveColor(definition.stroke, color);
+  const baseStroke = resolveColor(definition.stroke, currentColor);
   const baseStrokeWidth = strokeWidth ?? Number(definition.strokeWidth);
 
   const a11y = accessibilityLabel

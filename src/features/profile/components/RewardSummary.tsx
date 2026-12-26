@@ -45,7 +45,7 @@ export function RewardSummary({ data = stub }: { data?: RewardSummaryData }) {
           value={formatNumber(data.exp_total, locale)}
         />
         <Metric
-          icon={<Icon name="coins" size={16} color={colors.accent} strokeWidth={2} />}
+          icon={<Icon name="currency-protein-sm" size={16} />}
           label={t('units.protein')}
           value={formatNumber(data.protein_balance, locale)}
         />
@@ -70,15 +70,7 @@ export function RewardSummary({ data = stub }: { data?: RewardSummaryData }) {
   );
 }
 
-function Metric({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
+function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <View style={styles.metric}>
       {icon}

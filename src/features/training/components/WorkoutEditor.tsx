@@ -22,6 +22,7 @@ import { TextField } from '@/shared/ui/TextField';
 import { useExercises } from '../hooks/useExercises';
 import { deleteWorkout, getWorkout, isSessionNotFound } from '../lib/workoutApi';
 import { saveWorkoutWithSummary } from '../lib/workoutSave';
+import { postWorkoutRoute } from '../lib/workoutSummary';
 import { exerciseRowToInfo } from '../lib/exercise';
 import { readWorkoutDraft, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import {
@@ -312,7 +313,7 @@ export function WorkoutEditor({ sessionId }: { sessionId: string }) {
     } catch {
       // The session is already on the server; a stale draft would be harmless.
     }
-    router.replace(`/workout-summary/${finalDraft.id}`);
+    router.replace(postWorkoutRoute(result.summary, finalDraft.id));
   }
 
   async function handleDelete() {

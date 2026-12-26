@@ -1,6 +1,23 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { GameQuest, GameSummary } from '@/features/game/types';
+import {
+  DAILY_SET_CAP,
+  DAILY_SET_EXP,
+  LEVEL_UP_PROTEIN,
+  WORKOUT_BONUS_EXP,
+  WORKOUT_BONUS_SETS,
+  WORKOUT_PROTEIN_REWARD,
+} from '@/features/game/lib/dailyExp';
+import { GAME_QUEST_PROTEIN, type GameQuest, type GameSummary } from '@/features/game/types';
+import {
+  RANK_TIER_ORDER,
+  rankDivisionFor,
+  rankNextDivisionGap,
+  rankTierRank,
+  rankTripleGoldContext,
+  type RankDivision,
+  type TripleGoldContext,
+} from '@/features/rank/lib/rankDivisions';
 import { rankLiftOrder, type RankLiftKey, type RankSnapshot } from '@/features/rank/types';
 import type { RankTier } from '@/contracts';
 import {
@@ -22,11 +39,44 @@ export type WorkoutPersonalBest = {
   reps: number;
 };
 
+export type WorkoutNextDivision = {
+  tier: RankTier;
+  division: RankDivision;
+  targetE1rmKg: number;
+  gapKg: number;
+};
+
 export type WorkoutRankUp = {
   lift: RankLiftKey;
   fromTier: RankTier | null;
   toTier: RankTier;
+  fromDivision?: RankDivision | null;
+  toDivision?: RankDivision | null;
+  fromRatio?: number | null;
+  ratio?: number | null;
+  e1rmKg?: number | null;
+  weightKg?: number | null;
+  reps?: number | null;
+  bodyweightKg?: number | null;
+  nextDivision?: WorkoutNextDivision | null;
 };
+
+export type WorkoutExpBreakdown = {
+  setCount: number;
+  setExp: number;
+  sessionBonus: number;
+  questExp: number;
+  streakExp: number;
+};
+
+export type WorkoutProteinBreakdown = {
+  session: number;
+  quests: number;
+  level: number;
+  other: number;
+};
+
+export type WorkoutTripleGold = TripleGoldContext;
 
 export type WorkoutSessionSummary = {
   version: 1;
@@ -55,8 +105,16 @@ export type WorkoutSessionSummary = {
   durationSeconds?: number;
   /** Asal sesi: mulai kosong atau dari rutinitas. Kosong untuk ringkasan lama. */
   origin?: WorkoutOrigin;
-  /** Kenaikan tier rank pada sesi ini, bila ada. */
+  /** Kenaikan tier/divisi rank pertama pada sesi ini, bila ada. */
   rankUp?: WorkoutRankUp | null;
+  /** Semua kenaikan tier/divisi rank pada sesi ini sesuai urutan lift. */
+  rankUps?: WorkoutRankUp[];
+  /** Progres Triple Gold setelah sesi ini. */
+  tripleGold?: WorkoutTripleGold | null;
+  /** Rincian EXP sesi untuk kartu hadiah. */
+  expBreakdown?: WorkoutExpBreakdown;
+  /** Rincian Protein sesi untuk kartu hadiah. */
+  proteinBreakdown?: WorkoutProteinBreakdown;
   /** Salinan exercise untuk tombol simpan rutinitas setelah sesi baru. */
   routineExercises?: WorkoutPresetExercise[];
 };
@@ -90,7 +148,8 @@ function collectPersonalBests(
   before: RankSnapshot | null,
   after: RankSnapshot | null,
 ): WorkoutPersonalBest[] {
-  if (!after) return [];
+  // Without both snapshots we cannot tell which records are new this session.
+  if (!before || !after) return [];
 
   const bests: WorkoutPersonalBest[] = [];
   for (const lift of rankLiftOrder) {
@@ -112,40 +171,113 @@ function collectPersonalBests(
   return bests;
 }
 
-const RANK_TIER_ORDER: RankTier[] = [
-  'Unranked',
-  'Iron',
-  'Bronze',
-  'Silver',
-  'Gold',
-  'Platinum',
-  'Diamond',
-  'Elite',
-];
-
-function tierRank(tier: RankTier): number {
-  const index = RANK_TIER_ORDER.indexOf(tier);
-  return index < 0 ? 0 : index;
-}
-
-function collectRankUp(
+export function collectRankUps(
   before: RankSnapshot | null,
   after: RankSnapshot | null,
-): WorkoutRankUp | null {
-  if (!after) return null;
+): WorkoutRankUp[] {
+  // Without both snapshots we cannot prove a tier or division increased.
+  if (!before || !after) return [];
+
+  const gender = after.gender ?? before?.gender ?? null;
+  const promotions: WorkoutRankUp[] = [];
 
   for (const lift of rankLiftOrder) {
     const next = liftRecord(after, lift);
     if (!next || next.tier === 'Unranked') continue;
 
     const previous = liftRecord(before, lift);
-    if (!previous) return { lift, fromTier: null, toTier: next.tier };
-    if (tierRank(next.tier) > tierRank(previous.tier)) {
-      return { lift, fromTier: previous.tier, toTier: next.tier };
+    const toDivision = rankDivisionFor(next.tier, lift, next.ratio, gender);
+    const fromDivision = previous
+      ? rankDivisionFor(previous.tier, lift, previous.ratio, before?.gender ?? gender)
+      : null;
+
+    if (previous) {
+      const nextStanding = rankTierRank(next.tier) * 3 + (toDivision ?? 1);
+      const previousStanding = rankTierRank(previous.tier) * 3 + (fromDivision ?? 1);
+      if (nextStanding <= previousStanding) continue;
     }
+
+    const nextGap = rankNextDivisionGap(next, lift, gender);
+
+    promotions.push({
+      lift,
+      fromTier: previous?.tier ?? null,
+      toTier: next.tier,
+      fromDivision: previous ? fromDivision : null,
+      toDivision,
+      fromRatio: previous?.ratio ?? null,
+      ratio: next.ratio,
+      e1rmKg: next.e1rm_kg,
+      weightKg: next.weight_kg,
+      reps: next.reps,
+      bodyweightKg: next.bodyweight_kg,
+      nextDivision: nextGap
+        ? {
+            tier: nextGap.tier,
+            division: nextGap.division,
+            targetE1rmKg: nextGap.targetE1rmKg,
+            gapKg: nextGap.gapKg,
+          }
+        : null,
+    });
   }
 
-  return null;
+  return promotions;
+}
+
+export function collectRankUp(
+  before: RankSnapshot | null,
+  after: RankSnapshot | null,
+): WorkoutRankUp | null {
+  return collectRankUps(before, after)[0] ?? null;
+}
+
+/**
+ * Reads the full promotion list while staying compatible with summaries saved
+ * before `rankUps` existed and only carried the first `rankUp`.
+ */
+export function summaryRankUps(
+  summary: Pick<WorkoutSessionSummary, 'rankUp' | 'rankUps'> | null | undefined,
+): WorkoutRankUp[] {
+  if (!summary) return [];
+  if (summary.rankUps && summary.rankUps.length > 0) return summary.rankUps;
+  return summary.rankUp ? [summary.rankUp] : [];
+}
+
+function buildExpBreakdown(
+  completedCount: number,
+  beforeExp: GameSummary | null,
+  afterExp: GameSummary | null,
+): WorkoutExpBreakdown {
+  const setCount = Math.min(DAILY_SET_CAP, Math.max(0, completedCount));
+  return {
+    setCount,
+    setExp: setCount * DAILY_SET_EXP,
+    sessionBonus: completedCount >= WORKOUT_BONUS_SETS ? WORKOUT_BONUS_EXP : 0,
+    questExp: delta(afterExp?.questExp, beforeExp?.questExp),
+    streakExp: delta(afterExp?.streakExp, beforeExp?.streakExp),
+  };
+}
+
+function buildProteinBreakdown(
+  completedCount: number,
+  proteinEarned: number,
+  leveledUpCount: number,
+  questsCompleted: number,
+): WorkoutProteinBreakdown {
+  let remaining = Math.max(0, proteinEarned);
+  const take = (estimate: number) => {
+    const amount = Math.min(Math.max(0, estimate), remaining);
+    remaining -= amount;
+    return amount;
+  };
+
+  const session = take(completedCount >= WORKOUT_BONUS_SETS ? WORKOUT_PROTEIN_REWARD : 0);
+  const quests = take(questsCompleted * GAME_QUEST_PROTEIN);
+  const level = take(leveledUpCount * LEVEL_UP_PROTEIN);
+  const other = remaining;
+
+  return { session, quests, level, other };
 }
 
 function routineExercisesFromDraft(draft: WorkoutDraft): WorkoutPresetExercise[] {
@@ -167,6 +299,12 @@ export function buildWorkoutSummary(input: WorkoutSummaryInput): WorkoutSessionS
 
   const levelBefore = beforeExp?.currentLevel ?? null;
   const level = afterExp?.currentLevel ?? levelBefore ?? 1;
+  const expEarned = delta(afterExp?.totalExp, beforeExp?.totalExp);
+  const proteinEarned = delta(afterExp?.proteinBalance, beforeExp?.proteinBalance);
+  const questsCompleted = delta(afterExp?.completedQuests, beforeExp?.completedQuests);
+  const leveledUpCount = levelBefore !== null ? Math.max(0, level - levelBefore) : 0;
+  const rankUps = collectRankUps(input.beforeRank, input.afterRank);
+  const rankUp = rankUps[0] ?? null;
 
   return {
     version: 1,
@@ -178,22 +316,31 @@ export function buildWorkoutSummary(input: WorkoutSummaryInput): WorkoutSessionS
     setCount: stats.setCount,
     completedCount: stats.completedCount,
     volumeKg: stats.volumeKg,
-    expEarned: delta(afterExp?.totalExp, beforeExp?.totalExp),
-    proteinEarned: delta(afterExp?.proteinBalance, beforeExp?.proteinBalance),
+    expEarned,
+    expBreakdown: buildExpBreakdown(stats.completedCount, beforeExp, afterExp),
+    proteinEarned,
+    proteinBreakdown: buildProteinBreakdown(
+      stats.completedCount,
+      proteinEarned,
+      leveledUpCount,
+      questsCompleted,
+    ),
     proteinBefore: beforeExp?.proteinBalance ?? 0,
     proteinAfter: afterExp?.proteinBalance ?? beforeExp?.proteinBalance ?? 0,
     totalExp: afterExp?.totalExp ?? beforeExp?.totalExp ?? 0,
     level,
     levelBefore,
     leveledUp: levelBefore !== null && level > levelBefore,
-    questsCompleted: delta(afterExp?.completedQuests, beforeExp?.completedQuests),
+    questsCompleted,
     questTotal: afterExp?.quests.length ?? beforeExp?.quests.length ?? 0,
     quests: afterExp?.quests ?? beforeExp?.quests ?? [],
     streak: afterExp?.currentStreak ?? beforeExp?.currentStreak ?? 0,
     personalBests: collectPersonalBests(input.beforeRank, input.afterRank),
     durationSeconds: sessionSeconds(input.draft, input.savedAt),
     origin,
-    rankUp: collectRankUp(input.beforeRank, input.afterRank),
+    rankUp,
+    rankUps,
+    tripleGold: rankTripleGoldContext(input.afterRank, rankUp?.bodyweightKg),
     routineExercises: origin === 'fresh' ? routineExercisesFromDraft(input.draft) : undefined,
   };
 }
@@ -236,6 +383,34 @@ function isRankTierValue(value: unknown): value is RankTier {
   return typeof value === 'string' && (RANK_TIER_ORDER as readonly string[]).includes(value);
 }
 
+function isDivisionValue(value: unknown): value is RankDivision {
+  return value === 1 || value === 2 || value === 3;
+}
+
+function isOptionalNumber(value: unknown): boolean {
+  return (
+    value === undefined || value === null || (typeof value === 'number' && Number.isFinite(value))
+  );
+}
+
+function isOptionalDivision(value: unknown): boolean {
+  return value === undefined || value === null || isDivisionValue(value);
+}
+
+function isNextDivision(value: unknown): boolean {
+  if (value === undefined || value === null) return true;
+  if (typeof value !== 'object') return false;
+  const next = value as Partial<WorkoutNextDivision>;
+  return (
+    isRankTierValue(next.tier) &&
+    isDivisionValue(next.division) &&
+    typeof next.targetE1rmKg === 'number' &&
+    Number.isFinite(next.targetE1rmKg) &&
+    typeof next.gapKg === 'number' &&
+    Number.isFinite(next.gapKg)
+  );
+}
+
 function isRankUp(value: unknown): value is WorkoutRankUp {
   if (typeof value !== 'object' || value === null) return false;
   const rankUp = value as Partial<WorkoutRankUp>;
@@ -243,7 +418,62 @@ function isRankUp(value: unknown): value is WorkoutRankUp {
     typeof rankUp.lift === 'string' &&
     (rankLiftOrder as readonly string[]).includes(rankUp.lift) &&
     (rankUp.fromTier === null || isRankTierValue(rankUp.fromTier)) &&
-    isRankTierValue(rankUp.toTier)
+    isRankTierValue(rankUp.toTier) &&
+    isOptionalDivision(rankUp.fromDivision) &&
+    isOptionalDivision(rankUp.toDivision) &&
+    isOptionalNumber(rankUp.fromRatio) &&
+    isOptionalNumber(rankUp.ratio) &&
+    isOptionalNumber(rankUp.e1rmKg) &&
+    isOptionalNumber(rankUp.weightKg) &&
+    isOptionalNumber(rankUp.reps) &&
+    isOptionalNumber(rankUp.bodyweightKg) &&
+    isNextDivision(rankUp.nextDivision)
+  );
+}
+
+function isTripleGold(value: unknown): value is WorkoutTripleGold {
+  if (typeof value !== 'object' || value === null) return false;
+  const gold = value as Partial<WorkoutTripleGold>;
+  return (
+    typeof gold.count === 'number' &&
+    gold.count >= 0 &&
+    typeof gold.total === 'number' &&
+    typeof gold.achieved === 'boolean' &&
+    Array.isArray(gold.remaining) &&
+    gold.remaining.every((entry) => {
+      if (typeof entry !== 'object' || entry === null) return false;
+      const remaining = entry as Record<string, unknown>;
+      return (
+        typeof remaining.lift === 'string' &&
+        (rankLiftOrder as readonly string[]).includes(remaining.lift) &&
+        isOptionalNumber(remaining.currentE1rmKg) &&
+        isOptionalNumber(remaining.targetE1rmKg) &&
+        isOptionalNumber(remaining.gapKg)
+      );
+    })
+  );
+}
+
+function isExpBreakdown(value: unknown): value is WorkoutExpBreakdown {
+  if (typeof value !== 'object' || value === null) return false;
+  const breakdown = value as Partial<WorkoutExpBreakdown>;
+  return (
+    typeof breakdown.setCount === 'number' &&
+    typeof breakdown.setExp === 'number' &&
+    typeof breakdown.sessionBonus === 'number' &&
+    typeof breakdown.questExp === 'number' &&
+    typeof breakdown.streakExp === 'number'
+  );
+}
+
+function isProteinBreakdown(value: unknown): value is WorkoutProteinBreakdown {
+  if (typeof value !== 'object' || value === null) return false;
+  const breakdown = value as Partial<WorkoutProteinBreakdown>;
+  return (
+    typeof breakdown.session === 'number' &&
+    typeof breakdown.quests === 'number' &&
+    typeof breakdown.level === 'number' &&
+    typeof breakdown.other === 'number'
   );
 }
 
@@ -305,12 +535,33 @@ export function isWorkoutSummary(value: unknown): value is WorkoutSessionSummary
     (summary.durationSeconds === undefined || typeof summary.durationSeconds === 'number') &&
     (summary.origin === undefined || summary.origin === 'fresh' || summary.origin === 'routine') &&
     (summary.rankUp === undefined || summary.rankUp === null || isRankUp(summary.rankUp)) &&
+    (summary.rankUps === undefined ||
+      (Array.isArray(summary.rankUps) && summary.rankUps.every(isRankUp))) &&
+    (summary.tripleGold === undefined ||
+      summary.tripleGold === null ||
+      isTripleGold(summary.tripleGold)) &&
+    (summary.expBreakdown === undefined || isExpBreakdown(summary.expBreakdown)) &&
+    (summary.proteinBreakdown === undefined || isProteinBreakdown(summary.proteinBreakdown)) &&
     (summary.routineExercises === undefined ||
       (Array.isArray(summary.routineExercises) &&
         summary.routineExercises.every(isRoutineExercise))) &&
     Array.isArray(summary.personalBests) &&
     summary.personalBests.every(isPersonalBest)
   );
+}
+
+/**
+ * Where to land after saving a workout. A detected tier/division promotion
+ * plays the rank-up transition first; otherwise the summary opens directly.
+ */
+export function postWorkoutRoute(
+  summary: Pick<WorkoutSessionSummary, 'workoutId' | 'rankUp' | 'rankUps'> | null | undefined,
+  fallbackWorkoutId: string,
+): string {
+  const workoutId = summary?.workoutId || fallbackWorkoutId;
+  return summaryRankUps(summary).length > 0
+    ? `/rank-up/${workoutId}`
+    : `/workout-summary/${workoutId}`;
 }
 
 export async function writeWorkoutSummary(summary: WorkoutSessionSummary): Promise<void> {

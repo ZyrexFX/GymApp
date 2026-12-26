@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type { RankTier } from '@/contracts';
+import { iconDefinitions } from '@/shared/ui/icon-data';
+
 import type { RankLift, RankNextTier, RankRecord } from '../types';
+import { rankShieldIcon } from './rankIcons';
 import {
   formatRatioDisplay,
   formatSignedKg,
@@ -108,14 +112,27 @@ describe('formatSignedKg', () => {
 });
 
 describe('tierPalette', () => {
-  it('uses the tier accent from the Figma frame', () => {
-    expect(tierPalette('Silver').accent).toBe('#C9D9E1');
-    expect(tierPalette('Bronze').accent).toBe('#D89A6A');
-    expect(tierPalette('Gold').accent).toBe('#FFD188');
+  it('matches every rank tier with its authored shield icon color', () => {
+    const tiers: RankTier[] = [
+      'Unranked',
+      'Iron',
+      'Bronze',
+      'Silver',
+      'Gold',
+      'Platinum',
+      'Diamond',
+      'Elite',
+    ];
+
+    for (const tier of tiers) {
+      const icon = iconDefinitions[rankShieldIcon(tier)];
+      expect(tierPalette(tier).accent).toBe('color' in icon ? icon.color : undefined);
+    }
+    expect(tierPalette('Gold').accent).toBe('#EDBF52');
   });
 
-  it('uses a muted accent for unranked values', () => {
-    expect(tierPalette(null).accent).toBe('#ACB4AD');
-    expect(tierPalette('Unranked').accent).toBe('#ACB4AD');
+  it('uses the unranked shield color for missing or normalized unranked values', () => {
+    expect(tierPalette(null).accent).toBe('#8892A3');
+    expect(tierPalette('Unranked').accent).toBe('#8892A3');
   });
 });

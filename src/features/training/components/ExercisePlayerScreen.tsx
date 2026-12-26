@@ -49,6 +49,7 @@ import {
 import { applyPresetToDraft, listWorkoutPresets } from '../lib/workoutPresets';
 import { getWorkout } from '../lib/workoutApi';
 import { saveWorkoutWithSummary } from '../lib/workoutSave';
+import { postWorkoutRoute } from '../lib/workoutSummary';
 import { readWorkoutDraft, removeWorkoutDraft, writeWorkoutDraft } from '../lib/workoutStorage';
 import type { WorkoutDraft, WorkoutExerciseDraft, WorkoutSetDraft } from '../types';
 import { LogField } from './LogField';
@@ -347,7 +348,7 @@ export function ExercisePlayerScreen({
       // A stale draft is harmless once the session is on the server.
     }
 
-    router.replace(`/workout-summary/${finalDraft.id}`);
+    router.replace(postWorkoutRoute(result.summary, finalDraft.id));
   }
 
   if (loading) return <LoadingScreen message={t('training.player.loading')} />;

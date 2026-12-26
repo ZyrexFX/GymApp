@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
-import type { RankTier } from '@/contracts';
+import { rankShieldIcon } from '@/features/rank/lib/rankIcons';
+import { tierPalette } from '@/features/rank/lib/rankPresentation';
 import { rankLiftOrder, type RankSnapshot } from '@/features/rank/types';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { webTransition } from '@/shared/motion/transitions';
@@ -9,25 +10,6 @@ import { AppText } from '@/shared/ui/AppText';
 import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { SectionHeader } from '@/shared/ui/SectionHeader';
-
-function tierColor(tier: RankTier | null | undefined): string {
-  switch (tier) {
-    case 'Elite':
-    case 'Diamond':
-    case 'Platinum':
-      return colors.primary;
-    case 'Gold':
-      return colors.gold;
-    case 'Silver':
-      return colors.accentSoft;
-    case 'Bronze':
-      return '#E6A36B';
-    case 'Iron':
-      return colors.textMuted;
-    default:
-      return colors.textDim;
-  }
-}
 
 export function StrengthRankCard({
   snapshot,
@@ -52,6 +34,7 @@ export function StrengthRankCard({
         {rankLiftOrder.map((lift) => {
           const record = snapshot?.lifts.find((item) => item.lift === lift)?.active ?? null;
           const tier = record?.tier ?? 'Unranked';
+          const accent = tierPalette(tier).accent;
           return (
             <View
               key={lift}
@@ -61,18 +44,14 @@ export function StrengthRankCard({
               ]}
             >
               <View style={styles.iconBox}>
-                <Icon name="rank" size={18} color={tierColor(tier)} strokeWidth={2} />
+                <Icon name={rankShieldIcon(tier)} size={26} />
               </View>
               <View style={styles.text}>
                 <AppText variant="tiny" numberOfLines={1} style={styles.label}>
                   {t(`home.rank.lifts.${lift}`)}
                 </AppText>
                 <AppText
-                  style={[
-                    styles.tier,
-                    { color: tierColor(tier) },
-                    webTransition(['color'], motion.base),
-                  ]}
+                  style={[styles.tier, { color: accent }, webTransition(['color'], motion.base)]}
                   numberOfLines={1}
                 >
                   {tier}

@@ -3,15 +3,16 @@ import type { Locale } from '@/shared/i18n/types';
 
 import type { RankLift, RankNextTier, RankRecord } from '../types';
 
+/** Matches the authored colors in `src/features/rank/assets/rank-*.svg`. */
 const TIER_ACCENTS: Record<RankTier, string> = {
-  Unranked: '#ACB4AD',
-  Iron: '#AEB6BD',
-  Bronze: '#D89A6A',
-  Silver: '#C9D9E1',
-  Gold: '#FFD188',
-  Platinum: '#B8E0D0',
-  Diamond: '#A9D8FF',
-  Elite: '#FFB86B',
+  Unranked: '#8892A3',
+  Iron: '#9AA3B2',
+  Bronze: '#E0976A',
+  Silver: '#CBD3DF',
+  Gold: '#EDBF52',
+  Platinum: '#55D1C2',
+  Diamond: '#74B7FF',
+  Elite: '#FF7A5C',
 };
 
 function intlLocale(locale: Locale): string {
@@ -66,6 +67,15 @@ export function formatRatioDisplay(value: number | null, locale: Locale): string
     maximumFractionDigits: 2,
   }).format(value);
   return `${formatted}×`;
+}
+
+export function formatRatioCompact(value: number | null, locale: Locale): string {
+  if (value === null || !Number.isFinite(value)) return '-';
+  const formatted = new Intl.NumberFormat(intlLocale(locale), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+  return `${formatted}\u00d7`;
 }
 
 export function formatSignedKg(value: number | null, locale: Locale): string {

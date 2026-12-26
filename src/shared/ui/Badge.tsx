@@ -21,25 +21,19 @@ export function Badge({
   label,
   tone = 'neutral',
   icon,
+  color,
 }: {
   label: string;
   tone?: Tone;
   icon?: React.ReactNode;
+  /** Optional foreground/border accent for dynamic rank colors. */
+  color?: string;
 }) {
-  const palette = tones[tone];
+  const palette = color ? { fg: color, bg: colors.surfaceSunken, border: color } : tones[tone];
   return (
-    <View
-      style={[
-        styles.base,
-        { backgroundColor: palette.bg, borderColor: palette.border },
-      ]}
-    >
+    <View style={[styles.base, { backgroundColor: palette.bg, borderColor: palette.border }]}>
       {icon}
-      <AppText
-        variant="tiny"
-        style={[styles.label, { color: palette.fg }]}
-        uppercase
-      >
+      <AppText variant="tiny" style={[styles.label, { color: palette.fg }]} uppercase>
         {label}
       </AppText>
     </View>

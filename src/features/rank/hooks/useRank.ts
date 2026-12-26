@@ -18,29 +18,32 @@ export function useRank() {
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
   const [confirmError, setConfirmError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<RankSnapshot | null> => {
     if (!supabase) {
       setSnapshot(null);
       setError('not_configured');
       setLoading(false);
-      return;
+      return null;
     }
 
     setLoading(true);
+    let next: RankSnapshot | null = null;
     try {
       const { data, error: rpcError } = await supabase.rpc('get_my_rank');
       if (rpcError) {
         setError(rpcError.message);
         setSnapshot(null);
       } else {
+        next = normalizeRankSnapshot(data);
         setError(null);
-        setSnapshot(normalizeRankSnapshot(data));
+        setSnapshot(next);
       }
     } catch (loadError) {
       setError(toMessage(loadError));
       setSnapshot(null);
     }
     setLoading(false);
+    return next;
   }, []);
 
   useFocusEffect(
@@ -50,10 +53,10 @@ export function useRank() {
   );
 
   const confirm = useCallback(
-    async (recordId: string) => {
+    async (recordId: string): Promise<RankSnapshot | null> => {
       if (!supabase) {
         setConfirmError('not_configured');
-        return false;
+        return null;
       }
 
       setConfirmingId(recordId);
@@ -66,17 +69,16 @@ export function useRank() {
         if (rpcError) {
           setConfirmError(rpcError.message);
           setConfirmingId(null);
-          return false;
+          return null;
         }
       } catch (confirmFailure) {
         setConfirmError(toMessage(confirmFailure));
         setConfirmingId(null);
-        return false;
+        return null;
       }
 
       setConfirmingId(null);
-      await load();
-      return true;
+      return load();
     },
     [load],
   );

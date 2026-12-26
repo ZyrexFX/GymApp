@@ -1,27 +1,19 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Icon } from '@/shared/ui/Icon';
 import { useState } from 'react';
 
-import type { ProfileCardProps, RankTier } from '@/contracts';
+import type { ProfileCardProps } from '@/contracts';
 import { achievementName } from '@/features/profile/i18n/achievements';
+import { rankLiftIcons, rankShieldIcon } from '@/features/rank/lib/rankIcons';
+import type { RankLiftKey } from '@/features/rank/types';
 import { useI18n } from '@/shared/i18n/I18nProvider';
 import { colors, radii, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/AppText';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
+import { Icon } from '@/shared/ui/Icon';
 import { focusRing } from '@/shared/ui/styles';
-
-const tierColors: Record<string, string> = {
-  Unranked: colors.textDim,
-  Iron: colors.textMuted,
-  Bronze: '#D9A06B',
-  Silver: '#CBD5E1',
-  Gold: colors.primary,
-  Platinum: '#7DD3FC',
-  Diamond: '#A5B4FC',
-  Elite: colors.accentSoft,
-};
+import { tierAccent } from '../lib/profileItems';
 
 export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
   const { t, locale } = useI18n();
@@ -74,9 +66,24 @@ export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
       )}
 
       <View style={styles.tiers}>
-        <TierCell label={t('profile.card.squat')} tier={card.squat_tier} hidden={hidden} />
-        <TierCell label={t('profile.card.bench')} tier={card.bench_tier} hidden={hidden} />
-        <TierCell label={t('profile.card.deadlift')} tier={card.deadlift_tier} hidden={hidden} />
+        <TierCell
+          lift="squat"
+          label={t('profile.card.squat')}
+          tier={card.squat_tier}
+          hidden={hidden}
+        />
+        <TierCell
+          lift="bench"
+          label={t('profile.card.bench')}
+          tier={card.bench_tier}
+          hidden={hidden}
+        />
+        <TierCell
+          lift="deadlift"
+          label={t('profile.card.deadlift')}
+          tier={card.deadlift_tier}
+          hidden={hidden}
+        />
       </View>
       {Object.entries(cosmetics ?? {})
         .sort()
@@ -132,19 +139,29 @@ export function ProfileCard({ card, avatarUrl, onPress }: ProfileCardProps) {
   );
 }
 
-function TierCell({ label, tier, hidden }: { label: string; tier: string | null; hidden: string }) {
-  const value = tier as RankTier | null;
+function TierCell({
+  lift,
+  label,
+  tier,
+  hidden,
+}: {
+  lift: RankLiftKey;
+  label: string;
+  tier: string | null;
+  hidden: string;
+}) {
+  const accent = tierAccent(tier);
   return (
     <View style={styles.tierCell}>
-      <AppText variant="tiny" tone="dim" uppercase>
-        {label}
-      </AppText>
-      <AppText
-        variant="smallStrong"
-        style={{ color: (value && tierColors[value]) || colors.textMuted }}
-        numberOfLines={1}
-      >
-        {value ?? hidden}
+      <Icon name={rankShieldIcon(tier)} size={28} />
+      <View style={styles.tierLabelRow}>
+        <Icon name={rankLiftIcons[lift]} size={12} />
+        <AppText variant="tiny" tone="dim" uppercase>
+          {label}
+        </AppText>
+      </View>
+      <AppText variant="smallStrong" style={{ color: accent }} numberOfLines={1}>
+        {tier ?? hidden}
       </AppText>
     </View>
   );
@@ -170,13 +187,18 @@ const styles = StyleSheet.create({
   tierCell: {
     flex: 1,
     alignItems: 'center',
-    gap: 4,
-    paddingVertical: 10,
+    gap: 3,
+    paddingVertical: 8,
     paddingHorizontal: 6,
     borderRadius: radii.sm,
     backgroundColor: colors.surfaceSunken,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  tierLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
   },
   foot: {
     flexDirection: 'row',
